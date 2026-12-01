@@ -44,19 +44,26 @@ def refine_candidates(n, candidates, limit, optimizers, seed):
             run_seed = (seed + 1009 * n + seed_index) % (2**64)
             start = perf_counter()
             _, fitted, _ = runner(n, poses.copy(), run_seed)
-            fitted[:, :2] -= fitted[:, :2].mean(axis=0)
-            tiles = [Tile(*row) for row in fitted.tolist()]
-            side = extent(tiles)
-            status = 'no-gain'
-            if side < candidate.side - MIN_SIDE_GAIN:
-                status = 'illegal' if validate_layout(tiles) else 'improved'
+            status, side = 'illegal', None
+            if np.isfinite(fitted).all():
+                fitted[:, :2] -= fitted[:, :2].mean(axis=0)
+                tiles = [Tile(*row) for row in fitted.tolist()]
+                fitted_side = extent(tiles)
+                if np.isfinite(fitted_side):
+                    side, status = fitted_side, 'no-gain'
+                if side is not None and side < candidate.side - MIN_SIDE_GAIN:
+                    try:
+                        status = 'illegal' if validate_layout(tiles) else 'improved'
+                    except ValueError:
+                        status = 'illegal'
             if status == 'improved':
                 output.append(Candidate(tiles, name, n,
                                         provenance(candidate, seed=run_seed, work_limit=work_limit), side))
             attempts.append({
                 'method': name, 'from': candidate.method, 'seed': run_seed, 'work_limit': work_limit,
                 'status': status, 'side_before': candidate.side, 'side_after': side,
-                'score_before': layout_score(n, candidate.side), 'score_after': layout_score(n, side),
+                'score_before': layout_score(n, candidate.side),
+                'score_after': layout_score(n, side) if side is not None else None,
                 'seconds': perf_counter() - start,
             })
     return sorted(output, key=lambda c: c.side), attempts

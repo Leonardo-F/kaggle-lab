@@ -8,10 +8,10 @@ from algorithms.portfolio.candidate import Candidate
 from algorithms.portfolio.selection import family
 
 
-def provenance(seed, **parameters):
+def provenance(source, **parameters):
     return {
-        'seed_family': family(seed), 'seed_method': seed.method,
-        'seed_source_n': seed.source_n, 'seed_parameters': seed.parameters, **parameters,
+        'seed_family': family(source), 'seed_method': source.method,
+        'seed_source_n': source.source_n, 'seed_parameters': source.parameters, **parameters,
     }
 
 

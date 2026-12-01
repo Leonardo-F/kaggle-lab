@@ -79,6 +79,20 @@ class SolverTests(unittest.TestCase):
                  '--report', str(report)], cwd=ROOT, capture_output=True)
             self.assertNotEqual(blocked.returncode, 0)
 
+    def test_contact_improvement_keeps_seed_metadata_and_is_legal(self):
+        with TemporaryDirectory() as td:
+            source = Path(td) / 'self-generated.csv'
+            source.write_text('id,n,square_id,x,y,angle\n0,3,0,.5,.5,0\n1,3,1,1.57,.5,0\n2,3,2,.5,1.63,0\n')
+            _, winners, details = run_search(
+                'refine', sizes=(3,), max_n=3, seed=42, input_path=source,
+                budget=Budget(families=(), optimizers=('contact',), lp_steps=3))
+            winner = winners[3]
+            self.assertEqual(winner.method, 'contact')
+            self.assertEqual(winner.parameters['seed'], 42 + 1009 * 3)
+            self.assertEqual(details[0]['optimization'][0]['status'], 'improved')
+            self.assertLess(winner.side, 2.13)
+            self.assertFalse(validate_layout(winner.tiles))
+
     @unittest.skipUnless(shutil.which('g++') and shutil.which('node'), 'C++ and Node toolchains required')
     def test_scanners_and_javascript_families_supply_candidates(self):
         methods = ('tilted-band', 'rotated-core', 'clipped-rows', 'double-band')

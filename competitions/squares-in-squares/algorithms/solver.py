@@ -140,7 +140,8 @@ def write_report(path, report):
 
 
 def publish_search(mode, requested, manifest, winners, details, output, report_path, *, export=True):
-    complete = set(winners) == set(requested)
+    requested = set(requested)
+    complete = set(winners) == requested
     output_sha256 = None
     if complete and export:
         atomic_write(output, lambda tmp: write_layouts(tmp, ((n, c.tiles) for n, c in winners.items())))
