@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <string>
 #include <vector>
 
 namespace {
@@ -75,7 +76,10 @@ void scan_angle(int k, double degrees, std::vector<Witness>& best) {
 }
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    const int first_k = argc > 1 ? std::stoi(argv[1]) : 2;
+    const int last_k = argc > 2 ? std::stoi(argv[2]) : 31;
+    if (first_k < 2 || first_k > last_k || last_k > 31) return 1;
     std::vector<double> angles;
     // Include commensurate slopes as well as intermediate half-degree angles.
     for (int i = 1; i <= 90; ++i) angles.push_back(i * 0.5);
@@ -85,7 +89,7 @@ int main() {
     }
     std::sort(angles.begin(), angles.end());
     std::cout << std::setprecision(17);
-    for (int k = 2; k <= 31; ++k) {
+    for (int k = first_k; k <= last_k; ++k) {
         std::vector<Witness> best(steps + 1, {k*k, 0, 0, 0, 0});
         double previous = -1;
         for (double degrees : angles) {

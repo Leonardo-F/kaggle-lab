@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <string>
 #include <vector>
 
 namespace {
@@ -77,9 +78,12 @@ void search_core(int k, int right, int top, int p, int q, std::vector<Layout>& b
 }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    const int first_k = argc > 1 ? std::stoi(argv[1]) : 2;
+    const int last_k = argc > 2 ? std::stoi(argv[2]) : 31;
+    if (first_k < 2 || first_k > last_k || last_k > 31) return 1;
     std::vector<Layout> square(max_n+1), rectangle(max_n+1);
-    for (int k = 2; k*k < max_n; ++k) {
+    for (int k = first_k; k <= last_k; ++k) {
         // Compare both families with identical rim and corner-width bounds.
         for (int right = 0; right <= std::min(2,k-1); ++right) {
             for (int top = 0; top <= std::min(right,2-right); ++top) {

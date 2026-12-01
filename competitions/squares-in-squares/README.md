@@ -1,43 +1,68 @@
 # Squares in Squares · 正方形装箱
 
-把 `n=1…1000` 个可旋转的单位正方形放进尽可能小的轴对齐正方形，两两不得重叠。每题得分为 `L / sqrt(n) - 1`，其中 `L` 是外包边长。1,000 题得分求和，越低越好。[Kaggle 赛题](https://www.kaggle.com/competitions/squares-in-squares)
+将 `n=1…1000` 个可旋转的单位正方形放进尽可能小的轴对齐正方形，允许边缘接触。每题得分为 `L / √n − 1`，1,000 题求和，越低越好。[Kaggle 赛题](https://www.kaggle.com/competitions/squares-in-squares)
 
-目前最佳布局的**本地官方 v20 总分为 22.793335259**，较 22.806533542 版降低 0.013198284。原始十进制和 pandas 数值读写两条路径均接受 1,000 题。[完整 CSV](submissions/rectangular_core-score-22.793335259.csv) · [逐题认证报告](submissions/rectangular_core-score-22.793335259-certification.json) · [各版方案与得分](docs/progress.md)
+历史最佳为 **22.793335259**。官方 v20 本地认证在原始十进制文本和 pandas 数值传输两条路径上均接受全部 1,000 题。[最佳 CSV](submissions/rectangular_core-score-22.793335259.csv) · [认证报告](submissions/rectangular_core-score-22.793335259-certification.json) · [算法沿革](docs/progress.md)
 
-## 查看和导出布局
+## 三种运行模式
 
-下载并打开[离线模拟器 HTML](simulator/SquarePackingStudio-standalone.html)，即可查看或导出已认证的 1,000 题和 500,500 行坐标。默认展示 810 块。点击「当前实例：重算并择优」可用命令行同款双边带构造重建布局。展开「实验性搜索」可现场枚举新的边带参数。未编辑时，模拟器按总分命名并导出与仓库逐字节相同的 CSV。编辑后导出文件名包含模拟器总分和 `-edited`。
-
-## 重建和验证最佳解
-
-当前版本把独立搜索得到的 11 组更紧布局应用到 22.806533542 版，并对完整 CSV 重跑官方 v20。[布局来源与复现命令](docs/progress.md#11-24-独立布局搜索与合并)。
-
-以下保留上一版双边带联合搜索的复现方法。该版本以 22.923849921 的自研 CSV 为基线，改善 59 题。搜索时为两条边带分别保留多组倾角与行偏移，在不同交叠宽度下用二分图匹配比较配对后的方块数。几何参数足以重新生成坐标。公开 Notebook 用于比较分数和了解构造思路。
-
-在本目录生成完整 CSV 并复核。
+从赛题目录执行。完整构造配置需要 Python 3.11+、Node.js 和支持 C++17 的 `g++`，压力优化需要 C++20。安装验证与优化依赖：
 
 ```bash
 python -m pip install -r requirements.txt
-node algorithms/double_band.cjs submissions/rectangular_core-score-22.827409142.csv /tmp/packing-next.csv
-python algorithms/certify.py --input /tmp/packing-next.csv --complete --workers 4 \
-  --report /tmp/packing-next-certification.json
 ```
 
-单题从零生成只需要方块数、两条边带宽度和角度。开启接缝交叠时，再给定外框边长的小数部分和交叠宽度。
+| 模式 | 输入 | 产物 |
+| --- | --- | --- |
+| Independent | 方块数、种子、预算 | 现场构造的 CSV 和逐题来源。C++ 与 Node 现场搜索参数，无需存档坐标和参数表 |
+| Replay | 默认最佳 CSV，或显式选择 CSV | 官方 v20 的两路认证报告 |
+| Refine | 自研 CSV，经官方 v20 检查 | 用接触 LP 或压力重启精修的 CSV，以及逐次优化记录 |
+
+```bash
+python -m algorithms.solver independent --max-n 1000 --seed 42 \
+  --checkpoint /tmp/squares.sqlite --output /tmp/squares.csv --report /tmp/squares-run.json
+python -m algorithms.solver replay --report /tmp/squares-best-cert.json
+python -m algorithms.solver replay --input /tmp/squares.csv --complete --report /tmp/squares-cert.json
+python -m algorithms.solver refine --input /tmp/squares.csv --sizes 17 18 37 \
+  --optimizer contact --optimizer pressure --lp-steps 2 --pressure-attempts 8 \
+  --output /tmp/squares-refined.csv --report /tmp/squares-refine.json
+```
+
+独立模式可用 `--n 126` 跑单题。用 `--family` 选择构造族，`--band-trials` 限定每个整数边长的边带试验数，`--max-drop` 和 `--no-borders` 控制跨题传播。旋转裁切需显式指定 `--crop`。使用 `--stop-after 20` 时会保存最多 20 道新题，再次执行相同命令并移除该参数即可续跑和导出。
+
+Python 接口为 `algorithms.solver.solve(n, seed=42, budget=None)` 和 `solve_all(max_n=1000, seed=42, budget=None)`，返回含坐标和来源的候选。单题及批量调用允许不同的跨题搜索范围。输入、坐标约定和调度细节见[架构](docs/architecture.md)。
+
+## 分层实验
+
+```bash
+python experiments/benchmark.py --split dev100 --checkpoint /tmp/dev.sqlite \
+  --output /tmp/dev.csv --report /tmp/dev.json
+python experiments/benchmark.py --split dev100 --no-borders --compare-to /tmp/dev.json \
+  --checkpoint /tmp/dev-no-borders.sqlite --output /tmp/dev-no-borders.csv \
+  --report /tmp/dev-no-borders.json
+```
+
+`holdout100` 使用独立固定题号，`full` 覆盖全部 1,000 题。`--omit-family` 可排除一类构造。对照报告给出逐题成绩、改善数、退化数和预算。分层 CSV 可以直接交给 Replay 做部分认证。
+
+## 历史复现与模拟器
+
+历史最佳是 22.806533542 自研基线与 11 题自研补丁的合并。旧构造和精修命令仍可用于复现，参数表集中在 `experiments/witnesses/`。[历史复现命令](docs/progress.md#复现历次结果) · [11 题补丁来源](docs/progress.md#11-24-独立布局搜索与合并)
+
+双边带和接缝匹配可以用显式几何参数复现单题。下面两条命令直接生成坐标：
 
 ```bash
 node experiments/band_phase_search.cjs 304 2 8 76 52 /tmp/packing-304.csv
 node experiments/band_phase_search.cjs --joint 933 7 7 75 75.25 .991 3.14 /tmp/packing-933.csv
 ```
 
-## 开发与来源
-
-整数网格可以用 `python algorithms/packing.py generate --output submissions/submission.csv` 生成，再用 `python algorithms/packing.py validate --input submissions/submission.csv --complete` 检查。开发测试使用上面的依赖。
+打开[单文件模拟器](simulator/SquarePackingStudio-standalone.html)可离线回放、编辑、导出或导入布局。浏览器「重算并择优」使用内置旋转构造和历史边带参数，实验搜索可现场枚举新参数。未编辑时，完整导出与认证 CSV 逐字节一致。编辑后的分数为浏览器估计。
 
 ```bash
-python -m unittest discover -s experiments -v
+python -m unittest discover -s experiments -p 'test_*.py' -v
+python -m unittest discover -s tests -p 'test_*.py' -v
 node --test experiments/test_core.cjs
 python simulator/build_standalone.py
+python ../../web/build/build.py
 ```
 
-模拟器源码入口为 `simulator/index.html`，单文件版由上述脚本生成。构造与模拟器代码独立实现，几何背景见 Erich Friedman 的 [单位正方形装箱综述](https://www.combinatorics.org/files/Surveys/ds7/ds7v1-1998.pdf)。未修改的官方评分器和许可说明见 [vendor/NOTICE.md](vendor/NOTICE.md)。
+[重构计划](docs/refactor-plan.md) · [实测结果](docs/refactor-report.md) · [官方评分器与许可](vendor/NOTICE.md)

@@ -14,7 +14,7 @@ from packing import extent
 
 class RectangularCoreTests(unittest.TestCase):
     def test_rectangular_witnesses_reconstruct_and_certify(self):
-        witnesses = dict((n, core) for n, core in read_witnesses(ALGORITHMS / 'core_witnesses.tsv')
+        witnesses = dict((n, core) for n, core in read_witnesses(ALGORITHMS.parent / 'experiments' / 'witnesses' / 'core_witnesses.tsv')
                          if core.p != core.q)
         for n, bound in ((18, 2 + 2*math.sqrt(2)), (41, 2 + 7/math.sqrt(2))):
             with self.subTest(n=n):

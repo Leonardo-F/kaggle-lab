@@ -4,6 +4,10 @@
 
 正方形装箱目前的自研最好总分是 **22.793335259**。最终 CSV 包含 500,500 行，官方 v20 评分器在原始十进制和 pandas 数值读写两条本地路径上均接受了 1,000 题。11-23 上传的 22.849664303 版榜单显示 **22.8496643031**，提交时排名 1817。本版得分来自本地认证。[最新版提交 CSV](../submissions/rectangular_core-score-22.793335259.csv) · [逐题认证报告](../submissions/rectangular_core-score-22.793335259-certification.json)
 
+## 求解器工程重构
+
+统一入口提供 Independent、Replay 和 Refine 三种模式。Independent 现场扫描参数，Replay 复现最佳认证，Refine 对自研输入做合法性检查后再优化。旧命令和自研参数保留供历史复现。详见[架构](architecture.md)、[计划](refactor-plan.md)及[验收记录](refactor-report.md)。
+
 ## 方案与历次总分
 
 总分是把 1–1000 块的每道题分别计算 `L / √n − 1` 后求和，其中 `L` 是外包正方形的边长。分数越低越好。
@@ -65,7 +69,7 @@ python algorithms/certify.py --input /tmp/packing-next.csv --complete --workers 
 
 ## 复现历次结果
 
-在赛题目录使用下表中的生成器。最佳版本的完整生成与认证命令见[赛题 README](../README.md#重建和验证最佳解)。
+在赛题目录使用下表中的生成器。最佳版本的完整生成与认证命令见[赛题 README](../README.md#历史复现与模拟器)。
 
 | 布局 | 重建入口 |
 | --- | --- |
@@ -75,7 +79,7 @@ python algorithms/certify.py --input /tmp/packing-next.csv --complete --workers 
 | 变角度斜带 | `algorithms/tilt_search.py` 的清单字段 `score_strip_with_border` 记录该阶段的独立得分。 |
 | 偏心方形核心及方形对照 | `algorithms/core_search.py --mode baseline` 与 `--mode square` |
 | 矩形核心 | `algorithms/core_search.py --mode rectangular` |
-| 四角阶梯与变长斜排 | `algorithms/core_search.py`，默认 `--mode clipped`。用 `clipped_sweep.cpp` 重新搜索各行的相位和四角深度。 |
+| 四角阶梯与变长斜排 | `algorithms/core_search.py`，默认 `--mode clipped`。用 `algorithms/native/clipped_sweep.cpp` 重新搜索各行的相位和四角深度。 |
 | 多起点接触优化 | `experiments/contact_polish.py`，使用赛题 README 中的目标列表。 |
 
 各生成器的输入、输出与参数见 `--help`。也可查看[早期网格与旋转构造认证](results/2026-11-12-results.json)和[斜带与外扩认证](results/strip-search-results.json)。
@@ -136,12 +140,12 @@ JS
 
 固定一个长方形和倾角。每行沿法向移动时，只有碰到边界、角落方块或能容纳下一块时，行容量才会改变。把这些位置对 1 取余，枚举对应的整组排布偏移。以 304 块为例，边长取 17.978、倾角取 51.9° 和 75.9°，等距采样 16 个偏移只能排下 302 块，枚举偏移断点可以排下 304 块。
 
-底边与左边的倾斜排布也可以在接缝处交叠。冲突图的两侧分别对应两条边带的方块。计算最大匹配，再求最小点覆盖，移除该覆盖中的方块，即可在给定两组排布中保留最多的方块。551 块由边长 24 缩至 23.990000，650 块由 26 缩至 25.982000。整份 CSV 的 67 道新布局均由这两类构造生成，其余 933 道沿用上一版自研布局。[单题生成命令](../README.md#重建和验证最佳解)
+底边与左边的倾斜排布也可以在接缝处交叠。冲突图的两侧分别对应两条边带的方块。计算最大匹配，再求最小点覆盖，移除该覆盖中的方块，即可在给定两组排布中保留最多的方块。551 块由边长 24 缩至 23.990000，650 块由 26 缩至 25.982000。整份 CSV 的 67 道新布局均由这两类构造生成，其余 933 道沿用上一版自研布局。[单题生成命令](../README.md#历史复现与模拟器)
 
 
 ### 双边带联合搜索
 
-在 22.923849921 的自研基线上，为两侧边带保留多组倾角和行偏移，在不同交叠宽度下联合比较配对容量，再通过二分图匹配去除接缝冲突。新生成的构造改善 59 题，总分下降 0.017151528；其余题保留自研基线。生成器、参数和完整复现命令见[赛题 README](../README.md#重建和验证最佳解)。公开方案只用于比较和启发，不直接替换布局。
+在 22.923849921 的自研基线上，为两侧边带保留多组倾角和行偏移，在不同交叠宽度下联合比较配对容量，再通过二分图匹配去除接缝冲突。新生成的构造改善 59 题，总分下降 0.017151528；其余题保留自研基线。生成器、参数和完整复现命令见[赛题 README](../README.md#历史复现与模拟器)。公开方案只用于比较和启发，不直接替换布局。
 
 ### 公开布局诊断与独立搜索
 
@@ -166,7 +170,7 @@ JS
 
 ```bash
 base=submissions/rectangular_core-score-22.906698393.csv
-g++ -std=c++20 -O3 -fPIC -shared experiments/pressure_loss.cpp -o /tmp/packing-pressure.so
+g++ -std=c++20 -O3 -fPIC -shared algorithms/native/pressure_loss.cpp -o /tmp/packing-pressure.so
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experiments/contact_repair.py \
   "$base" /tmp/packing-repair.csv --workers 5 --steps 3
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experiments/pressure_search.py \
@@ -262,7 +266,7 @@ node experiments/band_reach.cjs docs/results/per-puzzle-best-2026-11-23.json 3
 
 ```bash
 base=submissions/rectangular_core-score-22.849664303.csv
-g++ -std=c++20 -O3 -fPIC -shared experiments/pressure_loss.cpp -o /tmp/packing-pressure.so
+g++ -std=c++20 -O3 -fPIC -shared algorithms/native/pressure_loss.cpp -o /tmp/packing-pressure.so
 OPENBLAS_NUM_THREADS=1 python experiments/pressure_search.py "$base" /tmp/packing-pressure.csv \
   --lib /tmp/packing-pressure.so --workers 6 --attempts 120 --targets <497 个目标题号>
 OPENBLAS_NUM_THREADS=1 python experiments/contact_repair.py "$base" /tmp/packing-repair.csv \
