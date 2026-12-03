@@ -182,11 +182,11 @@
     <details class="panel input-panel" id="history-pane">
       <summary id="import-title">导入本地 CSV · Python 版本回放</summary>
       <div class="import-pane">
-        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。默认选中 V12，与当前命令行版本一致。V11、V12 的槽位初始为空。冻结研究或逐题合并的 CSV 可另建自定义标签。</p>
+        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。默认选中 V12，与当前命令行版本一致。V11、V12 和实验路线 V13 的槽位初始为空。冻结研究或逐题合并的 CSV 可另建自定义标签。</p>
         <label>官方题目 CSV <input id="replay-puzzles" type="file" accept=".csv,text/csv"></label>
         <details open>
           <summary>导入各版程序</summary>
-          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12"></div>
+          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13"></div>
           <div id="replay-custom-files" class="custom-files" aria-live="polite"></div>
           <form id="replay-add-version" class="add-version" novalidate>
             <label for="replay-new-label">自定义结果标签（1–40 字符）</label>

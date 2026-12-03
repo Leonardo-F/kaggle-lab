@@ -271,7 +271,7 @@ def play_archive(page, puzzle_csv, temp):
             assert json.loads(frame.locator("#raw-json").text_content()) == program
             lengths.append(len(program))
         checked[version] = lengths
-    for empty in ["v11","v12"]:
+    for empty in ["v11", "v12", "v13"]:
         frame.locator("#replay-version").select_option(empty)
         expect_text(frame, "#replay-status", "没有本题程序")
         expect(frame.locator("#step-count")).to_have_text("—")

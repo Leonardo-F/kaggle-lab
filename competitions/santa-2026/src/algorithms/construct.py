@@ -6,15 +6,20 @@ from .native.build import BUILD_DIR
 KERNEL_ALIASES = {"congruence/congruence": "congruence", "variants/basis12free/basis": "basis", "variants/synth9/synth9": "synth_extended"}
 
 
+def parse_graph(text):
+    """Parse a native DAG record and reject malformed or duplicated edges."""
+    lines = text.splitlines()
+    graph = {int(v): (op, int(a), int(b)) for v, op, a, b in (line.split() for line in lines[1:])}
+    if not lines or len(graph) != int(lines[0]) or len(lines) != len(graph) + 1:
+        raise ValueError("invalid native graph protocol")
+    return graph
+
+
 def native(exe, args, data):
     binary = BUILD_DIR / KERNEL_ALIASES.get(exe, exe)
     result = subprocess.run([str(binary), *map(str, args)], input=data, text=True,
                             capture_output=True, check=True, timeout=45)
-    lines = result.stdout.splitlines()
-    graph = {int(v): (op, int(a), int(b)) for v, op, a, b in (line.split() for line in lines[1:])}
-    if not lines or len(graph) != int(lines[0]) or len(lines) != len(graph) + 1:
-        raise ValueError("invalid native graph protocol")
-    return graph, result.stderr.strip()
+    return parse_graph(result.stdout), result.stderr.strip()
 
 
 def puzzle_data(row, graph_count=None):

@@ -28,7 +28,7 @@ ADAPTIVE_SOURCES = {
     "rational": ("fractional_graph", ("-DINDEX_MODE=2", "-DFRACTION_MODE=1")),
     "snapshot_synthesis": ("snapshot_synthesis", ()),
 }
-KERNELS += tuple(ADAPTIVE_SOURCES)
+KERNELS += (*ADAPTIVE_SOURCES, "set_walk")
 FLAGS = ("-O3", "-std=c++17")
 MANIFEST_SCHEMA = 5
 COMPILE_TIMEOUT = 180
@@ -268,6 +268,15 @@ def _lock():
 
 
 def _smoke(binary, name):
+    if name == "set_walk":
+        with tempfile.TemporaryDirectory() as snapshots:
+            result = _run([str(binary), "0", "49171", "0.05", snapshots, "1"],
+                          input="100 1 1 1 3 9\n9 * 3 3\n", timeout=45)
+            expected = "1\n9 * 3 3\n"
+            witnesses = [path.read_text() for path in Path(snapshots).glob("*.dag")]
+            if result.returncode or witnesses != [expected] * 3:
+                raise RuntimeError(f"native smoke test failed for {name}: {result.stderr.strip()}")
+        return
     if name == "hyper":
         args, data = ["0", "8"], "100 1 1 1 3 9\n1\n9 * 3 3\n"
     elif name == "snapshot_synthesis":
