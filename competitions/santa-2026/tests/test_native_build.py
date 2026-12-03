@@ -228,7 +228,7 @@ class ConstructBinaryCacheTests(NativeBuildTestCase):
         sources = native_build.source_files()
         clean_manifest = native_build.ensure_built()
         self.assertEqual(set(clean_manifest["sources"]), set(sources))
-        for source in ("compat/bits/stdc++.h", "fractional_graph.cpp", "snapshot_synthesis.cpp"):
+        for source in ("compat/bits/stdc++.h", "fractional_graph.cpp", "snapshot_synthesis.cpp", "set_walk.cpp"):
             self.assertIn(source, clean_manifest["sources"])
 
         junk_dir = self.native_dir / "compat" / "bits"

@@ -22,7 +22,8 @@ def main():
     parser.add_argument("puzzles", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--version", default=DEFAULT_VERSION, choices=VERSIONS,
-                        help=f"{DEFAULT_VERSION} default; v11 uses the two baseline candidate groups")
+                        help=f"{DEFAULT_VERSION} is the default. v11 runs two baseline groups. "
+                             "v13 runs the experimental R08 portfolio.")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--resume", action="store_true")
