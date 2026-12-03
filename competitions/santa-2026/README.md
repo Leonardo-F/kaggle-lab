@@ -20,9 +20,9 @@ python docs/build_report.py --check
 
 下载 [simulator.html](src/simulator.html)，用浏览器打开。输入初始值、目标值和数值上限后，即可逐步查看指令、计算结果和寄存器状态。结果等于目标值时会在页面标出。可复制 JSON 指令或打印结果。
 
-在 **Python 版本回放** 区导入官方题目 CSV，再把各版本实际输出放入 V1–V12 槽位。默认选中 **V12**；选同一题号即可比较合法性、指令数和计算图规模（唯一中间值、共享值、重算步），切换版本查看寄存器并逐条回放。导入文件时会显示该 CSV 的总步数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数。导入 [V10 提交 CSV](submissions/elf-calculator-independent-v10-score-164306.csv) 可逐题回放真实 V10 结果并显示 164,306 步总分。
+在 **Python 版本回放** 区导入官方题目 CSV，再把各版本实际输出放入 V1–V13 槽位。默认选中 **V12**；选同一题号即可比较合法性、指令数和计算图规模（唯一中间值、共享值、重算步），切换版本查看寄存器并逐条回放。导入文件时会显示该 CSV 的总步数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数。导入 [V10 提交 CSV](submissions/elf-calculator-independent-v10-score-164306.csv) 可逐题回放真实 V10 结果并显示 164,306 步总分。
 
-V1–V10 对应历史 CSV。V11、V12 槽位初始为空，需导入本地程序。冻结研究或逐题合并的结果可用独立的**会话内自定义标签**（1–40 字符、不可与已有标签重复）。自定义数据不上传、不持久化；内置槽位不可删除。自定义题使用页面内置的 JavaScript 教学求解器。
+V1–V10 对应历史 CSV。V11、V12 和 V13 槽位初始为空，需导入本地程序。冻结研究或逐题合并的结果可用独立的**会话内自定义标签**（1–40 字符、不可与已有标签重复）。自定义数据不上传、不持久化；内置槽位不可删除。自定义题使用页面内置的 JavaScript 教学求解器。
 
 ## 当前算法：独立求解
 
@@ -38,6 +38,10 @@ python src/verify.py data/puzzles.csv experiments/current.csv
 
 省略 `--version` 与显式 `--version v12` 使用相同的候选顺序、搜索参数和预算。切回两组求解时使用 `--version v11`，另指定输出和检查点路径。
 
+### V13 R08 实验路线
+
+`--version v13` 启用结构配方、同题图联合与单值集搜索。冻结千题独立为 **149,718 步**，与历史逐题择优为 **149,096 步**。见 [冻结成绩、验证范围与复现](docs/v13-r08.md)。
+
 ### 断点与固定抽样
 
 ```bash
@@ -45,9 +49,9 @@ python src/graph_solver.py data/puzzles.csv --jobs 4 --checkpoint experiments/cu
 python src/graph_solver.py data/puzzles.csv --jobs 4 --checkpoint experiments/current.sqlite --output experiments/current.csv --resume
 ```
 
-`--stop-after` 限制新组任务数（V12 每题三组，V11 每题两组），有该参数时不导出。`--split dev` 或 `--split holdout` 要求原始官方 CSV 的 SHA-256 完全匹配，使用独立检查点与输出文件。默认 `all` 可运行任意练习或正式输入。
+`--stop-after` 限制新组任务数（V12 每题三组，V11 两组，V13 一组），有该参数时不导出。`--split dev` 或 `--split holdout` 要求原始官方 CSV 的 SHA-256 完全匹配，使用独立检查点与输出文件。默认 `all` 可运行任意练习或正式输入。
 
-检查点 schema 6 绑定版本、候选组、输入、固定分组、生产源码、编译器、原生构建参数、二进制及 Python 环境。恢复时核对指纹，并重新回放每个已完成组的程序。全题完成且独立验证通过后才原子导出。V11 和 V12 使用各自的检查点。升级前的检查点应回到创建它的提交续跑。MILP 有墙钟时限，环境与负载可能改变结果。
+检查点 schema 6 绑定版本、候选组、输入、固定分组、生产源码、编译器、原生构建参数、二进制及 Python 环境。恢复时核对指纹，并重新回放每个已完成组的程序。全题完成且独立验证通过后才原子导出。V11、V12 和 V13 使用各自的检查点。升级前的检查点应回到创建它的提交续跑。MILP 有墙钟时限，环境与负载可能改变结果。
 
 ## 源码结构
 
@@ -69,13 +73,16 @@ src/
     ├── optimize.py              # 限时超图 MILP
     ├── common.py                # 算术与内部回放
     ├── splits.json              # 原冻结分层 ID 与官方输入哈希
-    ├── adaptive.py              # V12 的自适应候选组
+    ├── adaptive.py              # 自适应起始候选
+    ├── structural.py            # R08 结构识别
+    ├── structural_recipes.py    # R08 联合配方
+    ├── structural_search.py     # R08 候选组与集合搜索
     ├── construction_budget.py   # 原生计算预算与快照恢复
     ├── repair.py                # 独占与共享依赖邻域
     └── native/                  # C++17 算法内核及构建
 ```
 
-八个原生内核保持冻结研究源码字节一致：`order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`。编译产物位于 `experiments/native-current/`，不入库。V12 复用因式与超图内核，另构建两种分数索引二进制 `bloom`、`rational` 和快照合成二进制 `snapshot_synthesis`。
+八个原生内核保持冻结研究源码字节一致：`order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`。编译产物位于 `experiments/native-current/`，不入库。V12 复用因式与超图内核，另构建两种分数索引二进制 `bloom`、`rational` 和快照合成二进制 `snapshot_synthesis`。R08 的集合搜索使用 `set_walk`。
 
 详见[V11 架构迁移记录](docs/current-architecture.md)和[V11 数学构造](docs/v11/README.md)。未来算法优化直接修改职责模块，通过 Git 提交或标签保留历史，而非新增一套 `v12.py`。
 

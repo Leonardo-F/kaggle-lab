@@ -2,13 +2,15 @@
 from .adaptive import search_adaptive
 from .basis import search_basis
 from .portfolio import search_graphs
+from .structural_search import search_structural
 from .common import replay
 
 SOLVER_VERSION = "v12"
 V11_VERSION = "v11"
+EXPERIMENT_VERSION = "v13"
 ROUTES = {"r8": search_graphs, "basis": search_basis}
 OPTIONAL_ROUTE = "adaptive"
-VERSIONS = (V11_VERSION, SOLVER_VERSION)
+VERSIONS = (V11_VERSION, SOLVER_VERSION, EXPERIMENT_VERSION)
 
 
 def routes_for(version):
@@ -16,6 +18,8 @@ def routes_for(version):
         return ROUTES
     if version == SOLVER_VERSION:
         return {**ROUTES, OPTIONAL_ROUTE: search_adaptive}
+    if version == EXPERIMENT_VERSION:
+        return {"structural": search_structural}
     raise ValueError(f"unknown solver version: {version}")
 
 
