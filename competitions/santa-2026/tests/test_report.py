@@ -14,6 +14,8 @@ ROOT = SANTA.parents[1]
 DOCS = SANTA / 'docs'
 BUILDER = DOCS / 'build_report.py'
 SOURCE = DOCS / 'algorithm-evolution.md'
+LESSON = DOCS / 'learning-path.md'
+METHODS = DOCS / 'method-lab.md'
 REPORT = SANTA / 'Santa-2026-Interactive-Report.html'
 SIMULATOR = SANTA / 'src' / 'simulator.html'
 LATEST = SANTA / 'submissions' / 'latest.json'
@@ -160,8 +162,8 @@ class ReportBuildTests(unittest.TestCase):
     def test_markdown_and_simulator_changes_make_the_old_report_stale(self):
         current, _ = render()
         with tempfile.TemporaryDirectory() as tmp:
-            changed_md = Path(tmp) / 'algorithm-evolution.md'
-            changed_md.write_text(SOURCE.read_text(encoding='utf-8') + '\n\n## 新增章节\n\n新的正文。\n',
+            changed_md = Path(tmp) / 'learning-path.md'
+            changed_md.write_text(LESSON.read_text(encoding='utf-8') + '\n\n## 新增章节\n\n新的正文。\n',
                                   encoding='utf-8')
             content, _ = render(source=changed_md, docs_dir=DOCS)
             self.assertNotEqual(content, current)
@@ -214,12 +216,13 @@ class ReportContentTests(unittest.TestCase):
         self.assertIn('id="sim-gate"', self.html)
 
     def test_headings_foldouts_math_images_and_toc_are_rendered(self):
-        markdown_text = SOURCE.read_text(encoding='utf-8')
+        markdown_text = LESSON.read_text(encoding='utf-8')
         _, toc_tokens = report_mod.markdown_to_html(markdown_text, DOCS)
         for token in toc_tokens:
             self.assertIn(f'id="{token["id"]}"', self.html)
-        self.assertEqual(self.html.count('<details>'), markdown_text.count('<details>'))
-        self.assertEqual(self.html.count('<div class="math-block">'),
+        lesson_html = self.html.split('<main class="article"', 1)[1].split('</main>', 1)[0]
+        self.assertEqual(lesson_html.count('<details>'), markdown_text.count('<details>'))
+        self.assertEqual(lesson_html.count('<div class="math-block">'),
                          len(re.findall(r'^\s*```\s*math\s*$', markdown_text, re.M)))
         self.assertNotIn('<mi>&</mi>', self.html)
         self.assertNotIn('\\begin{aligned}', re.sub(r'<annotation[^>]*>.*?</annotation>', '',
@@ -245,6 +248,28 @@ class ReportContentTests(unittest.TestCase):
         self.assertNotIn('url(http', self.html)
         self.assertNotIn('@import', self.html)
         self.assertNotIn('<script src=', self.html)
+
+    def test_five_part_story_keeps_version_labels_out_of_the_lesson(self):
+        topic = self.html.split('</main>', 1)[0]
+        self.assertIsNone(re.search(r'\b[vV]\d+\b', topic))
+        article = topic.split('<main class="article"', 1)[1]
+        self.assertEqual(len(re.findall(r'<h2 id=', article)), 5)
+        self.assertIn('把原题载入完整模拟器', article)
+        self.assertIn('id="score-archive"', self.html)
+        self.assertNotIn('id="score-archive" open', self.html)
+
+    def test_method_lab_groups_versions_by_question_and_uses_real_paired_rows(self):
+        methods = self.html.split('id="method-lab"', 1)[1].split('</section>', 1)[0]
+        self.assertNotIn('id="methods-gate" open', methods)
+        self.assertEqual(len(re.findall(r'<h2 id=', methods)), 4)
+        self.assertEqual(set(re.findall(r'<strong>V(\d+)</strong>', methods)),
+                         {str(index) for index in range(1, 13)})
+        for demo in ("quotient", "union", "repair", "ablation", "evidence"):
+            self.assertIn(f'id="{demo}"', methods)
+        self.assertIn('消融记录', methods)
+        self.assertIn('<math', methods)
+        paired = json.loads((REPORTS / 'v3-handoff-ablation.json').read_text())
+        self.assertEqual(embedded_report_json('paired-data'), paired['rows'])
 
     def test_historical_versions_and_verified_scope_are_shown(self):
         for version in range(1, 12):
@@ -353,7 +378,7 @@ class OptionalRefactorReportTests(unittest.TestCase):
             markdown_text = markdown_text.replace(v11_row, v11_row + '\n' + v12_row)
             source = tmpdir / 'algorithm-evolution.md'
             source.write_text(markdown_text, encoding='utf-8')
-            content, _ = render(source=source, docs_dir=DOCS,
+            content, _ = render(history_source=source, docs_dir=DOCS,
                                 reports_dir=reports_dir, latest_path=latest_path)
         self.assertIn('V12', content)
         self.assertIn('185,000', content)
@@ -685,16 +710,16 @@ class ReportValidationTests(unittest.TestCase):
 
     def test_broken_internal_anchor_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            source = Path(tmp) / 'algorithm-evolution.md'
-            source.write_text(SOURCE.read_text(encoding='utf-8') + '\n[坏链接](#不存在的章节)\n',
+            source = Path(tmp) / 'learning-path.md'
+            source.write_text(LESSON.read_text(encoding='utf-8') + '\n[坏链接](#不存在的章节)\n',
                               encoding='utf-8')
             with self.assertRaisesRegex(report_mod.ReportError, 'missing anchor'):
                 render(source=source, docs_dir=DOCS)
 
     def test_images_must_stay_inside_the_docs_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
-            source = Path(tmp) / 'algorithm-evolution.md'
-            source.write_text(SOURCE.read_text(encoding='utf-8') + '\n![x](../outside.png)\n',
+            source = Path(tmp) / 'learning-path.md'
+            source.write_text(LESSON.read_text(encoding='utf-8') + '\n![x](../outside.png)\n',
                               encoding='utf-8')
             with self.assertRaisesRegex(report_mod.ReportError, 'missing image|escapes'):
                 render(source=source, docs_dir=DOCS)

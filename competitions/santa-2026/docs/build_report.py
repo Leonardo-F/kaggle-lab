@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Build the single-file Santa 2026 interactive learning report.
 
-The learning text lives only in ``algorithm-evolution.md``.  This script turns
-that Markdown into the checked-in ``Santa-2026-Interactive-Report.html`` using
-``report_template.html`` for the page frame, existing interactive demos and
-CSS.  Math is rendered at build time to MathML, so the report needs no network
-and no client-side renderer.
+The two passes use learning-path.md and method-lab.md. The template and
+workshop.js supply the offline controls, the simulator supplies shared integer
+instruction semantics, and the historical notes and JSON supply evidence.
+Math is rendered to MathML at build time.
 
 Usage (from the repository root)::
 
@@ -38,7 +37,9 @@ except ImportError as exc:  # pragma: no cover - depends on the local environmen
 HERE = Path(__file__).resolve().parent
 SANTA = HERE.parent
 REPO = SANTA.parents[1]
-SOURCE_MD = HERE / "algorithm-evolution.md"
+SOURCE_MD = HERE / "learning-path.md"
+METHODS_MD = HERE / "method-lab.md"
+HISTORY_MD = HERE / "algorithm-evolution.md"
 TEMPLATE = HERE / "report_template.html"
 SIMULATOR = SANTA / "src" / "simulator.html"
 REPORTS = HERE / "reports"
@@ -55,17 +56,16 @@ GITHUB_BLOB = "https://github.com/Leonardo-F/kaggle-lab/blob/main/"
 # the Markdown ``toc`` extension with its Unicode slugify, not by matching the
 # heading text position.
 INSERTS = (
-    ("01-赛题与手算", "lab"),
-    ("41-依赖替换与引用计数v2v3", "compare"),
-    ("101-同一批-1000-题的本地成绩", "scores"),
-    ("131-候选池中的精确图选择模型", "research"),
-    ("124-重构验收状态", "refactor"),
+    ("01-先算出来", "lab"),
+    ("02-删掉一条绕路", "compare"),
 )
+
 REQUIRED_IDS = (
     "lab", "live-graph", "walk-slider", "walk-play", "walk-prev", "walk-next",
     "walk-reset", "step-readout", "op-line", "coverage", "visible-regs",
     "instruction-code", "compare", "scores", "chart-detail", "score-data",
     "sim-source", "sim-gate", "sim-frame", "refactor-status",
+    "predict", "seed", "rewire", "schedule", "bound", "editor", "quotient", "union", "repair", "ablation", "evidence",
 )
 MATH_FENCE = re.compile(r"^\s*```\s*math\s*$", re.IGNORECASE)
 
@@ -1228,6 +1228,16 @@ def render_toc(toc_tokens: list[dict]) -> str:
     return "".join(items)
 
 
+def insert_exercises(article: str, blocks: dict[str, str]) -> str:
+    """Place controls at the prediction or experiment that uses them."""
+    def insert(match: re.Match[str]) -> str:
+        name = match.group(1)
+        if name not in blocks:
+            raise ReportError(f"unknown exercise: {name}")
+        return blocks[name]
+    return re.sub(r"<!-- exercise:([a-z-]+) -->", insert, article)
+
+
 def insert_blocks(article: str, blocks: dict[str, str]) -> str:
     heading = re.compile(r'<h([23]) id="([^"]+)"')
     for anchor, name in INSERTS:
@@ -1264,6 +1274,9 @@ def rewrite_links(article: str, docs_dir: Path, warnings: list[str] | None = Non
             return match.group(0)
         target = href.split("#", 1)[0]
         path = (docs_dir / target).resolve()
+        if path == OUTPUT.resolve() and "#" in href:
+            fragment = href.split("#", 1)[1]
+            return f'href="#{fragment}"'
         if path in source:
             return f'href="{source[path]}"'
         repo = REPO.resolve()
@@ -1289,7 +1302,7 @@ def _extract_blocks(template: str) -> tuple[str, dict[str, str]]:
     blocks = {}
     for match in re.finditer(r'<template data-block="([a-z-]+)">(.*?)</template>', template, re.S):
         blocks[match.group(1)] = match.group(2).strip()
-    missing = {name for _, name in INSERTS} - set(blocks)
+    missing = ({name for _, name in INSERTS} | {"scores", "refactor"}) - set(blocks)
     if missing:
         raise ReportError(f"template is missing demo blocks: {sorted(missing)}")
     template = re.sub(r'<template data-block="[a-z-]+">.*?</template>\s*', "", template, flags=re.S)
@@ -1302,9 +1315,26 @@ def _escape_script_json(value: object) -> str:
     return text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
+def paired_ablation_rows(path: Path) -> list:
+    paired = _read_json(path)
+    rows = paired["rows"]
+    before = [control for _, control, _ in rows]
+    after = [proposal for _, _, proposal in rows]
+    wins = sum(b < a for a, b in zip(before, after))
+    ties = sum(b == a for a, b in zip(before, after))
+    if (len(rows) != paired["sample"] or len({row[0] for row in rows}) != len(rows)
+            or sum(before) != paired["control"] or sum(after) != paired["reverse_lookup"]
+            or (wins, ties, len(rows) - wins - ties) !=
+               (paired["wins"], paired["ties"], paired["losses"])):
+        raise ReportError("V3 paired ablation rows disagree with their summary")
+    return rows
+
+
 def render_report(
     *,
     source: Path = SOURCE_MD,
+    methods_source: Path = METHODS_MD,
+    history_source: Path = HISTORY_MD,
     template_path: Path = TEMPLATE,
     simulator_path: Path = SIMULATOR,
     reports_dir: Path = REPORTS,
@@ -1324,7 +1354,7 @@ def render_report(
     refactor = load_refactor_status(refactor_path, archived_v8)
     docs_dir = docs_dir or source.parent
     markdown_text = source.read_text(encoding="utf-8")
-    check_markdown_numbers(markdown_text, data)
+    check_markdown_numbers(history_source.read_text(encoding="utf-8"), data)
     article, toc_tokens = markdown_to_html(markdown_text, docs_dir)
     # The hero already carries the document title; drop the Markdown H1 so the
     # article starts with the reading-status note.
@@ -1334,35 +1364,33 @@ def render_report(
                      article, flags=re.S)
     article = rewrite_links(article, docs_dir, warnings)
 
-    template, blocks = _extract_blocks(template_path.read_text(encoding="utf-8"))
-    article = insert_blocks(article, blocks)
+    methods, _ = markdown_to_html(methods_source.read_text(encoding="utf-8"), methods_source.parent)
+    methods = re.sub(r"^\s*<h1[^>]*>.*?</h1>\s*", "", methods, count=1, flags=re.S)
+    methods = rewrite_links(methods, methods_source.parent, warnings)
 
-    latest = data["latest"]
-    historical = data["historical"]
-    v1 = next(row for row in historical if row["version"] == "v1")
-    best = next(row for row in historical if row["version"] == latest["version"])
-    newest = historical[-1]
-    current = next(row for row in historical if row["version"] == newest["version"])
-    current_status = data["statuses"][newest["version"]]
-    delta = (v1["score"] - current["score"]) * 100 / v1["score"]
-    current_note = ("报告支持，未附 CSV" if current_status == "report-only"
-                    else "可下载归档 CSV")
+    template, blocks = _extract_blocks(template_path.read_text(encoding="utf-8"))
+    article = insert_blocks(insert_exercises(article, blocks), blocks)
+    methods = insert_exercises(methods, blocks)
+    simulator_text = simulator_path.read_text(encoding="utf-8")
+    core = re.findall(r"// BEGIN shared instruction semantics\n(.*?)// END shared instruction semantics",
+                      simulator_text, flags=re.S)
+    if len(core) != 1:
+        raise ReportError("missing or duplicated simulator instruction semantics")
+    rows = paired_ablation_rows(REPORTS / "v3-handoff-ablation.json")
+
+
+    archive = (blocks["scores"].replace("{{SCORE_BARS}}", score_bars(data))
+               + blocks["refactor"].replace("{{REFACTOR_BODY}}", render_refactor_panel(refactor)))
     tokens = {
         "ARTICLE": article,
         "TOC": render_toc(toc_tokens),
-        "CURRENT_LABEL": f"当前算法 {current['version'].upper()}"
-                         + (" · 历史独立研究" if current_status == "report-only" else ""),
-        "CURRENT_SCORE": f"{current['score']:,}",
-        "CURRENT_SUMMARY": (f"条指令 · {current['validated']:,} / {current['puzzles']:,} "
-                            f"题通过 · {current_note}"),
-        "ARCHIVE_LABEL": f"可下载最佳归档 {latest['version'].upper()}",
-        "ARCHIVE_SCORE": f"{latest['score']:,}",
-        "V1_SCORE": f"V1 {v1['score']:,} 步",
-        "CURRENT_DELTA": f"较 V1 少 {delta:.2f}%",
-        "SCORE_BARS": score_bars(data),
-        "REFACTOR_BODY": render_refactor_panel(refactor),
+        "ARCHIVE": archive,
+        "METHODS": methods,
         "SCORE_DATA": _escape_script_json(score_payload(data)),
-        "SIM_SOURCE": _escape_script_json(simulator_path.read_text(encoding="utf-8")),
+        "SIM_SOURCE": _escape_script_json(simulator_text),
+        "INSTRUCTION_CORE": core[0].strip(),
+        "WORKSHOP_JS": (HERE / "workshop.js").read_text(encoding="utf-8").strip(),
+        "PAIRED_DATA": _escape_script_json(rows),
     }
     for name, value in tokens.items():
         template = template.replace("{{" + name + "}}", value)

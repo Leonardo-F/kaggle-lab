@@ -47,7 +47,7 @@ class SolverTest(unittest.TestCase):
             self.assertFalse((directory / name).exists())
         self.assertEqual(SOLVER_VERSION, "v11")
         self.assertEqual(set(self.manifest["binaries"]), set(build.KERNELS))
-        self.assertEqual(len(build.KERNELS), 8)
+        self.assertEqual(len(build.KERNELS), 11)
 
     def test_malformed_native_protocol(self):
         with mock.patch.object(construct.subprocess, "run", return_value=mock.Mock(stdout="2\n9 * 3 3\n", stderr="")):

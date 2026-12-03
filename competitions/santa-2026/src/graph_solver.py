@@ -9,7 +9,7 @@ from pathlib import Path
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
-from algorithms.solver import SOLVER_VERSION
+from algorithms.solver import SOLVER_VERSION, VERSIONS
 from algorithms.native import build as native_build
 from checkpoint import run, sha
 
@@ -21,15 +21,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("puzzles", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default=SOLVER_VERSION, help="compatibility flag; only the current version is supported")
+    parser.add_argument("--version", default=SOLVER_VERSION, choices=VERSIONS, help="v11 stable default; v12 integrated preview")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--resume", action="store_true")
-    parser.add_argument("--stop-after", type=int, help="maximum new group tasks; two groups per puzzle; do not export")
+    parser.add_argument("--stop-after", type=int, help="maximum new candidate groups; do not export")
     parser.add_argument("--split", choices=("dev", "holdout", "all"), default="all")
     args = parser.parse_args()
-    if args.version != SOLVER_VERSION:
-        parser.error(f"Only {SOLVER_VERSION} is supported; use Git history for old implementations")
     if args.jobs < 1 or (args.stop_after is not None and args.stop_after < 0):
         parser.error("jobs must be positive and stop-after nonnegative")
     if (args.resume or args.stop_after is not None) and args.checkpoint is None:
@@ -56,7 +54,8 @@ def main():
             rows = {pid: rows[pid] for pid in splits[args.split]}
         manifest = native_build.ensure_built()
         report = run(args.puzzles, rows, args.output, manifest, checkpoint=args.checkpoint,
-                     resume=args.resume, jobs=args.jobs, split=args.split, limit=args.stop_after)
+                     resume=args.resume, jobs=args.jobs, split=args.split, limit=args.stop_after,
+                     version=args.version)
         if report is not None:
             print(json.dumps(report, indent=2))
     except (ValueError, OSError, RuntimeError) as exc:
