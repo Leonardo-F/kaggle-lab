@@ -15,11 +15,11 @@ from pathlib import Path
 import numpy
 import scipy
 from algorithms.common import replay
-from algorithms.solver import ROUTES, SOLVER_VERSION, choose, solve_group
+from algorithms.solver import OPTIONAL_ROUTE, SOLVER_VERSION, choose, routes_for, solve_group
 from verify import verify
 
 SRC = Path(__file__).resolve().parent
-SCHEMA = 5
+SCHEMA = 6
 BOUND_SOURCES = ("checkpoint.py", "graph_solver.py", "verify.py") + tuple(sorted(
     p.relative_to(SRC).as_posix() for p in (SRC / "algorithms").rglob("*")
     if p.is_file() and p.suffix in {".py", ".cpp", ".h", ".hpp", ".json"}
@@ -34,20 +34,21 @@ def canon(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
 
 
-def fingerprint(puzzles, split, manifest):
-    return canon({"schema": SCHEMA, "version": SOLVER_VERSION, "input": sha(puzzles),
+def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION):
+    return canon({"schema": SCHEMA, "version": version, "routes": list(routes_for(version)), "input": sha(puzzles),
                   "split": split, "python": sys.version, "platform": platform.platform(),
                   "numpy": numpy.__version__, "scipy": scipy.__version__,
                   "threads": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "PYTHONHASHSEED")},
                   "sources": {name: sha(SRC / name) for name in BOUND_SOURCES},
                   "compiler": manifest["compiler"], "flags": manifest["flags"],
+                  "adaptive_flags": manifest.get("adaptive_flags", {}),
                   "compat_include": manifest["compat_include"],
                   "binaries": {k: v["sha256"] for k, v in manifest["binaries"].items()}})
 
 
-def validate_group(row, result):
+def validate_group(row, result, group=None):
     programs, scores = result["programs"], result["scores"]
-    if result["id"] != row["id"] or not programs or programs.keys() != scores.keys():
+    if result["id"] != row["id"] or (not programs and group != OPTIONAL_ROUTE) or programs.keys() != scores.keys():
         raise ValueError("checkpoint group identity or candidate inventory mismatch")
     for name, program in programs.items():
         if type(scores[name]) is not int or replay(row, program) != scores[name]:
@@ -59,7 +60,8 @@ def digest(meta, pid, group, payload):
 
 
 @contextmanager
-def open_checkpoint(path, resume, meta, rows):
+def open_checkpoint(path, resume, meta, rows, version=SOLVER_VERSION):
+    routes = routes_for(version)
     if path is None:
         yield {}, lambda *args: None
         return
@@ -84,10 +86,10 @@ def open_checkpoint(path, resume, meta, rows):
                     db.execute("CREATE TABLE groups (id TEXT, route TEXT, payload TEXT, digest TEXT, PRIMARY KEY(id, route))")
             saved = {}
             for pid, group, raw, checksum in db.execute("SELECT id, route, payload, digest FROM groups"):
-                if pid not in rows or group not in ROUTES or checksum != digest(meta, pid, group, raw):
+                if pid not in rows or group not in routes or checksum != digest(meta, pid, group, raw):
                     raise ValueError("checkpoint record identity or digest mismatch")
                 result = json.loads(raw)
-                validate_group(rows[pid], result)
+                validate_group(rows[pid], result, group)
                 saved[pid, group] = result
 
             def commit(pid, group, result):
@@ -100,7 +102,8 @@ def open_checkpoint(path, resume, meta, rows):
             db.close()
 
 
-def export(puzzles, rows, saved, output):
+def export(puzzles, rows, saved, output, version=SOLVER_VERSION):
+    routes = routes_for(version)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         tmp = Path(tmp)
@@ -109,7 +112,7 @@ def export(puzzles, rows, saved, output):
             writer = csv.writer(f)
             writer.writerow(("id", "program"))
             for pid, row in rows.items():
-                _, program, _ = choose(row, {g: saved[pid, g] for g in ROUTES})
+                _, program, _ = choose(row, {g: saved[pid, g] for g in routes}, version)
                 writer.writerow((pid, json.dumps(program, separators=(",", ":"))))
         subset = tmp / "puzzles.csv"
         with subset.open("w", newline="", encoding="utf-8") as f:
@@ -125,31 +128,33 @@ def export(puzzles, rows, saved, output):
         return report
 
 
-def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=4, split="all", limit=None):
-    meta = fingerprint(puzzles, split, manifest)
-    with open_checkpoint(checkpoint, resume, meta, rows) as (saved, commit):
-        ordered = sorted(rows, key=lambda pid: -sum((pid, g) in saved for g in ROUTES))
-        tasks = [(pid, g) for pid in ordered for g in ROUTES if (pid, g) not in saved]
+def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=4, split="all", limit=None,
+        version=SOLVER_VERSION):
+    routes = routes_for(version)
+    meta = fingerprint(puzzles, split, manifest, version)
+    with open_checkpoint(checkpoint, resume, meta, rows, version) as (saved, commit):
+        ordered = sorted(rows, key=lambda pid: -sum((pid, g) in saved for g in routes))
+        tasks = [(pid, g) for pid in ordered for g in routes if (pid, g) not in saved]
         if limit is not None:
             tasks = tasks[:limit]
         failures = []
         if tasks:
             with ProcessPoolExecutor(max_workers=jobs) as pool:
-                futures = {pool.submit(solve_group, g, rows[pid]): (pid, g) for pid, g in tasks}
+                futures = {pool.submit(solve_group, g, rows[pid], version): (pid, g) for pid, g in tasks}
                 for future in as_completed(futures):
                     pid, group = futures[future]
                     try:
                         result = future.result()
-                        validate_group(rows[pid], result)
+                        validate_group(rows[pid], result, group)
                     except Exception as exc:
                         failures.append((pid, group, repr(exc)))
                         print(f"FAIL {pid} {group}: {exc!r}", flush=True)
                         continue
                     commit(pid, group, result)
                     saved[pid, group] = result
-                    print(pid, group, min(result["scores"].values()), flush=True)
-        complete = [pid for pid in rows if all((pid, g) in saved for g in ROUTES)]
-        score = sum(min(len(p) for g in ROUTES for p in saved[pid, g]["programs"].values()) for pid in complete)
+                    print(pid, group, min(result["scores"].values(), default="no candidate"), flush=True)
+        complete = [pid for pid in rows if all((pid, g) in saved for g in routes)]
+        score = sum(min(len(p) for g in routes for p in saved[pid, g]["programs"].values()) for pid in complete)
         print(f"SUMMARY {len(complete)}/{len(rows)} puzzles · {score} instructions", flush=True)
         if failures:
             raise ValueError(f"{len(failures)} group(s) failed; no output exported")
@@ -159,4 +164,4 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
             return None
         if limit is not None:  # preserve frozen runner's bounded-run semantics
             return None
-        return export(puzzles, rows, saved, output)
+        return export(puzzles, rows, saved, output, version)

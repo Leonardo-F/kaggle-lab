@@ -136,6 +136,10 @@
       tr { break-inside: avoid; }
       .step-link { background: none; border: 0; padding: 0; }
     }
+    #history-pane > summary { font-size: 1rem; font-weight: 700; color: var(--ink); padding-block: 4px; }
+    #history-pane[open] > summary { margin-bottom: 12px; }
+    .input-stack, .output, .panel, .table-wrap, .input-panel { min-width: 0; }
+    input[type=file] { max-width: 100%; }
   </style>
 </head>
 <body>
@@ -144,44 +148,16 @@
       <div>
         <p class="brand">SANTA 2026 / THE ELF CALCULATOR</p>
         <h1>精灵计算器模拟器</h1>
-        <p>默认选中 V11 回放槽位。导入本地 Python/C++ 求解器生成的 CSV 后，可逐步检查寄存器和目标覆盖，并比较各版本的指令数。仓库没有 V11 正式 CSV，页面不会伪造 V11 结果。</p>
+        <p>输入一组数，逐步查看指令如何改写寄存器。也可导入自己的题目与程序，比较同一题的不同解法。</p>
       </div>
       <a class="repo-link" href="https://github.com/Leonardo-F/kaggle-lab/tree/main/competitions/santa-2026">GitHub 求解器 ↗</a>
     </div>
   </header>
   <main class="shell layout">
     <div class="input-stack">
-    <section class="panel input-panel" aria-labelledby="import-title">
-      <h2 id="import-title">Python 版本回放</h2>
-      <div class="import-pane">
-        <p class="hint">离线导入官方题目 CSV 和对应版本的求解器输出。V1–V10 槽位对应仓库归档 CSV；V11 槽位没有随仓库分发的 CSV，只显示导入提示。混合归档可以使用自定义标签回放。自定义题由网页内置 JavaScript 教学求解器运行。</p>
-        <p class="hint" id="current-release">当前算法 V11：冻结研究全量 158,955 步（1,000 题本地合法性验证，报告支持，未附 CSV）。可下载归档 V10 为 164,306 步。</p>
-        <label>官方题目 CSV <input id="replay-puzzles" type="file" accept=".csv,text/csv"></label>
-        <details open>
-          <summary>导入各版程序</summary>
-          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11"></div>
-          <div id="replay-custom-files" class="custom-files" aria-live="polite"></div>
-          <form id="replay-add-version" class="add-version" novalidate>
-            <label for="replay-new-label">自定义结果标签（1–40 字符）</label>
-            <div class="add-version-row">
-              <input id="replay-new-label" maxlength="40" autocomplete="off" placeholder="例如 V10-draft">
-              <button type="submit">添加结果版本</button>
-            </div>
-            <p class="hint" id="replay-add-status" role="status">自定义标签仅当前页面会话有效，不上传、不保存；默认 V1–V11 槽位不可移除。</p>
-          </form>
-        </details>
-        <label>题号 <select id="replay-id" disabled><option value="">先导入题目</option></select></label>
-        <label>回放版本 <select id="replay-version"></select></label>
-        <p class="hint" id="replay-totals" role="status"></p>
-        <ul id="replay-comparison" aria-label="同题对比"></ul>
-        <p class="hint">计算图对比：指令数 · 唯一中间值 · 共享值 · 重算步</p>
-        <div id="replay-graph" aria-label="计算图对比"></div>
-        <p class="status" id="replay-status" role="status"></p>
-      </div>
-    </section>
     <section class="panel input-panel" aria-labelledby="input-title">
       <div class="topline">
-        <h2 id="input-title">自定义题 · JavaScript 求解（非 Python/C++ V11）</h2>
+        <h2 id="input-title">自定义题 · 网页教学求解</h2>
         <button class="example" id="example" type="button">载入示例</button>
       </div>
       <form id="puzzle-form">
@@ -194,7 +170,7 @@
         <label for="limit">数值上限
           <input id="limit" inputmode="numeric" value="30" required aria-describedby="input-hint">
         </label>
-        <p class="hint" id="input-hint">输入正整数，多个值用逗号、空格或换行分隔。上限最高为 10¹⁸。网页求解器是独立的教学实现，步数可能与 Python/C++ V11 不同。</p>
+        <p class="hint" id="input-hint">输入正整数，多个值用逗号、空格或换行分隔。上限最高为 10¹⁸。网页求解器是独立的教学实现，步数可能与命令行求解器不同。</p>
         <div class="buttons"><button class="primary" id="solve-button" type="submit">求解并回放</button><button id="cancel" type="button" hidden>停止</button></div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </form>
@@ -203,6 +179,33 @@
         <div class="chips" id="target-chips"></div>
       </div>
     </section>
+    <details class="panel input-panel" id="history-pane">
+      <summary id="import-title">导入本地 CSV · Python 版本回放</summary>
+      <div class="import-pane">
+        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。V11、V12 的槽位初始为空。冻结研究、集成预览和混合归档可用不同的自定义标签。</p>
+        <label>官方题目 CSV <input id="replay-puzzles" type="file" accept=".csv,text/csv"></label>
+        <details open>
+          <summary>导入各版程序</summary>
+          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12"></div>
+          <div id="replay-custom-files" class="custom-files" aria-live="polite"></div>
+          <form id="replay-add-version" class="add-version" novalidate>
+            <label for="replay-new-label">自定义结果标签（1–40 字符）</label>
+            <div class="add-version-row">
+              <input id="replay-new-label" maxlength="40" autocomplete="off" placeholder="例如 V10-draft">
+              <button type="submit">添加结果版本</button>
+            </div>
+            <p class="hint" id="replay-add-status" role="status">自定义标签仅当前页面会话有效，不上传、不保存；内置标签不可移除。</p>
+          </form>
+        </details>
+        <label>题号 <select id="replay-id" disabled><option value="">先导入题目</option></select></label>
+        <label>回放版本 <select id="replay-version"></select></label>
+        <p class="hint" id="replay-totals" role="status"></p>
+        <ul id="replay-comparison" aria-label="同题对比"></ul>
+        <p class="hint">计算图对比：指令数 · 唯一中间值 · 共享值 · 重算步</p>
+        <div id="replay-graph" aria-label="计算图对比"></div>
+        <p class="status" id="replay-status" role="status"></p>
+      </div>
+    </details>
     </div>
     <div class="output">
       <section class="panel summary" aria-label="求解摘要">
@@ -241,7 +244,7 @@
     </div>
   </main>
   <script id="solver-source">
-// Browser port of competitions/santa-2026/solve.py. Arithmetic values use BigInt.
+// Self-contained JavaScript teaching solver. Arithmetic values use BigInt.
 const REGISTERS = 48;
 const MAX_STEPS = 4096;
 const MAX_VALUE = 10n ** 18n;
@@ -263,32 +266,46 @@ const freeRegisters = live => {
   return Array.from({length: REGISTERS}, (_, i) => REGISTERS - 1 - i).filter(i => !occupied.has(i));
 };
 
+// BEGIN shared instruction semantics
 function arithmetic(op, left, right) {
   if (op === "+") return left + right;
   if (op === "-") return left - right;
   if (op === "*") return left * right;
   if (op === "/" && right !== 0n && left % right === 0n) return left / right;
-  throw new Error("运算符无效或除法无法整除。");
+  if (op === "/") throw new Error(left + " ÷ " + right + " 无法整除。");
+  throw new Error("运算符无效。");
 }
+
+function executeInstruction(slots, instruction, limit, step, capacity) {
+  const [op, i, j, d] = instruction;
+  if ([i, j, d].some(k => !Number.isInteger(k) || k < 0 || k >= capacity)) {
+    throw new Error("第 " + step + " 步的寄存器编号无效，应在 0 到 " + (capacity - 1) + " 之间。");
+  }
+  const left = slots[i], right = slots[j];
+  if (left === undefined || right === undefined) {
+    throw new Error("第 " + step + " 步读取了空寄存器 R" + (left === undefined ? i : j) + "。");
+  }
+  let value;
+  try {
+    value = arithmetic(op, left, right);
+  } catch (error) {
+    throw new Error("第 " + step + " 步：" + error.message);
+  }
+  if (value < 1n || value > limit) {
+    throw new Error("第 " + step + " 步得到 " + value + "，超出允许范围 1 到 " + limit + "。");
+  }
+  slots[d] = value;
+  return {op, i, j, d, left, right, value};
+}
+// END shared instruction semantics
 
 function trace(puzzle, program, requireCoverage = true) {
   if (requireCoverage && program.length > MAX_STEPS) throw new Error("程序超过 4096 步。");
   const slots = [...puzzle.starting];
   const missing = missingTargets(puzzle);
-  const rows = program.map(([op, i, j, d], index) => {
-    if ([i, j, d].some(k => !Number.isInteger(k) || k < 0 || k >= REGISTERS)) {
-      throw new Error(`第 ${index + 1} 步的寄存器编号无效。`);
-    }
-    const left = slots[i], right = slots[j];
-    if (left === undefined || right === undefined) {
-      throw new Error(`第 ${index + 1} 步读取了空寄存器。`);
-    }
-    const value = arithmetic(op, left, right);
-    if (value < 1n || value > puzzle.limit) {
-      throw new Error(`第 ${index + 1} 步的结果超出允许范围。`);
-    }
-    slots[d] = value;
-    return {op, i, j, d, left, right, value, hit: missing.delete(value)};
+  const rows = program.map((instruction, index) => {
+    const row = executeInstruction(slots, instruction, puzzle.limit, index + 1, REGISTERS);
+    return {...row, hit: missing.delete(row.value)};
   });
   if (requireCoverage && missing.size) throw new Error("程序没有覆盖全部目标。");
   return rows;
@@ -1216,7 +1233,7 @@ self.onmessage = ({data}) => {
   let importedPuzzles = new Map();
 
   function labelOf(key) {
-    const defaultLabels = { v10: "V10 Full", v11: "V11" };
+    const defaultLabels = { v10: "V10 Full", v11: "V11", v12: "V12" };
     return customSlots.get(key)?.label || defaultLabels[key] || key.toUpperCase();
   }
 
@@ -1420,7 +1437,7 @@ self.onmessage = ({data}) => {
   el("replay-version").addEventListener("change", showImported);
   el("reset-step").addEventListener("click", () => { stopPlayback(); selectStep(0); });
   showImported();
-  startSolve();
+  if (window.name !== "santa-course") startSolve();
   </script>
 </body>
 </html>

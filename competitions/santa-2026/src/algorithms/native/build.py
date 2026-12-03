@@ -1,4 +1,4 @@
-"""Build and fingerprint the eight current C++17 graph kernels (POSIX)."""
+"""Build and fingerprint the current C++17 graph kernels (POSIX)."""
 
 
 import argparse
@@ -23,8 +23,14 @@ BUILD_DIR = Path(
 )
 COMPAT_DIR = NATIVE_DIR / "compat"
 KERNELS = ("order", "factor", "bilayer", "congruence", "hyper", "synth", "basis", "synth_extended")
+ADAPTIVE_SOURCES = {
+    "bloom": ("fractional_graph", ("-DINDEX_MODE=2", "-DFRACTION_MODE=0")),
+    "rational": ("fractional_graph", ("-DINDEX_MODE=2", "-DFRACTION_MODE=1")),
+    "snapshot_synthesis": ("snapshot_synthesis", ()),
+}
+KERNELS += tuple(ADAPTIVE_SOURCES)
 FLAGS = ("-O3", "-std=c++17")
-MANIFEST_SCHEMA = 4
+MANIFEST_SCHEMA = 5
 COMPILE_TIMEOUT = 180
 SANTA_CXX_ENV = "SANTA_CXX"
 COMPILER_CANDIDATES = (
@@ -56,7 +62,8 @@ def source_files():
     """Stable relative-path -> absolute-path map of build inputs."""
     files = {Path("build.py"): Path(__file__).resolve()}
     for kernel in KERNELS:
-        files[Path(kernel + ".cpp")] = NATIVE_DIR / (kernel + ".cpp")
+        source, _ = ADAPTIVE_SOURCES.get(kernel, (kernel, ()))
+        files[Path(source + ".cpp")] = NATIVE_DIR / (source + ".cpp")
     for shim in sorted(COMPAT_DIR.rglob("*")):
         if not shim.is_file():
             continue
@@ -201,6 +208,7 @@ def _expected_manifest():
     return {
         "schema": MANIFEST_SCHEMA,
         "flags": list(FLAGS),
+        "adaptive_flags": {k: list(flags) for k, (_, flags) in ADAPTIVE_SOURCES.items()},
         "sources": {name: sha256(path) for name, path in sources.items()},
     }
 
@@ -215,7 +223,8 @@ def _manifest_matches(manifest, expected_compiler=None):
     if not isinstance(manifest, dict) or manifest.get("schema") != MANIFEST_SCHEMA:
         return False
     expected = _expected_manifest()
-    if manifest.get("flags") != expected["flags"]:
+    if (manifest.get("flags") != expected["flags"]
+            or manifest.get("adaptive_flags") != expected["adaptive_flags"]):
         return False
     if manifest.get("sources") != expected["sources"]:
         return False
@@ -258,13 +267,21 @@ def _lock():
     return handle
 
 
-def _smoke(binary):
-    if binary.name == "hyper":
+def _smoke(binary, name):
+    if name == "hyper":
         args, data = ["0", "8"], "100 1 1 1 3 9\n1\n9 * 3 3\n"
-    elif binary.name in {"synth", "synth_extended"}:
+    elif name == "snapshot_synthesis":
+        with tempfile.TemporaryDirectory() as snapshots:
+            _smoke_run(binary, ["4", snapshots], "100 1 1 1 3 9\n9 * 3 3\n")
+        return
+    elif name in {"synth", "synth_extended"}:
         args, data = ["3"], "100 1 1 1 3 9\n9 * 3 3\n"
     else:
         args, data = ["6", "3"], "100 1 1 3 9\n"
+    _smoke_run(binary, args, data)
+
+
+def _smoke_run(binary, args, data):
     result = _run([str(binary), *args], input=data, timeout=45)
     if result.returncode != 0:
         raise RuntimeError(f"native smoke test failed for {binary.name}: {result.stderr.strip()}")
@@ -307,10 +324,11 @@ def _build_locked(manifest, explicit_info=None):
     binaries = {}
     commands = []
     for kernel in KERNELS:
-        source = NATIVE_DIR / (kernel + ".cpp")
+        stem, extra_flags = ADAPTIVE_SOURCES.get(kernel, (kernel, ()))
+        source = NATIVE_DIR / (stem + ".cpp")
         temporary = BUILD_DIR / (kernel + ".tmp")
         final = BUILD_DIR / kernel
-        command = [compiler["path"], *FLAGS]
+        command = [compiler["path"], *FLAGS, *extra_flags]
         if compat:
             command += ["-I", str(COMPAT_DIR)]
         command += ["-o", str(temporary), str(source)]
@@ -322,7 +340,7 @@ def _build_locked(manifest, explicit_info=None):
             )
         os.replace(temporary, final)
         final.chmod(0o755)
-        _smoke(final)
+        _smoke(final, kernel)
         binaries[kernel] = {"path": str(final), "sha256": sha256(final)}
         commands.append(command)
     info.update(binaries=binaries, commands=commands,

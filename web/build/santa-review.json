@@ -4,27 +4,32 @@
     "current_version": "v11",
     "source_sha256": {
       "algorithms/__init__.py": "5b5da761cbec55b2750eb02a25fe9a0fe2bf70f6616dc71332883390e46ea21b",
+      "algorithms/adaptive.py": "2ed18fb15e516c2edd09a94d71875331c065d98a7466359a08547543bf958a41",
       "algorithms/basis.py": "2ca79727c37b58026de5b05b612fad10faa02bdc0089f3be6784772942465011",
-      "algorithms/common.py": "7009d0558aafe3fe814e5e7674050dcad7a8b67bcdd9619f1e316c844e24175a",
+      "algorithms/common.py": "b08ae9ad7df113840888363735c20e7989e91501ecd7fc4e2cbe69af0c52334d",
       "algorithms/construct.py": "cfc29b002a29d1bba21c82cf968495c4a9bd10c02f55db8624cfc53be62d96f6",
+      "algorithms/construction_budget.py": "aeabcc08e0d009cec06320cc36484847a9f8f8c0f2165a143ebb4eabc3b79eb6",
       "algorithms/graph.py": "bfb908bfe9c9284ebc1d7832dfbf59a710c81bbd73114a1151634232f3f26edf",
       "algorithms/native/basis.cpp": "9e2f06a861b8f9a520b63482c19346b00baca607dd4cd1ac3f557d55400360bb",
       "algorithms/native/bilayer.cpp": "97f1d209fafb056c5b9001db8ede61198ee726d3c995becdff0f78e2508ddaf2",
-      "algorithms/native/build.py": "6f0d4bd50db9cbaa9629691d5fe94ca461a24719ca2bb6446c2a0781d7a8b058",
+      "algorithms/native/build.py": "ce379bea96f666faa9968843e8a123ab62d2a6877044132793d1d09d83af4a9b",
       "algorithms/native/compat/bits/stdc++.h": "2d1f37ee90471a040c17d0a1dcef3c91cf1cd645731e3bc8f7958a978f7c652c",
       "algorithms/native/congruence.cpp": "ee2cbc3b9122777fed7bab3194f6df8e7ae150f91abb83ff68a6950dc90163c1",
       "algorithms/native/factor.cpp": "7587d875aca8a8947a744c51aa581b51c41ae3c1133eb9104ca76b72ba1cf657",
+      "algorithms/native/fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
       "algorithms/native/hyper.cpp": "56cd2141b39d554642ddb445044ee684bfa72a5cfb6c1a4850f375c27d83f5db",
       "algorithms/native/order.cpp": "a8b3339099a65176e4efb97f85a0dbb1d676cd9b0b07fdeedf91cd7421f17d9c",
+      "algorithms/native/snapshot_synthesis.cpp": "6b46dd9439005fce92743e1d5640e7ecf283dd07f54c0a029c32429723da7966",
       "algorithms/native/synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
       "algorithms/native/synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
       "algorithms/optimize.py": "e375faec063f1b541d029648df836299c6947ff3ac00905692ea1d148a46524d",
       "algorithms/portfolio.py": "2395d212faf8cec7215032c5bb9877988edc232b88f27ed413bb74ebc7ad2363",
+      "algorithms/repair.py": "32f79f54027ab87a17f948853c74f9e0af7b7fcef73d7db105ae23126427216a",
       "algorithms/schedule.py": "adbf47d2c350eccbcc3630e31d34287d46c0731ea1ac29aa5dc2e362abbfced2",
       "algorithms/schedule_local.py": "50d1d343422573a7ada6a016cdef257f8bcf2da64bf313ac2a7b90d54ee5115a",
-      "algorithms/solver.py": "7cdb8cfd902f5161f4417f7d6ab7914e7bbc3c4c806dba76be23d8f9a0df0dec",
-      "checkpoint.py": "535f19158a28b67bbbd36b70d5666d830c9c35f6d022e5c1af3690fc91b28b33",
-      "graph_solver.py": "ef451d17d64b6a0f95f9a8a642252a637b3b880f1e45d23873cf4b65d0171a04",
+      "algorithms/solver.py": "6034295505f264c50acec45c0d8b094a1dd980f1e4f987e3601ca188257efef8",
+      "checkpoint.py": "704caa4251b15428b4048c68e99e731c10234d5e08a1f17e0d02f65b73fa52a3",
+      "graph_solver.py": "7101736c57569ecef84ac3aebe4b5281558f903c8ca448cc26e5457456386d3c",
       "verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"
     }
   },
@@ -40,7 +45,8 @@
       "v8",
       "v9",
       "v10",
-      "v11"
+      "v11",
+      "v12"
     ]
   }
 }

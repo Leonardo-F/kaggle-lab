@@ -22,12 +22,12 @@ python -m unittest discover -s web/tests -p 'test_*.py' -v
 
 在 Santa 页导入官方题目 CSV 与相应槽位的版本程序 CSV。导入文件时会显示该 CSV 的总指令数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数；选同一题号可比较各版本的实际步数、合法性和计算图规模（唯一中间值、共享值、重算步），查看逐步寄存器状态，并复制当前程序 JSON。文件读取与 BigInt 回放在本地完成。
 
-V1–V11 是回放槽位：V1–V10 为有归档 CSV 的历史版本，V11 为当前算法槽位（页面默认选中）。V11 只有研究报告与独立验证记录，仓库没有正式 CSV，导入区会显示提示而不会伪造结果；导入 V10 提交 CSV 可回放真实结果并显示 164,306 步总分。页面还可以添加**会话内**自定义结果标签（1–40 字符，不能与已有标签重复），导入自己的 CSV 参与同题比较（例如 V8+V9 混合归档，它不是算法版本）；自定义槽位可移除，数据不保存、不上传。默认 V1–V11 槽位不能删除。内嵌的 JavaScript 自定义题求解器是教学实现，不是当前 Python/C++ V11。
+V1–V12 是回放槽位：V1–V10 为有归档 CSV 的历史版本，V11 为稳定版槽位（页面默认选中），V12 可导入集成预览或研究结果。V11 只有研究报告与独立验证记录，仓库没有正式 CSV，导入区会显示提示而不会伪造结果；导入 V10 提交 CSV 可回放真实结果并显示 164,306 步总分。页面还可以添加**会话内**自定义结果标签（1–40 字符，不能与已有标签重复），导入自己的 CSV 参与同题比较（例如 V8+V9 混合归档，它不是算法版本）；自定义槽位可移除，数据不保存、不上传。默认 V1–V12 槽位不能删除。内嵌的 JavaScript 自定义题求解器是教学实现，不是当前 Python/C++ V11。
 
 `santa-review.json` 是人工审核记录，分两部分：
 
-- `solver.current_version` 与 `solver.source_sha256`：当前 CLI 发布标识，以及 `graph_solver.py`、`checkpoint.py`、`verify.py` 和 `algorithms/` 下全部生产源码（`.py`、八个 `.cpp`、兼容头与 `native/build.py`）的真实 SHA-256。版本号只从 `algorithms/solver.py` 的 `SOLVER_VERSION` 静态读取，不执行求解器，也不要求先编译原生内核。
-- `independent_replay.versions`：CSV 回放槽位（当前 V1–V11，默认 V11），必须与模拟器 `data-versions` 完全一致；不根据文件名推断。槽位保留不等于仓库附带该版本的 CSV（V11 没有）。
+- `solver.current_version` 与 `solver.source_sha256`：当前 CLI 发布标识，以及 `graph_solver.py`、`checkpoint.py`、`verify.py` 和 `algorithms/` 下全部生产源码（`.py`、原生 `.cpp`、兼容头与 `native/build.py`）的真实 SHA-256。版本号只从 `algorithms/solver.py` 的 `SOLVER_VERSION` 静态读取，不执行求解器，也不要求先编译原生内核。
+- `independent_replay.versions`：CSV 回放槽位（当前 V1–V12，默认 V11），必须与模拟器 `data-versions` 完全一致；不根据文件名推断。槽位保留不等于仓库附带该版本的 CSV（V11、V12 没有）。
 
 修改 Santa 求解入口、验证器或算法模块后，先重放/核对受影响的历史 CSV，运行测试，再显式刷新审核：
 
@@ -43,7 +43,7 @@ python web/build/build.py --check
 
 ## Santa 互动报告
 
-报告正文唯一来源是 `competitions/santa-2026/docs/algorithm-evolution.md`，页面框架和原有互动组件在 `docs/report_template.html`。构建脚本把 Markdown 渲染为 HTML、在构建期把数学公式转成离线 MathML，并内嵌图表与模拟器：
+课程正文来源是 `competitions/santa-2026/docs/learning-path.md`；各代算法进阶课独立维护于 `docs/method-lab.md`，历史成绩仍核对 `docs/algorithm-evolution.md`，页面框架和原有互动组件在 `docs/report_template.html`。构建脚本把 Markdown 渲染为 HTML、在构建期把数学公式转成离线 MathML，并内嵌图表与模拟器：
 
 ```bash
 python -m pip install -r competitions/santa-2026/docs/requirements-docs.txt

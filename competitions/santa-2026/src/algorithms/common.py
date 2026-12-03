@@ -55,3 +55,9 @@ def replay(row, program):
     if not targets <= seen:
         raise ValueError('missing targets')
     return len(program)
+
+
+def unpack(row):
+    """Decode the four puzzle fields used by graph search."""
+    return (json.loads(row["starting_values"]), json.loads(row["targets"]),
+            int(row["value_limit"]), int(row["registers"]))

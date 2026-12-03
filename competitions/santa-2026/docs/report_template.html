@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Santa 2026 · 算法互动报告</title>
+<title>Santa 2026 · 精灵计算器算法实验课</title>
 <style>
 :root{color-scheme:light;--paper:#f6f4ee;--card:#fffdfa;--ink:#1c302c;--muted:#52635d;--line:#d8dfd5;--green:#146b4c;--green-dark:#0e4d38;--mint:#e3f1e8;--blue:#174f8b;--blue-bg:#e6effb;--amber:#93571f;--amber-bg:#faf0da;--shadow:0 10px 36px #1c302c0a;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}a{color:var(--green-dark);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a1712f;outline-offset:3px}
@@ -34,39 +34,77 @@
 .math-block{overflow-x:auto;padding:14px 8px;margin:14px 0;background:#fefcf6;border-radius:6px}
 .math-block math{max-width:100%}
 .article h2 .anchor,.article h3 .anchor{display:none}
-.generated-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.methods-article{max-width:820px;margin:0 auto;padding:0 0 8px}.methods-article h2{margin-top:26px;font-size:clamp(21px,4vw,30px)}.methods-article details details{background:var(--card);margin-bottom:4px}.methods-article>p:first-child{margin-top:16px}.generated-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 .refactor-ok{margin:12px 0;padding:12px 16px;border-left:3px solid #569a70;background:var(--mint);border-radius:0 6px 6px 0}
 .refactor-bad{margin:12px 0;padding:12px 16px;border-left:3px solid #a42121;background:#ffebeb;border-radius:0 6px 6px 0;color:#6b1616}
+
+.top nav a,.brand{min-height:40px;display:inline-flex;align-items:center}
+.hero-inner{padding:46px 0 50px;gap:clamp(22px,5vw,70px)}
+.hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.2;letter-spacing:-.035em}
+.hero-note{border:1px solid #627e71;border-radius:12px;padding:22px;background:#214438}
+.hero-note .puzzle-label{font-size:13px;color:#cfe0d4;margin:0 0 6px}
+.puzzle-values{display:flex;flex-wrap:wrap;gap:8px}
+.puzzle-values span{border:1px solid #809d8d;border-radius:6px;color:#f4f5e6;font:650 19px/1.2 var(--mono);padding:7px 10px}
+.puzzle-values:last-child span{background:#d9e9d7;color:#15372a;border-color:#d9e9d7}
+.hero-note hr{border:0;border-top:1px solid #587766;margin:14px 0}
+.article{line-height:1.82}.article>h2{border-top:1px solid var(--line);padding-top:22px}
+.guide .secondary{border-top:1px solid var(--line);padding-top:12px;color:var(--green-dark);font-weight:650}
+.task,.prediction{border:1px solid #bfcec1;border-radius:12px;padding:clamp(14px,2.7vw,24px);background:var(--card)}
+.prediction p,.task p,.result p{margin:0 0 10px}.task h3{font:700 clamp(19px,3.4vw,23px)/1.4 var(--serif);margin:0 0 10px}
+.choice-row,.tick-list{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.choice-row button,.task button{font:650 14px/1.4 var(--sans);border-radius:6px;border:1px solid #a7b9ab;min-height:42px;padding:8px 13px;background:#f8faf4;color:var(--ink)}
+.choice-row [aria-pressed="true"]{background:#d6e9d9;border-color:var(--green);color:#0c4a2e}.task .primary{background:var(--green);border-color:var(--green);color:white}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:12px 0}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields label,.field-name{display:block;font-size:14px;font-weight:650;color:#355244}
+.task select{display:block;width:100%;max-width:100%;min-width:0;min-height:42px;background:white;border:1px solid #9eafa3;border-radius:5px;padding:6px 8px;margin:4px 0 8px;color:var(--ink);font:inherit}
+.task :is(select,textarea):focus-visible,input[type=checkbox]:focus-visible{outline:3px solid #946518;outline-offset:2px}
+.tick,.tick-list label{display:flex;align-items:center;gap:6px;min-height:42px;cursor:pointer;font-size:14px}.tick{margin-bottom:8px}.tick-list label{background:#f0f4eb;padding:6px 10px;border-radius:6px}.tick input,.tick-list input{width:18px;height:18px;accent-color:var(--green)}
+.task textarea{display:block;width:100%;resize:vertical;min-height:8.5em;border:1px solid #789283;background:#20382e;color:#f1f6eb;padding:12px 15px;border-radius:7px;font:16px/1.55 var(--mono);tab-size:2}
+.result{margin-top:13px;padding:13px 14px;background:#edf3ea;border-left:3px solid #669a77;border-radius:0 6px 6px 0;overflow-wrap:anywhere;font-size:14px}
+.result[data-state="error"]{border-color:#9b5737;background:#fcf0e5;color:#5f331f}.result[data-state="pending"]{background:#f2f3ee;border-color:#b4bcb3;color:var(--muted)}
+.result p:last-child,.result .table-wrap:last-child{margin-bottom:0}.result strong{font-weight:750}.result ol{padding-left:25px;margin:6px 0 2px}.result li{margin:1px 0;font:14px/1.7 var(--mono)}.result table{font-variant-numeric:tabular-nums;font-size:13px}.result th,.result td{padding:5px 7px}
+.caption,.task .sub{color:var(--muted);font-size:14px}.prediction .caption{margin:7px 0 0}
+.scope-list{max-width:850px;padding:14px 4px 1px}.scope-list dt{margin:12px 0 3px;font-weight:700}.scope-list dd{margin:0;color:var(--muted)}
+.sim-section{scroll-margin-top:12px}.methods-article{max-width:820px}.methods-article .result .table-wrap{max-height:26em;overflow:auto}
+.sim-wrap iframe{height:min(900px,84vh);min-height:460px}
+@media(max-width:640px){.hero-inner{padding:28px 0}.hero-note{padding:12px 15px;margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}.hero-note hr{display:none}.hero-note .puzzle-label{margin:0}.hero-note .puzzle-values span{font-size:15px;padding:4px 8px}.hero .intro{margin:12px 0 14px}.hero .edition{margin-bottom:7px}.fields.three{grid-template-columns:1fr 1fr}.fields.three label:last-child{grid-column:1/-1}.controls .button,.tabs .button,.compare-grid .button{min-height:42px}.task .button,.choice-row a{font-size:14px}.scope-list{padding-inline:0}.sim-wrap{padding:8px}.sim-wrap iframe{min-height:480px;height:78vh}.article>h2{margin-top:28px}.result{padding:10px}.methods-article{padding:0 4px}.methods-article details{padding-inline:10px}}
+@media(max-width:400px){.fields,.fields.three{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr}.top nav{gap:9px}.top nav a{font-size:12px}}
 </style>
 </head>
 <body id="top">
-<header class="top"><div class="top-inner"><a href="#top" class="brand">SANTA / 2026</a><nav aria-label="报告导航"><a href="#01-赛题与手算">赛题与手算</a><a href="#03-构造搜索" class="hide-on-mobile">构造搜索</a><a href="#05-子图重写" class="hide-on-mobile">子图重写</a><a href="#07-v9动态字典构造与寄存器压力调度" class="hide-on-mobile">V9 历史</a><a href="#08-v10七个构造器联合调度与目标顺序" class="hide-on-mobile">V10 历史</a><a href="#09-v11两组候选超图联合与自由基底" class="hide-on-mobile">V11 当前</a><a href="#10-演进与实验" class="hide-on-mobile">实验与历史</a><a href="#simulator">互动回放</a></nav></div></header>
+<header class="top"><div class="top-inner"><a href="#top" class="brand">SANTA / 2026</a><nav aria-label="课程导航"><a href="#01-先算出来">手算</a><a href="#method-lab" data-methods>方法实验</a><a href="#simulator">模拟器</a><a href="#archive" class="hide-on-mobile">追溯</a></nav></div></header>
 <section class="hero"><div class="hero-inner">
-<div><p class="edition">KAGGLE · THE ELF CALCULATOR</p><h1>多目标算术程序的独立构造与压缩</h1><p class="intro">从用 3 和 7 算出 100、103、107 开始，逐步看寄存器、共享中间值与依赖图如何影响实际指令数；当前 V11 用两组互补候选把这一思路推到千题 158,955 步。</p><div class="actions"><a class="button primary" href="#lab">开始逐步演示</a><a class="button ghost" href="#simulator">打开完整模拟器</a></div></div>
-<div class="hero-note"><small>{{CURRENT_LABEL}}</small><span class="metric">{{CURRENT_SCORE}}</span><small>{{CURRENT_SUMMARY}}</small><div class="mini"><span>{{V1_SCORE}}</span><span>{{CURRENT_DELTA}}</span><span>{{ARCHIVE_LABEL}} {{ARCHIVE_SCORE}}</span></div></div>
-</div></section>
-<div class="layout"><aside class="guide" aria-label="目录"><h2>报告目录</h2><ol>{{TOC}}</ol><a href="https://github.com/Leonardo-F/kaggle-lab/blob/main/competitions/santa-2026/docs/algorithm-evolution.md">GitHub Markdown 底稿 ↗</a></aside><main class="article" aria-label="算法报告正文">
+<div><p class="edition">SANTA 2026 · 精灵计算器</p><h1>用 3 和 7，<br>算出三个目标</h1><p class="intro">给一台只能做四则运算的计算器写程序。你来选算式、决定覆盖哪个寄存器，再用回放查出哪一步可以省。</p><div class="actions"><a class="button primary" href="#01-先算出来">开始手算</a><a class="button ghost" href="#method-lab" data-methods>进入方法实验</a></div></div>
+<div class="hero-note" aria-label="第一遍使用的题目"><p class="puzzle-label">初始寄存器</p><div class="puzzle-values"><span>R0 · 3</span><span>R1 · 7</span></div><hr><p class="puzzle-label">目标 · 上限 120</p><div class="puzzle-values"><span>100</span><span>103</span><span>107</span></div></div></div></section>
+<div class="layout"><aside class="guide" aria-label="目录"><h2>五关学习路线</h2><ol>{{TOC}}</ol><a class="secondary" href="#method-lab" data-methods>第二遍 · 方法实验</a><a href="#simulator">自定义题与历史回放</a></aside><main class="article" aria-label="课程正文">
 {{ARTICLE}}
 </main></div>
-<section class="sim-section" id="simulator"><h2>Santa 离线模拟器</h2><p>可直接在报告里输入一组初值和目标，查看每条指令与寄存器状态。也可以导入自己的题目 CSV 和 V1–V11 程序 CSV 做回放。V1–V10 是已归档结果的回放槽位，V11 是当前算法的默认槽位；V11 只有研究报告与独立验证记录，仓库没有正式 CSV，页面不会伪造 V11 回放结果，可导入自己的独立结果并在同一题上比较。内嵌的 JavaScript 自定义题求解器是教学实现，不是 Python/C++ 的当前求解器，步数可能不同。</p><details class="sim-wrap" id="sim-gate"><summary>展开模拟器</summary><iframe id="sim-frame" title="Santa 2026 离线计算器" allow="clipboard-write" hidden></iframe></details></section>
-<footer>正文单一来源：<a href="https://github.com/Leonardo-F/kaggle-lab/blob/main/competitions/santa-2026/docs/algorithm-evolution.md">algorithm-evolution.md</a> · 本页由 <code>docs/build_report.py</code> 生成，可离线打开。<p class="generated-note">历史成绩与验证范围来自 submissions/latest.json 与 docs/reports/*.json；V1–V10 有可下载归档 CSV，V11 为报告支持的研究记录（未附 CSV）。所有数字都是本地独立验证的指令总数，不是 Kaggle 榜单成绩。</p></footer>
+<section class="sim-section" id="method-lab"><h2>第二遍 · 给算法做实验</h2><p>从便宜的算式、共享的路径和寄存器排程出发，在固定题目上比较策略。各代方法的出处放在对应实验之后。</p><details class="sim-wrap" id="methods-gate"><summary>打开四个方法主题</summary><div class="article methods-article">{{METHODS}}</div></details></section>
+<section class="sim-section" id="simulator"><h2>完整模拟器与历史回放</h2><p>自定义题由网页教学求解器现场生成程序。历史回放读取你选择的题目与真实程序 CSV，可在同一题号切换版本。</p><div class="choice-row"><a href="#simulator" data-load-example class="button">载入原题并求解</a><a href="#simulator" data-history class="button">导入历史程序</a></div><details class="sim-wrap" id="sim-gate"><summary>展开完整模拟器</summary><iframe id="sim-frame" name="santa-course" title="Santa 2026 离线计算器" allow="clipboard-write" hidden></iframe></details></section>
+<section class="sim-section" id="archive"><h2>研究记录与成绩口径</h2><p>以下是固定题集上的本地研究与工程记录。分数不是 Kaggle 榜单成绩。</p><details class="sim-wrap" id="score-archive"><summary>查看验证范围、历史数字与复现出处</summary><div class="scope-list"><h3>一次回放能证明什么？</h3><dl>
+<dt>网页教学求解</dt><dd>课程中的小模型可手算。完整模拟器用内置 JavaScript 搜索自定义题，逐步回放核对这份程序是否覆盖全部目标。</dd>
+<dt>冻结研究</dt><dd>V11 原研究记录为 1,000 题 158,955 步。冻结 V12 R25/R26 为 1,000 题 156,567 步。这里保留研究记录，页面没有内置这两版的正式程序 CSV。</dd>
+<dt>集成预览</dt><dd>同一命令行入口默认 V11；选用 V12 时增加自适应组。交接材料里的固定 Dev100 实测为 100/100 合法、15,461 步，同批原两组合计 15,936 步。第三组有 73 题更短、10 题持平、17 题更长。新增搜索量不能充当等预算消融。交接源码没有记录集成预览的千题验收成绩。</dd>
+<dt>历史 CSV 择优</dt><dd>对实际历史程序逐题取短。V8–V11 归档组合为 158,585 步，V11+V12 历史组合为 155,456 步。它们需要这些现成答案。交接版本的最佳正式 CSV 指针仍为 V10 Full 的 164,306 步。</dd></dl>
+<p class="small">追溯材料在交接源码的 <code>docs/algorithm-evolution.md</code>、<code>docs/v11/</code>、<code>docs/v12-preview-acceptance.md</code> 和 <code>submissions/latest.json</code>。早期实现和部分 CSV 需回到相应历史提交。</p></div>{{ARCHIVE}}</details></section>
+<footer>Santa 2026 · 精灵计算器算法实验课　|　单文件离线版</footer>
 <template data-block="lab"><div class="demo" id="lab" aria-label="共享值的寄存器演示">
   <h3>逐步执行同一道题</h3>
   <p class="sub">使用上一步、下一步或进度条，看每一条指令改写了哪个寄存器。</p>
   <div class="tabs" role="group" aria-label="构造方式">
-    <button class="button" type="button" data-plan="after" aria-pressed="true">共享 100 · 4 步</button>
-    <button class="button" type="button" data-plan="before" aria-pressed="false">经由 110 · 5 步</button>
+    <button class="button" type="button" data-plan="before" aria-pressed="true">先看：经由 110</button>
+    <button class="button" type="button" data-plan="after" aria-pressed="false">再看：共享 100</button>
   </div>
   <div class="demo-grid">
     <div>
-      <svg class="graph" id="live-graph" viewbox="0 0 430 292" role="img" aria-label="初值和目标的实时依赖图">
+      <svg class="graph" id="live-graph" viewbox="0 0 430 292" role="img" aria-label="箭头从操作数指向结果，高亮节点随回放更新。">
         <defs><marker id="lab-arrow" viewbox="0 0 8 8" refx="7" refy="4" markerwidth="6" markerheight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#8a9b97"></path></marker></defs>
       </svg>
       <ul class="legend" aria-label="依赖图图例">
         <li><i style="--tone:#7d8b87"></i>初值</li>
-        <li><i style="--tone:#6d9fd2"></i>共享中间值</li>
+        <li><i style="--tone:#6d9fd2"></i>中间值（10）</li>
         <li><i style="--tone:#569a70"></i>目标</li>
-        <li><i style="--tone:#c58d3e"></i>被剪去的路径</li>
+        <li><i style="--tone:#c58d3e"></i>待改写的 110</li>
       </ul>
     </div>
     <div>
@@ -84,7 +122,7 @@
     <button class="button primary" id="walk-next" type="button">下一步</button>
     <button class="button" id="walk-play" type="button">播放</button>
     <button class="button" id="walk-reset" type="button">重置</button>
-    <label for="walk-slider"><span id="step-readout">0 / 4</span><input id="walk-slider" type="range" min="0" max="4" value="0" aria-label="跳到指定指令"></label>
+    <label for="walk-slider"><span id="step-readout">0 / 5</span><input id="walk-slider" type="range" min="0" max="5" value="0" aria-label="跳到指定指令"></label>
   </div>
   <a class="pushlab" href="#simulator" data-load-example>把这道题载入完整模拟器 ↗</a>
 </div>
@@ -106,7 +144,7 @@
 </div>
 </template>
 <template data-block="scores"><div class="demo" id="scores">
-  <h3>各版本与当前算法的全量指令数</h3>
+  <h3>V1–V11 固定千题的研究记录</h3>
   <p class="sub">点击版本查看相对 V1 的降幅。横条从 0 开始，同一尺度下越短越好；† 表示该版本只有报告与独立验证记录、仓库未附正式 CSV。</p>
   <ol class="bar-chart" aria-label="各版本总指令数">{{SCORE_BARS}}</ol>
   <div class="chart-info" id="chart-detail" role="status" aria-live="polite"></div>
@@ -115,13 +153,57 @@
 <template data-block="refactor"><div class="demo" id="refactor-status" aria-label="功能化重构复现报告状态">
 {{REFACTOR_BODY}}
 </div></template>
-<template data-block="research"><div class="demo" aria-label="按序构造与联合选择对照">
-  <div class="research-grid">
-    <div class="mini-panel"><strong>已实现</strong>按序为目标选依赖，再对已生成的值图做局部改写。</div>
-    <div class="mini-panel"><strong>研究方向</strong>先保留多条构造式，再联合选择三个目标可以共用的值。</div>
-  </div>
-</div>
-</template>
+<template data-block="predict"><div class="prediction" id="predict">
+<p><strong>你猜最少需要几步？</strong> 先选一个数，第四关再核对。</p>
+<div class="choice-row" role="group" aria-label="预测最少步数"><button type="button" data-guess="3" aria-pressed="false">3 步</button><button type="button" data-guess="4" aria-pressed="false">4 步</button><button type="button" data-guess="5" aria-pressed="false">至少 5 步</button></div>
+<p id="guess-note" class="caption" role="status">选择只保留在本页，随时可以改。</p></div></template>
+
+<template data-block="seed"><div class="demo task" id="seed"><h3>写出通往 100 的前两步</h3>
+<div class="fields"><label>第一步：R0 与 R1 的运算<select id="seed-first"><option value="+">3 + 7</option><option value="-">3 − 7</option><option value="*">3 × 7</option><option value="/">3 ÷ 7</option></select></label><label>第二步：如何组合两个 R2<select id="seed-next"><option value="+">R2 + R2</option><option value="*">R2 × R2</option><option value="/">R2 ÷ R2</option><option value="-">R2 − R2</option></select></label></div>
+<button type="button" class="button primary" id="run-seed">执行我的两条指令</button><div id="seed-result" class="result" role="status">这段程序只负责第一个目标 100。试着让 R2 在第二步正好到达它。</div></div></template>
+<template data-block="rewire"><div class="demo task" id="rewire"><h3>谁还在读取 110？</h3>
+<div class="tick-list"><label><input type="checkbox" id="edge-103">把 103 改成 100 + 3</label><label><input type="checkbox" id="edge-107">把 107 改成 100 + 7</label></div>
+<div id="rewire-result" class="result" role="status"></div></div></template>
+
+<template data-block="schedule"><div class="demo task" id="schedule"><h3>给第一条分支选写入位置</h3>
+<div class="fields"><label>先生成哪个目标<select id="schedule-order"><option value="103">先 103，再 107</option><option value="107">先 107，再 103</option></select></label><label>把它写到哪里<select id="schedule-dest"><option value="shared">R3 · 存 100 的槽位</option><option value="last">刚读完的初值槽位</option></select></label></div>
+<label class="tick"><input type="checkbox" id="schedule-repair">若 100 被覆盖，用 R2 的 10 重算一次</label>
+<button type="button" class="button primary" id="run-schedule">执行这份排程</button><div class="result" id="schedule-result" role="status">先选写入位置，再执行并查看最后两个结果。</div></div></template>
+
+<template data-block="bound"><div class="demo task" id="bound"><h3>检查从 3、7 出发的第一步</h3><p class="sub">交换左右输入也算一种读法。除法只保留整除，结果相同的数只显示一次。</p>
+<button class="button primary" type="button" id="run-bound">枚举第一步并核对预测</button><div class="result" id="bound-result" role="status">三个新目标中有哪一个能直接得到？</div></div></template>
+
+<template data-block="editor"><div class="demo task" id="editor"><h3>验证你自己的程序</h3>
+<div class="fields"><label>当前目标<select id="editor-goals"><option value="original">100、103、107</option><option value="transfer">97、100、107</option></select></label><label>数值上限<select id="editor-limit"><option>120</option><option>107</option></select></label></div>
+<p class="sub">起点固定为 R0 = 3、R1 = 7。每行按「运算符　读左　读右　写入」填写，寄存器用 0–47 的编号。例如 <code>+ 0 1 2</code> 把 R0 与 R1 的和写进 R2。</p>
+<div class="choice-row"><button type="button" id="edit-before">载入经由 110</button><button type="button" id="edit-after">载入共享 100</button></div>
+<label for="program-editor" class="field-name">我的指令（每行一条）</label><textarea id="program-editor" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off">+ 0 1 2
+* 2 2 3
++ 3 2 2
+- 2 1 1
+- 2 0 0</textarea>
+<div class="choice-row"><button class="button primary" type="button" id="run-editor">从初值重新验证</button><a class="button" href="#simulator" data-editor-puzzle>用教学求解器独立对照</a></div><div class="result" id="editor-result" role="status">修改题目会保留指令。运行后查看命中目标、第一处错误和已经执行的步骤。</div></div></template>
+
+<template data-block="quotient"><div class="demo task" id="quotient"><h3>试商与偏移</h3>
+<p class="sub">目标 103，基数 10。商或偏移缺失时，只在当前已知值中找一步补数；乘积若已在手，可直接使用。回放会指出一种分解在哪一步行不通。</p>
+<div class="fields three"><label>初值字典<select id="quotient-start"><option value="9,10,13">9、10、13</option><option value="3,9,10">3、9、10</option><option value="7,10,11">7、10、11</option><option value="3,9,10,13">3、9、10、13</option><option value="9,10,13,90">9、10、13、90</option></select></label><label>数值上限<select id="quotient-limit"><option>120</option><option>107</option></select></label><label>准备试哪个商<select id="quotient-q"><option value="9">9 · 90 + 13</option><option value="10">10 · 100 + 3</option><option value="11">11 · 110 − 7</option></select></label></div>
+<button type="button" class="button primary" id="run-quotient">构造并回放</button><div id="quotient-result" class="result" role="status">先判断哪些数需要新造，再核对每一条指令。</div></div></template>
+
+<template data-block="union"><div class="demo task" id="union"><h3>选择两条生成路径</h3>
+<div class="fields three"><label>31 的来源<select id="path-31"><option value="solo">30 + 1 · 单独路线</option><option value="via">32 − 1 · 经过 32</option></select></label><label>33 的来源<select id="path-33"><option value="solo">11 × 3 · 单独路线</option><option value="via">32 + 1 · 经过 32</option></select></label><label>32 的来源<select id="path-32"><option value="chain">16 + 16</option><option value="loop">31 + 1</option></select></label></div>
+<button type="button" class="button primary" id="run-union">合并依赖并执行</button><div id="union-result" class="result" role="status">先跑两条单独路线，再与换路后的结果比较。</div></div></template>
+
+<template data-block="repair"><div class="demo task" id="repair"><h3>保留原解，局部重搜</h3>
+<p class="sub">起点固定为两条单独路线。放开一个目标时，另一条路线被冻结；放开两个时，依次试只换 31、只换 33、同时换两条。每个新组合都重新构图，成环的尝试也占预算。</p>
+<div class="fields three"><label>重搜范围<select id="repair-scope"><option value="31">只放开 31</option><option value="33">只放开 33</option><option value="both">同时放开 31 和 33</option></select></label><label>最多试几次新组合<select id="repair-budget"><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option></select></label><label>固定 32 的定义<select id="repair-32"><option value="chain">16 + 16</option><option value="loop">31 + 1</option></select></label></div>
+<button type="button" class="button primary" id="run-repair">重搜并保留最短合法程序</button><div class="result" id="repair-result" role="status">先从一个目标、一次尝试开始，再扩大范围。</div></div></template>
+<template data-block="ablation"><div class="demo task" id="ablation"><h3>在四道教学题上做配对消融</h3><p class="sub">四题的目标都是 103，上限都是 120。A 固定试商 10，B 固定试商 9。四组初值依次为 {9,10,13}、{3,9,10}、{3,9,10,13}、{9,10,13,90}。先猜哪组偏向 B，再运行。点表里的 A 或 B 步数能复查对应程序。</p>
+<label class="field-name">比较方式<select id="budget-mode"><option value="equal">A 对 B · 每边各试 1 个商</option><option value="extra">A 对 A+B · 右边试 2 个商后取短</option></select></label>
+<button type="button" class="button primary" id="run-ablation">运行四道配对题</button><div id="ablation-result" class="result" role="status">两边从相同的初值出发，分别编译并回放。</div></div></template>
+
+<template data-block="evidence"><div class="demo task" id="evidence"><h3>找出反查策略变长的题</h3><p class="sub">来源为 <code>docs/reports/v3-handoff-ablation.json</code> 的 24 对实际长度。下方按题号配对，Δ = 反查 − 对照。</p>
+<label class="field-name">显示哪些题<select id="evidence-filter"><option value="loss">只看退化</option><option value="win">只看改善</option><option value="all">完整样本</option></select></label><div id="evidence-result" class="result" role="status"></div></div></template>
+<script type="application/json" id="paired-data">{{PAIRED_DATA}}</script>
 <script type="application/json" id="score-data">{{SCORE_DATA}}</script>
 <script type="application/json" id="sim-source">{{SIM_SOURCE}}</script>
 <script>"use strict";
@@ -188,7 +270,7 @@ const nodeByValue = new Map(cells.map(([value,x,y,kind]) => {
   nodes.append(g);
   return [value,g];
 }));
-let selectedPlan = "after", cursor = 0, timer = null;
+let selectedPlan = "before", cursor = 0, timer = null;
 function render() {
   const states = stepsByPlan[selectedPlan];
   const current = states[cursor];
@@ -257,7 +339,7 @@ byId("walk-play").addEventListener("click",()=>{
   },850);
   render();
 });
-choosePlan("after");
+choosePlan("before");
 
 const scores=JSON.parse(byId("score-data").textContent);
 const maxScore=Math.max(...scores.map(row=>row.score));
@@ -267,7 +349,7 @@ function pickScore(index) {
   scoreRows.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
   const row=scores[index];
   const pct=((scores[0].score-row.score)*100/scores[0].score).toFixed(2);
-  const source=row.status==="report-only" ? " · 报告支持，未附 CSV" : " · 可下载归档 CSV";
+  const source=row.status==="report-only" ? " · 报告支持，未附 CSV" : " · 有归档 CSV 记录";
   byId("chart-detail").textContent=row.version+" · "+format.format(row.score)+" 步 · "+
     format.format(row.validated)+" 题通过"+(index ? " · 较 V1 减少 "+pct+"%" : " · 独立构造基线")+source;
 }
@@ -280,35 +362,61 @@ pickScore(scores.length-1);
 
 const frame=byId("sim-frame");
 const simulatorPanel=byId("sim-gate");
-let opened=false, loaded=false, pendingExample=false;
-function injectTutorial() {
-  if (!loaded || !pendingExample) return;
-  const embedded=frame.contentDocument;
-  embedded.getElementById("starting").value="3, 7";
-  embedded.getElementById("targets").value="100, 103, 107";
-  embedded.getElementById("limit").value="120";
-  pendingExample=false;
+let opened = false;
+let pending = null;
+function applySimulatorRequest() {
+  const doc = frame.contentDocument;
+  if (!pending || !doc?.getElementById("solve-button")) return;
+  const request = pending;
+  pending = null;
+  const history = doc.getElementById("history-pane");
+  history.open = request.type === "history";
+  if (history.open) {
+    history.querySelector("summary").focus({preventScroll:true});
+    history.scrollIntoView({block:"nearest"});
+  } else {
+    doc.getElementById("starting").value = "3, 7";
+    doc.getElementById("targets").value = request.targets.join(", ");
+    doc.getElementById("limit").value = request.limit;
+    doc.getElementById("puzzle-form").requestSubmit();
+    doc.documentElement.scrollTop = 0;
+  }
 }
-function openSimulator(loadExample=false) {
-  if (loadExample) pendingExample=true;
-  simulatorPanel.open=true;
+function openSimulator(request) {
+  if (request) pending = request;
+  simulatorPanel.open = true;
   if (!opened) {
-    opened=true;
-    frame.hidden=false;
-    frame.addEventListener("load",()=>{
-      loaded=Boolean(frame.contentDocument?.getElementById("solve-button"));
-      injectTutorial();
-    });
-    frame.srcdoc=JSON.parse(byId("sim-source").textContent);
-  } else injectTutorial();
+    opened = true;
+    frame.hidden = false;
+    frame.addEventListener("load", applySimulatorRequest);
+    frame.srcdoc = JSON.parse(byId("sim-source").textContent);
+  } else applySimulatorRequest();
 }
-simulatorPanel.addEventListener("toggle",()=>{
+simulatorPanel.addEventListener("toggle", () => {
   if (simulatorPanel.open) openSimulator();
 });
-document.querySelectorAll('a[href="#simulator"]').forEach(link=>{
-  link.addEventListener("click",()=>openSimulator(link.hasAttribute("data-load-example")));
+document.querySelectorAll('a[href="#simulator"]').forEach(link => {
+  link.addEventListener("click", () => {
+    if (link.hasAttribute("data-editor-puzzle")) {
+      openSimulator({type:"puzzle", ...editorPuzzle()});
+    } else if (link.hasAttribute("data-load-example")) {
+      openSimulator({type:"puzzle", targets:goals, limit:120});
+    } else if (link.hasAttribute("data-history")) {
+      openSimulator({type:"history"});
+    } else openSimulator();
+  });
 });
-if (location.hash==="#simulator") openSimulator();
+document.querySelectorAll("[data-methods]").forEach(link => {
+  link.addEventListener("click", () => { byId("methods-gate").open = true; });
+});
+if (location.hash === "#method-lab") byId("methods-gate").open = true;
+if (location.hash === "#simulator") openSimulator();
+</script>
+<script>
+{{INSTRUCTION_CORE}}
+</script>
+<script>
+{{WORKSHOP_JS}}
 </script>
 </body>
 </html>
