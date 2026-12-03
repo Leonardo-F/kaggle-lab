@@ -1,47 +1,54 @@
 # Google Quantum AI — Verifiable Quantum Circuit Compilation
 
-比赛要求用可逆计算和相位操作压低三个子程序的容错资源成本。电路用 Kickmix 表示，可在普通计算机上抽样验证。[Kaggle 赛题](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) · [论文与验证设计](https://arxiv.org/html/2610.23832v2)
+V2.10 Pilot 是仓库的稳定参赛组合。参赛者报告的 Kaggle 实测总分为 **5.78100**，按三题本地成本计算的预测为 **5.810299**。Kaggle 子分未知。[官方赛题](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) · [成本、验证范围和哈希](docs/pilot.json)
 
-| 子题 | 任务 | 单题成本 |
-| --- | --- | --- |
-| `invsqrt` | 对固定点输入施加逆平方根相位，恢复输入并清理辅助位。 | `Q × (Toffoli + T 门 / 4)` |
-| `dqi` | 可逆 Reed–Solomon 解码并施加相位修正。 | `R(ε₊) × Q² × Toffoli` |
-| `dfthcsos` | 为 FeMoCo 哈密顿量构建块编码，联合选择张量分解和 ANGLE 查表。 | `√(E_gap × (2Λ − E_gap)) × Toffoli × Q` |
+| 子题 | Pilot 版本 | 职责 | 历史本地验证 |
+| --- | --- | --- | --- |
+| Invsqrt | V2.10 | 施加逆平方根相位，恢复输入并清理辅助位。 | 原版验证器覆盖全部 3,133,452 个合法输入，每个输入测量 1 次。 |
+| DQI | V2.7 | 解码 Reed–Solomon 综合征，用经典掩码施加符号相位。 | 原版运行函数分 400 批执行 102,400 次测量，值和相位均零错误。汇总成本使用官方函数独立重算。 |
+| DFTHCSOS | V2.8 | 为 FeMoCo 哈密顿量块编码加载 Givens 角。 | 原版验证器按完整预算通过，共 254,464 次测量。 |
 
-`Q` 为逻辑比特数，`ε₊` 为 DQI 失败率的置信上界。DFTHCSOS 的成本用完整块编码的资源计算，单个 ANGLE 电路宽度至多 128 比特。榜单分数取三项参考成本与提交成本比值的几何平均，越高越好。[成本公式实现](algorithms/cost_model.py)
+## 统一入口
 
-## 生成和回放逆平方根电路
-
-在本赛题目录用 Python 3.11+ 运行。以下命令生成 26 位联合拟合候选，对 3,133,452 个合法输入各回放一次。[各版本成本、量子比特和其他两题的实验](docs/progress.md)
+从本赛题目录运行，使用 Python 3.11+。使用本地的结果目录，完整 DQI 电路约 543 MB，构建还需要临时空间。
 
 ```bash
 python -m pip install -r requirements.txt
-python algorithms/invsqrt_circuit.py --integer-fit --fraction-bits 26 --output submissions/invsqrt.kmb
-python experiments/audit_invsqrt.py submissions/invsqrt.kmb --integer-fit --fraction-bits 26 --all-inputs --repetitions 1 --output /tmp/invsqrt-26.json
-python -m unittest discover -s experiments -v
+python qcc.py baseline
+python qcc.py build --chemistry-angles /path/to/angle_candidate.npz --output submissions/pilot
+python qcc.py check --submission submissions/pilot --pilot --sdk
+python qcc.py pack --submission submissions/pilot --pilot --output submissions/pilot.zip
+python qcc.py check --submission submissions/pilot.zip --pilot
+python -m unittest discover -s experiments -p 'test_*.py' -v
 ```
 
-## 官方验证和提交格式
+源码构建默认生成三题，并按 Pilot 清单验哈希。单题构建用 `--task invsqrt`、`--task dqi` 或 `--task dfthcsos`，输出到新目录。Invsqrt 和 DQI 只需仓库源码与依赖。DFTHCSOS 需要从自己的 V2.8 研究检查点取出 `angle_candidate.npz`，其 SHA-256 见清单的 `build` 字段。该检查点从官方 Starter Kit 的分解出发，保留了拟合后的分解和量化角度。编译器复现 ANGLE 线路与提交 NPZ。原始张量拟合属于独立的前置步骤。[方法和历史验证细节](docs/progress.md)
 
-将从 Kaggle 下载的官方数据解压到本赛题目录的 `official/`，其中包含 `verifiers/` 与 `sample_submission/`。从本目录运行。
+如持有原上传 Pilot，可从本地 ZIP 恢复，并运行上述 `check` 和 `pack`。恢复只读取提交格式内的文件，并按同一清单验哈希。
 
 ```bash
-python algorithms/verify_official.py --data-root official --submission official/sample_submission --report experiments/results/reference-verification.json
+python qcc.py build --pilot-archive /path/to/your-pilot.zip --output submissions/pilot
 ```
 
-默认调用三项原始验证器，可用 `--task invsqrt`、`--task dqi` 或 `--task dfthcsos` 指定单题。验证失败时命令返回非零状态。完整官方数据的集成运行和榜单成绩仍待取得。
+`check` 检查布局、NPZ 键及文件哈希。`--sdk` 另外读取 Kickmix 线路并报告宽度和指令数。`--pilot` 要求成员和哈希精确匹配。打包输出按成员名排序，ZIP 包装字节可能与原上传包不同。构建和打包拒绝覆盖已有输出。
 
-**ZIP 根目录**须包含以下内容（`.kmb` 或 `.kmx` 二选一）：
+## 官方验证与提交格式
 
-```text
-submission.zip
-├── invsqrt.kmb                  # 或 invsqrt.kmx
-├── dqi.kmb                      # 或 dqi.kmx
-└── dfthcsos/
-    ├── angle_k_0.kmb             # 或 .kmx
-    ├── angle_k_1.kmb
-    ├── ...                       # 编号从 0 连续，不得缺号
-    └── submission.npz           # U, W, H2_I, H1_I, Hsym_lower, tree_edges
+接受 Kaggle 赛题规则后，将有权使用的官方数据解压至本地 `official/`，其中应有 `verifiers/`。以下命令以原版规格运行本地验证并输出回执。DFTHCSOS 的目录接口使用每地址 64 次测量。可用 `--task` 指定单题，并在支持盐值的验证器上用 `--salt` 固定盐值。官方默认全量验证计算开销较大。[竞赛规则](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
+
+```bash
+python qcc.py verify --data-root official --submission submissions/pilot --report submissions/pilot-verification.json
 ```
 
-提交产物放在 `submissions/`。生成的电路、NPZ 和 ZIP 由 Git 忽略。仓库中的电路生成器使用开源 [Kickmix 1.0.0](https://github.com/quantumlib/Qualtran/tree/main/kickmix)。
+现有 `python algorithms/verify_official.py` 接受相同参数。提交根目录必须有 `invsqrt.kmb`、`dqi.kmb` 和 `dfthcsos/`，从 0 连续编号的 `angle_k_*.kmb` 与 `submission.npz` 直接放在 `dfthcsos/` 下。每个电路可用 `.kmx` 代替 `.kmb`。NPZ 需包含 `U`、`W`、`H2_I`、`H1_I`、`Hsym_lower`、`tree_edges` 六个键。Pilot 实际为 18 个成员，线路均为 KMB。
+
+本地保管赛题数据、拟合检查点、完整电路、回执与 ZIP。仓库提供自研源码、合成测试、验证汇总和哈希。[Kickmix SDK](https://github.com/quantumlib/Qualtran/tree/main/kickmix) · [评分公式实现](algorithms/cost_model.py)
+
+## 生成和回放逆平方根电路
+
+这组命令保留历史 26 位定点联合拟合候选的复现入口。
+
+```bash
+python algorithms/invsqrt_circuit.py --integer-fit --fraction-bits 26 --output submissions/invsqrt-26.kmb
+python experiments/audit_invsqrt.py submissions/invsqrt-26.kmb --integer-fit --fraction-bits 26 --all-inputs --repetitions 1 --output /tmp/invsqrt-26.json
+```
