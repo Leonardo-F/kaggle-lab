@@ -225,22 +225,22 @@ class CompilerCacheTests(NativeBuildTestCase):
 
 class ConstructBinaryCacheTests(NativeBuildTestCase):
     def test_metadata_junk_is_not_a_build_source(self):
+        sources = native_build.source_files()
+        clean_manifest = native_build.ensure_built()
+        self.assertEqual(set(clean_manifest["sources"]), set(sources))
+        for source in ("compat/bits/stdc++.h", "fractional_graph.cpp", "snapshot_synthesis.cpp"):
+            self.assertIn(source, clean_manifest["sources"])
+
         junk_dir = self.native_dir / "compat" / "bits"
         (junk_dir / "._stdc++.h").write_bytes(b"\x00\x05\x16\x07junk")
-        (self.native_dir / "compat" / "._bits").write_bytes(b"\x00\x05\x16\x07junk")
-        (self.native_dir / ".DS_Store").write_bytes(b"junk")
-        sources = native_build.source_files()
-        self.assertEqual(sorted(sources), [
-            "basis.cpp", "bilayer.cpp", "build.py", "compat/bits/stdc++.h",
-            "congruence.cpp", "factor.cpp", "hyper.cpp", "order.cpp", "synth.cpp", "synth_extended.cpp",
-        ])
-        native_build.ensure_built()
-        manifest = self.manifest()
-        self.assertEqual(sorted(manifest["sources"]), [
-            "basis.cpp", "bilayer.cpp", "build.py", "compat/bits/stdc++.h",
-            "congruence.cpp", "factor.cpp", "hyper.cpp", "order.cpp", "synth.cpp", "synth_extended.cpp",
-        ])
+        (self.native_dir / "compat" / "._bits").mkdir()
+        (self.native_dir / "compat" / "._bits" / "metadata.h").write_bytes(b"junk")
+        (self.native_dir / "._fractional_graph.cpp").write_bytes(b"junk")
+        (junk_dir / ".DS_Store").write_bytes(b"junk")
 
+        self.assertEqual(native_build.source_files(), sources)
+        self.assertEqual(native_build.ensure_built(), clean_manifest)
+        self.assertEqual(self.manifest(), clean_manifest)
 
 
 class CheckpointCompilerFingerprintTests(NativeBuildTestCase):

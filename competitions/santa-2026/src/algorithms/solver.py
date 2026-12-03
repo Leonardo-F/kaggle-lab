@@ -4,17 +4,17 @@ from .basis import search_basis
 from .portfolio import search_graphs
 from .common import replay
 
-SOLVER_VERSION = "v11"
-PREVIEW_VERSION = "v12"
+SOLVER_VERSION = "v12"
+V11_VERSION = "v11"
 ROUTES = {"r8": search_graphs, "basis": search_basis}
 OPTIONAL_ROUTE = "adaptive"
-VERSIONS = (SOLVER_VERSION, PREVIEW_VERSION)
+VERSIONS = (V11_VERSION, SOLVER_VERSION)
 
 
 def routes_for(version):
-    if version == SOLVER_VERSION:
+    if version == V11_VERSION:
         return ROUTES
-    if version == PREVIEW_VERSION:
+    if version == SOLVER_VERSION:
         return {**ROUTES, OPTIONAL_ROUTE: search_adaptive}
     raise ValueError(f"unknown solver version: {version}")
 

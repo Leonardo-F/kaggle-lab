@@ -80,13 +80,13 @@
 {{ARTICLE}}
 </main></div>
 <section class="sim-section" id="method-lab"><h2>第二遍 · 给算法做实验</h2><p>从便宜的算式、共享的路径和寄存器排程出发，在固定题目上比较策略。各代方法的出处放在对应实验之后。</p><details class="sim-wrap" id="methods-gate"><summary>打开四个方法主题</summary><div class="article methods-article">{{METHODS}}</div></details></section>
-<section class="sim-section" id="simulator"><h2>完整模拟器与历史回放</h2><p>自定义题由网页教学求解器现场生成程序。历史回放读取你选择的题目与真实程序 CSV，可在同一题号切换版本。</p><div class="choice-row"><a href="#simulator" data-load-example class="button">载入原题并求解</a><a href="#simulator" data-history class="button">导入历史程序</a></div><details class="sim-wrap" id="sim-gate"><summary>展开完整模拟器</summary><iframe id="sim-frame" name="santa-course" title="Santa 2026 离线计算器" allow="clipboard-write" hidden></iframe></details></section>
+<section class="sim-section" id="simulator"><h2>完整模拟器与历史回放</h2><p>自定义题由网页教学求解器现场生成程序。程序回放默认选当前命令行版本 V12。导入题目与程序 CSV 后，可以用同一题号比较。</p><div class="choice-row"><a href="#simulator" data-load-example class="button">载入原题并求解</a><a href="#simulator" data-history class="button">导入历史程序</a></div><details class="sim-wrap" id="sim-gate"><summary>展开完整模拟器</summary><iframe id="sim-frame" name="santa-course" title="Santa 2026 离线计算器" allow="clipboard-write" hidden></iframe></details></section>
 <section class="sim-section" id="archive"><h2>研究记录与成绩口径</h2><p>以下是固定题集上的本地研究与工程记录。分数不是 Kaggle 榜单成绩。</p><details class="sim-wrap" id="score-archive"><summary>查看验证范围、历史数字与复现出处</summary><div class="scope-list"><h3>一次回放能证明什么？</h3><dl>
 <dt>网页教学求解</dt><dd>课程中的小模型可手算。完整模拟器用内置 JavaScript 搜索自定义题，逐步回放核对这份程序是否覆盖全部目标。</dd>
 <dt>冻结研究</dt><dd>V11 原研究记录为 1,000 题 158,955 步。冻结 V12 R25/R26 为 1,000 题 156,567 步。这里保留研究记录，页面没有内置这两版的正式程序 CSV。</dd>
-<dt>集成预览</dt><dd>同一命令行入口默认 V11；选用 V12 时增加自适应组。交接材料里的固定 Dev100 实测为 100/100 合法、15,461 步，同批原两组合计 15,936 步。第三组有 73 题更短、10 题持平、17 题更长。新增搜索量不能充当等预算消融。交接源码没有记录集成预览的千题验收成绩。</dd>
-<dt>历史 CSV 择优</dt><dd>对实际历史程序逐题取短。V8–V11 归档组合为 158,585 步，V11+V12 历史组合为 155,456 步。它们需要这些现成答案。交接版本的最佳正式 CSV 指针仍为 V10 Full 的 164,306 步。</dd></dl>
-<p class="small">追溯材料在交接源码的 <code>docs/algorithm-evolution.md</code>、<code>docs/v11/</code>、<code>docs/v12-preview-acceptance.md</code> 和 <code>submissions/latest.json</code>。早期实现和部分 CSV 需回到相应历史提交。</p></div>{{ARCHIVE}}</details></section>
+<dt>当前命令行求解器</dt><dd>默认 V12。三组候选从原题独立生成，完整回放为 1,000/1,000 合法、155,443 步。同批只使用原有两组为 158,955 步，额外运行的自适应组共省 3,512 步。可用 <code>--version v11</code> 运行两组。</dd>
+<dt>已有程序逐题择优</dt><dd>将已有 V1–V12 历史存档与集成 V12 的程序逐题取短，得到 1,000/1,000 合法、155,157 步。可下载的最佳归档为 V10 Full 的 164,306 步。</dd></dl>
+<p class="small">追溯材料见源码中的 <code>docs/algorithm-evolution.md</code>、<code>docs/v11/</code>、<code>docs/v12-preview-acceptance.md</code> 和 <code>submissions/latest.json</code>。早期实现和部分 CSV 需回到相应历史提交。</p></div>{{ARCHIVE}}</details></section>
 <footer>Santa 2026 · 精灵计算器算法实验课　|　单文件离线版</footer>
 <template data-block="lab"><div class="demo" id="lab" aria-label="共享值的寄存器演示">
   <h3>逐步执行同一道题</h3>

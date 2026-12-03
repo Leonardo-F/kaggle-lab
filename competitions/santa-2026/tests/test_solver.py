@@ -37,7 +37,9 @@ class SolverTest(unittest.TestCase):
     def test_tie_order(self):
         p = [["*", 0, 0, 1], ["*", 1, 0, 2], ["*", 2, 0, 3]]
         q = [["*", 0, 0, 2], ["*", 2, 0, 1], ["*", 1, 0, 3]]
-        result = {"r8": {"programs": {"first": p, "second": q}}, "basis": {"programs": {"other": q}}}
+        result = {"r8": {"programs": {"first": p, "second": q}},
+                  "basis": {"programs": {"other": q}},
+                  "adaptive": {"programs": {"other": q}}}
         self.assertEqual(choose(ROW, result)[2]["winner"], "r8/first")
         self.assertEqual(choose(ROW, result)[1], p)
 
@@ -45,7 +47,7 @@ class SolverTest(unittest.TestCase):
         directory = ROOT / "src" / "algorithms"
         for name in ("v9.py", "v10.py", "v11.py", "v11_frozen_fulltest"):
             self.assertFalse((directory / name).exists())
-        self.assertEqual(SOLVER_VERSION, "v11")
+        self.assertEqual(SOLVER_VERSION, "v12")
         self.assertEqual(set(self.manifest["binaries"]), set(build.KERNELS))
         self.assertEqual(len(build.KERNELS), 11)
 

@@ -2,7 +2,7 @@
 
 用加、减、乘、整除编写最短算术程序。每题给出初始值和目标值，计算器有 48 个寄存器。每个目标只需在任一时刻出现一次，初值也算。所有中间值必须是正整数，且不得超过该题的上限。总分为 1,000 道计分题的指令数之和，越低越好。
 
-当前默认独立求解器是 **V11**。冻结研究运行覆盖正式 1,000 题，全部合法，得分 **158,955**，较 V10 Full 的 **164,306** 少 5,351 步（3.26%）。历史 V8 + V9 + V10 + V11 答案逐题择优为 **158,585**，1,000 题全部合法，属于独立的归档后处理。见 [V11 数学构造、消融及复现](docs/v11/README.md)。稳定默认保留 V11；V12 候选已接入同一个入口，见下方预览用法。V1–V10 的旧实现通过 Git 历史复现，归档成绩与回放文件继续保留。158,955 是原研究记录，不是本次重构的千题复跑成绩。
+当前默认命令行求解器是 **V12**。三组候选从官方千题独立生成，本地回放确认 **1,000/1,000 合法，155,443 步**。同一次运行只取原有两组为 158,955 步，加入自适应组省 3,512 步（2.21%）。用 `--version v11` 可运行原两组。详见 [V12 全量验收与复现](docs/v12-preview-acceptance.md)。
 
 ## 互动算法报告
 
@@ -20,24 +20,13 @@ python docs/build_report.py --check
 
 下载 [simulator.html](src/simulator.html)，用浏览器打开。输入初始值、目标值和数值上限后，即可逐步查看指令、计算结果和寄存器状态。结果等于目标值时会在页面标出。可复制 JSON 指令或打印结果。
 
-在 **Python 版本回放** 区导入官方题目 CSV，再把各版本实际输出放入 V1–V12 槽位。默认选中 **V11**；选同一题号即可比较合法性、指令数和计算图规模（唯一中间值、共享值、重算步），切换版本查看寄存器并逐条回放。导入文件时会显示该 CSV 的总步数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数。导入 [V10 提交 CSV](submissions/elf-calculator-independent-v10-score-164306.csv) 可逐题回放真实 V10 结果并显示 164,306 步总分。
+在 **Python 版本回放** 区导入官方题目 CSV，再把各版本实际输出放入 V1–V12 槽位。默认选中 **V12**；选同一题号即可比较合法性、指令数和计算图规模（唯一中间值、共享值、重算步），切换版本查看寄存器并逐条回放。导入文件时会显示该 CSV 的总步数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数。导入 [V10 提交 CSV](submissions/elf-calculator-independent-v10-score-164306.csv) 可逐题回放真实 V10 结果并显示 164,306 步总分。
 
-V1–V10 是已归档 CSV 的回放槽位，V11 是稳定版槽位，V12 可用于导入研究或预览程序（用自定义标签区分两者）。页面还可添加**当前会话内**的自定义结果标签（1–40 字符、不可与已有标签重复），用于回放 V8+V9 混合提交等非算法版本结果，也可移除；自定义数据不上传、不持久化，默认槽位不可删除。自定义题由页面内置的 JavaScript 教学求解器处理，V11、V12 回放需要导入本地结果；仓库没有这两个版本的正式 CSV，页面不会伪造结果。
-
-## V12 集成预览
-
-使用原有 CLI，不需要独立的版本脚本。预览在 V11 两组新生成的候选旁增加一组自适应构图、限时合成、分数索引、图联合和两轮邻域修复，再从新生成且合法的候选里取最短。不读取研究检查点、历史提交或预编译二进制。
-
-```bash
-python src/graph_solver.py data/puzzles.csv --version v12 --jobs 4 --output experiments/preview.csv
-python src/verify.py data/puzzles.csv experiments/preview.csv
-```
-
-冻结 V12 R25/R26 研究运行是 **156,567 步（1,000/1,000）**；历史 V11+V12 CSV 择优是 **155,456 步**。两者都不是集成预览的复跑成绩。集成改变了候选组合与预算环境，重新验证前保留 V11 为默认。V12 预览使用自己的 schema 6 检查点，不能打开研究数据库，V11 与 V12 检查点也不能混用。
+V1–V10 对应历史 CSV。V11、V12 槽位初始为空，需导入本地程序。冻结研究或逐题合并的结果可用独立的**会话内自定义标签**（1–40 字符、不可与已有标签重复）。自定义数据不上传、不持久化；内置槽位不可删除。自定义题使用页面内置的 JavaScript 教学求解器。
 
 ## 当前算法：独立求解
 
-使用 POSIX（Linux 或 macOS）、C++17 编译器（支持 `__int128`，参考工具链 GCC）及 Python。依赖采用冻结研究环境的 NumPy/SciPy 版本，推荐 Python 3.13。官方输入放在本地 `data/`，不提交到 Git。每道题完全从其初值和目标构造候选，不读历史提交。
+使用 POSIX（Linux 或 macOS）、C++17 编译器（支持 `__int128`，参考工具链 GCC）及 Python。依赖采用冻结研究环境的 NumPy/SciPy 版本，推荐 Python 3.13。官方输入放在本地 `data/`，不提交到 Git。V12 从初值和目标独立生成多图组合（`r8`）、自由基底（`basis`）与自适应（`adaptive`）三组候选，回放后取最短的合法程序。自适应组包含限时快照合成、分数索引、图联合和两轮邻域修复。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -47,6 +36,8 @@ python src/graph_solver.py data/puzzles.csv --jobs 4 --output experiments/curren
 python src/verify.py data/puzzles.csv experiments/current.csv
 ```
 
+省略 `--version` 与显式 `--version v12` 使用相同的候选顺序、搜索参数和预算。切回两组求解时使用 `--version v11`，另指定输出和检查点路径。
+
 ### 断点与固定抽样
 
 ```bash
@@ -54,9 +45,9 @@ python src/graph_solver.py data/puzzles.csv --jobs 4 --checkpoint experiments/cu
 python src/graph_solver.py data/puzzles.csv --jobs 4 --checkpoint experiments/current.sqlite --output experiments/current.csv --resume
 ```
 
-`--stop-after` 保持冻结 V11 的语义：限制新组任务数（V11 每题两组，V12 预览每题三组），有该参数时不导出。`--split dev` 或 `--split holdout` 要求原始官方 CSV 的 SHA-256 完全匹配，使用独立检查点与输出文件。默认 `all` 可运行任意练习或正式输入。
+`--stop-after` 限制新组任务数（V12 每题三组，V11 每题两组），有该参数时不导出。`--split dev` 或 `--split holdout` 要求原始官方 CSV 的 SHA-256 完全匹配，使用独立检查点与输出文件。默认 `all` 可运行任意练习或正式输入。
 
-检查点 schema 6 绑定输入、固定分组、生产源码、编译器、二进制、Python、NumPy/SciPy 及线程环境，重新回放并校验每个已完成组的摘要；全题完成且独立验证通过后才原子导出。旧 V9/V10 或冻结 V11 数据库不能续跑新代码。MILP 有墙钟时限，环境与负载可能改变结果。`--version v11` 为稳定默认，`--version v12` 启用集成预览；V9/V10 不支持。
+检查点 schema 6 绑定版本、候选组、输入、固定分组、生产源码、编译器、原生构建参数、二进制及 Python 环境。恢复时核对指纹，并重新回放每个已完成组的程序。全题完成且独立验证通过后才原子导出。V11 和 V12 使用各自的检查点。升级前的检查点应回到创建它的提交续跑。MILP 有墙钟时限，环境与负载可能改变结果。
 
 ## 源码结构
 
@@ -78,19 +69,19 @@ src/
     ├── optimize.py              # 限时超图 MILP
     ├── common.py                # 算术与内部回放
     ├── splits.json              # 原冻结分层 ID 与官方输入哈希
-    ├── adaptive.py              # V12 预览的自适应候选组
+    ├── adaptive.py              # V12 的自适应候选组
     ├── construction_budget.py   # 原生计算预算与快照恢复
     ├── repair.py                # 独占与共享依赖邻域
     └── native/                  # C++17 算法内核及构建
 ```
 
-八个原生内核保持冻结研究源码字节一致：`order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`。编译产物位于 `experiments/native-current/`，不入库。预览复用相同的因式与超图内核，新增两种分数索引二进制和一种快照合成二进制。稳定版的两个候选组均保留，不把历史答案作为兜底。
+八个原生内核保持冻结研究源码字节一致：`order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`。编译产物位于 `experiments/native-current/`，不入库。V12 复用因式与超图内核，另构建两种分数索引二进制 `bloom`、`rational` 和快照合成二进制 `snapshot_synthesis`。
 
-详见[当前架构及迁移记录](docs/current-architecture.md)和[V11 数学构造](docs/v11/README.md)。未来算法优化直接修改职责模块，通过 Git 提交或标签保留历史，而非新增一套 `v12.py`。
+详见[V11 架构迁移记录](docs/current-architecture.md)和[V11 数学构造](docs/v11/README.md)。未来算法优化直接修改职责模块，通过 Git 提交或标签保留历史，而非新增一套 `v12.py`。
 
 ## 历史归档
 
-`submissions/` 与历史报告保持原样。本仓库没有 V11 正式提交 CSV；`submissions/latest.json` 仍指向真实存在的 V10 正式归档（164,306），不能改指不存在的文件。V11 158,955 与历史择优 158,585 的原始研究报告位于 `docs/v11/`。本次重构的基线是 main `01567f3`；历史 V1–V10 从对应 Git 提交复现，V1–V8 的固定提交详见[历史算法演进](docs/algorithm-evolution.md)。
+[可下载的最佳归档](submissions/latest.json)为 V10 Full（164,306 步）。V11 冻结研究为 158,955 步，冻结 V12 为 156,567 步。将已有 V1–V12 历史存档与集成版的程序逐题择优得到 155,157 步，属于本地后处理。版本出处与验证范围见 [算法演进](docs/algorithm-evolution.md)和 [V12 验收](docs/v12-preview-acceptance.md)。
 
 ## 测试
 

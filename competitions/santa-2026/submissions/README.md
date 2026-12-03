@@ -4,8 +4,8 @@
 
 | 文件 | 类型 | 本地验证步数 |
 | --- | --- | ---: |
-| `elf-calculator-independent-v10-score-164306.csv` | **当前独立 V10 Full** | **164,306** |
-| `elf-calculator-independent-v9-score-175604.csv` | 独立 V9（历史，可用 `--version v9` 重跑） | 175,604 |
+| `elf-calculator-independent-v10-score-164306.csv` | **最佳可下载归档 V10 Full** | **164,306** |
+| `elf-calculator-independent-v9-score-175604.csv` | 独立 V9（历史，从对应 Git 提交复现） | 175,604 |
 | `elf-calculator-independent-v8-score-194444.csv` | 独立 V8 Final（历史） | 194,444 |
 | `elf-calculator-independent-v7-score-198388.csv` | 独立 V7（历史） | 198,388 |
 | `elf-calculator-merged-v8-v9-score-174884.csv` | V8+V9 混合归档（非算法版本） | 174,884 |
@@ -14,7 +14,7 @@
 
 `latest.json` 是**当前可下载、已验证的独立发布指针**，现在指向 **V10 Full**（164,306 步、1,000/1,000 题通过独立验证、最长 349、输出 SHA-256 `171e6e00…`）。它不指向混合归档：174,884 是两份独立结果逐题取短后的后处理结果，不是独立算法版本，也不进入正式版本曲线。
 
-当前算法 V11 的研究成绩是 **158,955**（1,000/1,000 本地验证、最长 348），但原研究交付没有正式提交 CSV；`docs/reports/v11.json` 以 `artifact_status: "report-only"` 记录它，构建器会拒绝把它当作可下载最佳。V8–V11 归档择优 **158,585** 同样只有验证记录（`docs/v11/merged_validation.json`），不进入本目录。
+V11 的冻结研究成绩是 **158,955**（1,000/1,000 本地验证、最长 348），但原研究交付没有正式提交 CSV；`docs/reports/v11.json` 以 `artifact_status: "report-only"` 记录它，构建器会拒绝把它当作可下载最佳。V8–V11 归档择优 **158,585** 同样只有验证记录（`docs/v11/merged_validation.json`），不进入本目录。当前默认 V12 的本地运行与跨版本逐题择优另见 [V12 验收](../docs/v12-preview-acceptance.md)。
 
 V10 CSV 由用户交付的 Linux/GCC 研究运行生成；本仓库用 `src/verify.py` 对官方 1,000 题做了全量回放，确认 1,000/1,000 合法、164,306 步。本次合入没有重新跑完整 1,000 题，因此 `latest.json` 指向的是**已验证的研究结果**，不是本机全量重解结果；本机独立重解的证据见 [v10.json](../docs/reports/v10.json) 与 [逐题指标](../docs/reports/v10-full1000-metrics.csv)。
 

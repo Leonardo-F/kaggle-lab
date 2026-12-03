@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "solver": {
-    "current_version": "v11",
+    "current_version": "v12",
     "source_sha256": {
       "algorithms/__init__.py": "5b5da761cbec55b2750eb02a25fe9a0fe2bf70f6616dc71332883390e46ea21b",
       "algorithms/adaptive.py": "2ed18fb15e516c2edd09a94d71875331c065d98a7466359a08547543bf958a41",
@@ -27,9 +27,9 @@
       "algorithms/repair.py": "32f79f54027ab87a17f948853c74f9e0af7b7fcef73d7db105ae23126427216a",
       "algorithms/schedule.py": "adbf47d2c350eccbcc3630e31d34287d46c0731ea1ac29aa5dc2e362abbfced2",
       "algorithms/schedule_local.py": "50d1d343422573a7ada6a016cdef257f8bcf2da64bf313ac2a7b90d54ee5115a",
-      "algorithms/solver.py": "6034295505f264c50acec45c0d8b094a1dd980f1e4f987e3601ca188257efef8",
+      "algorithms/solver.py": "d3b54e233a5e8d21880a5efc7d63a5054004d5d62f8712db1cdc6cfa0e04fe2f",
       "checkpoint.py": "704caa4251b15428b4048c68e99e731c10234d5e08a1f17e0d02f65b73fa52a3",
-      "graph_solver.py": "7101736c57569ecef84ac3aebe4b5281558f903c8ca448cc26e5457456386d3c",
+      "graph_solver.py": "382a4a7cd45986ae49059e1d26e86e2d45ce1e853f1d2bc700b6548466be110b",
       "verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"
     }
   },
