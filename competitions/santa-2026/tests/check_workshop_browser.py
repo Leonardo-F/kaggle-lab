@@ -6,6 +6,7 @@ archived rows. No solver or thousand-puzzle run is started.
 import argparse
 import csv
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -245,7 +246,7 @@ def play_archive(page, puzzle_csv, temp):
     page.locator("[data-history]").click()
     frame = page.frame_locator("#sim-frame")
     expect(frame.locator("#history-pane")).to_have_attribute("open","")
-    expect(frame.locator("#replay-version")).to_have_value("v11")
+    expect(frame.locator("#replay-version")).to_have_value("v12")
     puzzle_path = temp / "sample-puzzles.csv"
     subset(puzzle_csv, puzzle_path)
     frame.locator("#replay-puzzles").set_input_files(str(puzzle_path))
@@ -307,13 +308,14 @@ def main():
             mobile = name == "phone"
             context = browser.new_context(offline=True, is_mobile=mobile, has_touch=mobile,
                                           viewport={"width":width,"height":height},reduced_motion="reduce")
+            # Block network requests even if file:// navigation resets navigator.onLine.
+            context.route(re.compile(r"^https?://"), lambda route: route.abort("internetdisconnected"))
             events, errors = [], []
             context.on("request",lambda req: events.append(req.url))
             page = context.new_page()
             page.on("pageerror",lambda exc: errors.append(str(exc)))
             page.on("console",lambda msg: errors.append(msg.text) if msg.type == "error" else None)
             page.goto(target.as_uri())
-            assert page.evaluate("navigator.onLine") is False
             layout(page)
             if args.screenshots:
                 page.screenshot(path=args.screenshots/f"{name}-entry.png")

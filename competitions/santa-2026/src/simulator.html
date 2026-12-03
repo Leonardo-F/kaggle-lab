@@ -182,7 +182,7 @@
     <details class="panel input-panel" id="history-pane">
       <summary id="import-title">导入本地 CSV · Python 版本回放</summary>
       <div class="import-pane">
-        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。V11、V12 的槽位初始为空。冻结研究、集成预览和混合归档可用不同的自定义标签。</p>
+        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。默认选中 V12，与当前命令行版本一致。V11、V12 的槽位初始为空。冻结研究或逐题合并的 CSV 可另建自定义标签。</p>
         <label>官方题目 CSV <input id="replay-puzzles" type="file" accept=".csv,text/csv"></label>
         <details open>
           <summary>导入各版程序</summary>
@@ -1384,8 +1384,7 @@ self.onmessage = ({data}) => {
     el("replay-version").add(new Option(labelOf(version), version));
     el("replay-files").append(programInput(version, labelOf(version)));
   }
-  // The current independent release is V11; keep it selected by default.
-  if (defaultVersions.includes("v11")) el("replay-version").value = "v11";
+  el("replay-version").value = "v12";
 
   function removeCustomVersion(key) {
     if (!customSlots.has(key)) return;

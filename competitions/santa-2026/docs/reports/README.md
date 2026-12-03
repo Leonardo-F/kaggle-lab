@@ -35,11 +35,11 @@
 
 早期 7 份报告在提交 `35a688d`（`Simplify Santa test and report layout`）中从 `experiments/reports/` 移到 `docs/reports/`；[v6.json](v6.json) 起直接写在本目录。历史版本化源码基线仍可从固定提交 `9337a3549bea09257cbf36ae1f8da2cbd452942b` 复现。
 
-当前**可下载**正式提交的最佳指针是 [submissions/latest.json](../../submissions/latest.json)（见 §4），仍指向 V10 Full（164,306 步）。[v1.json](v1.json)–[v10.json](v10.json) 是历史归档，不会因新版本改写；[v11.json](v11.json) 是当前算法的研究报告，分数 158,955，但 `artifact_status` 为 `report-only`，没有 CSV，因此 latest.json 不能指向它，构建器也会拒绝这种指向。报告生成器只按版本号读取，新的正式版本需要新增 `vN.json` 并同步 `submissions/latest.json` 与 Markdown 正式成绩表。
+当前**可下载**正式提交的最佳指针是 [submissions/latest.json](../../submissions/latest.json)（见 §4），仍指向 V10 Full（164,306 步）。[v1.json](v1.json)–[v10.json](v10.json) 是历史归档，不会因新版本改写；[v11.json](v11.json) 是 V11 的冻结研究报告，分数 158,955，但 `artifact_status` 为 `report-only`，没有 CSV，因此 latest.json 不能指向它，构建器也会拒绝这种指向。报告生成器只按版本号读取，新的正式版本需要新增 `vN.json` 并同步 `submissions/latest.json` 与 Markdown 正式成绩表。
 
 [v10.json](v10.json) 记录 V10 Full 的正式结果：164,306 步、最长 349、1,000/1,000 合法，V9 175,604、Stage 3 165,110；逐题分数见 [v10-full1000-metrics.csv](v10-full1000-metrics.csv)，留出集消融见 [v10-holdout100.json](v10-holdout100.json)。该 CSV 由用户交付的 Linux/GCC 研究运行产生；本仓库用 `src/verify.py` 做了全量回放，并用本机 10 道代表性题和固定留出集 100 题独立重解，4 道差异题与冻结实现逐题对照。报告明确区分"研究全量成绩""本次回放验证"与"本次独立重解"，不声称本次合入完整重跑了 1,000 题。
 
-[v11.json](v11.json) 记录当前 V11 的冻结研究结果：158,955 步、最长 348、1,000/1,000 合法；`r8` 单组 161,446、`basis` 单组 161,711、两组组合 158,955；Dev100 15,936（V10 16,494）；相对 V10 为 848/70/82。它的 `evidence.validation` 与 `evidence.audit` 分别指向 [../v11/validation.json](../v11/validation.json) 与 [../v11/audit.json](../v11/audit.json)，构建器在加载时逐字段核对分数、题数、最长步数与输入/输出哈希。归属 V8–V11 的归档择优 158,585 记录在 [../v11/merged_validation.json](../v11/merged_validation.json)，不是独立算法版本，也不进入版本曲线。
+[v11.json](v11.json) 记录 V11 的冻结研究结果：158,955 步、最长 348、1,000/1,000 合法；`r8` 单组 161,446、`basis` 单组 161,711、两组组合 158,955；Dev100 15,936（V10 16,494）；相对 V10 为 848/70/82。它的 `evidence.validation` 与 `evidence.audit` 分别指向 [../v11/validation.json](../v11/validation.json) 与 [../v11/audit.json](../v11/audit.json)，构建器在加载时逐字段核对分数、题数、最长步数与输入/输出哈希。归属 V8–V11 的归档择优 158,585 记录在 [../v11/merged_validation.json](../v11/merged_validation.json)，不是独立算法版本，也不进入版本曲线。
 
 [v9.json](v9.json) 记录 V9 从官方 1,000 题、全新 schema 3 检查点的独立全量复跑：分数 175,604、Stage 1 182,205、最长 415 步、CSV SHA-256 `05e7b630…`；同时保存输入/输出哈希、冻结参数、编译器与两个原生二进制哈希、检查点完整性、练习数据集单独记录，以及和冻结研究记录的对照：逐题程序 999/1000 相同，唯一差异题 `scored_0775` 等长（181 步）但寄存器选择不同，归因于本机 Apple Clang 工具链与冻结记录 Linux GCC 在等分平局时的顺序差异（用冻结源码在本机重跑可复现移植版程序）。两阶段总分、逐题分数/节点/调度尝试数与选择桶全部一致，**未声称逐字节复现冻结 CSV**。
 
@@ -115,7 +115,7 @@ python3 docs/build_report.py --check
 python3 -m unittest discover -s tests -p 'test_report.py' -v
 ```
 
-当前运行算法是 V11；本快照的正式归档索引仍为 V10，因为没有附带 V11 正式提交 CSV。当前求解与复现命令见 [V11 说明](../v11/README.md)。V1–V10 的历史代码使用原发布提交；以下 V1–V8 的固定提交保持有效。
+默认求解器为 V12，复现命令和本地验收见 [V12 验收](../v12-preview-acceptance.md)。本仓库可下载的最佳正式 CSV 为 V10 Full。V1–V10 的历史代码使用原发布提交，以下是 V1–V8 的固定提交。
 
 ```bash
 # 在仓库根目录创建临时 worktree（已知提交，不依赖 Tag）

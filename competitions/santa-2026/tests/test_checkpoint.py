@@ -39,7 +39,8 @@ class CheckpointTest(unittest.TestCase):
         self.invoke("--resume")
         self.assertEqual(verify(self.p, self.out)["score"], 3)
         with sqlite3.connect(self.db) as db:
-            self.assertEqual(db.execute("select count(*) from groups").fetchone()[0], 2)
+            routes = {route for route, in db.execute("SELECT route FROM groups")}
+        self.assertEqual(routes, {"r8", "basis", "adaptive"})
 
     def test_corruption_blocks_resume(self):
         self.invoke("--stop-after", "1")

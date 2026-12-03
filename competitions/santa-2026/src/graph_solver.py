@@ -21,7 +21,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("puzzles", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default=SOLVER_VERSION, choices=VERSIONS, help="v11 stable default; v12 integrated preview")
+    parser.add_argument("--version", default=DEFAULT_VERSION, choices=VERSIONS,
+                        help=f"{DEFAULT_VERSION} default; v11 uses the two baseline candidate groups")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--resume", action="store_true")
