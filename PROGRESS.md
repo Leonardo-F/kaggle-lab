@@ -5,5 +5,5 @@
 | 竞赛 | 当前里程碑 | 进展记录 |
 | --- | --- | --- |
 | Squares in Squares | 最佳 CSV 的官方 v20 本地总分为 **22.793335259**，11 题改善，完整 1,000 题通过两种输入路径的认证。11-23 的 Kaggle 榜单记录为 **22.8496643031**（提交时排名 1817）。 | [历次方案、得分和复现](competitions/squares-in-squares/docs/progress.md) · [求解器重构验收](competitions/squares-in-squares/docs/refactor-report.md) |
-| Google 量子电路编译 | `invsqrt` 全域 Kickmix 回放通过，单题成本估算 **447,866**。DQI 小码全域回放通过，正式尺寸的扫描模块用 **45,045** 个 Toffoli 类门。DFTHCSOS 已有 ANGLE 原型。 | [三题实验、验证范围和下一步](competitions/google-quantum-circuit-compilation/docs/progress.md) |
+| Google 量子电路编译 | V2.10 Pilot，Kaggle 实测 **5.78100**（参赛者报告），本地预测 **5.810299**。 | [构建与验证](competitions/google-quantum-circuit-compilation/README.md) · [验证范围](competitions/google-quantum-circuit-compilation/docs/progress.md) |
 | Santa 2026 · The Elf Calculator | 默认 V12。官方千题独立运行 **155,443 步，1,000/1,000 合法**，较同批只取原有两组省 3,512 步。实验 V13 冻结单跑 **149,718** 步，历史逐题择优 **149,096** 步。可下载的最佳归档为 V10 Full（164,306 步）。 | [V13 R08 验收](competitions/santa-2026/docs/v13-r08.md) · [V12 全量验收](competitions/santa-2026/docs/v12-preview-acceptance.md) · [算法演进](competitions/santa-2026/docs/algorithm-evolution.md) |

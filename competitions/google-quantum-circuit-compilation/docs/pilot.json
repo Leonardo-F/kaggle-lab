@@ -1,0 +1,82 @@
+{
+  "baseline": "V2.10 Pilot",
+  "versions": {
+    "invsqrt": "V2.10",
+    "dqi": "V2.7",
+    "dfthcsos": "V2.8"
+  },
+  "kaggle": {
+    "total": "5.78100",
+    "source": "participant-reported Kaggle submission result",
+    "task_scores": null
+  },
+  "local": {
+    "prediction_6dp": "5.810299",
+    "costs": {
+      "invsqrt": 304936.67284536624,
+      "dqi": 1013400295213.0432,
+      "dfthcsos": 2809732306.321622
+    },
+    "reference_costs": {
+      "invsqrt": 2076774.233715282,
+      "dqi": 24439463583672.93,
+      "dfthcsos": 3355599588.3155375
+    },
+    "historical_verification": {
+      "invsqrt": {
+        "scope": "Original verifier, every legal input once",
+        "shots": 3133452,
+        "shots_per_input": 1,
+        "default_shots_per_input": 64,
+        "qubits": 79,
+        "toffoli": 3250
+      },
+      "dqi": {
+        "scope": "Original run_batch with isolated scheduling and official cost helpers for aggregation",
+        "batches": 400,
+        "shots_per_batch": 256,
+        "shots": 102400,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "qubits": 957,
+        "mean_toffoli": 928860.3445605469,
+        "original_final_report": false
+      },
+      "dfthcsos": {
+        "scope": "Original verifier, full default budget",
+        "status": "PASS",
+        "shots": 254464,
+        "batch_count": 15,
+        "angle_bits": 11,
+        "angle_words": 5,
+        "angle_max_qubits": 128,
+        "block_encoding_qubits": 689,
+        "block_encoding_toffoli": 83400
+      }
+    }
+  },
+  "build": {
+    "kickmix": "1.0.0",
+    "chemistry_angle_checkpoint_sha256": "6ba8442b7076c89776b02f4201e4ecc9ae9dcd8e759b3845f1c5231a3e59bacb"
+  },
+  "members": {
+    "dfthcsos/angle_k_0.kmb": "62045cb3285caaddde4f0e603a07d77e887969b0b33f925400bed12f380c4ebd",
+    "dfthcsos/angle_k_1.kmb": "d47dcbbed6de52223cab144dc7bb3e5382fa527b55d9dfd031f7c1c89bfc4a4f",
+    "dfthcsos/angle_k_10.kmb": "1b304c2cbe9782600d0be9fa1bbed29c14d15ce5f6c4192f42910391db98f547",
+    "dfthcsos/angle_k_11.kmb": "a2880b702bd224b5660d896fc251d6f8e8f69582e977ca11395a2921bd611417",
+    "dfthcsos/angle_k_12.kmb": "83d9b3a6a2b836c0dcc0fda6a64e20fe2757c40a31789c1ad2312a01353cb2c3",
+    "dfthcsos/angle_k_13.kmb": "f5749cacc633f69f70213b1969545b7825b8178102489fae38a73b3874a3ba9d",
+    "dfthcsos/angle_k_14.kmb": "c7ad2926176e8a8b61cd989be9d7fbb75454ec5ba836fb6e69c0ec6e6eae2ba8",
+    "dfthcsos/angle_k_2.kmb": "7466f411c5731c3b0546b9fc71001617395663fee03c1cb9beaabc361fb1d48e",
+    "dfthcsos/angle_k_3.kmb": "10c0ac6b056fdaa8140d612562579d61e8a9b0f2b45ddc999327cad92bec317b",
+    "dfthcsos/angle_k_4.kmb": "8dbc8b72bd8c826e569f89f15a14ead7e767565eadbcd6cab5cd3623b3f841ca",
+    "dfthcsos/angle_k_5.kmb": "b16c0f3f38c6ec78763946a822e2ee52a9c480425467ccf0ce8a452b617a4b25",
+    "dfthcsos/angle_k_6.kmb": "f8e77f62485a35c044eab9ffaf949e62b899f6ee9a020e957beb28fe76f374ee",
+    "dfthcsos/angle_k_7.kmb": "904582a48579873205bafecff9ae5ab6ee1b7c3831b630f1a7966f904b2a6d12",
+    "dfthcsos/angle_k_8.kmb": "dc8b050c44f3161ac6c950b91eeb5919f886213f807f8862a61b51e54647f102",
+    "dfthcsos/angle_k_9.kmb": "133941711533a4539f559f515eae6e3386fe5b22d79fb74e12e1fd44a10ac65a",
+    "dfthcsos/submission.npz": "00a9832b552a002269a16dfd70029623c6ef77791d395deaed4d4cbb28f9a033",
+    "dqi.kmb": "49e65ae7c58115fb4d4cacae0edaa3fc8fdcb73812fd2d5e9a04022d36720baa",
+    "invsqrt.kmb": "c30b596977037552beb43f855525b44e51016eb0feb37b9e610e78c5f90271bc"
+  }
+}

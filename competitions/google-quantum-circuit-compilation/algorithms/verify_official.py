@@ -1,119 +1,148 @@
-"""Entry point for the three UNMODIFIED verifiers in downloaded Kaggle data.
+"""Run the three local verifiers from the extracted competition data."""
 
-The call interfaces follow the public official metric v10. No reduced-shot
-mode is offered. Integration is pending access to the competition data; a
-passing unit test of this wrapper is NOT a passing competition submission.
-"""
 from __future__ import annotations
 
 import argparse
-import hashlib
+from contextlib import redirect_stdout
 import importlib
 import importlib.metadata
+from inspect import Parameter, signature
 import json
 import math
 from pathlib import Path
 import platform
 import sys
 
-TASKS = ('invsqrt', 'dqi', 'dfthcsos')
+# Keep python algorithms/verify_official.py available alongside the shared CLI.
+if not __package__ and str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from algorithms.submission import (
+    TASKS, angle_paths, circuit_path, fingerprint, load_circuit, read_arrays, requested_tasks,
+)
 
 
-def circuit_path(root: Path, stem: str) -> Path:
-    paths = [p for suffix in ('.kmb', '.kmx') if (p := root/(stem+suffix)).is_file()]
-    if len(paths) != 1:
-        raise ValueError(f'{stem}: expected exactly one .kmb or .kmx circuit')
-    return paths[0]
+CHEMISTRY_SHOTS_PER_ADDRESS = 64
 
 
-def angle_paths(root: Path) -> list[Path]:
-    files = [p for p in root.glob('angle_k_*') if p.suffix in ('.kmb', '.kmx')]
-    expected = [f'angle_k_{i}' for i in range(len(files))]
-    if not files or sorted(p.stem for p in files) != sorted(expected):
-        raise ValueError('ANGLE indices must be continuous from 0, with exactly one format per slot')
-    by_stem = {p.stem: p for p in files}
-    return [by_stem[key] for key in expected]
+def _salt_arguments(api, salt: str) -> dict:
+    if 'salt' in api.parameters or any(p.kind == Parameter.VAR_KEYWORD for p in api.parameters.values()):
+        return {'salt': salt}
+    if salt:
+        raise ValueError('This verifier version does not support --salt')
+    return {}
 
 
-def fingerprint(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def _verify_chemistry(verify, folder: Path, paths: list[Path], npz: Path, api, kwargs: dict):
+    arrays = read_arrays(npz)
+    if 'shots_per_address' in api.parameters:
+        directory_kwargs = {'shots_per_address': CHEMISTRY_SHOTS_PER_ADDRESS, **kwargs}
+        try:
+            api.bind(folder, **directory_kwargs)
+        except TypeError:
+            # The circuit-list API additionally requires the factorization and tree.
+            pass
+        else:
+            return verify(folder, **directory_kwargs)
+
+    tree = arrays.pop('tree_edges')
+    circuits = [load_circuit(path, path.name) for path in paths]
+    return verify(circuits, arrays, tree, **kwargs)
 
 
 def verify(data_root: Path, submission: Path, task: str = 'all', salt: str = '') -> dict:
-    verifiers = (data_root/'verifiers').resolve()
-    requested = TASKS if task == 'all' else (task,)
-    if any(t not in TASKS for t in requested):
-        raise ValueError('Unknown task')
-    required = [verifiers/t/('verify.py' if t == 'dfthcsos' else f'verify_submission_{t}.py') for t in requested]
-    if not all(p.is_file() for p in required):
-        raise FileNotFoundError('Official verifiers are missing. Download the competition data after signing in and accepting its rules; point --data-root at the extracted directory.')
+    verifiers = (data_root / 'verifiers').resolve()
+    requested = requested_tasks(task)
+    stems = {key: 'verify' if key == 'dfthcsos' else f'verify_submission_{key}' for key in requested}
+    if not all((verifiers / key / f'{stems[key]}.py').is_file() for key in requested):
+        raise FileNotFoundError(
+            'Official verifiers are missing. Point --data-root at the extracted competition data.'
+        )
     if not submission.is_dir():
         raise FileNotFoundError('Submission directory is missing')
 
     import kickmix as km
     import numpy as np
-    sys.path.insert(0, str(verifiers))
+
     reports, files = {}, []
-    for t in requested:
-        name = 'dfthcsos.verify' if t == 'dfthcsos' else f'{t}.verify_submission_{t}'
-        module = importlib.import_module(name)
-        if not Path(module.__file__).resolve().is_relative_to(verifiers):
-            raise ValueError(f'{t}: loaded verifier from a different data root')
-        if t == 'dfthcsos':
-            paths = angle_paths(submission/t)
-            npz = submission/t/'submission.npz'
-            with np.load(npz, allow_pickle=False) as archive:
-                keys = {'U','W','H2_I','H1_I','Hsym_lower','tree_edges'}
-                if set(archive.files) != keys:
-                    raise ValueError('submission.npz must contain exactly the six official factorization/tree keys')
-                arrays = {k: archive[k].copy() for k in keys}
-            tree = arrays.pop('tree_edges')
-            circuits = [km.Circuit.from_file(str(p), format=p.suffix[1:]) for p in paths]
-            reports[t] = module.verify(circuits, arrays, tree, salt=salt)
-            files.extend([*paths, npz])
-        else:
-            path = circuit_path(submission, t)
-            circuit = km.Circuit.from_file(str(path), format=path.suffix[1:])
-            spec = module.ProblemSpecInvSqrt.for_n_p(10) if t == 'invsqrt' else module.ProblemSpecDQI.benchmark_instance()
-            reports[t] = module.verify(circuit, spec, salt=salt)
-            files.append(path)
-        cost = float(reports[t]['score'])
-        if not math.isfinite(cost) or cost <= 0:
-            raise ValueError(f'{t}: no finite positive official cost')
-        print(f'{t}: complete local task verification returned cost {cost}',flush=True)
+    import_roots = [str(verifiers), str(data_root.resolve())]
+    sys.path[:0] = import_roots
+    try:
+        for key in requested:
+            module = importlib.import_module(f'{key}.{stems[key]}')
+            if not Path(module.__file__).resolve().is_relative_to(verifiers):
+                raise ValueError(f'{key}: loaded verifier from a different data root')
+            api = signature(module.verify)
+            kwargs = _salt_arguments(api, salt)
+            if key == 'dfthcsos':
+                folder = submission / key
+                paths = angle_paths(folder)
+                npz = folder / 'submission.npz'
+                report = _verify_chemistry(module.verify, folder, paths, npz, api, kwargs)
+                files.extend([*paths, npz])
+            else:
+                path = circuit_path(submission, key)
+                circuit = load_circuit(path, path.name)
+                spec = (module.ProblemSpecInvSqrt.for_n_p(10) if key == 'invsqrt'
+                        else module.ProblemSpecDQI.benchmark_instance())
+                report = module.verify(circuit, spec, **kwargs)
+                files.append(path)
+                del circuit
+            if report.get('status', 'PASS') != 'PASS':
+                raise ValueError(f'{key}: official verifier returned {report.get("status")!r}')
+            cost = float(report['score'])
+            if not math.isfinite(cost) or cost <= 0:
+                raise ValueError(f'{key}: no finite positive official cost')
+            reports[key] = report
+            print(f'{key}: complete local task verification returned cost {cost}', flush=True)
+    finally:
+        for root in import_roots:
+            sys.path.remove(root)
     return {
         'status': 'local-task-verifiers-passed', 'official_circuit_verified': True,
         'scope': list(requested), 'kaggle_scored': False,
-        'note': 'Not a replacement for Kaggle metric archive/preflight checks or private-salt scoring.',
+        'note': 'Local task verifier results. Kaggle archive checks and private-salt scoring are separate.',
         'python': platform.python_version(), 'numpy': np.__version__,
         'kickmix_distribution': importlib.metadata.version('kickmix'),
         'kickmix_module_sha256': fingerprint(Path(km.__file__)),
         'salt': salt,
-        'verifiers': {str(p.relative_to(verifiers)): fingerprint(p) for p in sorted(verifiers.rglob('*.py'))},
-        'files': {str(p.relative_to(submission)): fingerprint(p) for p in files},
+        'verifiers': {p.relative_to(verifiers).as_posix(): fingerprint(p)
+                      for p in sorted(verifiers.rglob('*.py'))},
+        'files': {p.relative_to(submission).as_posix(): fingerprint(p) for p in files},
         'results': reports,
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_arguments(parser: argparse.ArgumentParser):
     parser.add_argument('--data-root', type=Path, required=True)
     parser.add_argument('--submission', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--task', choices=['all', *TASKS], default='all')
-    parser.add_argument('--salt', default='', help='Local reproducibility salt; not the private Kaggle salt')
-    args = parser.parse_args()
-    report = {'status': 'blocked-or-failed', 'official_circuit_verified': False, 'kaggle_scored': False}
-    code = 2
+    parser.add_argument('--salt', default='', help='Salt for local reproducibility')
+
+
+def run(args: argparse.Namespace) -> int:
     try:
-        report = verify(args.data_root, args.submission, args.task, args.salt)
+        with redirect_stdout(sys.stderr):
+            report = verify(args.data_root, args.submission, args.task, args.salt)
         code = 0
     except Exception as error:
-        report['error'] = f'{type(error).__name__}: {error}'
+        report = {
+            'status': 'blocked-or-failed', 'official_circuit_verified': False, 'kaggle_scored': False,
+            'error': f'{type(error).__name__}: {error}',
+        }
+        code = 2
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(json.dumps(report, indent=2, default=str)+'\n')
-    print(json.dumps({k:v for k,v in report.items() if k not in ('results','files','verifiers')}, indent=2))
-    raise SystemExit(code)
+    args.report.write_text(json.dumps(report, indent=2, default=str) + '\n', encoding='utf-8')
+    print(json.dumps({key: value for key, value in report.items()
+                      if key not in ('results', 'files', 'verifiers')}, indent=2))
+    return code
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_arguments(parser)
+    raise SystemExit(run(parser.parse_args()))
 
 
 if __name__ == '__main__':
