@@ -6,6 +6,8 @@ import time
 
 from . import cone_graph as c
 
+GREEDY_CATALOG_HELPER_CAP = 64
+
 
 def prepare(q, g):
     s, t, L, R = q
@@ -28,12 +30,12 @@ def prepare(q, g):
                     bridges[z].append((v, rep))
     for i, a in enumerate(vals):
         for b in vals[i:]:
-            for v, r in reps(a, b, L):
+            for v, r in c.reps(a, b, L):
                 if v in g and v not in r[1:] and (r != g[v]):
                     alt[v].append(r)
                 if v in bridges and v not in aux:
                     aux[v] = r
-    ranked = sorted(aux, key=lambda z: (-len({v for v, _ in bridges[z]}), z))[:C['aux_cap']]
+    ranked = sorted(aux, key=lambda z: (-len({v for v, _ in bridges[z]}), z))[:GREEDY_CATALOG_HELPER_CAP]
     return (dict(alt), [(z, aux[z], bridges[z]) for z in ranked])
 
 

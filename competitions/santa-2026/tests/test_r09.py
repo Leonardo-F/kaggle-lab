@@ -11,7 +11,7 @@ from unittest.mock import patch
 SANTA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SANTA / "src"))
 from algorithms import postprocess
-from algorithms.common import unpack
+from algorithms.common import replay, unpack
 from algorithms.solver import SOLVER_VERSION, routes_for
 from verify import verify
 
@@ -37,6 +37,15 @@ class R09Tests(unittest.TestCase):
                 else:
                     greedy.assert_not_called()
         self.assertEqual(postprocess.seed_for("scored_0050"), 140656)
+
+    def test_real_greedy_catalog_on_an_independent_puzzle(self):
+        row = dict(PUZZLE, id="scored_0002", starting_values="[2,3]", targets="[5,10,7]",
+                   value_limit="100")
+        base = [["+", 0, 1, 2], ["*", 2, 0, 3], ["*", 1, 1, 4], ["-", 4, 0, 5]]
+        result = postprocess.refine(row, base, "independent")
+        self.assertEqual(min(result["scores"].values()), 3)
+        for stage, program in result["programs"].items():
+            self.assertEqual(replay(row, program), result["scores"][stage])
 
     def test_route_is_opt_in(self):
         self.assertEqual(SOLVER_VERSION, "v12")
