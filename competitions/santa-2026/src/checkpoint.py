@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy
 import scipy
 from algorithms.common import replay
-from algorithms.solver import OPTIONAL_ROUTE, SOLVER_VERSION, choose, routes_for, solve_group
+from algorithms.solver import OPTIONAL_ROUTE, POSTPROCESS_VERSION, SOLVER_VERSION, choose, routes_for, solve_group
 from verify import verify
 
 SRC = Path(__file__).resolve().parent
@@ -34,8 +34,9 @@ def canon(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
 
 
-def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION):
-    return canon({"schema": SCHEMA, "version": version, "routes": list(routes_for(version)), "input": sha(puzzles),
+def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION, families=None):
+    return canon({
+                  **({"families": families} if version == POSTPROCESS_VERSION else {}),"schema": SCHEMA, "version": version, "routes": list(routes_for(version)), "input": sha(puzzles),
                   "split": split, "python": sys.version, "platform": platform.platform(),
                   "numpy": numpy.__version__, "scipy": scipy.__version__,
                   "threads": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "PYTHONHASHSEED")},
@@ -129,9 +130,11 @@ def export(puzzles, rows, saved, output, version=SOLVER_VERSION):
 
 
 def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=4, split="all", limit=None,
-        version=SOLVER_VERSION):
+        version=SOLVER_VERSION, families=None):
     routes = routes_for(version)
-    meta = fingerprint(puzzles, split, manifest, version)
+    if version == POSTPROCESS_VERSION and (families is None or set(rows) != set(families)):
+        raise ValueError("V14 requires one family for each selected puzzle")
+    meta = fingerprint(puzzles, split, manifest, version, families)
     with open_checkpoint(checkpoint, resume, meta, rows, version) as (saved, commit):
         ordered = sorted(rows, key=lambda pid: -sum((pid, g) in saved for g in routes))
         tasks = [(pid, g) for pid in ordered for g in routes if (pid, g) not in saved]
@@ -140,7 +143,11 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
         failures = []
         if tasks:
             with ProcessPoolExecutor(max_workers=jobs) as pool:
-                futures = {pool.submit(solve_group, g, rows[pid], version): (pid, g) for pid, g in tasks}
+                futures = {}
+                for pid, group in tasks:
+                    options = {"family": families[pid]} if version == POSTPROCESS_VERSION else {}
+                    future = pool.submit(solve_group, group, rows[pid], version, **options)
+                    futures[future] = (pid, group)
                 for future in as_completed(futures):
                     pid, group = futures[future]
                     try:

@@ -1203,7 +1203,7 @@ python3 src/verify.py data/puzzles.csv experiments/v8-v9-merged.csv
 
 ### 12.2 历史版本独立复现
 
-现有入口支持 V11、V12 和可选的 V13 R08。V9/V10 从 V11 重构前的 main 提交 `01567f3912f56df937e46ff99dde56a2036cdc55`（V11 冻结研究合入后的基线）或其他历史发布提交复现，V1–V8 使用以下固定提交。使用固定的历史提交，在独立 worktree 执行旧入口（从仓库根目录）：
+现有入口支持 V11、V12 和可选的 V13 R08、V14 R09。V9/V10 从 V11 重构前的 main 提交 `01567f3912f56df937e46ff99dde56a2036cdc55`（V11 冻结研究合入后的基线）或其他历史发布提交复现，V1–V8 使用以下固定提交。使用固定的历史提交，在独立 worktree 执行旧入口（从仓库根目录）：
 
 ```bash
 git worktree add --detach ../kaggle-lab-santa-history 9337a3549bea09257cbf36ae1f8da2cbd452942b
@@ -1241,7 +1241,7 @@ python3 src/verify.py /absolute/path/puzzles.csv experiments/v8-rerun.csv
 
 1. 在浏览器离线打开 [simulator.html](../src/simulator.html)。
 2. 在自定义题区域输入练习 A 或 B，查看 JS 求解与寄存器变化；它是独立的教学实现，不是 Python + C++ 的当前求解器。
-3. 在 Python 版本回放区域导入题目 CSV 和各版本真实输出 CSV，选择相同题号并比较；内置 V1–V13 槽位。V11、V12 和 V13 要导入本地 CSV，历史融合可用自定义标签回放。
+3. 在 Python 版本回放区域导入题目 CSV 和各版本真实输出 CSV，选择相同题号并比较；内置 V1–V14 槽位。V11、V12、V13 和 V14 要导入本地 CSV，历史融合可用自定义标签回放。
 4. 观察目标命中、寄存器覆盖、指令数及共享节点/重算，切换版本比较同一题的不同程序。默认选中 V12；可以使用 [V10 CSV](../submissions/elf-calculator-independent-v10-score-164306.csv)、[V9 CSV](../submissions/elf-calculator-independent-v9-score-175604.csv)、[V8 CSV](../submissions/elf-calculator-independent-v8-score-194444.csv) 与 [V7 CSV](../submissions/elf-calculator-independent-v7-score-198388.csv)；V8+V9 混合 CSV 用页面自定义标签回放，它不是默认算法槽位。
 
 [互动算法报告](../Santa-2026-Interactive-Report.html) 提供从手算到方法实验的学习路线、独立成绩记录与离线 CSV 回放。V11 和 V12 的对应槽位可导入本地程序。报告由 `docs/build_report.py` 生成。
@@ -1360,3 +1360,7 @@ V12 将这类搜索作为同一求解器的第三组候选。
 ## 15 V13 R08 结构配方
 
 为多目标共同构造配方原料，联合同一题的有效图，再用单值集搜索尝试更短的可执行程序。`--version v13` 运行这条实验路线。见 [冻结千题与集成验收](v13-r08.md)。
+
+## 16 V14 R09 冻结后处理
+
+V14 在同题自产程序上尝试缩短依赖闭包，再用无溢出的排程把图转回可执行程序。两层辅助值搜索和固定拓扑 MILP 仅在严格缩短且通过回放时替换当前程序。见 [冻结成绩、验收范围与复现](v14-r09.md)。
