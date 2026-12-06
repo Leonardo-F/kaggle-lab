@@ -7,6 +7,9 @@
       "algorithms/adaptive.py": "f7e324f8088b6cb73dd6316b7e5e3ce6453298b079d4ed8dde190408c13ff0c7",
       "algorithms/basis.py": "2ca79727c37b58026de5b05b612fad10faa02bdc0089f3be6784772942465011",
       "algorithms/common.py": "b08ae9ad7df113840888363735c20e7989e91501ecd7fc4e2cbe69af0c52334d",
+      "algorithms/cone_graph.py": "493b73fe70275d9a1a45635d1ca0d463a6287678d2fbb00e252aed2472e63c00",
+      "algorithms/cone_milp.py": "e194e5f616bba88c1d5be7f196a14cb9f88fdb9b6408659085a6a14657575a99",
+      "algorithms/cone_search.py": "181d1a86332c87d21c6430777c69947a123aaffbab3e7b6e67ecb8ea2941b22e",
       "algorithms/construct.py": "d4663100a0db5d4710bb0aa081ca81e3abc5699026f17e19b2f040748c6301a6",
       "algorithms/construction_budget.py": "aeabcc08e0d009cec06320cc36484847a9f8f8c0f2165a143ebb4eabc3b79eb6",
       "algorithms/graph.py": "bfb908bfe9c9284ebc1d7832dfbf59a710c81bbd73114a1151634232f3f26edf",
@@ -25,15 +28,16 @@
       "algorithms/native/synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
       "algorithms/optimize.py": "e375faec063f1b541d029648df836299c6947ff3ac00905692ea1d148a46524d",
       "algorithms/portfolio.py": "2395d212faf8cec7215032c5bb9877988edc232b88f27ed413bb74ebc7ad2363",
+      "algorithms/postprocess.py": "cb0f57a4936d2235133fccda944ac387180f9e847a22bbe3c87b3004a41fe298",
       "algorithms/repair.py": "32f79f54027ab87a17f948853c74f9e0af7b7fcef73d7db105ae23126427216a",
       "algorithms/schedule.py": "adbf47d2c350eccbcc3630e31d34287d46c0731ea1ac29aa5dc2e362abbfced2",
       "algorithms/schedule_local.py": "50d1d343422573a7ada6a016cdef257f8bcf2da64bf313ac2a7b90d54ee5115a",
-      "algorithms/solver.py": "b7019a1b6dd69be49837c268cbaa92bbff2b211a45e7e7383722eb5277105fa3",
+      "algorithms/solver.py": "c82b8cba1eccdaa6cced1f4c5205aff4365db777e1f1e37d0c7a475e926d3360",
       "algorithms/structural.py": "17f4e2d1305ae9c438d74f7599927d96dd81cc6b1c92eb60bcc7f4f863c467bb",
       "algorithms/structural_recipes.py": "131718f156c19f0218b834dba3b717a02f2e7d78202329e985b8cd1bd14de96e",
       "algorithms/structural_search.py": "d3651f2af81d64f5e7303424bd5a5c74b736729ef30c5eb4205614e8bdfa701f",
-      "checkpoint.py": "704caa4251b15428b4048c68e99e731c10234d5e08a1f17e0d02f65b73fa52a3",
-      "graph_solver.py": "25e00a26031c7f80405b94b434dcd28bf88b85b12c8826fd9f31d19254d9fb2f",
+      "checkpoint.py": "6ccf3b5563e1ed264d9b6062853cfc249dbf69508fc7daf1ede1e909d9955b08",
+      "graph_solver.py": "194795cc017f83a767d7c80924a3d8464975239f3347036457530eecfc8be7c8",
       "verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"
     }
   },
@@ -51,7 +55,8 @@
       "v10",
       "v11",
       "v12",
-      "v13"
+      "v13",
+      "v14"
     ]
   }
 }

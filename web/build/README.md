@@ -22,12 +22,12 @@ python -m unittest discover -s web/tests -p 'test_*.py' -v
 
 在 Santa 页导入官方题目 CSV 与相应槽位的版本程序 CSV。导入文件时会显示该 CSV 的总指令数、覆盖题数、未知题号、无法解析的程序和未提供程序的题数；选同一题号可比较各版本的实际步数、合法性和计算图规模（唯一中间值、共享值、重算步），查看逐步寄存器状态，并复制当前程序 JSON。文件读取与 BigInt 回放在本地完成。
 
-V1–V13 为内置回放槽位，默认选中当前命令行版本 V12。V11、V12 和 V13 起初为空，导入各自的本地 CSV 后可回放。导入归档 V10 CSV 可查看 164,306 步及逐题程序。冻结研究、逐题合并等结果可使用**会话内**自定义标签（1–40 字符、不能与已有标签重复）。自定义槽位可移除，数据不保存、不上传。自定义题的即时求解使用内嵌的 JavaScript 教学实现。
+V1–V14 为内置回放槽位，默认选中当前命令行版本 V12。V11、V12、V13 和 V14 起初为空，导入各自的本地 CSV 后可回放。导入归档 V10 CSV 可查看 164,306 步及逐题程序。冻结研究、逐题合并等结果可使用**会话内**自定义标签（1–40 字符、不能与已有标签重复）。自定义槽位可移除，数据不保存、不上传。自定义题的即时求解使用内嵌的 JavaScript 教学实现。
 
 `santa-review.json` 是人工审核记录，分两部分：
 
 - `solver.current_version` 与 `solver.source_sha256`：当前 CLI 发布标识，以及 `graph_solver.py`、`checkpoint.py`、`verify.py` 和 `algorithms/` 下全部生产源码（`.py`、原生 `.cpp`、兼容头与 `native/build.py`）的真实 SHA-256。版本号只从 `algorithms/solver.py` 的 `SOLVER_VERSION` 静态读取，不执行求解器，也不要求先编译原生内核。
-- `independent_replay.versions`：CSV 回放槽位（当前 V1–V13，默认 V12），必须与模拟器 `data-versions` 完全一致；不根据文件名推断。槽位保留不等于仓库附带该版本的 CSV（V11、V12、V13 初始为空）。
+- `independent_replay.versions`：CSV 回放槽位（当前 V1–V14，默认 V12），必须与模拟器 `data-versions` 完全一致；不根据文件名推断。槽位保留不等于仓库附带该版本的 CSV（V11、V12、V13、V14 初始为空）。
 
 修改 Santa 求解入口、验证器或算法模块后，先重放/核对受影响的历史 CSV，运行测试，再显式刷新审核：
 
