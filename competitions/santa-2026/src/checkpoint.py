@@ -1,4 +1,4 @@
-"""Durable current-solver group checkpoints, never seeded from prior submissions."""
+"""Durable group checkpoints for independent solving and explicit answer optimization."""
 import csv
 import fcntl
 import hashlib
@@ -15,11 +15,12 @@ from pathlib import Path
 import numpy
 import scipy
 from algorithms.common import replay
+from algorithms.optimizer_inputs import optimize_group
 from algorithms.solver import OPTIONAL_ROUTE, POSTPROCESS_VERSION, SOLVER_VERSION, choose, routes_for, solve_group
 from verify import verify
 
 SRC = Path(__file__).resolve().parent
-SCHEMA = 6
+SCHEMA = 7
 BOUND_SOURCES = ("checkpoint.py", "graph_solver.py", "verify.py") + tuple(sorted(
     p.relative_to(SRC).as_posix() for p in (SRC / "algorithms").rglob("*")
     if p.is_file() and p.suffix in {".py", ".cpp", ".h", ".hpp", ".json"}
@@ -34,9 +35,13 @@ def canon(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"))
 
 
-def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION, families=None):
+def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION, families=None, optimization=None):
+    manifest = manifest or {"compiler": None, "flags": [], "compat_include": None, "binaries": {}}
     return canon({
-                  **({"families": families} if version == POSTPROCESS_VERSION else {}),"schema": SCHEMA, "version": version, "routes": list(routes_for(version)), "input": sha(puzzles),
+                  **({"families": families} if version == POSTPROCESS_VERSION else {}),
+                  "schema": SCHEMA, "version": version,
+                  "routes": ["r22"] if optimization else list(routes_for(version)),
+                  "optimization": optimization, "input": sha(puzzles),
                   "split": split, "python": sys.version, "platform": platform.platform(),
                   "numpy": numpy.__version__, "scipy": scipy.__version__,
                   "threads": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "PYTHONHASHSEED")},
@@ -61,8 +66,8 @@ def digest(meta, pid, group, payload):
 
 
 @contextmanager
-def open_checkpoint(path, resume, meta, rows, version=SOLVER_VERSION):
-    routes = routes_for(version)
+def open_checkpoint(path, resume, meta, rows, version=SOLVER_VERSION, routes=None):
+    routes = routes_for(version) if routes is None else routes
     if path is None:
         yield {}, lambda *args: None
         return
@@ -103,7 +108,7 @@ def open_checkpoint(path, resume, meta, rows, version=SOLVER_VERSION):
             db.close()
 
 
-def export(puzzles, rows, saved, output, version=SOLVER_VERSION):
+def export(puzzles, rows, saved, output, version=SOLVER_VERSION, optimizer=False):
     routes = routes_for(version)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -113,7 +118,10 @@ def export(puzzles, rows, saved, output, version=SOLVER_VERSION):
             writer = csv.writer(f)
             writer.writerow(("id", "program"))
             for pid, row in rows.items():
-                _, program, _ = choose(row, {g: saved[pid, g] for g in routes}, version)
+                if optimizer:
+                    program = saved[pid, "r22"]["programs"]["winner"]
+                else:
+                    _, program, _ = choose(row, {g: saved[pid, g] for g in routes}, version)
                 writer.writerow((pid, json.dumps(program, separators=(",", ":"))))
         subset = tmp / "puzzles.csv"
         with subset.open("w", newline="", encoding="utf-8") as f:
@@ -130,12 +138,13 @@ def export(puzzles, rows, saved, output, version=SOLVER_VERSION):
 
 
 def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=4, split="all", limit=None,
-        version=SOLVER_VERSION, families=None):
-    routes = routes_for(version)
+        version=SOLVER_VERSION, families=None, optimizer=None):
+    routes = ("r22",) if optimizer else routes_for(version)
     if version == POSTPROCESS_VERSION and (families is None or set(rows) != set(families)):
         raise ValueError("V14 requires one family for each selected puzzle")
-    meta = fingerprint(puzzles, split, manifest, version, families)
-    with open_checkpoint(checkpoint, resume, meta, rows, version) as (saved, commit):
+    optimization = optimizer.fingerprint() if optimizer else None
+    meta = fingerprint(puzzles, split, manifest, version, families, optimization)
+    with open_checkpoint(checkpoint, resume, meta, rows, version, routes) as (saved, commit):
         ordered = sorted(rows, key=lambda pid: -sum((pid, g) in saved for g in routes))
         tasks = [(pid, g) for pid in ordered for g in routes if (pid, g) not in saved]
         if limit is not None:
@@ -146,7 +155,12 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
                 futures = {}
                 for pid, group in tasks:
                     options = {"family": families[pid]} if version == POSTPROCESS_VERSION else {}
-                    future = pool.submit(solve_group, group, rows[pid], version, **options)
+                    if optimizer:
+                        fresh_version = version if optimizer.mode == "hybrid" else None
+                        future = pool.submit(optimize_group, rows[pid], optimizer.seeds(pid),
+                                             optimizer.config, fresh_version, options.get("family"))
+                    else:
+                        future = pool.submit(solve_group, group, rows[pid], version, **options)
                     futures[future] = (pid, group)
                 for future in as_completed(futures):
                     pid, group = futures[future]
@@ -171,4 +185,17 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
             return None
         if limit is not None:  # preserve frozen runner's bounded-run semantics
             return None
-        return export(puzzles, rows, saved, output, version)
+        report = export(puzzles, rows, saved, output, version, optimizer is not None)
+        if optimizer:
+            stats = [saved[pid, "r22"]["optimization"] for pid in rows]
+            report["optimization"] = {**optimization,
+                **{name: sum(item[name] for item in stats)
+                   for name in ("baseline", "fused", "pre_search", "compiled",
+                                "invalid_graphs", "schedule_failures", "new_recipes", "new_helpers")},
+                "fresh": sum(item["fresh"] for item in stats) if optimizer.mode == "hybrid" else None,
+                "fusion_savings": sum(item["baseline"] - item["fused"] for item in stats),
+                "fresh_savings": sum(item["fused"] - item["pre_search"] for item in stats),
+                "search_savings": sum(item["pre_search"] for item in stats) - report["score"],
+                "improved": sum(saved[pid,"r22"]["scores"]["winner"] <
+                                saved[pid,"r22"]["optimization"]["pre_search"] for pid in rows)}
+        return report

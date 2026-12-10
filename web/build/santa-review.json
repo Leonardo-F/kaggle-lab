@@ -5,8 +5,9 @@
     "source_sha256": {
       "algorithms/__init__.py": "5b5da761cbec55b2750eb02a25fe9a0fe2bf70f6616dc71332883390e46ea21b",
       "algorithms/adaptive.py": "f7e324f8088b6cb73dd6316b7e5e3ce6453298b079d4ed8dde190408c13ff0c7",
+      "algorithms/answer_optimizer.py": "45bd1f8fa0379094b0f2d83a798b98fcd7a99af7a038b1ba481311f7e4bc4736",
       "algorithms/basis.py": "2ca79727c37b58026de5b05b612fad10faa02bdc0089f3be6784772942465011",
-      "algorithms/common.py": "b08ae9ad7df113840888363735c20e7989e91501ecd7fc4e2cbe69af0c52334d",
+      "algorithms/common.py": "bc54261a460c2bfbfd412374cfff716f12b637f4f7bffd2bcfae15db214ee934",
       "algorithms/cone_graph.py": "493b73fe70275d9a1a45635d1ca0d463a6287678d2fbb00e252aed2472e63c00",
       "algorithms/cone_milp.py": "e194e5f616bba88c1d5be7f196a14cb9f88fdb9b6408659085a6a14657575a99",
       "algorithms/cone_search.py": "10612b72d917441de5e128b546945146b2a2f543ea8870dd26be153250bc244d",
@@ -27,6 +28,7 @@
       "algorithms/native/synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
       "algorithms/native/synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
       "algorithms/optimize.py": "e375faec063f1b541d029648df836299c6947ff3ac00905692ea1d148a46524d",
+      "algorithms/optimizer_inputs.py": "395f033a9d8732f0ae2b662b5d30081495b30d30049e877944125522306586b0",
       "algorithms/portfolio.py": "2395d212faf8cec7215032c5bb9877988edc232b88f27ed413bb74ebc7ad2363",
       "algorithms/postprocess.py": "cb0f57a4936d2235133fccda944ac387180f9e847a22bbe3c87b3004a41fe298",
       "algorithms/repair.py": "32f79f54027ab87a17f948853c74f9e0af7b7fcef73d7db105ae23126427216a",
@@ -36,8 +38,8 @@
       "algorithms/structural.py": "17f4e2d1305ae9c438d74f7599927d96dd81cc6b1c92eb60bcc7f4f863c467bb",
       "algorithms/structural_recipes.py": "131718f156c19f0218b834dba3b717a02f2e7d78202329e985b8cd1bd14de96e",
       "algorithms/structural_search.py": "d3651f2af81d64f5e7303424bd5a5c74b736729ef30c5eb4205614e8bdfa701f",
-      "checkpoint.py": "6ccf3b5563e1ed264d9b6062853cfc249dbf69508fc7daf1ede1e909d9955b08",
-      "graph_solver.py": "194795cc017f83a767d7c80924a3d8464975239f3347036457530eecfc8be7c8",
+      "checkpoint.py": "1f3e8793363ff411bf78c33aaba666df1e1626d24f92789c3ddebc3a611c9d68",
+      "graph_solver.py": "891a95ac8245324a94c1bdd62ae8608ec51f8140d20af9cdf76318bdbefd9c7e",
       "verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"
     }
   },
@@ -56,7 +58,11 @@
       "v11",
       "v12",
       "v13",
-      "v14"
+      "v14",
+      "v15-rc1",
+      "v15-r21",
+      "v15-r22-dev",
+      "historical-fusion"
     ]
   }
 }

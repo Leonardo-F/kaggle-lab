@@ -9,6 +9,8 @@ from pathlib import Path
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
+from algorithms.answer_optimizer import SearchConfig
+from algorithms.optimizer_inputs import OptimizerPlan
 from algorithms.postprocess import FAMILIES
 from algorithms.solver import POSTPROCESS_VERSION, SOLVER_VERSION, VERSIONS
 from algorithms.native import build as native_build
@@ -43,12 +45,32 @@ def main():
                              "v13 runs the experimental R08 portfolio. "
                              "v14 refines fresh R08 programs with R09.")
     parser.add_argument("--families", type=Path, help="V14 only: CSV with id and family columns")
+    parser.add_argument("--mode", choices=("solve", "optimize", "hybrid"), default="solve",
+                        help="solve independently, optimize imported programs, or combine the two")
+    parser.add_argument("--baseline", type=Path, help="required id,program CSV for optimize and hybrid")
+    parser.add_argument("--candidate", type=Path, action="append", default=[],
+                        help="optional additional legal program CSV, repeatable")
+    parser.add_argument("--strategy", choices=("r22", "rewrite", "joint"))
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--trials", type=int)
+    parser.add_argument("--pair-budget", type=int)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--stop-after", type=int, help="maximum new candidate groups; do not export")
     parser.add_argument("--split", choices=("dev", "holdout", "all"), default="all")
     args = parser.parse_args()
+    knobs = {name: getattr(args, name) for name in ("strategy", "seed", "trials", "pair_budget")
+             if getattr(args, name) is not None}
+    if args.mode == "solve" and (args.baseline or args.candidate or knobs):
+        parser.error("optimizer inputs and budgets require --mode optimize or hybrid")
+    if args.mode != "solve" and args.baseline is None:
+        parser.error("--baseline is required for optimize and hybrid")
+    if args.mode == "optimize" and args.version != DEFAULT_VERSION:
+        parser.error("--version selects the independent or hybrid solver only")
+    seed_paths = [args.baseline, *args.candidate] if args.baseline else []
+    if args.checkpoint is not None and args.checkpoint.resolve() in {path.resolve() for path in seed_paths}:
+        parser.error("checkpoint and optimizer inputs must be different files")
     if (args.version == POSTPROCESS_VERSION) != (args.families is not None):
         parser.error("--families is required with --version v14 and only applies to V14")
     if args.families is not None and args.checkpoint is not None and args.families.resolve() == args.checkpoint.resolve():
@@ -72,16 +94,19 @@ def main():
         rows = {row["id"]: row for row in raw}
         if not raw or len(raw) != len(rows):
             raise ValueError("expected nonempty input with unique puzzle IDs")
+        full_rows = rows
         if args.split != "all":
             splits = json.loads(SPLITS.read_text())
             if sha(args.puzzles) != splits["sha256"]:
                 raise ValueError("dev/holdout require the exact official puzzle CSV")
             rows = {pid: rows[pid] for pid in splits[args.split]}
         families = read_families(args.families, rows) if args.families is not None else None
-        manifest = native_build.ensure_built()
+        optimizer = (OptimizerPlan.load(args.mode, SearchConfig(**knobs), seed_paths, full_rows, rows)
+                     if seed_paths else None)
+        manifest = native_build.ensure_built() if args.mode != "optimize" else None
         report = run(args.puzzles, rows, args.output, manifest, checkpoint=args.checkpoint,
                      resume=args.resume, jobs=args.jobs, split=args.split, limit=args.stop_after,
-                     version=args.version, families=families)
+                     version=args.version, families=families, optimizer=optimizer)
         if report is not None:
             print(json.dumps(report, indent=2))
     except (ValueError, OSError, RuntimeError) as exc:

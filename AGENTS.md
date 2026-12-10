@@ -31,7 +31,7 @@
 
 - `web/simulators.html` 是统一离线入口，从各赛题原始 HTML 生成。修改原始模拟器或相关数据后，按 `web/build/README.md` 重建并检查统一文件，不要只手工修改生成产物。
 - 装箱模拟器先执行 `python competitions/squares-in-squares/simulator/build_standalone.py`，再执行 `python web/build/build.py`；修改 Santa 原始 HTML 后也要重新生成统一文件。
-- Santa 网页使用内置 JavaScript 求解自定义题，并支持导入求解器独立生成的 CSV；回放槽位是 V1–V14，V12 为默认槽位。V11、V12、V13、V14 没有随仓库分发的 CSV，页面不得伪造回放结果。修改 `competitions/santa-2026/src/` 下的求解入口、验证器、算法模块或原生 C++ 构造源码后，核对网页回放和版本列表，再更新 `web/build/santa-review.json`。
+- Santa 网页使用内置 JavaScript 求解自定义题，并支持导入求解器独立生成的 CSV；回放槽位覆盖 V1–V14、V15 研究记录及历史融合，V12 为默认槽位。V11、V12、V13、V14 没有随仓库分发的 CSV，页面不得伪造回放结果。修改 `competitions/santa-2026/src/` 下的求解入口、验证器、算法模块或原生 C++ 构造源码后，核对网页回放和版本列表，再更新 `web/build/santa-review.json`。
 - `web/build/santa-review.json` 分开记录当前求解器（`solver.current_version`、全部生产源码 SHA-256，包含 `algorithms/**` 的 `.py`、`.cpp`、头文件与 `native/build.py`）与历史 CSV 回放槽位（`independent_replay.versions`）。版本号只允许从 `algorithms/solver.py` 的 `SOLVER_VERSION` 静态读取；回放槽位不得由文件名推断；只有相关测试通过并人工核对回放后，才可执行 `python web/build/build.py --refresh-santa-review`，普通构建不得隐式刷新，也不要求先编译原生内核。
 - Santa 互动报告以 `competitions/santa-2026/docs/learning-path.md` 为正文来源；`docs/algorithm-evolution.md` 保留完整技术演进，构建仍用它核对历史成绩，由 `docs/build_report.py` 生成，不要手改生成产物；修改正文、图表或模拟器后重建并运行 `--check`。页面自定义结果槽位只在当前会话有效，不持久化、不上传。
 - 尽可能保持单文件离线可用、原有交互和导出功能。若增加浏览器 Python 运行环境，必须说明依赖、体积、离线支持和与命令行解法的差异，并实际验证；不得声称浏览器原生直接运行 Python。
@@ -39,10 +39,10 @@
 ## Santa 2026 求解器
 
 - main 只保留一套按职责组织、按候选组运行的 Santa 求解器：Python 模块与 C++17 内核，唯一 CLI 为 `src/graph_solver.py`。`SOLVER_VERSION = "v12"`；`r8`（多图组合）与 `basis`（自由基底）是候选组标识，不是旧版求解器。V9/V10 与旧的 V11 转接层、`v11_frozen_fulltest/` 不再出现在运行路径，只能从 Git 提交 `01567f3912f56df937e46ff99dde56a2036cdc55` 或相应历史发布复现；V1–V8 使用固定历史提交。不要恢复 `v9.py`/`v10.py`/`v11.py` 式堆叠，也不要新增 `v12.py` 作为运行目录。
-- V12 默认运行 `r8`、`basis`、`adaptive` 三组。`--version v11` 显式运行前两组。`--version v13` 运行 R08 实验组，集合搜索使用 `set_walk`。`--version v14 --families ...` 从同题自产的 R08 程序运行 R09 后处理。原生构建另编译 `bloom`、`rational` 和 `snapshot_synthesis`，复用现有 `factor` 和 `hyper`，不带研究二进制。schema 6 将版本、候选组和宏纳入指纹；V11、V12、V13、V14 和冻结研究各用独立检查点。
+- V12 默认运行 `r8`、`basis`、`adaptive` 三组。`--version v11` 显式运行前两组。`--version v13` 运行 R08 实验组，集合搜索使用 `set_walk`。`--version v14 --families ...` 从同题自产的 R08 程序运行 R09 后处理。原生构建另编译 `bloom`、`rational` 和 `snapshot_synthesis`，复用现有 `factor` 和 `hyper`，不带研究二进制。schema 7 将版本、候选组和宏纳入指纹；V11、V12、V13、V14 和冻结研究各用独立检查点。`--mode optimize` 与 `--mode hybrid` 仅接收显式声明且回放合法的输入，检查点另绑定输入字节、策略与预算。
 - 算法变更必须从官方题目独立求解，并用 `src/verify.py` 与测试验证；等价重构必须逐题比较程序、候选指标与组内结果，不能只比较总分。冻结的候选顺序、随机种子、等长规则、MILP 墙钟预算、原生超时与调度参数不得在没有全量证据时改动。
 - 原生构造必须先执行 `python competitions/santa-2026/src/algorithms/native/build.py`，二进制输出到被忽略的 `experiments/native-current/`；不提交编译产物，也不使用研究归档中的预编译二进制作为发布依赖。八个内核为 `order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`，源码须与冻结研究逐字节一致。构建记录编译器、flags、源码与二进制 SHA-256。`SANTA_CXX` 等显式工具链选择优先于缓存，切换编译器必须触发重新构建；不能用旧 manifest 的二进制冒充当前显式工具链。
-- 检查点（schema 6）绑定输入 SHA-256、固定分层、V11 两组、V12 三组或 V13、V14 各一组任务，V14 另绑定所选题的家族标签、全部生产 Python（含 `algorithms/**`）、全部生产 C++ 源、兼容头与 `native/build.py`、实际二进制哈希、编译器/平台、Python/NumPy/SciPy 与线程环境；旧源码生成的数据库只能回到产生它的提交续跑，不得放宽指纹校验。`--stop-after` 限制新组任务数（V11 每题两组，V12 三组，V13、V14 各一组），有该参数时不导出；只有全题完成并独立验证通过才原子导出。
+- 检查点（schema 7）绑定输入 SHA-256、固定分层、V11 两组、V12 三组或 V13、V14 各一组任务，V14 另绑定所选题的家族标签、全部生产 Python（含 `algorithms/**`）、全部生产 C++ 源、兼容头与 `native/build.py`、实际二进制哈希、编译器/平台、Python/NumPy/SciPy 与线程环境；旧源码生成的数据库只能回到产生它的提交续跑，不得放宽指纹校验。`--stop-after` 限制新组任务数（V11 每题两组，V12 三组，V13、V14 各一组），有该参数时不导出；只有全题完成并独立验证通过才原子导出。
 - `submissions/latest.json` 只指向有真实 CSV、全量独立验证与哈希的最佳归档（当前 V10 Full，164,306）。V11 的 158,955 记录在 `docs/reports/v11.json`（`artifact_status: "report-only"`）与 `docs/v11/` 证据中，**没有**正式 CSV，不得把 latest.json 改指 V11，也不得创建虚假 CSV。V8–V11 归档择优 158,585 由后处理得到，不是独立算法版本，不进入正式版本曲线。
 - 历史报告、提交 CSV、互动报告与离线回放是研究证据，不得随源码重组删除。官方题目数据、SQLite 检查点和临时结果不提交到 Git。
 - 修改 `src/` 求解入口、验证器或算法模块后，同步检查模拟器回放、`web/build/santa-review.json` 与统一入口的构建状态。

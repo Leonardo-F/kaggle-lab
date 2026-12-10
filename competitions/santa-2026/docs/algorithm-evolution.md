@@ -1177,7 +1177,7 @@ python src/graph_solver.py data/puzzles.csv --jobs 4 --checkpoint experiments/cu
 python src/verify.py data/puzzles.csv experiments/current.csv
 ```
 
-官方数据须自备。默认 V12 每题三组。用 `--version v11` 可运行前两组，需指定各自的 schema 6 检查点。`--stop-after` 限制新增组任务数并暂停导出。`--split dev` 和 `--split holdout` 校验固定分层的输入哈希。详见 [V12 验收](v12-preview-acceptance.md)。
+官方数据须自备。默认 V12 每题三组。用 `--version v11` 可运行前两组，需指定各自的 schema 7 检查点。`--stop-after` 限制新增组任务数并暂停导出。`--split dev` 和 `--split holdout` 校验固定分层的输入哈希。详见 [V12 验收](v12-preview-acceptance.md)。
 
 较早的 V11 等价重构独立复跑了四题、Dev100、Holdout100 与千题：千题为 **159,057 步**、1,000/1,000 合法、最长 354；原版与重构版在 Dev100、holdout100 与千题（1,000/1,000、159,057、最长 354）的输出都逐字节相同，详见[重构验收](refactor-acceptance.md)。另一个同为 V11 的 158,955 步记录来自冻结研究。见 [V11 报告](v11/README.md)。以下 V9/V10 成绩为历史记录，归档可直接验证。
 
@@ -1241,7 +1241,7 @@ python3 src/verify.py /absolute/path/puzzles.csv experiments/v8-rerun.csv
 
 1. 在浏览器离线打开 [simulator.html](../src/simulator.html)。
 2. 在自定义题区域输入练习 A 或 B，查看 JS 求解与寄存器变化；它是独立的教学实现，不是 Python + C++ 的当前求解器。
-3. 在 Python 版本回放区域导入题目 CSV 和各版本真实输出 CSV，选择相同题号并比较；内置 V1–V14 槽位。V11、V12、V13 和 V14 要导入本地 CSV，历史融合可用自定义标签回放。
+3. 在 Python 版本回放区域导入题目 CSV 和各版本真实输出 CSV，选择相同题号并比较；内置 V1–V14、V15 研究和历史融合槽位。V11 之后的研究结果须导入本地 CSV。
 4. 观察目标命中、寄存器覆盖、指令数及共享节点/重算，切换版本比较同一题的不同程序。默认选中 V12；可以使用 [V10 CSV](../submissions/elf-calculator-independent-v10-score-164306.csv)、[V9 CSV](../submissions/elf-calculator-independent-v9-score-175604.csv)、[V8 CSV](../submissions/elf-calculator-independent-v8-score-194444.csv) 与 [V7 CSV](../submissions/elf-calculator-independent-v7-score-198388.csv)；V8+V9 混合 CSV 用页面自定义标签回放，它不是默认算法槽位。
 
 [互动算法报告](../Santa-2026-Interactive-Report.html) 提供从手算到方法实验的学习路线、独立成绩记录与离线 CSV 回放。V11 和 V12 的对应槽位可导入本地程序。报告由 `docs/build_report.py` 生成。
@@ -1364,3 +1364,7 @@ V12 将这类搜索作为同一求解器的第三组候选。
 ## 16 V14 R09 冻结后处理
 
 V14 在同题自产程序上尝试缩短依赖闭包，再用无溢出的排程把图转回可执行程序。两层辅助值搜索和固定拓扑 MILP 仅在严格缩短且通过回放时替换当前程序。见 [冻结成绩、验收范围与复现](v14-r09.md)。
+
+## 17 V15 R22 答案优化
+
+从显式给定的合法程序抽取第一条值配方与全部已见配方。尝试合并可共享的依赖，再让寄存器排程决定真实指令数。该路线的证据与独立版本曲线分开记录。 [V15 R22 验收](v15-r22.md)

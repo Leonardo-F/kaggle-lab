@@ -1,0 +1,72 @@
+{
+  "scope": "local-independent-replay-of-supplied-outputs",
+  "verifier_git_blob": "94b036dc76d50c8187a73b15eb237c5e1429b4be",
+  "handoff_sha256": "245d74b66910b735e39121b15bf583c58ff310c42a6a226cc16202fb39e7243d",
+  "runs": {
+    "v14-r09": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 149374,
+      "max_steps": 377,
+      "submission_sha256": "111f2135a1e74db4a14c7d33701b47fac766a32ca2268dce017a2151c4a32b9c",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "kind": "自产后处理"
+    },
+    "v15-r21": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 145710,
+      "max_steps": 332,
+      "submission_sha256": "b361075daffec874971fd1e78002369b0b2da3dea944dd63c0304e425576d2a0",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "kind": "历史答案"
+    },
+    "v15-r22-dev": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 145709,
+      "max_steps": 332,
+      "submission_sha256": "83d613bb0b39ce2f64d60183784c07f6796c773d5c36963bacee3c927c701c9f",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "kind": "答案优化"
+    },
+    "v15-rc1": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 146696,
+      "max_steps": 332,
+      "submission_sha256": "267fb956d9c86c00dd792645cd691aababfcc742ccc2a3343c78c8ffe0eec33b",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "kind": "历史候选"
+    },
+    "sample-optimized": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 1230140,
+      "max_steps": 2618,
+      "submission_sha256": "df085238eb5a79b0454c14d4b0de7bbf46bd741c3e88fbf35105963d92f15e7e",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "kind": "诊断样例"
+    }
+  },
+  "paired": [
+    {
+      "id": "scored_0184",
+      "before": 146,
+      "after": 145
+    }
+  ],
+  "targeted_port": {
+    "puzzles": 4,
+    "validated": 4,
+    "baseline": 621,
+    "score": 620,
+    "scored_0184": 145
+  },
+  "source_strategy": {
+    "seed": 20261210,
+    "trials": 12,
+    "forward_pair_budget": 2000
+  },
+  "r21_triwalk_source": "not supplied"
+}
