@@ -182,11 +182,11 @@
     <details class="panel input-panel" id="history-pane">
       <summary id="import-title">导入本地 CSV · Python 版本回放</summary>
       <div class="import-pane">
-        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。默认选中 V12，与当前命令行版本一致。V11、V12 和实验路线 V13、V14 的槽位初始为空。冻结研究或逐题合并的 CSV 可另建自定义标签。</p>
+        <p class="hint">先导入题目 CSV，再选对应标签导入程序 CSV。导入汇总只统计可解析行；选择题号后才会逐步回放并检查覆盖。默认选中 V12，与当前命令行版本一致。V11–V14 和 V15 研究槽位初始为空。历史答案、答案优化和逐题融合按来源标记。比较 V15 R22-dev 时，同题已导入的 R21 优先作为对照。</p>
         <label>官方题目 CSV <input id="replay-puzzles" type="file" accept=".csv,text/csv"></label>
         <details open>
           <summary>导入各版程序</summary>
-          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14"></div>
+          <div id="replay-files" data-versions="v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15-rc1,v15-r21,v15-r22-dev,historical-fusion" data-default="v12"></div>
           <div id="replay-custom-files" class="custom-files" aria-live="polite"></div>
           <form id="replay-add-version" class="add-version" novalidate>
             <label for="replay-new-label">自定义结果标签（1–40 字符）</label>
@@ -930,6 +930,18 @@ function summarizeVersion(puzzleIds, rows) {
   return summary;
 }
 
+function replayRun(key) {
+  const metadata = {
+    v10: {label: "V10 Full"},
+    v14: {kind: "自产后处理"},
+    "v15-rc1": {label: "V15 RC1", kind: "历史候选"},
+    "v15-r21": {label: "V15 R21", kind: "历史答案"},
+    "v15-r22-dev": {label: "V15 R22-dev", kind: "答案优化", compare: "v15-r21"},
+    "historical-fusion": {label: "历史逐题择优", kind: "历史融合"},
+  };
+  return {label: key.toUpperCase(), kind: "独立求解", compare: "v1", ...metadata[key]};
+}
+
 function graphStats(puzzle, rows) {
   const initial = new Set(puzzle.starting.map(String));
   const produced = new Set();
@@ -945,7 +957,7 @@ function graphStats(puzzle, rows) {
     }
   });
   const shared = [...consumers.values()].filter(steps => steps.size > 1).length;
-  return {steps: rows.length, nodes: produced.size, shared};
+  return {steps: rows.length, nodes: produced.size, shared, written: new Set(rows.map(row => row.d)).size};
 }
   </script>
   <script>
@@ -1226,22 +1238,22 @@ self.onmessage = ({data}) => {
     }
   });
   el("print").addEventListener("click", () => window.print());
-  const defaultVersions = el("replay-files").dataset.versions.split(",");
+  const replaySlots = el("replay-files").dataset;
+  const defaultVersions = replaySlots.versions.split(",");
   const versions = [...defaultVersions];
   const submissions = new Map();
   const customSlots = new Map();
   let importedPuzzles = new Map();
 
   function labelOf(key) {
-    const defaultLabels = { v10: "V10 Full", v11: "V11", v12: "V12" };
-    return customSlots.get(key)?.label || defaultLabels[key] || key.toUpperCase();
+    return customSlots.get(key)?.label || replayRun(key).label;
   }
 
   function renderTotals() {
     const puzzleIds = new Set(importedPuzzles.keys());
     const items = versions.filter(key => submissions.has(key)).map(key => {
       const summary = summarizeVersion(puzzleIds, submissions.get(key));
-      const details = [`${labelOf(key)} ${summary.total.toLocaleString()} 步 / ${summary.valid} 题`];
+      const details = [`${labelOf(key)} ${summary.total.toLocaleString()} 步 / ${summary.valid} 题可解析`];
       if (summary.puzzles) details.push(`覆盖 ${summary.valid}/${summary.puzzles}`);
       if (summary.unknown) details.push(`${summary.unknown} 条未知题号`);
       if (summary.invalid) details.push(`${summary.invalid} 条程序无法解析`);
@@ -1259,7 +1271,7 @@ self.onmessage = ({data}) => {
       const stats = graphStats(puzzle, data.rows);
       const item = node("div", "");
       item.append(node("strong", labelOf(key)),
-        node("span", `${stats.steps} 步 · 图 ${stats.nodes} · 共享 ${stats.shared} · 重算 ${stats.steps - stats.nodes}`));
+        node("span", `${stats.steps} 步 · 图 ${stats.nodes} · 共享 ${stats.shared} · 重算 ${stats.steps - stats.nodes} · 写入 ${stats.written} 个寄存器`));
       return item;
     }).filter(Boolean);
     el("replay-graph").replaceChildren(...items);
@@ -1290,14 +1302,17 @@ self.onmessage = ({data}) => {
       }
     }
     renderGraph(puzzle, results);
-    const baseline = results.get("v1")?.rows?.length;
     el("replay-comparison").replaceChildren(...versions.map(key => {
       const data = results.get(key);
       const count = data?.rows?.length;
       let summary = submissions.has(key) ? "无此题" : "未导入";
       if (data?.error) summary = "校验失败";
       if (count !== undefined) {
-        const comparison = baseline === undefined ? "" : ` · 较 V1 ${baseline - count >= 0 ? "少" : "多"} ${Math.abs(baseline - count)} 步`;
+        const preferred = replayRun(key).compare;
+        const reference = results.get(preferred)?.rows ? preferred : "v1";
+        const baseline = results.get(reference)?.rows?.length;
+        const comparison = baseline === undefined || reference === key ? "" :
+          ` · 较 ${labelOf(reference)} ${baseline - count >= 0 ? "少" : "多"} ${Math.abs(baseline - count)} 步`;
         summary = `${count} 步 · 合法${comparison}`;
       }
       const item = node("li", "");
@@ -1382,9 +1397,9 @@ self.onmessage = ({data}) => {
 
   for (const version of defaultVersions) {
     el("replay-version").add(new Option(labelOf(version), version));
-    el("replay-files").append(programInput(version, labelOf(version)));
+    el("replay-files").append(programInput(version, `${labelOf(version)}（${replayRun(version).kind}）`));
   }
-  el("replay-version").value = "v12";
+  el("replay-version").value = replaySlots.default;
 
   function removeCustomVersion(key) {
     if (!customSlots.has(key)) return;

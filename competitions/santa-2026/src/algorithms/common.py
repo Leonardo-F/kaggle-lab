@@ -22,8 +22,8 @@ def arithmetic(op, a, b):
     raise ValueError('illegal operation')
 
 
-def replay(row, program):
-    """Replay ``program`` on one puzzle row and return its instruction count."""
+def replay(row, program, *, trace=False):
+    """Replay the program and return its count or its validated arithmetic trace."""
     start = json.loads(row['starting_values'])
     targets = set(json.loads(row['targets']))
     limit = int(row['value_limit'])
@@ -32,6 +32,7 @@ def replay(row, program):
         raise ValueError('program size limit')
     regs = start + [None] * (n - len(start))
     seen = set(start)
+    steps = [] if trace else None
     for op, a, b, d in program:
         if not all(type(i) is int and 0 <= i < n for i in (a, b, d)):
             raise ValueError('register index')
@@ -50,11 +51,13 @@ def replay(row, program):
             raise ValueError('invalid operator or division')
         if not 0 < z <= limit:
             raise ValueError('value limit')
+        if steps is not None:
+            steps.append((op, x, y, z))
         regs[d] = z
         seen.add(z)
     if not targets <= seen:
         raise ValueError('missing targets')
-    return len(program)
+    return len(program) if steps is None else steps
 
 
 def unpack(row):

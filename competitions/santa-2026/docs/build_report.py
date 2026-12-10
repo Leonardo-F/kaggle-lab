@@ -1330,6 +1330,30 @@ def paired_ablation_rows(path: Path) -> list:
     return rows
 
 
+def render_r22_evidence(path: Path) -> str:
+    """Render optimized-answer history separately from the independent curve."""
+    try:
+        evidence = json.loads(path.read_text(encoding="utf-8"))
+        runs = evidence["runs"]
+        records = [runs[name] for name in ("v15-rc1", "v15-r21", "v15-r22-dev")]
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ReportError("invalid R22 research evidence") from exc
+    if any(type(r["score"]) is not int or r["score"] <= 0 or
+           r["validated"] != 1000 or r["puzzles"] != 1000 for r in records):
+        raise ReportError("R22 evidence must contain complete local replay summaries")
+    if records[1]["score"] - records[2]["score"] != 1 or records[2]["kind"] != "答案优化":
+        raise ReportError("R22 evidence has inconsistent lineage or gain")
+    rows = "".join(
+        f"<tr><th scope='row'>{label}</th><td>{html.escape(record['kind'])}</td>"
+        f"<td>{record['score']:,}</td><td>{record['validated']:,}/{record['puzzles']:,}</td></tr>"
+        for label, record in zip(("V15 RC1", "V15 R21", "V15 R22-dev"), records, strict=True))
+    return ("<section class='demo' id='r22-evidence'><h3>V15 历史候选与答案优化</h3>"
+            "<p>交接档案经本地独立回放。可将手头的 CSV 导入对应回放槽位比较。</p>"
+            '<div class="table-wrap"><table><thead><tr><th>记录</th><th>来源</th><th>步数</th><th>合法题数</th>'
+            "</tr></thead><tbody>" + rows + "</tbody></table></div>"
+            "<p>R22-dev 在 R21 的同题程序上省一步。先前的 Kaggle 榜单成绩另有记录。</p></section>")
+
+
 def render_report(
     *,
     source: Path = SOURCE_MD,
@@ -1380,7 +1404,8 @@ def render_report(
 
 
     archive = (blocks["scores"].replace("{{SCORE_BARS}}", score_bars(data))
-               + blocks["refactor"].replace("{{REFACTOR_BODY}}", render_refactor_panel(refactor)))
+               + blocks["refactor"].replace("{{REFACTOR_BODY}}", render_refactor_panel(refactor))
+               + render_r22_evidence(REPORTS / "r22-optimization.json"))
     tokens = {
         "ARTICLE": article,
         "TOC": render_toc(toc_tokens),

@@ -95,3 +95,11 @@ test("every simulator script parses as JavaScript", () => {
     assert.doesNotThrow(() => new vm.Script(source));
   }
 });
+
+test("R22 replay metadata compares against R21 without affecting the V12 default", () => {
+  assert.equal(context.replayRun("v15-r22-dev").compare, "v15-r21");
+  assert.equal(context.replayRun("v15-r22-dev").kind, "答案优化");
+  assert.equal(context.replayRun("historical-fusion").kind, "历史融合");
+  assert.equal(context.replayRun("v12").kind, "独立求解");
+  assert.match(html, /id="replay-files"[^>]+data-default="v12"/);
+});
