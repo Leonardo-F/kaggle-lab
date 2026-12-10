@@ -32,6 +32,10 @@ python qcc.py build --pilot-archive /path/to/your-pilot.zip --output submissions
 
 `check` 检查布局、NPZ 键及文件哈希。`--sdk` 另外读取 Kickmix 线路并报告宽度和指令数。`--pilot` 要求成员和哈希精确匹配。打包输出按成员名排序，ZIP 包装字节可能与原上传包不同。构建和打包拒绝覆盖已有输出。
 
+## V3.7 研究构建
+
+用 `qcc.py build --profile v37` 显式选择自研化学候选。三题按默认测量预算取得的本地组合分为 **6.432109817661555**，DQI 采用经核验的精确分段执行。`check --resources` 可记录静态门数，`score --report` 根据三题本地验证回执计算几何平均。公开复现入口为 `qcc.py benchmark`。[研究路线、验证与复现](docs/v3.md)
+
 ## 官方验证与提交格式
 
 接受 Kaggle 赛题规则后，将有权使用的官方数据解压至本地 `official/`，其中应有 `verifiers/`。以下命令以原版规格运行本地验证并输出回执。DFTHCSOS 的目录接口使用每地址 64 次测量。可用 `--task` 指定单题，并在支持盐值的验证器上用 `--salt` 固定盐值。官方默认全量验证计算开销较大。[竞赛规则](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)

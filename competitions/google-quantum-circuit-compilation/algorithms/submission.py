@@ -135,12 +135,13 @@ def load_circuit(source, name: str):
     return km.Circuit.from_file(source, format=Path(name).suffix[1:])
 
 
-def _circuit_info(source, name: str) -> dict:
+def _circuit_info(source, name: str, resources: bool) -> dict:
     circuit = load_circuit(source, name)
-    return {
-        'qubits': circuit.num_qubits,
-        'operations': circuit.operation_statistics().num_instructions,
-    }
+    stats = circuit.operation_statistics()
+    report = {'qubits': circuit.num_qubits, 'operations': stats.num_instructions}
+    if resources:
+        report.update(toffoli_like=stats.num_toffoli_like, t_like=stats.num_t_like)
+    return report
 
 
 def matches_pilot(members: dict[str, str], tasks: tuple[str, ...] = TASKS) -> bool:
@@ -154,15 +155,16 @@ def require_pilot(members: dict[str, str], tasks: tuple[str, ...] = TASKS):
         raise ValueError('File names or SHA-256 values differ from the V2.10 Pilot manifest')
 
 
-def check(source: Path, tasks: tuple[str, ...] = TASKS, *, sdk: bool = False) -> dict:
+def check(source: Path, tasks: tuple[str, ...] = TASKS, *, sdk: bool = False,
+          resources: bool = False) -> dict:
     members, circuits = {}, {}
     if source.is_dir():
         for name, path in _directory_members(source, tasks).items():
             members[name] = fingerprint(path)
             if name == CHEMISTRY_ARRAYS:
                 read_arrays(path)
-            elif sdk:
-                circuits[name] = _circuit_info(path, name)
+            elif sdk or resources:
+                circuits[name] = _circuit_info(path, name, resources)
     else:
         with zipfile.ZipFile(source) as archive:
             for name in _archive_members(archive):
@@ -173,9 +175,9 @@ def check(source: Path, tasks: tuple[str, ...] = TASKS, *, sdk: bool = False) ->
                 if name == CHEMISTRY_ARRAYS:
                     with archive.open(name) as stream:
                         read_arrays(stream)
-                elif sdk:
+                elif sdk or resources:
                     with archive.open(name) as stream:
-                        circuits[name] = _circuit_info(stream, name)
+                        circuits[name] = _circuit_info(stream, name, resources)
     return {
         'status': 'format-checked',
         'tasks': list(tasks),

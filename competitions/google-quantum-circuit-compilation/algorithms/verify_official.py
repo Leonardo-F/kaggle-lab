@@ -50,7 +50,8 @@ def _verify_chemistry(verify, folder: Path, paths: list[Path], npz: Path, api, k
     return verify(circuits, arrays, tree, **kwargs)
 
 
-def verify(data_root: Path, submission: Path, task: str = 'all', salt: str = '') -> dict:
+def verify(data_root: Path, submission: Path, task: str = 'all', salt: str = '', *,
+           max_workers: int | None = None) -> dict:
     verifiers = (data_root / 'verifiers').resolve()
     requested = requested_tasks(task)
     stems = {key: 'verify' if key == 'dfthcsos' else f'verify_submission_{key}' for key in requested}
@@ -85,6 +86,10 @@ def verify(data_root: Path, submission: Path, task: str = 'all', salt: str = '')
                 circuit = load_circuit(path, path.name)
                 spec = (module.ProblemSpecInvSqrt.for_n_p(10) if key == 'invsqrt'
                         else module.ProblemSpecDQI.benchmark_instance())
+                if max_workers is not None:
+                    if 'max_workers' not in api.parameters:
+                        raise ValueError(f'{key}: verifier does not support --max-workers')
+                    kwargs['max_workers'] = max_workers
                 report = module.verify(circuit, spec, **kwargs)
                 files.append(path)
                 del circuit
@@ -119,12 +124,16 @@ def add_arguments(parser: argparse.ArgumentParser):
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--task', choices=['all', *TASKS], default='all')
     parser.add_argument('--salt', default='', help='Salt for local reproducibility')
+    parser.add_argument('--max-workers', type=int, help='worker limit for Invsqrt and DQI')
 
 
 def run(args: argparse.Namespace) -> int:
     try:
         with redirect_stdout(sys.stderr):
-            report = verify(args.data_root, args.submission, args.task, args.salt)
+            if args.max_workers is not None and args.max_workers < 1:
+                raise ValueError('--max-workers must be positive')
+            report = verify(args.data_root, args.submission, args.task, args.salt,
+                            max_workers=args.max_workers)
         code = 0
     except Exception as error:
         report = {

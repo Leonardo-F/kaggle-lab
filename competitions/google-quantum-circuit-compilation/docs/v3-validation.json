@@ -1,0 +1,107 @@
+{
+  "profile": "V3.7",
+  "distribution": "Official verifier tree from the verified private input bundle",
+  "bundle_sha256": "6bc3082aefa6921f497065a85f57f95406e4c0c5ad33a4f63782cc97d39886c8",
+  "verified_input_members": {
+    "official": 34,
+    "pilot": 18,
+    "public_reference": 18
+  },
+  "nested_research_archives_checked": 6,
+  "runtime": {
+    "python": "3.12.16",
+    "architecture": "x86_64",
+    "kickmix": "1.0.0"
+  },
+  "verifier_sha256": {
+    "dfthcsos": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+    "invsqrt": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+    "dqi": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65"
+  },
+  "inputs": {
+    "own_checkpoint_sha256": "219fbe6b8f85a7bfe75be9ede4ec9a196af91146df091c095d408a5caebec3c4",
+    "output_sha256": {
+      "invsqrt.kmb": "c30b596977037552beb43f855525b44e51016eb0feb37b9e610e78c5f90271bc",
+      "dqi.kmb": "49e65ae7c58115fb4d4cacae0edaa3fc8fdcb73812fd2d5e9a04022d36720baa",
+      "dfthcsos/angle_k_0.kmb": "89b46e6743ad709544db086e5f70a7e41523e85897fb221bfb4b0c85563710a9",
+      "dfthcsos/angle_k_1.kmb": "a363c8ebb7f549d052af125b10dd8a4b6e8e1e59c77f15bbd174bcdbe64d3c81",
+      "dfthcsos/angle_k_2.kmb": "667b14f415e8d706c4b946ead7323fcd6570b7925cde504791c048c4e51a21f1",
+      "dfthcsos/angle_k_3.kmb": "a2cb04dc25f6911acc93f1eeb8427baa53256f2a8ec175b5d84d72fe115ed7ed",
+      "dfthcsos/angle_k_4.kmb": "4fc6d6444c11d6cb63daeeedbb8b6ef92be4d044120c4a085453d1ad62cb96d9",
+      "dfthcsos/angle_k_5.kmb": "77665fa1baf8575092b04b0c96ad9799e2491c885e66892cb71c0b3a3cbd0faa",
+      "dfthcsos/angle_k_6.kmb": "35f62b4b8eeb89b2e17e0ff8a5e4721148716493d32b44d7a1e9caa213dc95c7",
+      "dfthcsos/angle_k_7.kmb": "6896c4b75f70ae8528a14a2d662243063bd01942b0cfabf1da52d79a7905b478",
+      "dfthcsos/angle_k_8.kmb": "0c6457e19a1974c6b6cafef82da2f64d57e14e5cbda7f4e71df47387d1db25ae",
+      "dfthcsos/angle_k_9.kmb": "2113d4dabe70fea0d483b125db5d0355082af93eff98fc223ebe1d3ce789b7b6",
+      "dfthcsos/angle_k_10.kmb": "510d00a1c7527cf50d26ed6d6c125d451471751651cd4e24e1831311edb792e3",
+      "dfthcsos/angle_k_11.kmb": "c1372195502b67e62fb59b013197d7249f56d7421f41dd862a67616ed855088e",
+      "dfthcsos/angle_k_12.kmb": "aa75663ae60f20c1bf03838a968c3aaaec2caab8928dd6440f04cd4aa401f9c2",
+      "dfthcsos/angle_k_13.kmb": "83001e712352d34d109ab0d5ba4c1969c8a5a42bbe9769873c4d16d85b6af9d8",
+      "dfthcsos/angle_k_14.kmb": "1f7a92c5eaa113894248bade54f4f6bcf0be243b983b362d577d24404c8e72e3",
+      "dfthcsos/angle_k_15.kmb": "9311abd5f1eecc8c920c26271531c0c25b0c5564f9c2a84962bb7752fb413a12",
+      "dfthcsos/angle_k_16.kmb": "b662771accc867bee3e30bb663ee4d9e64d5dd22c6eb95213f06248744dcf284",
+      "dfthcsos/angle_k_17.kmb": "876f2876aa511b0c896cc766c126bd812b912990e7b1b89b8c907ce96a9a574c",
+      "dfthcsos/angle_k_18.kmb": "08726cdf8a835d013f5e6c1b75888b36d1ae9d96c3c04b48153734fa83b07a8d",
+      "dfthcsos/angle_k_19.kmb": "0fbb66e2cc73853be598c84d597cf1867a9b1d0e7a5375e418d30f7153a7584b",
+      "dfthcsos/angle_k_20.kmb": "4b3a10f1cf720645f7cbd6234ea8d8dea22376d1922da0dcb159778c1b62b206",
+      "dfthcsos/angle_k_21.kmb": "3c18de22ef3f1c3c74f922d5b86388f0f25e73258c48d4666c4ea49dbda7a02a",
+      "dfthcsos/angle_k_22.kmb": "cd796a5ce2bd8f2a8b76d426d0479cc1dbec20dc7e03c0d6d0a80324d12ca60a",
+      "dfthcsos/angle_k_23.kmb": "03b63855309ac404df0283baf0b71ac9f8fa291fdcb0428fb1c2285d56015b9d",
+      "dfthcsos/angle_k_24.kmb": "161654af6e5f25a1ec76205eb5b76b043366aac11b21d7e46ce8c5aa787ad299",
+      "dfthcsos/submission.npz": "7149a25af25214f9b9c2381e3e79d9554131231840cb39c252b8ca4b69240128"
+    }
+  },
+  "tasks": {
+    "invsqrt": {
+      "status": "PASS",
+      "score": 304936.67284536624,
+      "num_qubits": 79,
+      "verified_shots": 200540928,
+      "toffoli_count": 3250.0,
+      "reaction_depth": 873,
+      "method": "original verifier",
+      "repetitions": 64,
+      "local_receipt": "results/v37-invsqrt-official.json",
+      "receipt_sha256": "79e82591ebe60731341a99f82949cd6312d0046e9e3bcc140baec3cd67cfbe32",
+      "input_count": 3133452,
+      "worst_error_over_tolerance": 0.961007550090868
+    },
+    "dqi": {
+      "status": "PASS",
+      "score": 1013400295213.0432,
+      "num_qubits": 957,
+      "verified_shots": 102400,
+      "toffoli_count": 928860.3445605469,
+      "reaction_depth": null,
+      "method": "exact KMB packets, original seed/distribution, simulator and score helpers",
+      "repetitions": 256,
+      "local_receipt": "results/v37-dqi-segmented.json",
+      "receipt_sha256": "968c894a61529d9ca6bcc14a007758b76f63483c763f790705cd4eb3af64f8c0",
+      "batch_count": 400,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "dfthcsos": {
+      "status": "PASS",
+      "score": 2071095156.034772,
+      "num_qubits": 667,
+      "verified_shots": 254464,
+      "toffoli_count": 63955.0,
+      "reaction_depth": 600,
+      "method": "original verifier",
+      "repetitions": 64,
+      "local_receipt": "results/v37-chemistry-official.json",
+      "receipt_sha256": "e197671344b694a7d858fd3bc466e589f0960647bafe7ad2aae1a4d122036d60",
+      "input_count": 3976,
+      "angle_qubits": 127,
+      "error_1_hartree": 0.006416402878738062,
+      "error_2_hartree": 0.019626961518270192,
+      "angle_bits": 11,
+      "angle_batches": 25,
+      "words_per_batch": 3,
+      "submission_sha256": "bedfeaf235c2665a74318968ef21aadb8e7cadb031cd69fda02eb7ff5c9f2323"
+    }
+  },
+  "local_aggregate": 6.432109817661555,
+  "kaggle_scored": false
+}
