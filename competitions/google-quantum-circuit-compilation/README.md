@@ -36,6 +36,10 @@ python qcc.py build --pilot-archive /path/to/your-pilot.zip --output submissions
 
 用 `qcc.py build --profile v37` 显式选择自研化学候选。三题按默认测量预算取得的本地组合分为 **6.432109817661555**，DQI 采用经核验的精确分段执行。`check --resources` 可记录静态门数，`score --report` 根据三题本地验证回执计算几何平均。公开复现入口为 `qcc.py benchmark`。[研究路线、验证与复现](docs/v3.md)
 
+## 深度研究候选
+
+本轮实验的自有组合按本地验证成本折算为 **7.34171**。同口径复跑 Flouro 公开组合为 **33.62181**。完整验证范围、独立角加载器、有限域乘法器和可恢复命令见[研究报告](docs/deep-research-20261212.md)。
+
 ## 官方验证与提交格式
 
 接受 Kaggle 赛题规则后，将有权使用的官方数据解压至本地 `official/`，其中应有 `verifiers/`。以下命令以原版规格运行本地验证并输出回执。DFTHCSOS 的目录接口使用每地址 64 次测量。可用 `--task` 指定单题，并在支持盐值的验证器上用 `--salt` 固定盐值。官方默认全量验证计算开销较大。[竞赛规则](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
