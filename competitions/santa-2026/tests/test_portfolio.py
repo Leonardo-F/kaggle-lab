@@ -85,3 +85,28 @@ class PortfolioTest(unittest.TestCase):
             recovered = portfolio_solver.run_portfolio(self.puzzles, self.labels, self.out, self.work, jobs=2, resume=True)
         solver.assert_not_called()
         self.assertEqual(recovered, initial)
+
+    def test_explicit_coverage_mode_fills_only_missing_v14_with_fresh_astra(self):
+        def sparse(puzzles, labels, checkpoint, output, jobs):
+            self.assertEqual(puzzles, self.puzzles)
+            self.assertEqual(labels, self.labels)
+            short = json.dumps([["*", 0, 1, 2]])
+            write_csv(output, ("id", "program"), [("a", short)])
+        with patch.object(portfolio_solver, "_solve_v14_coverage", create=True, side_effect=sparse), \
+             patch.object(portfolio_solver.subprocess, "run", side_effect=self.fake_solver) as solver:
+            result = portfolio_solver.run_portfolio(self.puzzles, self.labels, self.out, self.work,
+                                                    jobs=2, allow_missing_v14=True)
+        self.assertEqual(solver.call_count, 2)
+        self.assertEqual(result["v14_covered"], 1)
+        self.assertEqual(result["v14_missing"], 1)
+        self.assertEqual(result["score"], 2)
+
+    def test_coverage_mode_does_not_publish_bad_v14_data(self):
+        def corrupt(puzzles, labels, checkpoint, output, jobs):
+            write_csv(output, ("id", "program"), [("a", "[]")])
+        with patch.object(portfolio_solver, "_solve_v14_coverage", create=True, side_effect=corrupt), \
+             patch.object(portfolio_solver.subprocess, "run", side_effect=self.fake_solver):
+            with self.assertRaisesRegex(ValueError, "missing"):
+                portfolio_solver.run_portfolio(self.puzzles, self.labels, self.out, self.work,
+                                                jobs=2, allow_missing_v14=True)
+        self.assertFalse(self.out.exists())

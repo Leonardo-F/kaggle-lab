@@ -27,6 +27,10 @@ BOUND_SOURCES = ("checkpoint.py", "graph_solver.py", "verify.py") + tuple(sorted
     and "__pycache__" not in p.parts))
 
 
+class IncompleteGroups(ValueError):
+    """The search finished, but some requested groups produced no legal result."""
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -178,7 +182,7 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
         score = sum(min(len(p) for g in routes for p in saved[pid, g]["programs"].values()) for pid in complete)
         print(f"SUMMARY {len(complete)}/{len(rows)} puzzles · {score} instructions", flush=True)
         if failures:
-            raise ValueError(f"{len(failures)} group(s) failed; no output exported")
+            raise IncompleteGroups(f"{len(failures)} group(s) failed; no output exported")
         if len(complete) != len(rows):
             if checkpoint is None or limit is None:
                 raise ValueError("refuse to export incomplete submission")
