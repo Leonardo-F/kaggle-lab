@@ -1,0 +1,662 @@
+{
+  "base": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144697,
+    "max_steps": 322,
+    "submission_sha256": "a1b310de809d0c0f82c647cf5d7984acf2f6aa3b095ecca363424957fc30f1da",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [],
+    "roots": {
+      "base": 1000
+    }
+  },
+  "independent": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 156662,
+    "max_steps": 416,
+    "submission_sha256": "4bd209d0690790d2e8b6ae5def5075a2ab3a01b937835a2a7d511715f9166755",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [],
+    "roots": {
+      "independent": 1000
+    }
+  },
+  "bfull": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144465,
+    "max_steps": 322,
+    "submission_sha256": "09d8ada8e3c33afcb52fde3cf9f71143780a5ea962d2312606de30f22be6f0d5",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "base"
+    ],
+    "wins_vs_last_parent": 183,
+    "savings_vs_last_parent": 232,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "strong": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144274,
+    "max_steps": 322,
+    "submission_sha256": "c9b790ca389465f598d97612dc6ada37e6fd4ce0cc3c80c76385496bf8a2505c",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "base"
+    ],
+    "wins_vs_last_parent": 296,
+    "savings_vs_last_parent": 423,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "trial1": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144238,
+    "max_steps": 322,
+    "submission_sha256": "337f102836fd5dea3b23c6d4d1ac7c6a484f81207a91e845168ba18f5a97476e",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "strong",
+      "bfull"
+    ],
+    "wins_vs_last_parent": 178,
+    "savings_vs_last_parent": 227,
+    "chosen": {
+      "bfull": 822,
+      "strong": 178
+    },
+    "roots": {
+      "base": 1000
+    }
+  },
+  "strong2": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144083,
+    "max_steps": 322,
+    "submission_sha256": "6951a99a7d1c97438d2b2c52d3a8bf7593432c2522311affcd0f5ca8b0b2bb48",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "trial1"
+    ],
+    "wins_vs_last_parent": 129,
+    "savings_vs_last_parent": 155,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "wfull": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144302,
+    "max_steps": 322,
+    "submission_sha256": "6e08f6649acb8dd1a2e42ec67b706ae5156ba3f55943229873ebef6b3e054912",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "base"
+    ],
+    "wins_vs_last_parent": 275,
+    "savings_vs_last_parent": 395,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "trial2": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144018,
+    "max_steps": 322,
+    "submission_sha256": "de9857206dcf49fdbd79eb97fe8d9c174403f8643302bdc0ce1c901d912f020f",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "wfull",
+      "strong2"
+    ],
+    "wins_vs_last_parent": 57,
+    "savings_vs_last_parent": 65,
+    "chosen": {
+      "strong2": 943,
+      "wfull": 57
+    },
+    "roots": {
+      "base": 1000
+    }
+  },
+  "beam": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143835,
+    "max_steps": 322,
+    "submission_sha256": "d2245547e7690db2a947302f9793a7ff3f91c00151791a0df05d42ccb2789b9a",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "trial2"
+    ],
+    "wins_vs_last_parent": 149,
+    "savings_vs_last_parent": 183,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "own0": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143718,
+    "max_steps": 322,
+    "submission_sha256": "73df56ffafafe83dd9562e7ffbeece8285e759e0a74dd75a9b83bed3a9100d48",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "independent",
+      "beam"
+    ],
+    "wins_vs_last_parent": 45,
+    "savings_vs_last_parent": 117,
+    "chosen": {
+      "beam": 955,
+      "independent": 45
+    },
+    "roots": {
+      "base": 955,
+      "independent": 45
+    }
+  },
+  "own1": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143517,
+    "max_steps": 322,
+    "submission_sha256": "a6e0d93d21d839a41b387d4722bb1b82345c46d227bf3bcf5f674f41d02f2bf0",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own0"
+    ],
+    "wins_vs_last_parent": 140,
+    "savings_vs_last_parent": 201,
+    "roots": {
+      "base": 955,
+      "independent": 45
+    }
+  },
+  "own2": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143379,
+    "max_steps": 322,
+    "submission_sha256": "c744f350c98ae89466d9c9d54b879d41629c91b2f84b275d5b46eeca16019884",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own1"
+    ],
+    "wins_vs_last_parent": 130,
+    "savings_vs_last_parent": 138,
+    "roots": {
+      "base": 955,
+      "independent": 45
+    }
+  },
+  "own3": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143371,
+    "max_steps": 322,
+    "submission_sha256": "7accd8175d9327ac8cf82323f13f5ca3eb324e8f75213984a71916c9d8bed71e",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own2"
+    ],
+    "wins_vs_last_parent": 8,
+    "savings_vs_last_parent": 8,
+    "roots": {
+      "base": 955,
+      "independent": 45
+    }
+  },
+  "own4": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143195,
+    "max_steps": 322,
+    "submission_sha256": "1bf28f755d186be2ceec05d1e6a8f5ae112a48e16df2a400be63254a0bc210b1",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own3"
+    ],
+    "wins_vs_last_parent": 143,
+    "savings_vs_last_parent": 176,
+    "roots": {
+      "base": 955,
+      "independent": 45
+    }
+  },
+  "own5": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143139,
+    "max_steps": 322,
+    "submission_sha256": "1f95dafa559b79eaefa3e60e09cfd044fe4de273bd599f565a523b9c2180c59d",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own4"
+    ],
+    "wins_vs_last_parent": 50,
+    "savings_vs_last_parent": 56,
+    "roots": {
+      "base": 955,
+      "independent": 45
+    },
+    "vs_r06": {
+      "steps_saved": 1558,
+      "wins": 625,
+      "ties": 375,
+      "losses": 0,
+      "max_saving": 12
+    }
+  },
+  "wang": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 144437,
+    "max_steps": 322,
+    "submission_sha256": "7a2a7d2d93b7f7b4c65888a8873c6f6bae315ba9c43ae0a1b03566ee005d56cf",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "base"
+    ],
+    "wins_vs_last_parent": 201,
+    "savings_vs_last_parent": 260,
+    "roots": {
+      "base": 1000
+    }
+  },
+  "raw": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 160564,
+    "max_steps": 338,
+    "submission_sha256": "f199b7b820518c50c1ea975f1970287e685bd1740fbf1e34942484194053b0e5",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [],
+    "roots": {
+      "raw": 1000
+    }
+  },
+  "whansen": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 155255,
+    "max_steps": 338,
+    "submission_sha256": "378f8f713b5706529ed289f536b0fc9818511197a77201ba78929ecb154384d5",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "raw"
+    ],
+    "wins_vs_last_parent": 942,
+    "savings_vs_last_parent": 5309,
+    "roots": {
+      "raw": 1000
+    }
+  },
+  "coldpair": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 151578,
+    "max_steps": 333,
+    "submission_sha256": "e450138d4324d02bd0d823e6c2d89dc4429fa90fca523a511a071cdc4329cae1",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "whansen",
+      "independent"
+    ],
+    "wins_vs_last_parent": 453,
+    "savings_vs_last_parent": 5084,
+    "chosen": {
+      "whansen": 453,
+      "independent": 547
+    },
+    "roots": {
+      "raw": 453,
+      "independent": 547
+    }
+  },
+  "coldboost": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 150562,
+    "max_steps": 333,
+    "submission_sha256": "d3e77945501bd553809ea9cf57b98d2b9965c5eefb8e7464644e92c2d187f46b",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "coldpair"
+    ],
+    "wins_vs_last_parent": 533,
+    "savings_vs_last_parent": 1016,
+    "roots": {
+      "raw": 453,
+      "independent": 547
+    }
+  },
+  "coldres": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 149885,
+    "max_steps": 333,
+    "submission_sha256": "3bad69872434898340f577d0081f1d8fbc85b01edc336255884fcb6bbdc35fc8",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "coldboost"
+    ],
+    "wins_vs_last_parent": 500,
+    "savings_vs_last_parent": 677,
+    "roots": {
+      "raw": 453,
+      "independent": 547
+    }
+  },
+  "coldfinal": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 149304,
+    "max_steps": 333,
+    "submission_sha256": "10ec095da4e762f571586ca4561e6258f52330ac047d7c661f56d214eb381d28",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "coldres"
+    ],
+    "wins_vs_last_parent": 344,
+    "savings_vs_last_parent": 581,
+    "roots": {
+      "raw": 453,
+      "independent": 547
+    },
+    "vs_r06": {
+      "steps_saved": -4607,
+      "wins": 283,
+      "ties": 119,
+      "losses": 598,
+      "max_saving": 27
+    }
+  },
+  "ext1": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143280,
+    "max_steps": 318,
+    "submission_sha256": "b72eba4235d693e0c8e97d49b79869331021a9af2f87de89cb929ac19d864f29",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "whansen",
+      "own0"
+    ],
+    "wins_vs_last_parent": 106,
+    "savings_vs_last_parent": 438,
+    "chosen": {
+      "whansen": 106,
+      "own0": 894
+    },
+    "roots": {
+      "raw": 106,
+      "base": 857,
+      "independent": 37
+    }
+  },
+  "frontier0": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143251,
+    "max_steps": 318,
+    "submission_sha256": "b6975a1533563c074a34469eaae07cf6633743a934cf829c7b0022efac874369",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "wang",
+      "ext1"
+    ],
+    "wins_vs_last_parent": 26,
+    "savings_vs_last_parent": 29,
+    "chosen": {
+      "ext1": 974,
+      "wang": 26
+    },
+    "roots": {
+      "raw": 106,
+      "base": 857,
+      "independent": 37
+    }
+  },
+  "frontier1": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 143021,
+    "max_steps": 318,
+    "submission_sha256": "06e12711c447ecf54c386c6dd9da3f4ecc56536aeaea58db7488cf192193f8ba",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "frontier0"
+    ],
+    "wins_vs_last_parent": 154,
+    "savings_vs_last_parent": 230,
+    "roots": {
+      "raw": 106,
+      "base": 857,
+      "independent": 37
+    }
+  },
+  "frontier2": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142838,
+    "max_steps": 318,
+    "submission_sha256": "8d7df3a75066dcadf84e44b40c81b0f78fe1362f00be4449a177af40bf13e52b",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own2",
+      "frontier1"
+    ],
+    "wins_vs_last_parent": 149,
+    "savings_vs_last_parent": 183,
+    "chosen": {
+      "frontier1": 851,
+      "own2": 149
+    },
+    "roots": {
+      "raw": 101,
+      "base": 860,
+      "independent": 39
+    }
+  },
+  "frontier3": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142702,
+    "max_steps": 318,
+    "submission_sha256": "2b873d423555094c57cfad2f094000eb05689b3bb8fd5271a5251c88bc2aaae0",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "frontier2"
+    ],
+    "wins_vs_last_parent": 117,
+    "savings_vs_last_parent": 136,
+    "roots": {
+      "raw": 101,
+      "base": 860,
+      "independent": 39
+    }
+  },
+  "no_weave": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142645,
+    "max_steps": 318,
+    "submission_sha256": "bb441e8e801e4660de4d5616abe85cc5027bb001727d9349e3bbca72601b5235",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "frontier3"
+    ],
+    "wins_vs_last_parent": 55,
+    "savings_vs_last_parent": 57,
+    "roots": {
+      "raw": 101,
+      "base": 860,
+      "independent": 39
+    }
+  },
+  "weave": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142635,
+    "max_steps": 318,
+    "submission_sha256": "ead9283b5388e6c1e600bbf87b1bfd3b46bf25ec32913aa65358ae35809d9345",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "frontier3"
+    ],
+    "wins_vs_last_parent": 64,
+    "savings_vs_last_parent": 67,
+    "roots": {
+      "raw": 101,
+      "base": 860,
+      "independent": 39
+    }
+  },
+  "wang2": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142571,
+    "max_steps": 318,
+    "submission_sha256": "eaf1e4cfaea71c0376e7f27577dc1de41805dc0fd8c7c16e7c0004e9f2756e8c",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "frontier3"
+    ],
+    "wins_vs_last_parent": 101,
+    "savings_vs_last_parent": 131,
+    "roots": {
+      "raw": 101,
+      "base": 860,
+      "independent": 39
+    }
+  },
+  "f4": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142487,
+    "max_steps": 318,
+    "submission_sha256": "3a850ce56a3c9c7051f3a5470be613077c94bdeacf64a0073f2545c3d2272ebe",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own4",
+      "wang2"
+    ],
+    "wins_vs_last_parent": 76,
+    "savings_vs_last_parent": 84,
+    "chosen": {
+      "wang2": 924,
+      "own4": 76
+    },
+    "roots": {
+      "raw": 100,
+      "base": 861,
+      "independent": 39
+    }
+  },
+  "f5": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142431,
+    "max_steps": 318,
+    "submission_sha256": "aa983fef8f6c523bcf541daccf5ccd22cc4ea6d846461d09fe32a4e5fcbe520e",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "weave",
+      "f4"
+    ],
+    "wins_vs_last_parent": 53,
+    "savings_vs_last_parent": 56,
+    "chosen": {
+      "weave": 53,
+      "f4": 947
+    },
+    "roots": {
+      "raw": 100,
+      "base": 861,
+      "independent": 39
+    }
+  },
+  "f6": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142403,
+    "max_steps": 318,
+    "submission_sha256": "ea0d2d2554c10b503f3a32538f251da253cd96d76d1485ec0e7c6f0c3f2fa877",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "own5",
+      "f5"
+    ],
+    "wins_vs_last_parent": 26,
+    "savings_vs_last_parent": 28,
+    "chosen": {
+      "f5": 974,
+      "own5": 26
+    },
+    "roots": {
+      "raw": 100,
+      "base": 861,
+      "independent": 39
+    }
+  },
+  "f7": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142294,
+    "max_steps": 318,
+    "submission_sha256": "9d0cde0afc19a51209207b237260a8ee869e0d5d2d9e55b17b5b6bd93c6341fa",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "coldfinal",
+      "f6"
+    ],
+    "wins_vs_last_parent": 68,
+    "savings_vs_last_parent": 109,
+    "chosen": {
+      "f6": 932,
+      "coldfinal": 68
+    },
+    "roots": {
+      "raw": 123,
+      "base": 806,
+      "independent": 71
+    }
+  },
+  "final": {
+    "puzzles": 1000,
+    "validated": 1000,
+    "score": 142224,
+    "max_steps": 318,
+    "submission_sha256": "590a5a2beae2da824b06940ea4eac7b3e1d514cd2f1e1846af9170796488a080",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "parents": [
+      "f7"
+    ],
+    "wins_vs_last_parent": 62,
+    "savings_vs_last_parent": 70,
+    "roots": {
+      "raw": 123,
+      "base": 806,
+      "independent": 71
+    },
+    "vs_r06": {
+      "steps_saved": 2473,
+      "wins": 732,
+      "ties": 268,
+      "losses": 0,
+      "max_saving": 27
+    }
+  }
+}

@@ -1,9 +1,11 @@
-"""Baseline-driven bounded R22 recipe search using the repository DAG scheduler."""
+"""Baseline-driven bounded recipe search using the repository DAG scheduler."""
 
 from collections import defaultdict
 from dataclasses import dataclass
 import random
 
+from .exchange import EXCHANGE, RESIDUE, beam_priorities, propose_exchange, residue_proposals
+from .interleave import interleave_priorities
 from .common import arithmetic, replay, unpack
 from .cone_graph import reachable, schedule
 from .schedule import compile_candidate
@@ -17,8 +19,8 @@ class SearchConfig:
     pair_budget: int = 2000
 
     def __post_init__(self):
-        if self.strategy not in {"r22", "rewrite", "joint"} or min(self.trials, self.pair_budget) < 0:
-            raise ValueError("invalid R22 strategy or budget")
+        if self.strategy not in {"r22", "rewrite", "joint", *RESIDUE, *EXCHANGE} or min(self.trials, self.pair_budget) < 0:
+            raise ValueError("invalid strategy or optimizer budget")
 
 
 class Recipes:
@@ -139,11 +141,13 @@ def search_answers(row, seeds, config):
     starts, targets, limit, _ = q
     recipes = Recipes(starts,targets,limit)
     rng = random.Random(config.seed)
-    bases = [recipes.extract(row,program) for program in seeds]
     best = min(seeds, key=len)
     stats = {"pre_search":len(best), "compiled":0, "invalid_graphs":0, "schedule_failures":0,
              "new_recipes":0, "new_helpers":0, "origin":"input"}
-    best_graph = bases[min(range(len(seeds)), key=lambda i:len(seeds[i]))]
+    best_graph = None
+    if config.strategy in EXCHANGE or config.strategy in RESIDUE:
+        for seed in seeds:
+            replay(row, seed)
 
     def evaluate(graph, origin):
         nonlocal best, best_graph
@@ -156,7 +160,18 @@ def search_answers(row, seeds, config):
         # The graph size is a lower bound. Register pressure can erase the gain.
         try:
             keep = {v:graph[v] for v in order}
-            program = schedule(q,keep,{v:i for i,v in enumerate(order)},order)
+            priorities = graph if origin in EXCHANGE or origin in RESIDUE else order
+            program = schedule(q, keep, {v: i for i, v in enumerate(priorities)}, order)
+            if program is None and origin in {"exchange-beam", "exchange-pair", "exchange-weave", *RESIDUE}:
+                rank = beam_priorities(q, keep, list(keep))
+                if rank is not None:
+                    program = schedule(q, keep, rank, order)
+                    stats["beam_rescued"] = stats.get("beam_rescued", 0) + int(program is not None)
+            if program is None and origin in {"residue-weave", "exchange-weave"}:
+                rank = interleave_priorities(q, keep, graph)
+                if rank is not None:
+                    program = schedule(q, keep, rank, order)
+                    stats["weave_rescued"] = stats.get("weave_rescued", 0) + int(program is not None)
             if program is None:
                 program, _ = compile_candidate(row,keep,local_search=True)
             score = replay(row,program)
@@ -168,6 +183,21 @@ def search_answers(row, seeds, config):
             best, best_graph = program, graph
             stats["origin"] = origin
 
+    if config.strategy in RESIDUE:
+        for candidate in residue_proposals(row, best, config, stats):
+            evaluate(candidate, config.strategy)
+        return best, stats
+
+    if config.strategy in EXCHANGE:
+        candidate, counts = propose_exchange(row, best, config)
+        stats.update(counts)
+        if candidate is not None:
+            stats["proposed_nodes"] = len(candidate)
+            evaluate(candidate, config.strategy)
+        return best, stats
+
+    bases = [recipes.extract(row,program) for program in seeds]
+    best_graph = bases[min(range(len(seeds)), key=lambda i:len(seeds[i]))]
     if config.strategy == "r22":
         stats.update(recipes.discover(rng,config.pair_budget))
     for base in bases:

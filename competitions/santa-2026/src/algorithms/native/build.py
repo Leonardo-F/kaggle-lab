@@ -28,7 +28,7 @@ ADAPTIVE_SOURCES = {
     "rational": ("fractional_graph", ("-DINDEX_MODE=2", "-DFRACTION_MODE=1")),
     "snapshot_synthesis": ("snapshot_synthesis", ()),
 }
-KERNELS += (*ADAPTIVE_SOURCES, "set_walk")
+KERNELS += (*ADAPTIVE_SOURCES, "set_walk", "exchange", "residue")
 FLAGS = ("-O3", "-std=c++17")
 MANIFEST_SCHEMA = 5
 COMPILE_TIMEOUT = 180
@@ -277,7 +277,11 @@ def _smoke(binary, name):
             if result.returncode or witnesses != [expected] * 3:
                 raise RuntimeError(f"native smoke test failed for {name}: {result.stderr.strip()}")
         return
-    if name == "hyper":
+    if name == "residue":
+        args, data = ["3", "6"], "100 1 1 3 9\n"
+    elif name == "exchange":
+        args, data = ["1", "10", "0", "48", "1"], "100 1 1 1 3 9\n9 * 3 3\n"
+    elif name == "hyper":
         args, data = ["0", "8"], "100 1 1 1 3 9\n1\n9 * 3 3\n"
     elif name == "snapshot_synthesis":
         with tempfile.TemporaryDirectory() as snapshots:
