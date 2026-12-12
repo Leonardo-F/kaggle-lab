@@ -5,6 +5,7 @@ from .portfolio import search_graphs
 from .postprocess import search_cone
 from .structural_search import search_structural
 from .common import replay
+from .exchange import fresh_exchange
 
 SOLVER_VERSION = "v12"
 V11_VERSION = "v11"
@@ -12,7 +13,8 @@ EXPERIMENT_VERSION = "v13"
 POSTPROCESS_VERSION = "v14"
 ROUTES = {"r8": search_graphs, "basis": search_basis}
 OPTIONAL_ROUTE = "adaptive"
-VERSIONS = (V11_VERSION, SOLVER_VERSION, EXPERIMENT_VERSION, POSTPROCESS_VERSION)
+RESEARCH_VERSION = "v16"
+VERSIONS = (V11_VERSION, SOLVER_VERSION, EXPERIMENT_VERSION, POSTPROCESS_VERSION, RESEARCH_VERSION)
 
 
 def routes_for(version):
@@ -24,6 +26,8 @@ def routes_for(version):
         return {"structural": search_structural}
     if version == POSTPROCESS_VERSION:
         return {"cone": search_cone}
+    if version == RESEARCH_VERSION:
+        return {"exchange": fresh_exchange}
     raise ValueError(f"unknown solver version: {version}")
 
 

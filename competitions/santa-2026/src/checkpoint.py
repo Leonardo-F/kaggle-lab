@@ -27,6 +27,10 @@ BOUND_SOURCES = ("checkpoint.py", "graph_solver.py", "verify.py") + tuple(sorted
     and "__pycache__" not in p.parts))
 
 
+class IncompleteGroups(ValueError):
+    """The search finished, but some requested groups produced no legal result."""
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -40,7 +44,7 @@ def fingerprint(puzzles, split, manifest, version=SOLVER_VERSION, families=None,
     return canon({
                   **({"families": families} if version == POSTPROCESS_VERSION else {}),
                   "schema": SCHEMA, "version": version,
-                  "routes": ["r22"] if optimization else list(routes_for(version)),
+                  "routes": ["optimizer"] if optimization else list(routes_for(version)),
                   "optimization": optimization, "input": sha(puzzles),
                   "split": split, "python": sys.version, "platform": platform.platform(),
                   "numpy": numpy.__version__, "scipy": scipy.__version__,
@@ -119,7 +123,7 @@ def export(puzzles, rows, saved, output, version=SOLVER_VERSION, optimizer=False
             writer.writerow(("id", "program"))
             for pid, row in rows.items():
                 if optimizer:
-                    program = saved[pid, "r22"]["programs"]["winner"]
+                    program = saved[pid, "optimizer"]["programs"]["winner"]
                 else:
                     _, program, _ = choose(row, {g: saved[pid, g] for g in routes}, version)
                 writer.writerow((pid, json.dumps(program, separators=(",", ":"))))
@@ -139,7 +143,7 @@ def export(puzzles, rows, saved, output, version=SOLVER_VERSION, optimizer=False
 
 def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=4, split="all", limit=None,
         version=SOLVER_VERSION, families=None, optimizer=None):
-    routes = ("r22",) if optimizer else routes_for(version)
+    routes = ("optimizer",) if optimizer else routes_for(version)
     if version == POSTPROCESS_VERSION and (families is None or set(rows) != set(families)):
         raise ValueError("V14 requires one family for each selected puzzle")
     optimization = optimizer.fingerprint() if optimizer else None
@@ -178,7 +182,7 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
         score = sum(min(len(p) for g in routes for p in saved[pid, g]["programs"].values()) for pid in complete)
         print(f"SUMMARY {len(complete)}/{len(rows)} puzzles · {score} instructions", flush=True)
         if failures:
-            raise ValueError(f"{len(failures)} group(s) failed; no output exported")
+            raise IncompleteGroups(f"{len(failures)} group(s) failed; no output exported")
         if len(complete) != len(rows):
             if checkpoint is None or limit is None:
                 raise ValueError("refuse to export incomplete submission")
@@ -187,8 +191,12 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
             return None
         report = export(puzzles, rows, saved, output, version, optimizer is not None)
         if optimizer:
-            stats = [saved[pid, "r22"]["optimization"] for pid in rows]
+            stats = [saved[pid, "optimizer"]["optimization"] for pid in rows]
+            optional = ("accepted", "neutral", "uphill", "downhill", "proposed_nodes",
+                        "linked", "eligible_cuts", "shorter_cones", "beam_rescued", "weave_rescued")
             report["optimization"] = {**optimization,
+                **{name: sum(item.get(name, 0) for item in stats)
+                   for name in optional if any(name in item for item in stats)},
                 **{name: sum(item[name] for item in stats)
                    for name in ("baseline", "fused", "pre_search", "compiled",
                                 "invalid_graphs", "schedule_failures", "new_recipes", "new_helpers")},
@@ -196,6 +204,6 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
                 "fusion_savings": sum(item["baseline"] - item["fused"] for item in stats),
                 "fresh_savings": sum(item["fused"] - item["pre_search"] for item in stats),
                 "search_savings": sum(item["pre_search"] for item in stats) - report["score"],
-                "improved": sum(saved[pid,"r22"]["scores"]["winner"] <
-                                saved[pid,"r22"]["optimization"]["pre_search"] for pid in rows)}
+                "improved": sum(saved[pid,"optimizer"]["scores"]["winner"] <
+                                saved[pid,"optimizer"]["optimization"]["pre_search"] for pid in rows)}
         return report

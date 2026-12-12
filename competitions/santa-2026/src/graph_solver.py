@@ -10,6 +10,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 from algorithms.answer_optimizer import SearchConfig
+from algorithms.exchange import EXCHANGE, RESIDUE
 from algorithms.optimizer_inputs import OptimizerPlan
 from algorithms.postprocess import FAMILIES
 from algorithms.solver import POSTPROCESS_VERSION, SOLVER_VERSION, VERSIONS
@@ -43,17 +44,18 @@ def main():
     parser.add_argument("--version", default=DEFAULT_VERSION, choices=VERSIONS,
                         help=f"{DEFAULT_VERSION} is the default. v11 runs two baseline groups. "
                              "v13 runs the experimental R08 portfolio. "
-                             "v14 refines fresh R08 programs with R09.")
+                             "v14 refines fresh R08 programs with R09. v16 tests Bloom and value exchange.")
     parser.add_argument("--families", type=Path, help="V14 only: CSV with id and family columns")
     parser.add_argument("--mode", choices=("solve", "optimize", "hybrid"), default="solve",
                         help="solve independently, optimize imported programs, or combine the two")
     parser.add_argument("--baseline", type=Path, help="required id,program CSV for optimize and hybrid")
     parser.add_argument("--candidate", type=Path, action="append", default=[],
                         help="optional additional legal program CSV, repeatable")
-    parser.add_argument("--strategy", choices=("r22", "rewrite", "joint"))
+    parser.add_argument("--strategy", choices=("r22", "rewrite", "joint", *RESIDUE, *EXCHANGE))
     parser.add_argument("--seed", type=int)
-    parser.add_argument("--trials", type=int)
-    parser.add_argument("--pair-budget", type=int)
+    parser.add_argument("--trials", type=int, help="exchange epochs or number of residue cuts")
+    parser.add_argument("--pair-budget", type=int,
+                        help="exchange moves per epoch or residue beam width (capped at 128)")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--resume", action="store_true")
@@ -103,7 +105,8 @@ def main():
         families = read_families(args.families, rows) if args.families is not None else None
         optimizer = (OptimizerPlan.load(args.mode, SearchConfig(**knobs), seed_paths, full_rows, rows)
                      if seed_paths else None)
-        manifest = native_build.ensure_built() if args.mode != "optimize" else None
+        needs_native = args.mode != "optimize" or args.strategy in {*EXCHANGE, *RESIDUE}
+        manifest = native_build.ensure_built() if needs_native else None
         report = run(args.puzzles, rows, args.output, manifest, checkpoint=args.checkpoint,
                      resume=args.resume, jobs=args.jobs, split=args.split, limit=args.stop_after,
                      version=args.version, families=families, optimizer=optimizer)
