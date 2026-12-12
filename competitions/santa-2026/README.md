@@ -119,3 +119,14 @@ python tests/check_workshop_browser.py --chromium /path/to/chromium --puzzles /p
 ```
 
 [历史实验与验证记录](docs/progress.md) · [公开前沿对比与搜索实验](docs/frontier-analysis.md) · [Kaggle 题面](https://www.kaggle.com/competitions/santa-2026/overview) · [数据格式](https://www.kaggle.com/competitions/santa-2026/data)
+
+### 纯自研组合求解（可选）
+
+同一题分别由 V14 R09 和 Astra V16 从零构造，逐题选更短的合法程序，等长时保留 Astra，再用自研图交换优化器续搜。无需历史提交或第三方求解器。V14 的 `--families` 仍需提供仅包含题号和类别的标签文件。默认求解器和既有独立、优化、混合入口不变。
+
+```bash
+python src/portfolio_solver.py data/puzzles.csv --families data/families.csv \
+  --work-dir experiments/pure-portfolio --output experiments/portfolio.csv --jobs 4
+```
+
+中断后用相同参数加 `--resume`。工作目录保存每路的检查点、已验的中间结果和输入指纹。不要手动向该目录加入历史程序。最终 CSV 仅在独立验证通过后导出。相较 V14 单跑，这条路线需要额外运行另一路求解器和一轮优化。
