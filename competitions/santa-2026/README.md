@@ -115,3 +115,16 @@ python tests/check_workshop_browser.py --chromium /path/to/chromium --puzzles /p
 ```
 
 [历史实验与验证记录](docs/progress.md) · [公开前沿对比与搜索实验](docs/frontier-analysis.md) · [Kaggle 题面](https://www.kaggle.com/competitions/santa-2026/overview) · [数据格式](https://www.kaggle.com/competitions/santa-2026/data)
+
+### 纯自研组合求解（可选）
+
+同一题分别由 V14 R09 和 Astra V16 从零构造，逐题选更短的合法程序，等长时保留 Astra，再用自研图交换优化器续搜。无需历史提交或第三方求解器。V14 的 `--families` 仍需提供仅包含题号和类别的标签文件。默认求解器和既有独立、优化、混合入口不变。
+
+```bash
+python src/portfolio_solver.py data/puzzles.csv --families data/families.csv \
+  --work-dir experiments/pure-portfolio --output experiments/portfolio.csv --jobs 4
+```
+
+中断后用相同参数加 `--resume`。工作目录保存每路的检查点、已验的中间结果和输入指纹。不要手动向该目录加入历史程序。最终 CSV 仅在独立验证通过后导出。相较 V14 单跑，这条路线需要额外运行另一路求解器和一轮优化。
+
+严格模式要求两路各自覆盖所有题。若 V14 构造在少数题上失败，可在**新工作目录**显式加 `--allow-missing-v14`：仍从零运行两路，保留 V14 当次通过回放的结果，缺题使用同次运行的 Astra。输入、检查点或验证错误不会触发这个回退。最后一步仍对完整 CSV 独立验收；输出摘要中的 `v14_covered` 与 `v14_missing` 区分覆盖率。严格和回退模式的工作目录不能混用，也不能把回退结果当作纯 V14 成绩。
