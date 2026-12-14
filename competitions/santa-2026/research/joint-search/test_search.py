@@ -10,6 +10,8 @@ import unittest
 
 from choose import choose
 from run import compute, encode, main, verify
+from audit import marginal
+from plan import dependencies, load
 
 
 class Selection(unittest.TestCase):
@@ -91,6 +93,22 @@ class Selection(unittest.TestCase):
             main(args)
             self.assertEqual(args.output.read_bytes(), original)
 
+    def test_accounting(self):
+        # This row has improvements on both branches. Do not credit the
+        # overlapping part twice, even if more than one optimizer found it.
+        split = marginal(132, 130, 127, 125, 124)
+        self.assertEqual(split, dict(new_solver=2, fresh_optimizer=3,
+                                     history_optimizer=2, mixed_optimizer=1))
+        self.assertEqual(sum(split.values()), 8)
+        self.assertEqual(sum(marginal(19, 27, 21, 19, 19).values()), 0)
+        with self.assertRaises(ValueError):
+            marginal(10, 9, 7, 10, 8)
+
+    def test_fresh_plan_does_not_read_archive(self):
+        stages = load()
+        self.assertNotIn("h142224", dependencies(stages, ["wzero"]))
+        self.assertIn("h142224", dependencies(stages, ["mix1"]))
+
     def test_native_smoke(self):
         import os
         tools = os.getenv("JOINT_TOOLS")
@@ -103,6 +121,9 @@ class Selection(unittest.TestCase):
         for name, params, seed in (("cold", "2 5 1 0 6 0.76", None),
                                    ("latent", "2 5 1 8 0.62", None),
                                    ("split", "1 5 7 0", chain),
+                                   ("ladder", "2 5 1 5 0.6 31", None),
+                                   ("refine", "2 5 1 8 0.6 31 20", None),
+                                   ("cascade", "10 170 3 2 1 5 500 6", chain),
                                    ("walk", "20 1000 1 3 6 500 6", self.long)):
             with self.subTest(name=name):
                 p, _ = compute(row, json.loads(seed) if seed else None, Path(tools) / name,

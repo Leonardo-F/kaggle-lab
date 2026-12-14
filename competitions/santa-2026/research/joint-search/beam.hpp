@@ -6,6 +6,7 @@ namespace joint {
 // A queue entry represents one unknown operand and a suffix. Both the
 // quotient and the remainder can be the next unresolved integer.
 class InverseBeam {
+    friend class Refine;
     struct Pending {
         I value;
         double estimate;
@@ -235,6 +236,7 @@ public:
 };
 
 class Builder {
+    friend class Orchard;
     const Puzzle& p;
     Random& rng;
     int width, variant, window, shortlist;

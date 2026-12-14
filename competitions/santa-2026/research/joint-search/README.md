@@ -44,3 +44,25 @@ python "$d/build.py" --out "$tools/sanitize" --sanitize
 "$tools/sanitize/check"
 JOINT_TOOLS="$tools/sanitize" python -m unittest discover -s "$d" -v
 ```
+
+## 后续搜索与审计
+
+- `ladder` 在目标的商与余数上投票，动态规划恢复近似倍增序列，再变换公共因子的尺度、加入高频乘积。验证时所有参数都由初值运算得到。
+- `refine` 对大整数保留多个需要共同付费的商与余数。除了规范余数，还试商附近的已知值，分别合成两侧再比较整条链。多启动使用不同小基底。
+- `cascade` 随机切掉若干相连节点，对剩余值反复闭包。只要能经备选配方恢复全部目标，就可以重接多处依赖。一到两步的桥接也要付费。最终按真实可排程图择短。
+- `ledger.py` 读取原始程序和各自的检查点，核查指纹、实际种子、参数、逐题相等和严格改善关系。每个被改变的程序都保留根来源与修改路径。节点内多启动和内层图优化计入构造预算，独立导出后的搜索单独记账。
+- `audit.py` 在新目录生成独立求解与历史融合两份 CSV、逐题表、分阶段记录及汇总。生成时依次验证全部入选依赖并检查两份归档。只检查归档时无需中间文件。`replay.cjs` 直接加载仓库离线模拟器里的 BigInt 算术与 CSV 解析，不执行 UI 或网络请求。
+
+以下为第一次双线达标的命令。阶段更长时用同一条 `batch.py` 命令续算。批处理只执行指定依赖，已完成的阶段先审计再跳过，正在运行的研究进程依靠文件锁衔接。它不创建系统定时任务。重复运行时请保留同一编译环境、二进制与输入，不要在任务运行时覆盖工具。
+
+```sh
+d=research/joint-search
+o=experiments/joint-repeat
+python src/algorithms/native/build.py
+python "$d/build.py" --out "$o/tools"
+python "$d/batch.py" "$o" mix2 --jobs 8
+python "$d/audit.py" build "$o" "$o/report1" --solvers solvers1 --fresh fresh1 --historic history1 --best mix2
+python "$d/audit.py" check "$o/report1" --submissions "$o/report1"
+```
+
+只请求 `fresh1` 等纯从零阶段时，`batch.py` 不会读取历史解。要求顺序复跑全部依赖时可用 `plan.py` 生成单独的 shell 脚本，保存脚本前请确认父目录存在。运行批处理需要在目标目录的 `tools/` 先编译本目录所需工具。
