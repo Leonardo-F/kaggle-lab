@@ -57,6 +57,8 @@ def commands(stages, name, out):
                         "--trials", t, "--pair-budget", budget, "--seed", seed])
         yield run + jobs + ["--checkpoint", out / (name + ".db"), "--output", output]
         yield ["python", "src/verify.py", puzzles, output, "--report", output.with_suffix(".json")]
+    elif tool == "capture":
+        yield ["python", D / "capture.py", out, name]
     elif tool == "recover":
         parent = stages[parents[0]]
         yield ["python", "-u", D / "recover.py", puzzles, out / (parent["inputs"][0] + ".csv"),
@@ -72,6 +74,8 @@ def commands(stages, name, out):
         for path in inputs:
             run.extend(["--input", path])
         run.extend(jobs)
+        if "take" in spec:
+            run.extend(["--take", spec["take"]])
         if tool != "select":
             run.extend(["--exe", tools / tool, "--seed", spec["seed"], "--params", *params])
         yield run

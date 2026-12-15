@@ -99,6 +99,13 @@ def metadata(path, stage, replay, inputs):
         return dict(binary_sha256=report["exe"], iterations=report["iterations"],
                     checkpoint_sha256=report["checkpoint_meta"])
     require(info["validation"] == replay, f"{path}: replay disagrees with search report")
+    if tool == "capture":
+        from capture import records
+        captured, meta = records(path.parent, stage, inputs)
+        require(meta == info["execution"] and
+                {k: digest(v) for k, v in captured.items()} == {k: c for k, _, c in programs(path)},
+                f"{path}: invalid capture")
+        return meta
     if tool == "choose":
         require(inputs == [q["validation"]["submission_sha256"] for q in info["inputs"]],
                 f"{path}: different source order")
@@ -110,6 +117,8 @@ def metadata(path, stage, replay, inputs):
             f"{path}: wrong run fingerprint")
     require(f["count"] == stage.get("take", replay["puzzles"]), f"{path}: scope mismatch")
     wanted = {k: code for k, _, code in programs(path)}
+    selected = sorted(wanted, key=digest)[:f["count"]]
+    require(f["selected"] == digest(sorted(selected)), f"{path}: selection mismatch")
     stamp = digest(f)
     with path.with_suffix(".work").open() as fp:
         for line in fp:

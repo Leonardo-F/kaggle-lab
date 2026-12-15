@@ -16,6 +16,7 @@ from plan import HERE, load
 ARMS = ("archive", "solvers", "fresh", "historic", "best")
 MARGINS = ("new_solver", "fresh_optimizer", "history_optimizer", "mixed_optimizer")
 SNAPSHOTS = ("fresh", "best")
+TARGET = 130000
 
 
 def store(path, obj):
@@ -74,7 +75,8 @@ def statistics(records):
                 fresh_optimizer_saved=totals["solvers"]-totals["fresh"],
                 history_optimizer_saved=totals["archive"]-totals["historic"],
                 fresh_plus_original_history=mix, fresh_plus_optimized_history=prior,
-                target_exclusive=140000, beats_target=totals["best"] < 140000,
+                target_exclusive=TARGET, beats_target=totals["best"] < TARGET,
+                shortfall_to_pass=max(0, totals["best"] - (TARGET - 1)),
                 aggregate_reference_only=142153, difference_vs_reference=142153-totals["best"])
 
 
@@ -161,6 +163,10 @@ def check(folder, submissions):
     specs = load()
     for name, item in stages.items():
         require(specs[name] == item["spec"], f"{name}: changed parameters")
+        if specs[name]["tool"] == "capture":
+            require(item["execution"]["source"] == specs[specs[name]["source"]] and
+                    item["execution"]["count"] == item["replay"]["validated"],
+                    f"{name}: invalid source or capture size")
     for k, row in by_id.items():
         scores = [int(row[arm + "_steps"]) for arm in ARMS]
         require(all(int(row[m]) == d for m, d in marginal(*scores).items()) and

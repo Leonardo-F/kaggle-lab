@@ -17,6 +17,12 @@ def starts(row):
     return max(json.loads(row["starting_values"]))
 
 
+def has_band(row):
+    # Identify a concentration by digit count, without solver outputs.
+    target = json.loads(row["targets"])
+    return any(sum(len(str(x)) == d for x in target) >= 14 for d in (12, 15, 18))
+
+
 def put(path, raw):
     if path.exists():
         if path.read_bytes() != raw:
@@ -47,6 +53,15 @@ def main(puzzles, folder, puzzles_only=False):
                                    else "mixed") for r in rows])
     table(folder / "independent.csv", [row for row in rows if starts(row) > 40])
     table(folder / "structured.csv", [row for row in rows if starts(row) <= 40])
+    small = [row for row in rows if starts(row) <= 40]
+    table(folder / "bands.csv", [row for row in small if has_band(row)])
+    table(folder / "compact.csv", [row for row in small if not has_band(row)])
+    # Fixed views of the rows actually finished at the local handoff.
+    # hconnect1 completed row 196 before row 183 on its other worker.
+    table(folder / "view-rich230.csv", [r for r in rows if starts(r) > 40][:230])
+    table(folder / "view-bands61.csv", [r for r in small if has_band(r)][:61])
+    table(folder / "view-f216.csv", rows[:216])
+    table(folder / "view-h195.csv", [r for r in rows[:196] if r["id"] != "scored_0183"])
     if puzzles_only:
         return
     for dest, source in (

@@ -1,5 +1,9 @@
 # Santa 2026 联合构造实验
 
+[最新双回放结果和命令](../../docs/joint-construction.md) · [云端 Work 提示词](../../docs/cloud-work.md)
+
+云端只拿到此分支时，用 `audit.py check` 核验归档，用 `run.py` 读取归档或直接构造，按阶段顺序用 `milestone.py save --continuation` 汇总已完成的千题导出。原环境中的 `localBest` 依赖四个固定子集。它们由 `capture.py` 核验完整任务指纹后按题号投影，并保留原始检查点。完整重跑和直接接续的命令分列在交接文档里。
+
 本目录是研究分支的可选工具。生产 CLI、冻结内核、提交指针、模拟器均沿用原版本。
 下列命令均从 `competitions/santa-2026/` 运行。需要 Python 3.10+、仓库的求解依赖、C++17 编译器和支持文件锁与硬链接的本地文件系统。
 
@@ -66,3 +70,16 @@ python "$d/audit.py" check "$o/report1" --submissions "$o/report1"
 ```
 
 只请求 `fresh1` 等纯从零阶段时，`batch.py` 不会读取历史解。要求顺序复跑全部依赖时可用 `plan.py` 生成单独的 shell 脚本，保存脚本前请确认父目录存在。运行批处理需要在目标目录的 `tools/` 先编译本目录所需工具。
+
+## 联合重构和对照实验
+
+- `bands` 在 758 题中按题面选出 211 题，其中至少 14 个目标在同一个 12、15 或 18 位十进制区间。用全体目标和其余目标分别拟合公共因子，再构造整题。其余 547 题单独跑 `compact176`。分组仅决定搜索预算。
+- `reconnect` 切掉一个或多个节点的生成式，计算真正释放的运算数。重建过程中每恢复一个子目标，就补齐其余可达节点。按真实节点数和寄存器调度结果更新解。
+- `exclusion` 用一个 64 位字同时检查 64 个删除条件。先在给定值集合里做闭包，再计算付费增加一个辅助值的影响。能分别删掉两个旧值是联合替换的必要条件，实际替换前再验证同时删除的闭包。测试中另用小题枚举对照。指定 `take` 时按题号哈希选择试验题，其余题保留输入程序。
+- `rawwhole` 在本轮构造工具里关闭内部 `walk`，`rawcli` 再加入仓库生产求解器的原样输出。除 `bands` 外，开关也可能改变后续多启动的随机流。将差额作为整套配置消融，不归因到某条运算。独立导出后的优化从 `solvers4` 等根程序择优结果另行核算。
+- `milestone.py save` 用指定阶段的完整程序及进行中检查点已写完的记录逐题择短。只有累计至少降低 1,000 步或首次突破 130,000 步，且整份 CSV 通过 Python 与 BigInt 回放，才按分数导出。每次输出有独立的来源表和字节哈希。阶段跑完后用 `check` 逐题核实原始签名和来源。此类中间快照从不反向输入求解器或下一阶段。
+
+```sh
+python "$d/milestone.py" save "$o" submissions/joint-milestones --previous 142224
+python "$d/milestone.py" check "$o" submissions/joint-milestones/joint-hybrid-score-136743.json
+```

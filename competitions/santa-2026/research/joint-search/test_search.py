@@ -7,10 +7,15 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+
+from capture import records
 
 from choose import choose
 from run import compute, encode, main, verify
-from audit import marginal
+from audit import marginal, statistics, TARGET
+from inputs import has_band, starts
+from milestone import enough
 from plan import dependencies, load
 
 
@@ -93,6 +98,32 @@ class Selection(unittest.TestCase):
             main(args)
             self.assertEqual(args.output.read_bytes(), original)
 
+    def test_capture_respects_original_job_and_subset(self):
+        exe = self.folder / "tools" / "refine"
+        exe.parent.mkdir()
+        exe.write_text("synthetic binary digest")
+        args = SimpleNamespace(puzzles=self.puzzles, output=self.out, input=[], jobs=1,
+                               exe=exe, params=["4"], ids=None, take=None, seed=11, timeout=2)
+
+        def solve(row, *_):
+            return (json.loads(self.short) if row["id"] == "a" else []), {}
+
+        with patch("run.compute", side_effect=solve), contextlib.redirect_stdout(io.StringIO()):
+            main(args)
+        source = dict(tool="refine", domain="puzzles", params=[4], seed=11)
+        view = dict(name="projection", source="result", domain="subset")
+        with patch("capture.load", return_value={"result": source}):
+            program, meta = records(self.folder, view, [])
+            self.assertEqual(program, {"a": json.loads(self.short)})
+            self.assertEqual(meta["count"], 1)
+            source["seed"] += 1
+            with self.assertRaises(ValueError):
+                records(self.folder, view, [])
+            source["seed"] -= 1
+            self.out.with_suffix(".work").write_text("")
+            with self.assertRaises(ValueError):
+                records(self.folder, view, [])
+
     def test_accounting(self):
         # This row has improvements on both branches. Do not credit the
         # overlapping part twice, even if more than one optimizer found it.
@@ -104,10 +135,52 @@ class Selection(unittest.TestCase):
         with self.assertRaises(ValueError):
             marginal(10, 9, 7, 10, 8)
 
+    def test_goal_is_strict(self):
+        def example(steps):
+            record = {name + "_steps": steps for name in
+                      ("archive", "solvers", "fresh", "historic", "best")}
+            for name in ("archive_root", "solvers_root", "fresh_root", "fresh_last",
+                         "best_root", "best_source", "best_last"):
+                record[name] = "test"
+            record.update(marginal(*([steps] * 5)))
+            record["saved"] = 0
+            return statistics([record])
+
+        self.assertFalse(enough(136743, 135744))
+        self.assertTrue(enough(136743, 135743))
+        self.assertFalse(enough(130143, 130000))
+        self.assertTrue(enough(130143, 129999))
+        self.assertEqual(TARGET, 130000)
+        self.assertFalse(example(130000)["beats_target"])
+        self.assertEqual(example(130000)["shortfall_to_pass"], 1)
+        self.assertTrue(example(129999)["beats_target"])
+        self.assertEqual(example(129999)["shortfall_to_pass"], 0)
+
+    def test_band_split_uses_puzzle_only(self):
+        def row(count, scale=12):
+            return dict(starting_values="[9,40]", targets=encode(
+                list(range(10**(scale-1), 10**(scale-1) + count)) + [99, 10000]))
+        self.assertEqual(starts(row(14)), 40)
+        self.assertFalse(has_band(row(13)))
+        self.assertFalse(has_band(row(15, 11)))
+        for digits in (12, 15, 18):
+            self.assertTrue(has_band(row(14, digits)))
+
     def test_fresh_plan_does_not_read_archive(self):
         stages = load()
         self.assertNotIn("h142224", dependencies(stages, ["wzero"]))
         self.assertIn("h142224", dependencies(stages, ["mix1"]))
+        for name in ("rawwhole", "rawcli", "fconn4", "localSolvers", "localFresh"):
+            self.assertNotIn("h142224", dependencies(stages, [name]))
+        for name in ("free96raw", "ladder44raw", "richraw", "bands88raw", "compactraw"):
+            raw = stages[name]
+            self.assertEqual(raw["params"][3], 0)
+            self.assertNotIn("inputs", raw)
+        self.assertIn("h142224", dependencies(stages, ["mix7"]))
+        self.assertIn("h142224", dependencies(stages, ["localBest"]))
+        for item in stages.values():
+            if item["tool"] == "capture":
+                self.assertEqual(stages[item["source"]].get("inputs"), item.get("inputs"))
 
     def test_native_smoke(self):
         import os
@@ -123,6 +196,9 @@ class Selection(unittest.TestCase):
                                    ("split", "1 5 7 0", chain),
                                    ("ladder", "2 5 1 5 0.6 31", None),
                                    ("refine", "2 5 1 8 0.6 31 20", None),
+                                   ("bands", "3 5 1 4 0.6 31 16", None),
+                                   ("reconnect", "60 8 7 3 1 4 28", chain),
+                                   ("exclusion", "15 4 60 4 6 5", chain),
                                    ("cascade", "10 170 3 2 1 5 500 6", chain),
                                    ("walk", "20 1000 1 3 6 500 6", self.long)):
             with self.subTest(name=name):

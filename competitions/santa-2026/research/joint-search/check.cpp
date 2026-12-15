@@ -1,5 +1,7 @@
 // Native invariants for the research-only search. No official data needed.
 #include "walk.hpp"
+#include "exclusion.hpp"
+#include <set>
 #include "shelf.hpp"
 #include <sstream>
 
@@ -25,12 +27,95 @@ int reference(const Network& net, vector<int> order) {
     return pk;
 }
 
+// Reference closure scans every permitted operation, without using the
+// catalog or the bit masks of the implementation under test.
+set<I> forward(const set<I>& a, I limit) {
+    set<I> values;
+    for (I x:a) for (I y:a) {
+        if (x+y<=limit) values.insert(x+y);
+        if (x>y) values.insert(x-y);
+        if (Wide(x)*y<=limit) values.insert(x*y);
+        if (x%y==0) values.insert(x/y);
+    }
+    return values;
+}
+
+bool feasible(const Puzzle& p,const set<I>& allowed) {
+    set<I> got(p.starts.begin(),p.starts.end());
+    size_t count;
+    do {
+        count=got.size();
+        for (I v:forward(got,p.limit)) if (allowed.count(v)) got.insert(v);
+    } while (got.size()!=count);
+    return all_of(p.targets.begin(),p.targets.end(),[&](I v){return got.count(v);});
+}
+
+void check_exclusion(Random& rng) {
+    istringstream in("120 2 1 0 3 5 8");
+    Puzzle p(16,in);
+    int swaps=0, direct=0;
+    for (int rep=0;rep<80;++rep) {
+        Graph g;
+        vector<I> a=p.starts;
+        for (int j=0;j<6;++j) {
+            for (int k=0;k<30;++k) {
+                I x=a[rng(a.size())], y=a[rng(a.size())];
+                Step e=rng(2) ? Step{x+y,x,y,'+'} : Step{x*y,x,y,'*'};
+                if (!p.valid(e) || find(a.begin(),a.end(),e.v)!=a.end()) continue;
+                a.push_back(e.v);
+                g.push_back(e);
+                break;
+            }
+        }
+        set<I> allowed(a.begin(),a.end()), targets;
+        for (auto e:g) targets.insert(e.v);
+        for (auto e:g) {
+            targets.erase(e.a);
+            targets.erase(e.b);
+        }
+        p.targets.assign(targets.begin(),targets.end());
+        set<pair<I,I>> expected;
+        for (auto e:g) if (!targets.count(e.v)) {
+            allowed.erase(e.v);
+            if (feasible(p,allowed)) expected.emplace(e.v,0);
+            allowed.insert(e.v);
+        }
+        if (expected.empty()) {
+            auto options=forward(allowed,p.limit);
+            for (auto e:g) if (!targets.count(e.v)) {
+                allowed.erase(e.v);
+                for (I h:options) if (h!=e.v && !allowed.count(h)) {
+                    allowed.insert(h);
+                    if (feasible(p,allowed)) expected.emplace(e.v,h);
+                    allowed.erase(h);
+                }
+                allowed.insert(e.v);
+            }
+            swaps+=expected.size();
+        } else direct+=expected.size();
+        SetMemory recent;
+        ExclusionStats stats;
+        Exclusion evaluator(p,g,rng,recent,stats);
+        auto found=evaluator.witnesses();
+        set<pair<I,I>> actual(found.begin(),found.end());
+        assert(actual==expected);
+        Graph next=evaluator.choose(3,100);
+        if (!expected.empty()) {
+            assert(!next.empty() && next.size()<=g.size());
+            Network test(p,next);
+            for (Step e:next) assert(p.valid(e));
+        }
+    }
+    assert(swaps>0 && direct>0);
+}
+
 int main() {
     istringstream in("1000000000000000000 2 2 4 3 4 9 12 "
                      "6 + 3 3 8 + 4 4 9 + 3 6 12 + 4 8");
     Puzzle p(3,in);
     Network net(p,p.input);
     Random rng(848660);
+    check_exclusion(rng);
     assert(net.peak(net.topo()) == 4);
     auto order = net.topo();
     assert(OrderSearch(net,3).arrange(order,rng,32));

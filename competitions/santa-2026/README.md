@@ -4,6 +4,8 @@
 
 当前默认命令行求解器是 **V12**。三组候选从官方千题独立生成，本地回放确认 **1,000/1,000 合法，155,443 步**。同一次运行只取原有两组为 158,955 步，加入自适应组省 3,512 步（2.21%）。用 `--version v11` 可运行原两组。详见 [V12 全量验收与复现](docs/v12-preview-acceptance.md)。
 
+研究分支已有两份千题双回放归档。[从零求解与优化](submissions/joint-fresh-score-137137.csv) **137,137 步**，[历史融合与优化](submissions/joint-hybrid-score-136460.csv) **136,460 步**。见[逐题贡献和接续命令](docs/joint-construction.md)与[云端 Work 提示词](docs/cloud-work.md)。默认版本和正式发布指针不变。
+
 ## 互动算法报告
 
 下载 [Santa-2026-Interactive-Report.html](Santa-2026-Interactive-Report.html) 后用浏览器离线打开。五关围绕同一道题展开：构造合法程序、改写共享依赖、安排寄存器、理解候选搜索、改变约束并独立验证。第二遍按共同数学问题组织试商、路径联合、限额修复与配对消融实验，版本号用于追溯。成绩和工程验收收在档案中，模拟器保留历史回放。
@@ -96,7 +98,7 @@ src/
 
 ## 历史归档
 
-[可下载的最佳归档](submissions/latest.json)为 V10 Full（164,306 步）。V11 冻结研究为 158,955 步，冻结 V12 为 156,567 步。将已有 V1–V12 历史存档与集成版的程序逐题择优得到 155,157 步，属于本地后处理。版本出处与验证范围见 [算法演进](docs/algorithm-evolution.md)和 [V12 验收](docs/v12-preview-acceptance.md)。
+[正式发布指针](submissions/latest.json)为 V10 Full（164,306 步）。V11 冻结研究为 158,955 步，冻结 V12 为 156,567 步。将已有 V1–V12 历史存档与集成版的程序逐题择优得到 155,157 步，属于本地后处理。版本出处与验证范围见 [算法演进](docs/algorithm-evolution.md)和 [V12 验收](docs/v12-preview-acceptance.md)。
 
 ## 测试
 

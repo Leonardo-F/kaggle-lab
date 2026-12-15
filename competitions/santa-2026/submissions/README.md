@@ -1,10 +1,12 @@
 # Santa 2026 提交 CSV
 
-本目录保留独立求解版本与一份独立后处理混合归档，均可入库（独立 CSV 约 2.5–4 MB）。文件只含题号和我们自产的指令程序，不含官方题目数据。
+研究分支交接使用 [137,137 步从零解](joint-fresh-score-137137.csv)和 [136,460 步历史融合解](joint-hybrid-score-136460.csv)。[历史里程碑](joint-milestones/joint-hybrid-score-136743.csv)另存。见[逐题来源与双回放](../docs/joint-construction.md)。比赛用 CSV 只含题号和运算程序，不含官方题面。
+
+## 正式版本和旧版混合归档
 
 | 文件 | 类型 | 本地验证步数 |
 | --- | --- | ---: |
-| `elf-calculator-independent-v10-score-164306.csv` | **最佳可下载归档 V10 Full** | **164,306** |
+| `elf-calculator-independent-v10-score-164306.csv` | **正式发布指针 V10 Full** | **164,306** |
 | `elf-calculator-independent-v9-score-175604.csv` | 独立 V9（历史，从对应 Git 提交复现） | 175,604 |
 | `elf-calculator-independent-v8-score-194444.csv` | 独立 V8 Final（历史） | 194,444 |
 | `elf-calculator-independent-v7-score-198388.csv` | 独立 V7（历史） | 198,388 |

@@ -177,12 +177,14 @@ public:
         : b(p,random,6+flavor%6,width,0,options,age,temp),mode(mode),span(span) {
         foundation(flavor);
     }
-    Graph run() {
+    Graph run(const vector<I>& hints={},const vector<I>& ahead={}) {
         auto& p=b.p;
         double relative=(mode&8) ? .11+b.rng.unit()*.085 : 0;
         while (true) {
             vector<I> todo;
-            for (I t:p.targets) if (!b.contains(t)) todo.push_back(t);
+            for (I t:hints) if (!b.contains(t)) todo.push_back(t);
+            if (todo.empty()) for (I t:ahead) if (!b.contains(t)) todo.push_back(t);
+            if (todo.empty()) for (I t:p.targets) if (!b.contains(t)) todo.push_back(t);
             if (todo.empty()) break;
             auto anchors=b.pool;
             b.rng.shuffle(anchors);
