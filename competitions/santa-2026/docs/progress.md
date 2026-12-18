@@ -1,5 +1,13 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R10 F5→H5 融合
+
+R09 的 F5=134,336 逐题融合进 H5=134,088：H → **134,039**（−49，27 题），F 仍 **134,336**。R04→R10 累计 F 137,137→134,336（−2,801）、H 136,460→134,039（−2,421）；距 131,000 还差 3,336 / 3,039。新归档 `submissions/joint-hybrid-score-134039.csv`。[V17 R10 报告](v17-r10.md) · [逐题台账](reports/v17-r10/rows.csv)
+
+## 2026-12-19 · V17 R09 reconnect-long 千题扩样
+
+R08 的 `reconnect-long`（seed 347019，`2600 17 7 5 2 9 520`）扩到千题：F 134,835→**134,336**（−499，305 题），H 134,503→**134,088**（−415，279 题）；两线千题 Python+BigInt 双回放。新归档 `submissions/joint-fresh-score-134336.csv`、`submissions/joint-hybrid-score-134088.csv`。[V17 R09 报告](v17-r09.md) · [逐题台账](reports/v17-r09/rows.csv)
+
 ## 2026-12-18 · V17 R08 当前最佳上的算子/配置筛选
 
 E3-dev/check 各 24 题、9 个候选：`reconnect-long`（seed 347019，`2600 17 7 5 2 9 520`）两线最优且双批过门槛（F dev +20/9 题、check +8/7 题；H dev +13/6、check +13/8），列为 R09 千题扩样候选。walk/walkdeep/split/cascade 仅 0–3 步；20 份输出千题双回放通过。[V17 R08 报告](v17-r08.md) · [逐题台账](reports/v17-r08/rows.csv)

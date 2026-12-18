@@ -1,0 +1,122 @@
+{
+  "accounting": {
+    "F": {
+      "after": 134336,
+      "base": 137137,
+      "gap_to_131000": 3336,
+      "note": "F 路由 R04、R06、R09 三轮优化至 134,336；未导入 H 程序。",
+      "optimizer_saved": 2801
+    },
+    "H": {
+      "after_fusion": 134039,
+      "after_optimizer": 134088,
+      "base": 134088,
+      "by_stratum_fusion": {
+        "bands": 12,
+        "compact": 21,
+        "independent": 16
+      },
+      "cumulative_breakdown": {
+        "R04_optimizer": 1334,
+        "R05_fusion": 154,
+        "R06_optimizer": 428,
+        "R07_fusion": 41,
+        "R09_optimizer": 415,
+        "R10_fusion": 49
+      },
+      "fusion_saved": 49,
+      "fusion_wins": 27,
+      "gap_to_131000": 3039,
+      "last_after": {
+        "astra": 6,
+        "cascade0": 10,
+        "connect1": 17,
+        "excludeB": 1,
+        "fcascade": 27,
+        "fsplit": 4,
+        "fsplit2": 4,
+        "fwalk": 45,
+        "h142224": 33,
+        "hp3": 3,
+        "hw1": 3,
+        "hw4": 1,
+        "ladder44": 24,
+        "localF": 11,
+        "localRich": 1,
+        "product36": 24,
+        "reconnect-long": 303,
+        "split2": 1,
+        "strongF": 38,
+        "strongF2": 14,
+        "strongH": 222,
+        "strongH2": 180,
+        "v14": 21,
+        "walk1": 1,
+        "wzero": 6
+      },
+      "roots_after": {
+        "astra": 80,
+        "blind": 37,
+        "free96": 113,
+        "h142224": 113,
+        "ladder44": 281,
+        "localBands": 16,
+        "localRich": 78,
+        "product36": 158,
+        "productraw": 5,
+        "v14": 119
+      },
+      "total_from_H0": 2421
+    }
+  },
+  "conclusion": "H 134,088 → 134,039（−49，27 题）；F 134,336。R04→R10 累计：F 137,137→134,336（−2,801），H 136,460→134,039（−2,421）。距 131,000：F 差 3,336，H 差 3,039。两线均千题双回放。",
+  "config": {
+    "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r10-fusion/fused.csv --input submissions/joint-hybrid-score-134088.csv --input submissions/joint-fresh-score-134336.csv",
+    "input_order": [
+      "submissions/joint-hybrid-score-134088.csv",
+      "submissions/joint-fresh-score-134336.csv"
+    ],
+    "tie_rule": "等长保留先项 H5",
+    "tool": "research/joint-search/run.py --input H5 --input F5 (selection only)"
+  },
+  "cross_line_before_fusion": {
+    "F_strictly_shorter": 27,
+    "H_strictly_shorter": 136,
+    "ties": 837
+  },
+  "inputs": {
+    "F5": {
+      "path": "submissions/joint-fresh-score-134336.csv",
+      "score": 134336,
+      "sha256": "1f28cb2b9b3e34c4e45916be632a1ca0096bec9034ed57f4f5d821f4d58b82e9"
+    },
+    "H5": {
+      "path": "submissions/joint-hybrid-score-134088.csv",
+      "score": 134088,
+      "sha256": "7dbdfeb76b6b9c279a2909385829b12e0fc7b9beda4ab74e6a2615350484f142"
+    }
+  },
+  "ledger": {
+    "note": "H 线：R09 H 行（H4→reconnect-long→H5）+ 本轮 fusion_F5（H5→min(H5,F5)）；F 线未变更，其 R04+R06+R09 链见 docs/reports/v17-r04|r06|r09/rows.csv。",
+    "rows": "docs/reports/v17-r10/rows.csv",
+    "rows_count": 3000,
+    "rows_sha256": "f4770cc4440df353592a97167c6b1f59c22fe7cee1df8ab31de25240784459c0"
+  },
+  "next": "本轮收尾：继续的话优先 F 的下一轮独立优化（F 差距 3,336 更大），随后再融合；原始分数 R 仍只有 E1-dev 24 题基线，需另立轮次。",
+  "output": {
+    "max_steps": 295,
+    "path": "submissions/joint-hybrid-score-134039.csv",
+    "score": 134039,
+    "sha256": "1d378b1f2ccd5ecee8d1928f07086167e4691050ea895ad423980b57e65012ab",
+    "validation": {
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "score": 134039,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "submission_sha256": "1d378b1f2ccd5ecee8d1928f07086167e4691050ea895ad423980b57e65012ab",
+      "validated": 1000
+    }
+  },
+  "round": "V17 R10",
+  "title": "独立 134,336 逐题融合进入历史融合 134,088：H0→…→H5→fusion_F5，得 134,039"
+}
