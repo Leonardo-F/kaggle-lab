@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V17 R25: multibias full-F run (F11=133,573 → F12=133,477; seed 604725)."""
+"""V17 R25: long full-F run (F11=133,447 → F12=133,411; seed 604726)."""
 from __future__ import annotations
 import csv, hashlib, json, sys
 from collections import Counter
@@ -17,7 +17,7 @@ F11 = ROOT / "submissions/joint-fresh-score-133447.csv"
 F12 = ROOT / "submissions/joint-fresh-score-133411.csv"
 HBASE = ROOT / "submissions/joint-hybrid-score-133295.csv"
 SEED = 604726
-PARAMS = ["2600", "17", "15", "5", "2", "9", "520"]
+PARAMS = ["2600", "17", "7", "5", "2", "9", "520"]
 JOBS = 10
 STAGE = "multibias"
 
@@ -125,7 +125,7 @@ def main() -> None:
                          after_steps=bsteps, program_sha256=bsha, net_saved=0, selected=0,
                          root=blineage[0][0], source=b["source"], last=blineage[-1][0],
                          lineage=fmt(blineage), cpu_seconds="", status="base",
-                         reason="本轮起点（F11 / R19 末态）"))
+                         reason="本轮起点（F11 / R23 末态）"))
         rows.append(dict(run_id="v17-r25", split="full1000", route="F", arm="R21-multibias",
                          id=pid, stratum=strata[pid], stage_order=2, stage_id=STAGE,
                          kind="optimizer",
