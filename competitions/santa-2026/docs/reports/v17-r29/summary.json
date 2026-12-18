@@ -1,0 +1,206 @@
+{
+  "arms": {
+    "long": {
+      "by_stratum_saved": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 3
+      },
+      "by_stratum_wins": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "f47f77f6d1dc5c8b5a66baf6215b52e117b4afc7c52d62ed39a4a0eea2088765",
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 3,
+      "seed": 604728,
+      "ties": 22,
+      "time": {
+        "real": 71.42,
+        "sys": 1.51,
+        "user": 425.9
+      },
+      "tool": "reconnect",
+      "wins": 2
+    },
+    "multibias": {
+      "by_stratum_saved": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 1
+      },
+      "csv_sha256": "e0d3739672b70fd33a7fc5461020762746c0d7414d82aab048a597ee53353280",
+      "params": [
+        2600,
+        17,
+        15,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 2,
+      "seed": 604728,
+      "ties": 23,
+      "time": {
+        "real": 120.79,
+        "sys": 2.43,
+        "user": 731.98
+      },
+      "tool": "reconnect_multi",
+      "wins": 1
+    },
+    "pivot": {
+      "by_stratum_saved": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "931f8de50901ab1e2dcdfeb9cc75c92a84bf07d122c229160ef2730d4990ea90",
+      "params": [
+        2600,
+        17,
+        15,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 2,
+      "seed": 604728,
+      "ties": 22,
+      "time": {
+        "real": 65.5,
+        "sys": 1.61,
+        "user": 442.93
+      },
+      "tool": "reconnect_pivot",
+      "wins": 2
+    },
+    "single": {
+      "by_stratum_saved": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 1
+      },
+      "by_stratum_wins": {
+        "bands": 0,
+        "compact": 0,
+        "independent": 1
+      },
+      "csv_sha256": "af2689eaf92614a344e8b29d1b879d777a2d9e0f23c3314234cfe8837efcc5b1",
+      "params": [
+        2600,
+        17,
+        15,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 1,
+      "seed": 604728,
+      "ties": 23,
+      "time": {
+        "real": 48.94,
+        "sys": 1.04,
+        "user": 278.98
+      },
+      "tool": "reconnect_single",
+      "wins": 1
+    }
+  },
+  "conclusion": "v4-dev 24 题：long 3/2、multibias 2/1、single 1/1、pivot 2/2；两个新边界变体都不优于基线，没有达到筛选价值。本轮无 check/full，不产生新归档；v4-check 未用。",
+  "context": {
+    "F_base": {
+      "path": "submissions/joint-fresh-score-133345.csv",
+      "score": 133345,
+      "sha256": "41ead19ec01d2c4a410b2f22584f20d09084923853e112f8d5e04396bcf571e6"
+    },
+    "cohort": {
+      "dev_ids": "experiments/roadmap-cohorts-v4/v4-dev.ids",
+      "n": 24,
+      "sha256": "c1c4bfc9d0bea0d961e9b7a96b64d1867f6e82698b46dcc5cc8e6ac51823573a"
+    },
+    "new_kernels": {
+      "change": "从 reconnect.hpp 复制后仅加一行：single -> style=rng(5)（恒单根）；pivot -> style=7+rng(3)（恒 pivot）；mode&8 触发。旧 reconnect.hpp 未改。",
+      "reconnect": {
+        "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798"
+      },
+      "reconnect_multi": {
+        "binary_sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b"
+      },
+      "reconnect_pivot": {
+        "binary_sha256": "d5151e07497e6c295ade1c733cf34414db81da16af24d4f4e668638a94a7e9cd",
+        "hpp_sha256": "1a5eff8af31241caed632e7172635ff2aee857fe6da0c3d72750af152b14f85d"
+      },
+      "reconnect_single": {
+        "binary_sha256": "8ca814bbfbd511de048e0c84a82697de62efe353d903123710b1d301c0e21c51",
+        "hpp_sha256": "a01cdfe77c599bdd0d930b7e19c1cad7c9b88aa5a26cfe78a1047a68d7796d86"
+      }
+    },
+    "note": "v4 由 cohorts_v4.py 生成：排除 E1–E3 六份 + v2 + v3（共 228 id）后，按 santa131-v4 分层抽 8/8/8；与旧 cohort 0 重叠（脚本断言）。"
+  },
+  "decision": "no new-kernel arm beats long baseline; long 3/2 reaches dev gate exactly but no check/full ran; stop this direction",
+  "gate": {
+    "dev_pass": {
+      "long": true,
+      "multibias": false,
+      "pivot": false,
+      "single": false
+    },
+    "dev_required": {
+      "saved": 3,
+      "wins": 2
+    }
+  },
+  "ledger": {
+    "rows": "docs/reports/v17-r29/rows.csv",
+    "rows_count": 192,
+    "rows_sha256": "8191bcd48a0d35ac6ff73a08ccc12ff748c055a27f12d295edc20b03f5c374fd"
+  },
+  "next": "本轮新 kernel 变体为负结果；收益已衰减。可保留 v4-check 供后续，或换其它算法方向。",
+  "round": "V17 R29",
+  "title": "v4-dev 筛 single/pivot 新边界变体（负结果）：均不优于 long 基线",
+  "validation": {
+    "long": {
+      "csv_sha256": "f47f77f6d1dc5c8b5a66baf6215b52e117b4afc7c52d62ed39a4a0eea2088765",
+      "max_steps": 294,
+      "score": 133342
+    },
+    "multibias": {
+      "csv_sha256": "e0d3739672b70fd33a7fc5461020762746c0d7414d82aab048a597ee53353280",
+      "max_steps": 294,
+      "score": 133343
+    },
+    "pivot": {
+      "csv_sha256": "931f8de50901ab1e2dcdfeb9cc75c92a84bf07d122c229160ef2730d4990ea90",
+      "max_steps": 294,
+      "score": 133343
+    },
+    "single": {
+      "csv_sha256": "af2689eaf92614a344e8b29d1b879d777a2d9e0f23c3314234cfe8837efcc5b1",
+      "max_steps": 294,
+      "score": 133344
+    }
+  }
+}

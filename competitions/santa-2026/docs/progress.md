@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R29 v4-dev 新边界 kernel 筛选（负结果）
+
+v4-dev（排除 E1–E3/v2/v3 的 24 题）筛 single/pivot 新变体：long 基线 3/2、multibias 2/1、single 1/1、pivot 2/2；新变体均不优于基线，未 check/full、无新归档。[V17 R29 报告](v17-r29.md) · [逐题台账](reports/v17-r29/rows.csv)
+
 ## 2026-12-19 · V17 R28 F13→H13 融合
 
 R27 的 F13=133,345 逐题融合进 H13=133,261：H → **133,204**（−57，42 题），F 仍 133,345。R04→R28 累计 F 137,137→133,345（−3,792）、H 136,460→133,204（−3,256）；距 131,000 差 2,345 / 2,204。新归档 `submissions/joint-hybrid-score-133204.csv`。[V17 R28 报告](v17-r28.md) · [逐题台账](reports/v17-r28/rows.csv)
