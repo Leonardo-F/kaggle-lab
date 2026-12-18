@@ -1,0 +1,176 @@
+{
+  "aggregate_reference_only": 142153,
+  "archive_git": "1e561ac8f5786839622d5e88d283fc207ee24539",
+  "archive_rows_sha256": "029ccac3b879220c5c0c69f9bc53e35d525d243c9e212292587effb8546a215c",
+  "archive_sha256": "590a5a2beae2da824b06940ea4eac7b3e1d514cd2f1e1846af9170796488a080",
+  "artifacts": {
+    "best": {
+      "file": "joint-hybrid-score-136460.csv",
+      "replay": {
+        "max_steps": 297,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 136460,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "15f49d5f20d40c35fe7f2e82d478b2837fa8fed93fcc9df75cf098d0028a041d",
+        "validated": 1000
+      }
+    },
+    "fresh": {
+      "file": "joint-fresh-score-137137.csv",
+      "replay": {
+        "max_steps": 297,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 137137,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "ba0423e2c16793c457d336df80a222c652a545bab141156902604dc56cfe97e6",
+        "validated": 1000
+      }
+    }
+  },
+  "beats_target": false,
+  "difference_vs_reference": 5693,
+  "fresh_optimizer_saved": 2298,
+  "fresh_plus_optimized_history": 136815,
+  "fresh_plus_original_history": 136915,
+  "history_optimizer_saved": 1108,
+  "improved": 804,
+  "marginal_from_history": {
+    "fresh_optimizer": {
+      "steps": 1525,
+      "wins": 594
+    },
+    "history_optimizer": {
+      "steps": 100,
+      "wins": 64
+    },
+    "mixed_optimizer": {
+      "steps": 355,
+      "wins": 202
+    },
+    "new_solver": {
+      "steps": 3784,
+      "wins": 544
+    }
+  },
+  "origins": {
+    "archive_root": {
+      "base": 806,
+      "independent": 71,
+      "raw": 123
+    },
+    "best_last": {
+      "astra": 7,
+      "cascade0": 23,
+      "connect1": 199,
+      "excludeB": 3,
+      "fcascade": 139,
+      "free96": 2,
+      "fsplit": 33,
+      "fsplit2": 59,
+      "fwalk": 155,
+      "h142224": 79,
+      "hp3": 6,
+      "hr2": 3,
+      "hw1": 6,
+      "hw4": 6,
+      "ladder44": 32,
+      "localBands": 14,
+      "localF": 62,
+      "localH": 13,
+      "localRich": 68,
+      "product36": 26,
+      "split1": 3,
+      "split2": 5,
+      "v14": 21,
+      "walk1": 9,
+      "wzero": 27
+    },
+    "best_root": {
+      "astra": 65,
+      "blind": 37,
+      "free96": 114,
+      "h142224": 177,
+      "ladder44": 271,
+      "localBands": 14,
+      "localRich": 68,
+      "product36": 150,
+      "productraw": 5,
+      "v14": 99
+    },
+    "best_source": {
+      "astra": 65,
+      "blind": 37,
+      "free96": 114,
+      "history/base": 147,
+      "history/independent": 15,
+      "history/raw": 15,
+      "ladder44": 271,
+      "localBands": 14,
+      "localRich": 68,
+      "product36": 150,
+      "productraw": 5,
+      "v14": 99
+    },
+    "fresh_last": {
+      "astra": 13,
+      "cascade0": 54,
+      "fcascade": 200,
+      "free96": 14,
+      "fsplit": 51,
+      "fsplit2": 75,
+      "fwalk": 255,
+      "ladder44": 51,
+      "localBands": 17,
+      "localF": 68,
+      "localRich": 89,
+      "product36": 32,
+      "v14": 23,
+      "wzero": 58
+    },
+    "fresh_root": {
+      "astra": 100,
+      "blind": 40,
+      "free96": 117,
+      "ladder44": 308,
+      "localBands": 17,
+      "localRich": 89,
+      "product36": 170,
+      "productraw": 5,
+      "v14": 154
+    },
+    "solvers_root": {
+      "astra": 61,
+      "blind": 1,
+      "free96": 86,
+      "ladder44": 388,
+      "localBands": 44,
+      "localRich": 153,
+      "product36": 198,
+      "productraw": 4,
+      "v14": 65
+    }
+  },
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "roles": {
+    "archive": "h142224",
+    "best": "localBest",
+    "fresh": "localFresh",
+    "historic": "localHistory",
+    "solvers": "localSolvers"
+  },
+  "rows_sha256": "cf462342517223ab5f589ea0e60600877e52deaf04cded9ec873df71c2308cfd",
+  "saved": 5764,
+  "shortfall_to_pass": 6461,
+  "stages_sha256": "2c94b928bdc8d25830f344993fa57591dca427ec67a7d570b9250a7f3f8b6516",
+  "target_exclusive": 130000,
+  "ties": 196,
+  "totals": {
+    "archive": 142224,
+    "best": 136460,
+    "fresh": 137137,
+    "historic": 141116,
+    "solvers": 139435
+  }
+}

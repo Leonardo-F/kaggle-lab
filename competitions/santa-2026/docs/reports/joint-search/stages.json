@@ -1,0 +1,1938 @@
+{
+  "astra": {
+    "arm": "fresh",
+    "execution": {
+      "checkpoint_sha256": "b1f8aaee4dfb151aedf384302bfd1febaf37c07f7f5ec6f626689d969689cfbd",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v16"
+    },
+    "replay": {
+      "max_steps": 416,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 156757,
+      "submission_sha256": "854cafff18ebc4c1dedcb315e7b256a51512103c006af0e4be3f9d465520fba6",
+      "validated": 1000
+    },
+    "spec": {
+      "jobs": 4,
+      "name": "astra",
+      "tool": "production",
+      "version": "v16"
+    }
+  },
+  "blind": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "e985b31e6add8053c10ad7bfa69af69ed9b173b92ba20fb74bbc9fe55cf7b77a",
+      "fingerprint_sha256": "189cfd73a44a6c94e3f4ee36b1347ac46014f2d4a0357e92b2d9d20dcaf47ba2",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "replay": {
+      "max_steps": 310,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 155278,
+      "submission_sha256": "ba7f4f7b16d252e8cd88c29b329f05afe9b53fb09bae6b990f4a04b8b9bc8997",
+      "validated": 1000
+    },
+    "spec": {
+      "jobs": 2,
+      "name": "blind",
+      "params": [
+        10,
+        18,
+        1,
+        0,
+        6,
+        "0.76"
+      ],
+      "seed": 121401,
+      "tool": "cold"
+    }
+  },
+  "cascade0": {
+    "arm": "fresh",
+    "before_search": 143209,
+    "execution": {
+      "binary_sha256": "60022d0091480ebd759e67b3e9a21ad9828e3d6bb73485cc113dd59e234aafd5",
+      "fingerprint_sha256": "3c136d917a141236726cbd86f62ec58866109fa7e881a720efa61114d0c9dc07",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 495,
+    "optimizer_wins": 321,
+    "replay": {
+      "max_steps": 306,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 142714,
+      "submission_sha256": "be47fed5170f6029745570603debcb08550abf3b15d79e1f6e5029b398a00e44",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "wzero",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "wzero"
+      ],
+      "jobs": 1,
+      "name": "cascade0",
+      "params": [
+        440,
+        178,
+        6,
+        4,
+        1,
+        12,
+        8400,
+        76
+      ],
+      "seed": 413721,
+      "tool": "cascade"
+    }
+  },
+  "connect1": {
+    "arm": "mixed",
+    "before_search": 138497,
+    "execution": {
+      "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "fingerprint_sha256": "65961a0e776ab9a590b60668795dac1ec7e1b1686c5e559b380ae5d1c4e9bb7f",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 1545,
+    "optimizer_wins": 609,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 136952,
+      "submission_sha256": "ea45954ee32f894bb6b15ce64c2322dac0b0d19498225c86c5bd007aa4844cec",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "mix2",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "mix2"
+      ],
+      "jobs": 1,
+      "name": "connect1",
+      "params": [
+        450,
+        9,
+        7,
+        3,
+        1,
+        5,
+        135
+      ],
+      "seed": 853227,
+      "tool": "reconnect"
+    }
+  },
+  "excludeA": {
+    "arm": "mixed",
+    "before_search": 137472,
+    "execution": {
+      "binary_sha256": "46fed874f38d1a0c1ae42faab85567c2f4fe179d7e72ee43e0423f09c2390d4b",
+      "fingerprint_sha256": "ed81def1864b6e0763c82d56c8f64fcf4dd6de00f0c60812b7178b17194e8cab",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 15,
+    "optimizer_wins": 12,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137457,
+      "submission_sha256": "326f150f0847ed416532be158d19ee65fefa214129c20c11ed2a10da2f39a955",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fbranch",
+        "saved": 0,
+        "selected": 811
+      },
+      {
+        "added": 0,
+        "improvements": 189,
+        "input": "mix2",
+        "saved": 399,
+        "selected": 189
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fbranch",
+        "mix2"
+      ],
+      "jobs": 1,
+      "name": "excludeA",
+      "params": [
+        160,
+        6,
+        480,
+        8,
+        66,
+        9
+      ],
+      "seed": 298759,
+      "take": 56,
+      "tool": "exclusion"
+    }
+  },
+  "excludeB": {
+    "arm": "mixed",
+    "before_search": 137472,
+    "execution": {
+      "binary_sha256": "46fed874f38d1a0c1ae42faab85567c2f4fe179d7e72ee43e0423f09c2390d4b",
+      "fingerprint_sha256": "9668afa11e7f00720ffd6454eb0428acca6ec0122834f44e315cb79349a0b0ee",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 28,
+    "optimizer_wins": 21,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137444,
+      "submission_sha256": "16eafaf90210f236391d6ae86f1a06b82b093a11e63a01873d806af192dc7d04",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fbranch",
+        "saved": 0,
+        "selected": 811
+      },
+      {
+        "added": 0,
+        "improvements": 189,
+        "input": "mix2",
+        "saved": 399,
+        "selected": 189
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fbranch",
+        "mix2"
+      ],
+      "jobs": 1,
+      "name": "excludeB",
+      "params": [
+        1150,
+        7,
+        40,
+        5,
+        180,
+        7
+      ],
+      "seed": 180708,
+      "take": 64,
+      "tool": "exclusion"
+    }
+  },
+  "fbranch": {
+    "arm": "fresh",
+    "before_search": 137871,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "0fba650ba9e321348f28d29e8c2c1c992a28cb16258e48c24f5dd214049606bc",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137871,
+      "submission_sha256": "267298cbcbd54c40432f2ba6f9970b564c9acf77cbbb6064314d6ce7aaa266c7",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fwalk",
+        "saved": 0,
+        "selected": 826
+      },
+      {
+        "added": 0,
+        "improvements": 174,
+        "input": "fsplit",
+        "saved": 280,
+        "selected": 174
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fwalk",
+        "fsplit"
+      ],
+      "jobs": 4,
+      "name": "fbranch",
+      "tool": "select"
+    }
+  },
+  "fcascade": {
+    "arm": "fresh",
+    "before_search": 137871,
+    "execution": {
+      "binary_sha256": "60022d0091480ebd759e67b3e9a21ad9828e3d6bb73485cc113dd59e234aafd5",
+      "fingerprint_sha256": "3d3c92d7f6c610fcb2fc01c0ff7bbd3799ed43f10270963021a1c58d6faa3cd2",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 317,
+    "optimizer_wins": 240,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137554,
+      "submission_sha256": "8f4d722691ddf91b3da11a27774f30474060a9fa0041231c1c91d6f1792ff77f",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fbranch",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fbranch"
+      ],
+      "jobs": 3,
+      "name": "fcascade",
+      "params": [
+        720,
+        155,
+        8,
+        3,
+        1,
+        10,
+        8000,
+        115
+      ],
+      "seed": 41118,
+      "tool": "cascade"
+    }
+  },
+  "free96": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "e985b31e6add8053c10ad7bfa69af69ed9b173b92ba20fb74bbc9fe55cf7b77a",
+      "fingerprint_sha256": "2b60c9b7e497af20a8a2fb506324af839eaf929c21173e7dce4f0524dbe550a5",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "replay": {
+      "max_steps": 299,
+      "puzzles": 242,
+      "puzzles_sha256": "4bd12745a688fd70f3e9fd83ecf80898dbbe3ef4e8317a7886af8926ca12fe3a",
+      "score": 50467,
+      "submission_sha256": "0f0cd0b3301bc7705c51bc183bd2d1b3a5aefd9ce1d977a559af704d21117786",
+      "validated": 242
+    },
+    "spec": {
+      "domain": "independent",
+      "jobs": 3,
+      "name": "free96",
+      "params": [
+        96,
+        16,
+        1,
+        30,
+        6,
+        "0.67"
+      ],
+      "seed": 923471,
+      "tool": "cold"
+    }
+  },
+  "fresh0": {
+    "arm": "fresh",
+    "before_search": 146137,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "2b3ae8a318fadd9a33663479d70ae9f99d7d98d9881719caa56f959e45740c33",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 310,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 146137,
+      "submission_sha256": "1142ff91f6a8f31334b81450107b1017873e194eba1496c8fb57d077f5df3d73",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "v14",
+        "saved": 0,
+        "selected": 501
+      },
+      {
+        "added": 0,
+        "improvements": 290,
+        "input": "astra",
+        "saved": 914,
+        "selected": 228
+      },
+      {
+        "added": 0,
+        "improvements": 271,
+        "input": "blind",
+        "saved": 2142,
+        "selected": 271
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "v14",
+        "astra",
+        "blind"
+      ],
+      "jobs": 4,
+      "name": "fresh0",
+      "tool": "select"
+    }
+  },
+  "fresh1": {
+    "arm": "fresh",
+    "before_search": 139214,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "b86beafc698e897f65f37fead3a855f02947ff707804c2426908a9658afd7393",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 299,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 139214,
+      "submission_sha256": "d4bcc201a07dddde761b05a60856bd7b9b7cf8faf66e23accb5f3d09052a06f6",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "solvers1",
+        "saved": 0,
+        "selected": 735
+      },
+      {
+        "added": 0,
+        "improvements": 265,
+        "input": "cascade0",
+        "saved": 738,
+        "selected": 265
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "solvers1",
+        "cascade0"
+      ],
+      "jobs": 4,
+      "name": "fresh1",
+      "tool": "select"
+    }
+  },
+  "fsplit": {
+    "arm": "fresh",
+    "before_search": 139214,
+    "execution": {
+      "binary_sha256": "87242b61a0397da422107fbd4bbbd4f55eab2815136db831590b94aa4662eb46",
+      "fingerprint_sha256": "b933e024cb5db18cc3827298e90bf033530623a984eb32201ca9872b4abca581",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 614,
+    "optimizer_wins": 366,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 138600,
+      "submission_sha256": "06cd4790c1921616b45038b10848f7b3e60d65e65eff771409ed244092e9d515",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fresh1",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fresh1"
+      ],
+      "jobs": 3,
+      "name": "fsplit",
+      "params": [
+        2,
+        10,
+        23,
+        0
+      ],
+      "seed": 871730,
+      "tool": "split"
+    }
+  },
+  "fsplit2": {
+    "arm": "fresh",
+    "before_search": 137871,
+    "execution": {
+      "binary_sha256": "87242b61a0397da422107fbd4bbbd4f55eab2815136db831590b94aa4662eb46",
+      "fingerprint_sha256": "41b01c13e93c7695e53d8426746547105b7b8725c6081f4d1ca98c3aa4a9e780",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 173,
+    "optimizer_wins": 128,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137698,
+      "submission_sha256": "7ee370188091a3b5221d7b0338e800fd40910b4e0ee610d43aa91655f64b0f53",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fbranch",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fbranch"
+      ],
+      "jobs": 3,
+      "name": "fsplit2",
+      "params": [
+        2,
+        14,
+        31,
+        48
+      ],
+      "seed": 973611,
+      "tool": "split"
+    }
+  },
+  "fwalk": {
+    "arm": "fresh",
+    "before_search": 139214,
+    "execution": {
+      "binary_sha256": "70a511b78cdb2c34173eea3c344b1e845b324679f750090cb79e7327e9339d98",
+      "fingerprint_sha256": "dbe366b60cb4e74dca6af4dc9b25a90fe2b3d7a6c2fa5a17f126255a0ddc11ac",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 1063,
+    "optimizer_wins": 553,
+    "replay": {
+      "max_steps": 298,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 138151,
+      "submission_sha256": "917ce884abef78444cdd16712b463d08882b32d9b6c0d3a938fd984626a98c07",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fresh1",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fresh1"
+      ],
+      "jobs": 3,
+      "name": "fwalk",
+      "params": [
+        1260,
+        1700,
+        1,
+        6,
+        10,
+        8500,
+        129
+      ],
+      "seed": 334598,
+      "tool": "walk"
+    }
+  },
+  "h142224": {
+    "arm": "archive",
+    "execution": {
+      "git": "1e561ac8f5786839622d5e88d283fc207ee24539"
+    },
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 142224,
+      "submission_sha256": "590a5a2beae2da824b06940ea4eac7b3e1d514cd2f1e1846af9170796488a080",
+      "validated": 1000
+    },
+    "spec": {
+      "name": "h142224",
+      "tool": "archive"
+    }
+  },
+  "history1": {
+    "arm": "archive",
+    "before_search": 141351,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "9e23c9060f1d24ff3386396d66a1886012a6952cdeb089b943723e3683e0d985",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 317,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141351,
+      "submission_sha256": "13800e68e0586637addfa657492869295962eae0a61cbdd5c6d313a6b7122bd8",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hm2",
+        "saved": 0,
+        "selected": 894
+      },
+      {
+        "added": 0,
+        "improvements": 106,
+        "input": "split2",
+        "saved": 179,
+        "selected": 106
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hm2",
+        "split2"
+      ],
+      "jobs": 4,
+      "name": "history1",
+      "tool": "select"
+    }
+  },
+  "hm1": {
+    "arm": "archive",
+    "before_search": 141595,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "f5c3b1e9f392cc0721a2376162cfaf64a4cd2ad01601b0540fb4cfbdb1dc1a87",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141595,
+      "submission_sha256": "1cfc0ee0e6074dbafa18778d828ccc6c5034aece6b4b789321f96efde6946009",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "rhw4",
+        "saved": 0,
+        "selected": 867
+      },
+      {
+        "added": 0,
+        "improvements": 15,
+        "input": "rhp3",
+        "saved": 19,
+        "selected": 9
+      },
+      {
+        "added": 0,
+        "improvements": 5,
+        "input": "rhw1",
+        "saved": 5,
+        "selected": 5
+      },
+      {
+        "added": 0,
+        "improvements": 119,
+        "input": "split1",
+        "saved": 195,
+        "selected": 119
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "rhw4",
+        "rhp3",
+        "rhw1",
+        "split1"
+      ],
+      "jobs": 4,
+      "name": "hm1",
+      "tool": "select"
+    }
+  },
+  "hm2": {
+    "arm": "archive",
+    "before_search": 141530,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "3d693cc964784c46bd9fd14c67b8c09dbe00ccaa89c6f865ee16bee2597b0d99",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141530,
+      "submission_sha256": "f6e0cbfa416141144d81e587bfde88b735b5ac75e0f61584d5105863390dd4b2",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hm1",
+        "saved": 0,
+        "selected": 945
+      },
+      {
+        "added": 0,
+        "improvements": 55,
+        "input": "walk1",
+        "saved": 65,
+        "selected": 55
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hm1",
+        "walk1"
+      ],
+      "jobs": 4,
+      "name": "hm2",
+      "tool": "select"
+    }
+  },
+  "hp3": {
+    "arm": "archive",
+    "before_search": 142031,
+    "execution": {
+      "checkpoint_sha256": "382dfad91c88e9a7d88c5bf14bd5a18e5ae70d49613c195acf17e9f8dcf7ba07",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v12"
+    },
+    "optimizer_saved": 101,
+    "optimizer_wins": 87,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141930,
+      "submission_sha256": "55e09b99d888023e13b0bbc244ce1554b824bc5f89abebd4973294d708038180",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hr2",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hr2"
+      ],
+      "jobs": 4,
+      "name": "hp3",
+      "params": [
+        "exchange-pair",
+        350,
+        1450,
+        121422
+      ],
+      "tool": "optimize"
+    }
+  },
+  "hr2": {
+    "arm": "archive",
+    "before_search": 142129,
+    "execution": {
+      "checkpoint_sha256": "65c6ab70d593fba4cad9238a5b11b83e433c3126efeb50b147df0998f93cf684",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v12"
+    },
+    "optimizer_saved": 98,
+    "optimizer_wins": 93,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 142031,
+      "submission_sha256": "f9bff677d6f85e8eafb82afcb74d98082ac054fb589442012859db1f865a6807",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hw1",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hw1"
+      ],
+      "jobs": 4,
+      "name": "hr2",
+      "params": [
+        "residue-weave",
+        83,
+        46,
+        20261214
+      ],
+      "tool": "optimize"
+    }
+  },
+  "hw1": {
+    "arm": "archive",
+    "before_search": 142224,
+    "execution": {
+      "checkpoint_sha256": "cdbdc64dcfc265ec1bb9844ef06a1902f8511e611a254017cedcf58bcc2dc23a",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v12"
+    },
+    "optimizer_saved": 95,
+    "optimizer_wins": 86,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 142129,
+      "submission_sha256": "dfe64aa5393ed0ffa4ef008ff28c751892f05d8b24dd435095f464000cda638b",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "h142224",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "h142224"
+      ],
+      "jobs": 4,
+      "name": "hw1",
+      "params": [
+        "exchange-weave",
+        260,
+        1700,
+        130471
+      ],
+      "tool": "optimize"
+    }
+  },
+  "hw4": {
+    "arm": "archive",
+    "before_search": 141930,
+    "execution": {
+      "checkpoint_sha256": "8e9476ff751d2c38fcf9f42e84f86f91eb30f3d11cadbb573d6453312e43f492",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v12"
+    },
+    "optimizer_saved": 69,
+    "optimizer_wins": 61,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141861,
+      "submission_sha256": "9b39eb5a66d86e1e0cd48551e3353fad33b1cce8e399b693e370e5cc97fa6fb7",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hp3",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hp3"
+      ],
+      "jobs": 4,
+      "name": "hw4",
+      "params": [
+        "exchange-weave",
+        420,
+        1050,
+        233037
+      ],
+      "tool": "optimize"
+    }
+  },
+  "ladder44": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "b27f06da7f1937b807856b5cd7aac4e9f1a483be7845adaca0d842bd0985cd93",
+      "fingerprint_sha256": "78d5142f0747a1cb89b500deb931b267275f552e6d25eb35b645fccb9f4f130f",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "replay": {
+      "max_steps": 231,
+      "puzzles": 758,
+      "puzzles_sha256": "e0e75436e766a9c90229fe5d21f7321626f34ce7c48e162bf9d9ec2557db3ad3",
+      "score": 89889,
+      "submission_sha256": "da2e976b6c2988c5897ab455c3e3149d97317509ca0fe45e83bb24236067bc15",
+      "validated": 758
+    },
+    "spec": {
+      "domain": "structured",
+      "jobs": 1,
+      "name": "ladder44",
+      "params": [
+        44,
+        9,
+        1,
+        44,
+        "0.57",
+        31
+      ],
+      "seed": 878758,
+      "tool": "ladder"
+    }
+  },
+  "localBands": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "3e04a537f5a7337d4743eec07db3341623a071752c03b390f4070b07224aaee0",
+      "count": 61,
+      "fingerprint_sha256": "d63850262716e09ea2453b7abac30fd27a060f5513fda722dd6b56b8d2d17feb",
+      "record_tags_sha256": "510dd96abf2eef814d39fd74efbb9cab786b1200cd7f86fcb3508a696eb3e315",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278",
+      "source": {
+        "domain": "bands",
+        "jobs": 1,
+        "name": "bands88",
+        "params": [
+          88,
+          12,
+          1,
+          38,
+          "0.65",
+          31,
+          38
+        ],
+        "seed": 524944,
+        "tool": "bands"
+      }
+    },
+    "replay": {
+      "max_steps": 227,
+      "puzzles": 61,
+      "puzzles_sha256": "ac3277c81ec593e11e30be95886e004554fc6fa4ecb85a29ceeb3984173b09f7",
+      "score": 11166,
+      "submission_sha256": "6b8fc357b75b8a13b1f0762b647486b1907504a3618cc069bf1438d4ecaac80b",
+      "validated": 61
+    },
+    "spec": {
+      "domain": "view-bands61",
+      "jobs": 1,
+      "name": "localBands",
+      "source": "bands88",
+      "tool": "capture"
+    }
+  },
+  "localBest": {
+    "arm": "mixed",
+    "before_search": 136460,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "e5294bceb6c76d92091314e7166058b61e1dc3e7b5d84f26c75fdbec8ffa11f1",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 297,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 136460,
+      "submission_sha256": "15f49d5f20d40c35fe7f2e82d478b2837fa8fed93fcc9df75cf098d0028a041d",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "localFresh",
+        "saved": 0,
+        "selected": 668
+      },
+      {
+        "added": 0,
+        "improvements": 156,
+        "input": "localHistory",
+        "saved": 322,
+        "selected": 130
+      },
+      {
+        "added": 0,
+        "improvements": 199,
+        "input": "connect1",
+        "saved": 351,
+        "selected": 199
+      },
+      {
+        "added": 0,
+        "improvements": 0,
+        "input": "excludeA",
+        "saved": 0,
+        "selected": 0
+      },
+      {
+        "added": 0,
+        "improvements": 3,
+        "input": "excludeB",
+        "saved": 4,
+        "selected": 3
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "localFresh",
+        "localHistory",
+        "connect1",
+        "excludeA",
+        "excludeB"
+      ],
+      "jobs": 1,
+      "name": "localBest",
+      "tool": "select"
+    }
+  },
+  "localF": {
+    "arm": "fresh",
+    "before_search": 30963,
+    "execution": {
+      "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "count": 216,
+      "fingerprint_sha256": "524f239dd0db6c4ba33ff1877a6f419fb7d1ad1e3f59e13f0d5f68638fa1f828",
+      "record_tags_sha256": "1563e6e5e0ef0b4f2c604cc93db691d20df16b95a7dd685428297db33ac9d66a",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278",
+      "source": {
+        "inputs": [
+          "fresh1"
+        ],
+        "jobs": 2,
+        "name": "fconnect1",
+        "params": [
+          450,
+          9,
+          7,
+          3,
+          1,
+          5,
+          135
+        ],
+        "seed": 853227,
+        "tool": "reconnect"
+      }
+    },
+    "optimizer_saved": 462,
+    "optimizer_wins": 163,
+    "replay": {
+      "max_steps": 297,
+      "puzzles": 216,
+      "puzzles_sha256": "e1ab2ff828f6476f351c8e2ffb0baf3213a11bebaf6c0b31eea2cf837c23e90f",
+      "score": 30501,
+      "submission_sha256": "7f351951b77ad1425595a1b19575bb865997e4527cb4a0a4b1244645f00731c6",
+      "validated": 216
+    },
+    "selection": [
+      {
+        "added": 216,
+        "improvements": 0,
+        "input": "fresh1",
+        "saved": 0,
+        "selected": 216
+      }
+    ],
+    "spec": {
+      "domain": "view-f216",
+      "inputs": [
+        "fresh1"
+      ],
+      "jobs": 2,
+      "name": "localF",
+      "source": "fconnect1",
+      "tool": "capture"
+    }
+  },
+  "localFresh": {
+    "arm": "fresh",
+    "before_search": 137137,
+    "execution": {
+      "runner_sha256": "c2051df758cf73ef6d7fce576b19aa64f7b6d4d24d91dbf8b7dcd7ecd727ef34"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 297,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 137137,
+      "submission_sha256": "ba0423e2c16793c457d336df80a222c652a545bab141156902604dc56cfe97e6",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "localSolvers",
+        "saved": 0,
+        "selected": 239
+      },
+      {
+        "added": 0,
+        "improvements": 734,
+        "input": "fcascade",
+        "saved": 2058,
+        "selected": 618
+      },
+      {
+        "added": 0,
+        "improvements": 81,
+        "input": "fsplit2",
+        "saved": 112,
+        "selected": 75
+      },
+      {
+        "added": 0,
+        "improvements": 68,
+        "input": "localF",
+        "saved": 128,
+        "selected": 68
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "localSolvers",
+        "fcascade",
+        "fsplit2",
+        "localF"
+      ],
+      "jobs": 1,
+      "name": "localFresh",
+      "tool": "choose"
+    }
+  },
+  "localH": {
+    "arm": "archive",
+    "before_search": 28345,
+    "execution": {
+      "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "count": 195,
+      "fingerprint_sha256": "d90ecedee30cf1ff605e60538e57e8a4b485335f07ad2d888c1cd076aacde423",
+      "record_tags_sha256": "d34888a31266de868d58c3fe75d05f4270fd57fc5d13193f1ce0d8aa45065622",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278",
+      "source": {
+        "inputs": [
+          "history1"
+        ],
+        "jobs": 2,
+        "name": "hconnect1",
+        "params": [
+          450,
+          9,
+          7,
+          3,
+          1,
+          5,
+          135
+        ],
+        "seed": 853227,
+        "tool": "reconnect"
+      }
+    },
+    "optimizer_saved": 235,
+    "optimizer_wins": 97,
+    "replay": {
+      "max_steps": 314,
+      "puzzles": 195,
+      "puzzles_sha256": "79077f5d1b02612ced3c27f30e689ca514482e4e58756ac92cb31244b312320b",
+      "score": 28110,
+      "submission_sha256": "4f4cbead0289c2395af846d9e1fc308c83128a94d37acb0da6e51c9821118cea",
+      "validated": 195
+    },
+    "selection": [
+      {
+        "added": 195,
+        "improvements": 0,
+        "input": "history1",
+        "saved": 0,
+        "selected": 195
+      }
+    ],
+    "spec": {
+      "domain": "view-h195",
+      "inputs": [
+        "history1"
+      ],
+      "jobs": 2,
+      "name": "localH",
+      "source": "hconnect1",
+      "tool": "capture"
+    }
+  },
+  "localHistory": {
+    "arm": "archive",
+    "before_search": 141116,
+    "execution": {
+      "runner_sha256": "c2051df758cf73ef6d7fce576b19aa64f7b6d4d24d91dbf8b7dcd7ecd727ef34"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 317,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141116,
+      "submission_sha256": "bf0fce314212562cb011de5dc583587837167839f12149f68bfe488f647363db",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "history1",
+        "saved": 0,
+        "selected": 903
+      },
+      {
+        "added": 0,
+        "improvements": 97,
+        "input": "localH",
+        "saved": 235,
+        "selected": 97
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "history1",
+        "localH"
+      ],
+      "jobs": 1,
+      "name": "localHistory",
+      "tool": "choose"
+    }
+  },
+  "localRich": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "ce607abd206f1ab1561856898b9eba0a786a750072edad8d6c496da7eb2eeb08",
+      "count": 230,
+      "fingerprint_sha256": "cedb287fad6569f8d10a88b38f71fc2ad9cd1733265a2fd975ffb22fc3217176",
+      "record_tags_sha256": "cc1ce72671296a0f2bc6421e154a442c01af0835cfa8fd6290fe56fb32aabf9a",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278",
+      "source": {
+        "domain": "independent",
+        "jobs": 4,
+        "name": "rich96",
+        "params": [
+          96,
+          16,
+          1,
+          28,
+          "0.69",
+          31,
+          48
+        ],
+        "seed": 84974,
+        "tool": "refine"
+      }
+    },
+    "replay": {
+      "max_steps": 297,
+      "puzzles": 230,
+      "puzzles_sha256": "bf436db869ec6002ec74576a0880d072c517f3884321138708950b1266db949a",
+      "score": 47513,
+      "submission_sha256": "17a6df7b7c3bc713003544da119a3057470490f638a86c74b971c6ac22b9c489",
+      "validated": 230
+    },
+    "spec": {
+      "domain": "view-rich230",
+      "jobs": 4,
+      "name": "localRich",
+      "source": "rich96",
+      "tool": "capture"
+    }
+  },
+  "localSolvers": {
+    "arm": "fresh",
+    "before_search": 139435,
+    "execution": {
+      "runner_sha256": "c2051df758cf73ef6d7fce576b19aa64f7b6d4d24d91dbf8b7dcd7ecd727ef34"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 297,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 139435,
+      "submission_sha256": "e4f62212933fbe0d47d318805d4ece41102fa51315a990c7cd668d5b2cc1f9ea",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "solvers1",
+        "saved": 0,
+        "selected": 803
+      },
+      {
+        "added": 0,
+        "improvements": 153,
+        "input": "localRich",
+        "saved": 407,
+        "selected": 153
+      },
+      {
+        "added": 0,
+        "improvements": 44,
+        "input": "localBands",
+        "saved": 110,
+        "selected": 44
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "solvers1",
+        "localRich",
+        "localBands"
+      ],
+      "jobs": 1,
+      "name": "localSolvers",
+      "tool": "choose"
+    }
+  },
+  "mix2": {
+    "arm": "mixed",
+    "before_search": 138497,
+    "execution": {
+      "binary_sha256": null,
+      "fingerprint_sha256": "63b11d40e7b56d05abc7e09e9cf2a22633d057910bb87b7e46443229e47c98c8",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 299,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 138497,
+      "submission_sha256": "f48e1dd7e8625b7de58841a03908e6f38833eecb893c6e5406ddb9617506f76b",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fresh1",
+        "saved": 0,
+        "selected": 701
+      },
+      {
+        "added": 0,
+        "improvements": 299,
+        "input": "history1",
+        "saved": 717,
+        "selected": 299
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fresh1",
+        "history1"
+      ],
+      "jobs": 4,
+      "name": "mix2",
+      "tool": "select"
+    }
+  },
+  "product36": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "06dc97a60d3cc098996c6fc1c93f643a26490b5a7dea6f458e594b819846570a",
+      "fingerprint_sha256": "0127cefc4ef59bfb34c30c0526f516d0a73ea974613cd8bb62e30b5670cde6c2",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "replay": {
+      "max_steps": 232,
+      "puzzles": 758,
+      "puzzles_sha256": "e0e75436e766a9c90229fe5d21f7321626f34ce7c48e162bf9d9ec2557db3ad3",
+      "score": 91257,
+      "submission_sha256": "7e5b05f4427a7ddb6fc32c5ce0479717f6eac85a1cdf45fac81aabcec8fd208d",
+      "validated": 758
+    },
+    "spec": {
+      "domain": "structured",
+      "jobs": 2,
+      "name": "product36",
+      "params": [
+        36,
+        12,
+        1,
+        44,
+        "0.60"
+      ],
+      "seed": 681713,
+      "tool": "latent"
+    }
+  },
+  "productraw": {
+    "arm": "fresh",
+    "execution": {
+      "binary_sha256": "06dc97a60d3cc098996c6fc1c93f643a26490b5a7dea6f458e594b819846570a",
+      "fingerprint_sha256": "147c8261bb8f3eb594881cd709128b761c01826378b31613ea275e290baa9bec",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "replay": {
+      "max_steps": 234,
+      "puzzles": 758,
+      "puzzles_sha256": "e0e75436e766a9c90229fe5d21f7321626f34ce7c48e162bf9d9ec2557db3ad3",
+      "score": 96478,
+      "submission_sha256": "7f3e9c12c966a8f951b96049f5d20b8f0f8cc52e96d8b3b489f3fa55524b5234",
+      "validated": 758
+    },
+    "spec": {
+      "domain": "structured",
+      "jobs": 1,
+      "name": "productraw",
+      "params": [
+        36,
+        12,
+        1,
+        0,
+        "0.60"
+      ],
+      "seed": 681713,
+      "tool": "latent"
+    }
+  },
+  "rhp3": {
+    "arm": "archive",
+    "before_search": 141930,
+    "execution": {
+      "binary_sha256": "e3f6647bbcd716cfd4867655f3e1aa65b5b1b80dc91fbfb97de94c7fb577d874",
+      "checkpoint_sha256": "382dfad91c88e9a7d88c5bf14bd5a18e5ae70d49613c195acf17e9f8dcf7ba07",
+      "iterations": 100000
+    },
+    "optimizer_saved": 51,
+    "optimizer_wins": 36,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141879,
+      "submission_sha256": "3c955d2df156d576519b861fd3ca4a7fecb379cf1208132c07cf455ca6e8549f",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hp3",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hp3"
+      ],
+      "jobs": 1,
+      "name": "rhp3",
+      "tool": "recover"
+    }
+  },
+  "rhw1": {
+    "arm": "archive",
+    "before_search": 142129,
+    "execution": {
+      "binary_sha256": "e3f6647bbcd716cfd4867655f3e1aa65b5b1b80dc91fbfb97de94c7fb577d874",
+      "checkpoint_sha256": "cdbdc64dcfc265ec1bb9844ef06a1902f8511e611a254017cedcf58bcc2dc23a",
+      "iterations": 100000
+    },
+    "optimizer_saved": 45,
+    "optimizer_wins": 29,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 142084,
+      "submission_sha256": "ee1a6abb5bb248b061a26b3b2e98d1970e41ecfc7b0eaa79376869b51a6acd93",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hw1",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hw1"
+      ],
+      "jobs": 1,
+      "name": "rhw1",
+      "tool": "recover"
+    }
+  },
+  "rhw4": {
+    "arm": "archive",
+    "before_search": 141861,
+    "execution": {
+      "binary_sha256": "e3f6647bbcd716cfd4867655f3e1aa65b5b1b80dc91fbfb97de94c7fb577d874",
+      "checkpoint_sha256": "8e9476ff751d2c38fcf9f42e84f86f91eb30f3d11cadbb573d6453312e43f492",
+      "iterations": 100000
+    },
+    "optimizer_saved": 47,
+    "optimizer_wins": 30,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141814,
+      "submission_sha256": "69769c8b23753659cb141eebbc54b7b8b0416ab13e69fd4a206674abf5fe575e",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hw4",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hw4"
+      ],
+      "jobs": 1,
+      "name": "rhw4",
+      "tool": "recover"
+    }
+  },
+  "solvers1": {
+    "arm": "fresh",
+    "before_search": 139952,
+    "execution": {
+      "runner_sha256": "c2051df758cf73ef6d7fce576b19aa64f7b6d4d24d91dbf8b7dcd7ecd727ef34"
+    },
+    "optimizer_saved": 0,
+    "optimizer_wins": 0,
+    "replay": {
+      "max_steps": 299,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 139952,
+      "submission_sha256": "a6298ee355833314d83e9f3627680617e8471f8ac190369acd7f3478c04368cd",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "v14",
+        "saved": 0,
+        "selected": 67
+      },
+      {
+        "added": 0,
+        "improvements": 290,
+        "input": "astra",
+        "saved": 914,
+        "selected": 61
+      },
+      {
+        "added": 0,
+        "improvements": 271,
+        "input": "blind",
+        "saved": 2142,
+        "selected": 13
+      },
+      {
+        "added": 0,
+        "improvements": 205,
+        "input": "productraw",
+        "saved": 1581,
+        "selected": 5
+      },
+      {
+        "added": 0,
+        "improvements": 487,
+        "input": "product36",
+        "saved": 2500,
+        "selected": 214
+      },
+      {
+        "added": 0,
+        "improvements": 225,
+        "input": "free96",
+        "saved": 1018,
+        "selected": 225
+      },
+      {
+        "added": 0,
+        "improvements": 415,
+        "input": "ladder44",
+        "saved": 1086,
+        "selected": 415
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "v14",
+        "astra",
+        "blind",
+        "productraw",
+        "product36",
+        "free96",
+        "ladder44"
+      ],
+      "jobs": 4,
+      "name": "solvers1",
+      "tool": "choose"
+    }
+  },
+  "split1": {
+    "arm": "archive",
+    "before_search": 142031,
+    "execution": {
+      "binary_sha256": "5819511d7684f0630ea2fbb5ea42eeab3c605340128ac0ab5ac376e541e36e39",
+      "fingerprint_sha256": "f7593b02f31103758709b03bae5a76d22af63b0ec2bf860dc41c5a0fccee2d6d",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 265,
+    "optimizer_wins": 149,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141766,
+      "submission_sha256": "ffb7f1a64c2d0456a0c7921fbb92889bc297b505e7cbe363ee21f128db4e15e2",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hr2",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hr2"
+      ],
+      "jobs": 2,
+      "name": "split1",
+      "params": [
+        2,
+        6,
+        7,
+        0
+      ],
+      "seed": 84121,
+      "tool": "split"
+    }
+  },
+  "split2": {
+    "arm": "archive",
+    "before_search": 141595,
+    "execution": {
+      "binary_sha256": "f33ad42a8937ac658e20673b19c544a75400aa0736329191a87afee840e6ed27",
+      "fingerprint_sha256": "596cc1f54e41de6ff88b15f41e6d0690c3f2e691a6811b685841e542ee135b9a",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 194,
+    "optimizer_wins": 114,
+    "replay": {
+      "max_steps": 317,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141401,
+      "submission_sha256": "e0c24a4c00d75fd386c3ec5c15b012a72df5c52b1ea438dcacafe567f062e9cd",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hm1",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hm1"
+      ],
+      "jobs": 2,
+      "name": "split2",
+      "params": [
+        2,
+        12,
+        31,
+        60
+      ],
+      "seed": 18387,
+      "tool": "split"
+    }
+  },
+  "v14": {
+    "arm": "fresh",
+    "execution": {
+      "checkpoint_sha256": "4e05f37e980a5c1ef8a88c6880b008c55f44fc485866c8e89002713e915d5c29",
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]",
+      "threads": {
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0"
+      },
+      "version": "v14"
+    },
+    "replay": {
+      "max_steps": 352,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 149193,
+      "submission_sha256": "ece36cbec13dcf79f511cc7d309d7f20955a00e66d9f56d660d3cf6e0d574d26",
+      "validated": 1000
+    },
+    "spec": {
+      "jobs": 4,
+      "name": "v14",
+      "tool": "production",
+      "version": "v14"
+    }
+  },
+  "walk1": {
+    "arm": "archive",
+    "before_search": 141798,
+    "execution": {
+      "binary_sha256": "705738d5d379676bdafaa5a49a80a450d7b10bff4f220e56935fd9bda727b0d3",
+      "fingerprint_sha256": "41bfce4915697bca36e7259a0d4878dc220902cadd78bd6469561090fc6f0259",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 97,
+    "optimizer_wins": 78,
+    "replay": {
+      "max_steps": 318,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 141701,
+      "submission_sha256": "17dabc9724da7cd02217013a3be1e16256a6642f23bb6488803f0e93ff40d18b",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "hw4",
+        "saved": 0,
+        "selected": 958
+      },
+      {
+        "added": 0,
+        "improvements": 35,
+        "input": "rhp3",
+        "saved": 49,
+        "selected": 33
+      },
+      {
+        "added": 0,
+        "improvements": 9,
+        "input": "rhw1",
+        "saved": 14,
+        "selected": 9
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "hw4",
+        "rhp3",
+        "rhw1"
+      ],
+      "jobs": 3,
+      "name": "walk1",
+      "params": [
+        650,
+        1700,
+        1,
+        5,
+        9,
+        7400,
+        85
+      ],
+      "seed": 171717,
+      "tool": "walk"
+    }
+  },
+  "wzero": {
+    "arm": "fresh",
+    "before_search": 146137,
+    "execution": {
+      "binary_sha256": "70a511b78cdb2c34173eea3c344b1e845b324679f750090cb79e7327e9339d98",
+      "fingerprint_sha256": "08af6561d6e1bfc7b4815d74e87a558da83d1c01cb8a41e4a30a6d4e9eeea201",
+      "runner_sha256": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278"
+    },
+    "optimizer_saved": 2928,
+    "optimizer_wins": 853,
+    "replay": {
+      "max_steps": 307,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 143209,
+      "submission_sha256": "1daf1ccaa60f249d31f40ebf0eeae330347319a03f8a045d535b5a3afa7883ae",
+      "validated": 1000
+    },
+    "selection": [
+      {
+        "added": 1000,
+        "improvements": 0,
+        "input": "fresh0",
+        "saved": 0,
+        "selected": 1000
+      }
+    ],
+    "spec": {
+      "inputs": [
+        "fresh0"
+      ],
+      "jobs": 2,
+      "name": "wzero",
+      "params": [
+        720,
+        1500,
+        1,
+        5,
+        12,
+        6500,
+        95
+      ],
+      "seed": 20261215,
+      "tool": "walk"
+    }
+  }
+}
