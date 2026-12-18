@@ -104,7 +104,7 @@
     "note": "H 线：R12 H 行（H0→…→H7，前四阶段链）+ 本轮 fusion_F7（H7→min(H7,F7)）；F 线未变更，其 R04+R06+R09+R11+R14 链见 docs/reports/v17-r04|r06|r09|r11|r14/rows.csv。",
     "rows": "docs/reports/v17-r15/rows.csv",
     "rows_count": 5000,
-    "rows_sha256": "e7dcd24293fab72c8134247963583e6e469f4a86e16f3b5b421f389661816745"
+    "rows_sha256": "1497d4a42b9f65c203d0df09567c2ddffa8952bd8aa3ff3ad565d96d0f9723bc"
   },
   "next": "下一轮：继续 F 的独立优化（F 距 131,000 差 2,863，H 差 2,644）；用 v3-dev/check（真正互斥）筛选新 reconnect 配置（多根偏置、slack 等，R16 已开始）。",
   "output": {

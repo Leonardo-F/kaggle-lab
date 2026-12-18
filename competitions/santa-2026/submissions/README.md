@@ -2,7 +2,7 @@
 
 研究分支交接使用 [137,137 步从零解](joint-fresh-score-137137.csv)和 [136,460 步历史融合解](joint-hybrid-score-136460.csv)。[历史里程碑](joint-milestones/joint-hybrid-score-136743.csv)另存。见[逐题来源与双回放](../docs/joint-construction.md)。比赛用 CSV 只含题号和运算程序，不含官方题面。
 
-**V17 新归档（2026-12-19 最新，均 1,000/1,000 通过 Python+BigInt 双回放）**：独立解 [135,330](joint-fresh-score-135330.csv)（R04）→ [134,835](joint-fresh-score-134835.csv)（R06）→ [134,336](joint-fresh-score-134336.csv)（R09）→ [134,032](joint-fresh-score-134032.csv)（R11）→ **[133,863](joint-fresh-score-133863.csv)**（R14）；历史融合解 [135,126](joint-hybrid-score-135126.csv)（R04）→ [134,972](joint-hybrid-score-134972.csv)（R05）→ [134,544](joint-hybrid-score-134544.csv)（R06）→ [134,503](joint-hybrid-score-134503.csv)（R07）→ [134,088](joint-hybrid-score-134088.csv)（R09）→ [134,039](joint-hybrid-score-134039.csv)（R10）→ [133,792](joint-hybrid-score-133792.csv)（R12）→ **[133,644](joint-hybrid-score-133644.csv)**（R15，融合 F7）。来源、净贡献和复现命令见 [V17 R04](../docs/v17-r04.md) … [V17 R15](../docs/v17-r15.md)。`latest.json` 仍只指向正式 V10 发布，不指向这些研究归档。
+**V17 新归档（2026-12-19 最新，均 1,000/1,000 通过 Python+BigInt 双回放）**：独立解 [135,330](joint-fresh-score-135330.csv)（R04）→ [134,835](joint-fresh-score-134835.csv)（R06）→ [134,336](joint-fresh-score-134336.csv)（R09）→ [134,032](joint-fresh-score-134032.csv)（R11）→ [133,863](joint-fresh-score-133863.csv)（R14）→ **[133,641](joint-fresh-score-133641.csv)**（R17）；历史融合解 [135,126](joint-hybrid-score-135126.csv)（R04）→ … → [133,644](joint-hybrid-score-133644.csv)（R15）→ [133,463](joint-hybrid-score-133463.csv)（R18，融合 F8）。完整中间快照见 `docs/v17-r*.md`；来源、净贡献和复现命令见 [V17 R04](../docs/v17-r04.md) … [V17 R18](../docs/v17-r18.md)。`latest.json` 仍只指向正式 V10 发布，不指向这些研究归档。
 
 ## 正式版本和旧版混合归档
 

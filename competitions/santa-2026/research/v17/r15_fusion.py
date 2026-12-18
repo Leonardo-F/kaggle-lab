@@ -102,7 +102,7 @@ def main() -> None:
         root_counter[lp[0][0]] += 1
         last_counter[lp[-1][0]] += 1
         fusion_rows.append(dict(
-            run_id="v17-r15", split="full1000", route="H", arm="R12-fusion", id=pid,
+            run_id="v17-r15", split="full1000", route="H", arm="R15-fusion", id=pid,
             stratum=strata[pid], stage_order=5, stage_id="fusion_F7", kind="fusion",
             input_refs=f"{ALIAS_H7}:{h_code}|{ALIAS_F7}:{f_code}",
             seed="",

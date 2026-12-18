@@ -1,5 +1,13 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R18 F8→H8 融合
+
+R17 的 F8=133,641 逐题融合进 H8=133,644：H → **133,463**（−181，131 题），F 仍 133,641。R04→R18 累计 F 137,137→133,641（−3,496）、H 136,460→133,463（−2,997）；距 131,000 差 2,641 / 2,463。新归档 `submissions/joint-hybrid-score-133463.csv`。[V17 R18 报告](v17-r18.md) · [逐题台账](reports/v17-r18/rows.csv)
+
+## 2026-12-19 · V17 R17 multibias 千题扩样
+
+R16 双批通过的 multibias（多根偏置 kernel）千题扩样：F 133,863→**133,641**（−222，157 题）；F 累计 −3,496。新归档 `submissions/joint-fresh-score-133641.csv`。[V17 R17 报告](v17-r17.md) · [逐题台账](reports/v17-r17/rows.csv)
+
 ## 2026-12-19 · V17 R16 真正互斥 v3-dev/check 配置筛选（multibias）
 
 用新 v3 题组（排除 E1–E3/v2，0 重叠）筛 7 个 reconnect 配置：新 kernel `reconnect_multi` 的 `multibias`（mode&8 强制多根边界，2600 17 15 5 2 9 520，seed 604724）在 v3-dev +10/6 题、v3-check +6/3 题，双批过门槛；slack8 8/7 与 3/2 也过门槛但较弱。列 R17 千题扩样候选。[V17 R16 报告](v17-r16.md) · [逐题台账](reports/v17-r16/rows.csv)

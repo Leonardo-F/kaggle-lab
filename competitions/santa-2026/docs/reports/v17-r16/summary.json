@@ -89,6 +89,13 @@
       },
       "note": "v3 由 cohorts_v3.py 生成：显式排除 E1-E3 六份 cohort 与 v2 的并集后再按 santa131-v3 hash 分 8/8/8；与旧 cohort 0 重叠（脚本断言）。"
     },
+    "kernels": {
+      "reconnect_binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "reconnect_multi_binary_sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b",
+      "reconnect_multi_cpp_sha256": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+      "reconnect_multi_hpp_sha256": "35b565e3e8c4aa168c2bfa7be282e56ce8023d06a9966630bb588e9788ec0264",
+      "reconnect_original_hpp_sha256": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37"
+    },
     "new_kernel": "research/joint-search/reconnect_multi.{cpp,hpp} 为 reconnect 的独立副本，仅增加：mode&8 时 style=5+rng(2)（强制多根边界）。原 reconnect 源文件未改。"
   },
   "decision": "both multibias and slack8 pass dev/check; chosen multibias (dev 10/6 > slack8 8/7; check 6/3 > 3/2)",

@@ -212,6 +212,13 @@ def main() -> None:
             },
             "new_kernel": "research/joint-search/reconnect_multi.{cpp,hpp} 为 reconnect 的独立副本，仅增加："
                           "mode&8 时 style=5+rng(2)（强制多根边界）。原 reconnect 源文件未改。",
+            "kernels": {
+                "reconnect_binary_sha256": sha(RUN / "tools/reconnect"),
+                "reconnect_multi_binary_sha256": sha(RUN / "tools/reconnect_multi"),
+                "reconnect_multi_hpp_sha256": sha(ROOT / "research/joint-search/reconnect_multi.hpp"),
+                "reconnect_multi_cpp_sha256": sha(ROOT / "research/joint-search/reconnect_multi.cpp"),
+                "reconnect_original_hpp_sha256": sha(ROOT / "research/joint-search/reconnect.hpp"),
+            },
         },
         "dev": arms_summary["dev"],
         "check": arms_summary["check"],
