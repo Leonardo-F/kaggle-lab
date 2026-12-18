@@ -1,0 +1,432 @@
+{
+  "accounting": {
+    "F": {
+      "after": 134032,
+      "base": 134336,
+      "breakdown": {
+        "R04": 1807,
+        "R06": 495,
+        "R09": 499,
+        "R11": 304
+      },
+      "gap_to_131000": 3032,
+      "saved": 304,
+      "total_from_F0": 3105,
+      "wins": 205
+    },
+    "H": {
+      "current": 134039,
+      "gap_to_131000": 3039,
+      "note": "本轮未动 H；R12 可将新 F6 逐题融入。",
+      "total_from_H0": 2421
+    }
+  },
+  "check": {
+    "long-slack4": {
+      "by_stratum_saved": {
+        "bands": 6,
+        "compact": 2,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 4,
+        "compact": 2,
+        "independent": 2
+      },
+      "csv_sha256": "eca319cbeb00d236dc29f03935a33772ed49f1168b1a7ae3895efced91dc7b2d",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        4,
+        9,
+        520
+      ],
+      "saved": 10,
+      "seed": 604722,
+      "ties": 16,
+      "time": {
+        "real": 80.23,
+        "sys": 4.22,
+        "user": 415.53
+      },
+      "total_steps": 3544,
+      "wins": 8
+    }
+  },
+  "conclusion": "v2-dev 7 配置中 long-slack4 最高：saved 15 / wins 7；v2-check saved 10 / wins 8 → 两批通过。千题 F：134,336→134032（−304，205 题）。距 131,000：F 3032，H 3039。",
+  "context": {
+    "F_base": {
+      "path": "submissions/joint-fresh-score-134336.csv",
+      "score": 134336,
+      "sha256": "1f28cb2b9b3e34c4e45916be632a1ca0096bec9034ed57f4f5d821f4d58b82e9"
+    },
+    "H_untouched": {
+      "path": "submissions/joint-hybrid-score-134039.csv",
+      "score": 134039,
+      "sha256": "1d378b1f2ccd5ecee8d1928f07086167e4691050ea895ad423980b57e65012ab"
+    },
+    "cohorts": {
+      "check": {
+        "file": "experiments/roadmap-cohorts-v2/v2-check.ids",
+        "n": 24,
+        "sha256": "e493c5084a352792c23fe6d00378cae543a7ea2d80c143b68247fad05aed6bb2"
+      },
+      "dev": {
+        "file": "experiments/roadmap-cohorts-v2/v2-dev.ids",
+        "n": 24,
+        "sha256": "a565469297200e37e22c29a449dfba3dfa9671fd8b68b9e66ad97ce6e2047031"
+      },
+      "note": "E1–E3 的六份 cohort 已按路线图使用；本轮用新 hash 前缀 santa131-v2 生成全新 dev/check（同三组各 8 题），不再复用旧题。"
+    }
+  },
+  "cross_line_diagnostics": {
+    "F_strictly_shorter": 165,
+    "H_strictly_shorter": 112,
+    "envelope_score": 133792,
+    "note": "仅诊断；R12 可做 F6→H 逐题融合。",
+    "ties": 723
+  },
+  "decision": "proceed",
+  "dev": {
+    "long": {
+      "by_stratum_saved": {
+        "bands": 5,
+        "compact": 0,
+        "independent": 8
+      },
+      "by_stratum_wins": {
+        "bands": 3,
+        "compact": 0,
+        "independent": 6
+      },
+      "csv_sha256": "980bbdb04b8fc250bb2fc276ed08d4f246e332f44e954b7649121c1a38da5e72",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 13,
+      "seed": 604722,
+      "ties": 15,
+      "time": {
+        "real": 77.76,
+        "sys": 4.39,
+        "user": 462.72
+      },
+      "total_steps": 3792,
+      "wins": 9
+    },
+    "long-polish14": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 0,
+        "independent": 6
+      },
+      "by_stratum_wins": {
+        "bands": 1,
+        "compact": 0,
+        "independent": 4
+      },
+      "csv_sha256": "bf824fb3518bdc6b0c81d8e761d5cc9fe8a77dd5e3001a34256219c66751edd5",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        14,
+        520
+      ],
+      "saved": 8,
+      "seed": 604722,
+      "ties": 19,
+      "time": {
+        "real": 76.96,
+        "sys": 3.91,
+        "user": 483.8
+      },
+      "total_steps": 3797,
+      "wins": 5
+    },
+    "long-restart260": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 0,
+        "independent": 6
+      },
+      "by_stratum_wins": {
+        "bands": 1,
+        "compact": 0,
+        "independent": 3
+      },
+      "csv_sha256": "ea0c448f50842a5226444f857bbb2c3c9c0f553a9414147135894c2a5491fd17",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        260
+      ],
+      "saved": 8,
+      "seed": 604722,
+      "ties": 20,
+      "time": {
+        "real": 74.62,
+        "sys": 3.4,
+        "user": 453.32
+      },
+      "total_steps": 3797,
+      "wins": 4
+    },
+    "long-roots8": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 9
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 5
+      },
+      "csv_sha256": "2dbb836b6f5836518a15d4b69e86185e42d808e2728c4d6cf39cddfbfcdd9389",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        8,
+        2,
+        9,
+        520
+      ],
+      "saved": 12,
+      "seed": 604722,
+      "ties": 16,
+      "time": {
+        "real": 73.51,
+        "sys": 3.67,
+        "user": 458.15
+      },
+      "total_steps": 3793,
+      "wins": 8
+    },
+    "long-slack4": {
+      "by_stratum_saved": {
+        "bands": 4,
+        "compact": 4,
+        "independent": 7
+      },
+      "by_stratum_wins": {
+        "bands": 3,
+        "compact": 1,
+        "independent": 3
+      },
+      "csv_sha256": "6b82cd6ca9ae8e40d02a82018f9ba5c5a08908c0aa8f2263789662fcf23469d1",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        4,
+        9,
+        520
+      ],
+      "saved": 15,
+      "seed": 604722,
+      "ties": 17,
+      "time": {
+        "real": 83.73,
+        "sys": 5.47,
+        "user": 501.74
+      },
+      "total_steps": 3790,
+      "wins": 7
+    },
+    "long-trials3600": {
+      "by_stratum_saved": {
+        "bands": 3,
+        "compact": 3,
+        "independent": 7
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 4
+      },
+      "csv_sha256": "2ab3d50f71bdf60c48817908b2c43d71f8b5901f78d7c6b6741d7f008dd54664",
+      "losses": 0,
+      "params": [
+        3600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        720
+      ],
+      "saved": 13,
+      "seed": 604722,
+      "ties": 17,
+      "time": {
+        "real": 102.87,
+        "sys": 5.87,
+        "user": 621.58
+      },
+      "total_steps": 3792,
+      "wins": 7
+    },
+    "long-width20": {
+      "by_stratum_saved": {
+        "bands": 3,
+        "compact": 1,
+        "independent": 9
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 5
+      },
+      "csv_sha256": "9717ef680972a1b5fa23ccdaedf3e8b98f6eedb98c6aa07f8d711a92853e2faa",
+      "losses": 0,
+      "params": [
+        2600,
+        20,
+        7,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 13,
+      "seed": 604722,
+      "ties": 16,
+      "time": {
+        "real": 78.53,
+        "sys": 4.88,
+        "user": 474.39
+      },
+      "total_steps": 3792,
+      "wins": 8
+    }
+  },
+  "full1000": {
+    "long-slack4": {
+      "by_stratum_saved": {
+        "bands": 105,
+        "compact": 116,
+        "independent": 83
+      },
+      "by_stratum_wins": {
+        "bands": 69,
+        "compact": 79,
+        "independent": 57
+      },
+      "csv_sha256": "2040d3b45fcda09565790104cadd0f627f44f8ce1bd049e4d7d466e4870c7716",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        4,
+        9,
+        520
+      ],
+      "saved": 304,
+      "seed": 604722,
+      "ties": 795,
+      "time": {
+        "real": 2082.72,
+        "sys": 163.21,
+        "user": 16799.32
+      },
+      "total_steps": 134032,
+      "wins": 205
+    }
+  },
+  "gate": {
+    "both_pass": true,
+    "check_pass": true,
+    "dev_pass": true,
+    "dev_winner": "long-slack4"
+  },
+  "ledger": {
+    "note": "仅 F 线：v2-dev 7 臂 ×24、v2-check long-slack4 ×24、full1000 long-slack4 ×1000；base 行=F5（R09 末态）。",
+    "rows": "docs/reports/v17-r11/rows.csv",
+    "rows_count": 2384,
+    "rows_sha256": "4b7aa8a68d0b21e7b926aa4c29d5aa4ea91808380d542d2767e7aa0570f040c5"
+  },
+  "next": "R12：把 F6 逐题融合进 H6（当前 F 短于 H 165 题，envelope 133792）；然后视情况继续 F 上的新配置/新种子筛选或转向原始分数。",
+  "round": "V17 R11",
+  "title": "新 v2-dev/check 配置筛选（F 线）+ long-slack4 千题扩样：F 134,336→F6",
+  "validation": {
+    "check/long-slack4": {
+      "csv_sha256": "eca319cbeb00d236dc29f03935a33772ed49f1168b1a7ae3895efced91dc7b2d",
+      "max_steps": 295,
+      "score": 134326,
+      "validated": 1000
+    },
+    "dev/long": {
+      "csv_sha256": "980bbdb04b8fc250bb2fc276ed08d4f246e332f44e954b7649121c1a38da5e72",
+      "max_steps": 295,
+      "score": 134323,
+      "validated": 1000
+    },
+    "dev/long-polish14": {
+      "csv_sha256": "bf824fb3518bdc6b0c81d8e761d5cc9fe8a77dd5e3001a34256219c66751edd5",
+      "max_steps": 295,
+      "score": 134328,
+      "validated": 1000
+    },
+    "dev/long-restart260": {
+      "csv_sha256": "ea0c448f50842a5226444f857bbb2c3c9c0f553a9414147135894c2a5491fd17",
+      "max_steps": 295,
+      "score": 134328,
+      "validated": 1000
+    },
+    "dev/long-roots8": {
+      "csv_sha256": "2dbb836b6f5836518a15d4b69e86185e42d808e2728c4d6cf39cddfbfcdd9389",
+      "max_steps": 295,
+      "score": 134324,
+      "validated": 1000
+    },
+    "dev/long-slack4": {
+      "csv_sha256": "6b82cd6ca9ae8e40d02a82018f9ba5c5a08908c0aa8f2263789662fcf23469d1",
+      "max_steps": 295,
+      "score": 134321,
+      "validated": 1000
+    },
+    "dev/long-trials3600": {
+      "csv_sha256": "2ab3d50f71bdf60c48817908b2c43d71f8b5901f78d7c6b6741d7f008dd54664",
+      "max_steps": 295,
+      "score": 134323,
+      "validated": 1000
+    },
+    "dev/long-width20": {
+      "csv_sha256": "9717ef680972a1b5fa23ccdaedf3e8b98f6eedb98c6aa07f8d711a92853e2faa",
+      "max_steps": 295,
+      "score": 134323,
+      "validated": 1000
+    },
+    "full1000/long-slack4": {
+      "csv_sha256": "2040d3b45fcda09565790104cadd0f627f44f8ce1bd049e4d7d466e4870c7716",
+      "max_steps": 294,
+      "score": 134032,
+      "validated": 1000
+    }
+  }
+}
