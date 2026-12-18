@@ -1,0 +1,796 @@
+{
+  "check": {
+    "F": {
+      "arms": {
+        "A": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 6,
+              "steps": 1385,
+              "wins": 4
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 1,
+              "steps": 883,
+              "wins": 1
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 7,
+              "steps": 1321,
+              "wins": 3
+            }
+          },
+          "losses": 0,
+          "net_saved": 14,
+          "ties": 16,
+          "total_steps": 3589,
+          "wins": 8
+        },
+        "B1": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 7,
+              "steps": 1384,
+              "wins": 5
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 1,
+              "steps": 883,
+              "wins": 1
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 10,
+              "steps": 1318,
+              "wins": 5
+            }
+          },
+          "losses": 0,
+          "net_saved": 18,
+          "ties": 13,
+          "total_steps": 3585,
+          "wins": 11
+        }
+      },
+      "both_batches_pass_B1": true,
+      "comparisons": {
+        "B1": {
+          "a_strict_wins": 1,
+          "b_strict_wins": 3,
+          "b_unique_wins": 3,
+          "b_win_ids": [
+            "scored_0055",
+            "scored_0033",
+            "scored_0497"
+          ],
+          "incremental_if_added_to_a": 5,
+          "meets_e2_threshold": true,
+          "sum_a_minus_b": 4,
+          "ties": 20
+        }
+      }
+    },
+    "gate": {
+      "B1": true
+    }
+  },
+  "cohorts": {
+    "check": {
+      "ids_sha256": "b5a5bd668756e75addc7cc560c16fbd042ce98c50a738371bced354f66191955",
+      "n": 24
+    },
+    "dev": {
+      "ids_sha256": "8bd1e7dd16054815f342b0d126e45c518c180fb18a86a11e333747f539552ed8",
+      "n": 24
+    }
+  },
+  "conclusion": "dev: F B1 达到 E2 门槛（Σ(A−B)=+3, 5 题严格胜），H B1 与 F/H B2 未达到；check: F B1 通过 （Σ(A−B)=+4, 3 题严格胜）；两批均通过=True，F 线 B1 列为扩样候选（本轮未扩样），H 线停止。",
+  "configs": {
+    "A": {
+      "params": [
+        "450",
+        "9",
+        "7",
+        "3",
+        "1",
+        "5",
+        "135"
+      ],
+      "seed": 853227
+    },
+    "B1": [
+      {
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227
+      },
+      {
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853228
+      }
+    ],
+    "B2": {
+      "params": [
+        "450",
+        "12",
+        "7",
+        "4",
+        "2",
+        "7",
+        "310"
+      ],
+      "seed": 604717
+    }
+  },
+  "dev": {
+    "F": {
+      "arms": {
+        "A": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 11,
+              "steps": 1502,
+              "wins": 6
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 2,
+              "steps": 595,
+              "wins": 2
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 7,
+              "steps": 1592,
+              "wins": 4
+            }
+          },
+          "losses": 0,
+          "net_saved": 20,
+          "ties": 12,
+          "total_steps": 3689,
+          "wins": 12
+        },
+        "B1": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 11,
+              "steps": 1502,
+              "wins": 4
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 3,
+              "steps": 594,
+              "wins": 2
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 9,
+              "steps": 1590,
+              "wins": 5
+            }
+          },
+          "losses": 0,
+          "net_saved": 23,
+          "ties": 13,
+          "total_steps": 3686,
+          "wins": 11
+        },
+        "B2": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 3,
+              "steps": 1510,
+              "wins": 2
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 4,
+              "steps": 593,
+              "wins": 2
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 6,
+              "steps": 1593,
+              "wins": 2
+            }
+          },
+          "losses": 0,
+          "net_saved": 13,
+          "ties": 18,
+          "total_steps": 3696,
+          "wins": 6
+        }
+      },
+      "comparisons": {
+        "B1": {
+          "a_strict_wins": 4,
+          "b_strict_wins": 5,
+          "b_unique_wins": 2,
+          "b_win_ids": [
+            "scored_0906",
+            "scored_0959",
+            "scored_0328",
+            "scored_0594",
+            "scored_0521"
+          ],
+          "incremental_if_added_to_a": 7,
+          "meets_e2_threshold": true,
+          "sum_a_minus_b": 3,
+          "ties": 15
+        },
+        "B2": {
+          "a_strict_wins": 8,
+          "b_strict_wins": 4,
+          "b_unique_wins": 0,
+          "b_win_ids": [
+            "scored_0678",
+            "scored_0315",
+            "scored_0521",
+            "scored_0753"
+          ],
+          "incremental_if_added_to_a": 4,
+          "meets_e2_threshold": false,
+          "sum_a_minus_b": -7,
+          "ties": 12
+        }
+      }
+    },
+    "H": {
+      "arms": {
+        "A": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 10,
+              "steps": 1501,
+              "wins": 6
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 0,
+              "steps": 591,
+              "wins": 0
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 9,
+              "steps": 1587,
+              "wins": 6
+            }
+          },
+          "losses": 0,
+          "net_saved": 19,
+          "ties": 12,
+          "total_steps": 3679,
+          "wins": 12
+        },
+        "B1": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 10,
+              "steps": 1501,
+              "wins": 4
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 0,
+              "steps": 591,
+              "wins": 0
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 10,
+              "steps": 1586,
+              "wins": 6
+            }
+          },
+          "losses": 0,
+          "net_saved": 20,
+          "ties": 14,
+          "total_steps": 3678,
+          "wins": 10
+        },
+        "B2": {
+          "by_stratum": {
+            "bands": {
+              "n": 8,
+              "net_saved": 3,
+              "steps": 1508,
+              "wins": 2
+            },
+            "compact": {
+              "n": 8,
+              "net_saved": 0,
+              "steps": 591,
+              "wins": 0
+            },
+            "independent": {
+              "n": 8,
+              "net_saved": 7,
+              "steps": 1589,
+              "wins": 3
+            }
+          },
+          "losses": 0,
+          "net_saved": 10,
+          "ties": 19,
+          "total_steps": 3688,
+          "wins": 5
+        }
+      },
+      "comparisons": {
+        "B1": {
+          "a_strict_wins": 4,
+          "b_strict_wins": 3,
+          "b_unique_wins": 1,
+          "b_win_ids": [
+            "scored_0906",
+            "scored_0328",
+            "scored_0594"
+          ],
+          "incremental_if_added_to_a": 5,
+          "meets_e2_threshold": false,
+          "sum_a_minus_b": 1,
+          "ties": 17
+        },
+        "B2": {
+          "a_strict_wins": 9,
+          "b_strict_wins": 2,
+          "b_unique_wins": 0,
+          "b_win_ids": [
+            "scored_0678",
+            "scored_0315"
+          ],
+          "incremental_if_added_to_a": 2,
+          "meets_e2_threshold": false,
+          "sum_a_minus_b": -9,
+          "ties": 13
+        }
+      }
+    },
+    "gate": {
+      "F": {
+        "B1": true,
+        "B2": false
+      },
+      "H": {
+        "B1": false,
+        "B2": false
+      }
+    }
+  },
+  "inputs": {
+    "F": {
+      "path": "submissions/joint-fresh-score-137137.csv",
+      "sha256": "ba0423e2c16793c457d336df80a222c652a545bab141156902604dc56cfe97e6"
+    },
+    "H": {
+      "path": "submissions/joint-hybrid-score-136460.csv",
+      "sha256": "15f49d5f20d40c35fe7f2e82d478b2837fa8fed93fcc9df75cf098d0028a041d"
+    }
+  },
+  "ledger": {
+    "rows": "docs/reports/v17-r02/rows.csv",
+    "rows_count": 456,
+    "rows_sha256": "c354e62bacb36c5a7fc69a707dee549462a662107492751b217a5cb633827ba3"
+  },
+  "round": "V17 R02 (E2)",
+  "timings": {
+    "check": {
+      "check-F-A": {
+        "arm": "A",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/check-F-A.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-fresh-score-137137.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-check.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/tools/reconnect --seed 853227 --params 450 9 7 3 1 5 135",
+        "csv_bytes": 2190259,
+        "csv_sha256": "fef4fc51dad338985a050e2a72fc3e17049106e3d044e1accd6cf45ddd098092",
+        "input": "submissions/joint-fresh-score-137137.csv",
+        "json_sha256": "12e9e10b5bf6767c7665a6de170a241f1de825a9d1f43cb70ef47a52c87240d6",
+        "name": "check-F-A",
+        "params": [
+          "450",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:59:33.627823+00:00",
+        "time_p": {
+          "real": 31.33,
+          "sys": 0.87,
+          "user": 65.58
+        },
+        "wall_monotonic_seconds": 31.335
+      },
+      "check-F-B1": {
+        "arm": "B1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/check-F-B1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/check-F-B1-pass1.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-check.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/tools/reconnect --seed 853228 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2190192,
+        "csv_sha256": "cc58c95bc6b237c4a32b3b12d8b9f0a83a787296d64bb7a25a9fec421007705f",
+        "input": "experiments/v17-r02-scout/e2-check/check-F-B1-pass1.csv",
+        "json_sha256": "02190f8f1b0191356bae0ad60ff5693aebd780300e1efa02116038060219c63b",
+        "name": "check-F-B1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853228,
+        "started": "2026-12-18T14:00:03.818716+00:00",
+        "time_p": {
+          "real": 14.61,
+          "sys": 0.58,
+          "user": 32.94
+        },
+        "wall_monotonic_seconds": 14.616
+      },
+      "check-F-B1-pass1": {
+        "arm": "B1-pass1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/check-F-B1-pass1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-fresh-score-137137.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-check.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/e2-check/tools/reconnect --seed 853227 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2190300,
+        "csv_sha256": "9f2be785f80f02f48f8d77d2067164c249346079011f39b973fccbd438aa4983",
+        "input": "submissions/joint-fresh-score-137137.csv",
+        "json_sha256": "dcceaeb26bbdc11b44be083ed56b516bd18dab9b106f53460c7001d4c31e371f",
+        "name": "check-F-B1-pass1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:59:49.200099+00:00",
+        "time_p": {
+          "real": 15.56,
+          "sys": 0.59,
+          "user": 33.55
+        },
+        "wall_monotonic_seconds": 15.57
+      }
+    },
+    "dev": {
+      "F-A": {
+        "arm": "A",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/F-A.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-fresh-score-137137.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853227 --params 450 9 7 3 1 5 135",
+        "csv_bytes": 2190132,
+        "csv_sha256": "975fb5238f5fd7762447b4c139f229273900ca98b352fcab0fabe2278f67fbd7",
+        "input": "submissions/joint-fresh-score-137137.csv",
+        "json_sha256": "2ba284edd80c029a5f0cf2369e9f875061a148fc89956527c33b6bf423c77a93",
+        "line": "F",
+        "name": "F-A",
+        "params": [
+          "450",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:54:00.860214+00:00",
+        "time_p": {
+          "real": 16.32,
+          "sys": 0.62,
+          "user": 59.63
+        },
+        "wall_monotonic_seconds": 16.324
+      },
+      "F-B1": {
+        "arm": "B1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/F-B1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/F-B1-pass1.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853228 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2190070,
+        "csv_sha256": "fbe0e5f99c82a4a80a3878689187b460b47efe723ba5abe66735528571f45366",
+        "input": "experiments/v17-r02-scout/F-B1-pass1.csv",
+        "json_sha256": "5b944955c1abb49057cdfda49d1dac91392f95ede33c3cb70dfe926f80e7af36",
+        "line": "F",
+        "name": "F-B1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853228,
+        "started": "2026-12-18T13:54:31.011947+00:00",
+        "time_p": {
+          "real": 6.9,
+          "sys": 0.37,
+          "user": 28.31
+        },
+        "wall_monotonic_seconds": 6.904
+      },
+      "F-B1-pass1": {
+        "arm": "B1-pass1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/F-B1-pass1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-fresh-score-137137.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853227 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2190310,
+        "csv_sha256": "9ad85b4cedac685bc3ef0b875a1e28ab004babe6719a8d6a3d07cb50f83d9e05",
+        "input": "submissions/joint-fresh-score-137137.csv",
+        "json_sha256": "21e07a4b9fa75d61d5c3103749b68740f23320b171f1f3979bda9fb195cb5ed3",
+        "line": "F",
+        "name": "F-B1-pass1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:54:24.106221+00:00",
+        "time_p": {
+          "real": 8.19,
+          "sys": 0.43,
+          "user": 30.68
+        },
+        "wall_monotonic_seconds": 8.2
+      },
+      "F-B2": {
+        "arm": "B2",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/F-B2.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-fresh-score-137137.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 604717 --params 450 12 7 4 2 7 310",
+        "csv_bytes": 2190243,
+        "csv_sha256": "b526bdc432d0185aa5c073b7ba9308a59f1f8fd60fac9d9b73c60d12cb91d9cc",
+        "input": "submissions/joint-fresh-score-137137.csv",
+        "json_sha256": "d42d5fc46bfee248aa43301179b79ebe938a2742582c729902bc0541bb31e386",
+        "line": "F",
+        "name": "F-B2",
+        "params": [
+          "450",
+          "12",
+          "7",
+          "4",
+          "2",
+          "7",
+          "310"
+        ],
+        "seed": 604717,
+        "started": "2026-12-18T13:54:59.816408+00:00",
+        "time_p": {
+          "real": 14.38,
+          "sys": 0.49,
+          "user": 60.65
+        },
+        "wall_monotonic_seconds": 14.391
+      },
+      "H-A": {
+        "arm": "A",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/H-A.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-hybrid-score-136460.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853227 --params 450 9 7 3 1 5 135",
+        "csv_bytes": 2179455,
+        "csv_sha256": "f01b350e27e756dededbc6546bee0072a76ed964c32413524754c253967bed05",
+        "input": "submissions/joint-hybrid-score-136460.csv",
+        "json_sha256": "f17dc95f25f617a2a42722065ba56cfbde1f3b59efdbe900a31a13841b1ad15b",
+        "line": "H",
+        "name": "H-A",
+        "params": [
+          "450",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:54:15.904141+00:00",
+        "time_p": {
+          "real": 15.03,
+          "sys": 0.59,
+          "user": 58.67
+        },
+        "wall_monotonic_seconds": 15.042
+      },
+      "H-B1": {
+        "arm": "B1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/H-B1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/H-B1-pass1.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853228 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2179448,
+        "csv_sha256": "7840ae821a75230b075591e573aea30f23dad5c240f1311728bcf24d107d7eab",
+        "input": "experiments/v17-r02-scout/H-B1-pass1.csv",
+        "json_sha256": "e3e82b5f0cb03c647b7c3ea4223ff21914f4c7ce64f5e7982fc897bcb8f6f64b",
+        "line": "H",
+        "name": "H-B1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853228,
+        "started": "2026-12-18T13:54:45.423412+00:00",
+        "time_p": {
+          "real": 6.94,
+          "sys": 0.38,
+          "user": 28.26
+        },
+        "wall_monotonic_seconds": 6.944
+      },
+      "H-B1-pass1": {
+        "arm": "B1-pass1",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/H-B1-pass1.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-hybrid-score-136460.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 853227 --params 225 9 7 3 1 5 135",
+        "csv_bytes": 2179599,
+        "csv_sha256": "b641b15cd923ce266b404e3c0f34849b74ad8849e10fdb4e0d09b55c30605dc2",
+        "input": "submissions/joint-hybrid-score-136460.csv",
+        "json_sha256": "404107ea758a2d8870bcb8c84a1662ee49581ab2ca5b65ac8e097a97b19dc418",
+        "line": "H",
+        "name": "H-B1-pass1",
+        "params": [
+          "225",
+          "9",
+          "7",
+          "3",
+          "1",
+          "5",
+          "135"
+        ],
+        "seed": 853227,
+        "started": "2026-12-18T13:54:38.477241+00:00",
+        "time_p": {
+          "real": 7.46,
+          "sys": 0.37,
+          "user": 27.62
+        },
+        "wall_monotonic_seconds": 7.463
+      },
+      "H-B2": {
+        "arm": "B2",
+        "cmd": "/usr/bin/time -p /opt/miniconda3/bin/python /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/research/joint-search/run.py /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/data/puzzles.csv /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/H-B2.csv --input /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/submissions/joint-hybrid-score-136460.csv --ids /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/roadmap-cohorts-v1/E2-dev.ids --jobs 6 --exe /Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/santa-2026/experiments/v17-r02-scout/tools/reconnect --seed 604717 --params 450 12 7 4 2 7 310",
+        "csv_bytes": 2179698,
+        "csv_sha256": "8ce72e74d322f9dc77c3fd288223d0c2b632489415872ceab87b42d55d684624",
+        "input": "submissions/joint-hybrid-score-136460.csv",
+        "json_sha256": "85b8361e7bf447d6ea71a21d40a0e6b0c5a782859a99ab356eab03d015ae02ce",
+        "line": "H",
+        "name": "H-B2",
+        "params": [
+          "450",
+          "12",
+          "7",
+          "4",
+          "2",
+          "7",
+          "310"
+        ],
+        "seed": 604717,
+        "started": "2026-12-18T13:55:13.822068+00:00",
+        "time_p": {
+          "real": 14.0,
+          "sys": 0.45,
+          "user": 58.49
+        },
+        "wall_monotonic_seconds": 14.004
+      }
+    }
+  },
+  "title": "同预算 reconnect：connect1 基线 A vs B1 双种子拆分 / B2 强形状（F/H，E2-dev 24 题；F 线 E2-check）",
+  "validation": {
+    "F-A.csv": {
+      "csv_sha256": "975fb5238f5fd7762447b4c139f229273900ca98b352fcab0fabe2278f67fbd7",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137117,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "F-B1-pass1.csv": {
+      "csv_sha256": "9ad85b4cedac685bc3ef0b875a1e28ab004babe6719a8d6a3d07cb50f83d9e05",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137128,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "F-B1.csv": {
+      "csv_sha256": "fbe0e5f99c82a4a80a3878689187b460b47efe723ba5abe66735528571f45366",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137114,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "F-B2.csv": {
+      "csv_sha256": "b526bdc432d0185aa5c073b7ba9308a59f1f8fd60fac9d9b73c60d12cb91d9cc",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137124,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "H-A.csv": {
+      "csv_sha256": "f01b350e27e756dededbc6546bee0072a76ed964c32413524754c253967bed05",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 136441,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "H-B1-pass1.csv": {
+      "csv_sha256": "b641b15cd923ce266b404e3c0f34849b74ad8849e10fdb4e0d09b55c30605dc2",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 136453,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "H-B1.csv": {
+      "csv_sha256": "7840ae821a75230b075591e573aea30f23dad5c240f1311728bcf24d107d7eab",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 136440,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "H-B2.csv": {
+      "csv_sha256": "8ce72e74d322f9dc77c3fd288223d0c2b632489415872ceab87b42d55d684624",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 136450,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "check-F-A.csv": {
+      "csv_sha256": "fef4fc51dad338985a050e2a72fc3e17049106e3d044e1accd6cf45ddd098092",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137123,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "check-F-B1-pass1.csv": {
+      "csv_sha256": "9f2be785f80f02f48f8d77d2067164c249346079011f39b973fccbd438aa4983",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137125,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    },
+    "check-F-B1.csv": {
+      "csv_sha256": "cc58c95bc6b237c4a32b3b12d8b9f0a83a787296d64bb7a25a9fec421007705f",
+      "max_steps": 297,
+      "python_bigint_equal": true,
+      "score": 137119,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "validated": 1000
+    }
+  }
+}
