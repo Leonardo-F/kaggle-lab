@@ -129,7 +129,7 @@
     "note": "本轮 base=F9（继承 R19 F 末态链），stage=multibias。",
     "rows": "docs/reports/v17-r21/rows.csv",
     "rows_count": 2000,
-    "rows_sha256": "ad95752ec448697141d6caf93e48ca4a7ec340bc66d5177e08ffa9edf496b033"
+    "rows_sha256": "6193efe8e4694e2e89e39d9beb0980e92043e6e8104f0998a1d31030469614d9"
   },
   "next": "R22：F10 逐题融合进 H10；之后继续 F 的 new-seed/kernel 筛选（全量），必要时试 inactive 422 题。",
   "outputs": {

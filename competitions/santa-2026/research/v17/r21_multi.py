@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V17 R21: multibias full-F run (F9=133,863 → F10=133,641; seed 604724)."""
+"""V17 R21: multibias full-F run (F9=133,573 → F10=133,477; seed 604725)."""
 from __future__ import annotations
 import csv, hashlib, json, sys
 from collections import Counter
@@ -125,7 +125,7 @@ def main() -> None:
                          after_steps=bsteps, program_sha256=bsha, net_saved=0, selected=0,
                          root=blineage[0][0], source=b["source"], last=blineage[-1][0],
                          lineage=fmt(blineage), cpu_seconds="", status="base",
-                         reason="本轮起点（F9 / R14 末态）"))
+                         reason="本轮起点（F9 / R19 末态）"))
         rows.append(dict(run_id="v17-r21", split="full1000", route="F", arm="R21-multibias",
                          id=pid, stratum=strata[pid], stage_order=2, stage_id=STAGE,
                          kind="optimizer",

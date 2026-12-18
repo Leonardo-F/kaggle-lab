@@ -4,7 +4,7 @@
       "after": 133477,
       "base": 137137,
       "gap_to_131000": 2477,
-      "note": "F 路由 R04、R06、R09、R11、R14、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。",
+      "note": "F 路由 R04、R06、R09、R11、R21、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。",
       "optimizer_saved": 3660
     },
     "H": {
@@ -105,7 +105,7 @@
     }
   },
   "ledger": {
-    "note": "H 线：R20 H 行（H0→…→H10，前七阶段链）+ 本轮 fusion_F10（H10→min(H10,F10)）；F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
+    "note": "H 线：R20 H 行（H0→…→H10，前七阶段链）+ 本轮 fusion_F10（H10→min(H10,F10)）；F 线未变更，其 R04+R06+R09+R11+R21+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
     "rows": "docs/reports/v17-r22/rows.csv",
     "rows_count": 8000,
     "rows_sha256": "c86949a150176b50c9302e79106a3095eafe72b525473493ffd980f6f9e750ae"

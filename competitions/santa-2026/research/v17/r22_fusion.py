@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""V17 R22: per-puzzle fusion of the independent 134,336 into the hybrid 134,088.
+"""V17 R22: per-puzzle fusion of the independent F10 (133,477) into hybrid H10 (133,405).
 
-Reads docs/reports/v17-r09/{rows.csv,summary.json}, the R09 outputs and
-experiments/v17-r22-fusion/fused.csv plus its Python/BigInt replay reports.
-Builds the H-route chain R09 H rows (H4 -> reconnect-long -> H10) plus fusion_F10 and writes
-docs/reports/v17-r22/{rows.csv,summary.json}.
-Run from competitions/santa-2026: python research/v17/r07_fusion.py
+Reads docs/reports/v17-r20/rows.csv (H chain), docs/reports/v17-r21/rows.csv
+(F10 source) and experiments/v17-r22-fusion/fused.csv plus its Python/BigInt
+replay reports.  Builds the H-route chain (H4 -> reconnect-long -> H10) plus
+fusion_F10 and writes docs/reports/v17-r22/{rows.csv,summary.json}.
+Run from competitions/santa-2026: python research/v17/r22_fusion.py
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ sys.path.insert(0, str(ROOT / "research" / "joint-search"))
 from run import digest  # noqa: E402
 from inputs import starts, has_band  # noqa: E402
 
-R12 = ROOT / "docs/reports/v17-r20"
-R14 = ROOT / "docs/reports/v17-r21"
+R20 = ROOT / "docs/reports/v17-r20"
+R21 = ROOT / "docs/reports/v17-r21"
 RUN = ROOT / "experiments/v17-r22-fusion"
 OUT = ROOT / "docs/reports/v17-r22"
 H10 = ROOT / "submissions/joint-hybrid-score-133405.csv"
@@ -51,10 +51,10 @@ def parse_lineage(text: str) -> list[tuple[str, int]]:
 
 
 def main() -> None:
-    r10_rows = read_rows(R12 / "rows.csv")
-    r11_rows = [r for r in read_rows(R14 / "rows.csv") if r["split"] == "full1000"]
-    r06_rows = ([r for r in r10_rows if r["route"] == "H"] +
-                [r for r in r11_rows if r["route"] == "F"])
+    r20_rows = read_rows(R20 / "rows.csv")
+    r21_rows = [r for r in read_rows(R21 / "rows.csv") if r["split"] == "full1000"]
+    r20_rows_all = ([r for r in r20_rows if r["route"] == "H"] +
+                [r for r in r21_rows if r["route"] == "F"])
     official = {r["id"]: r for r in read_rows(ROOT / "data/puzzles.csv")}
     strata = {k: ("independent" if starts(r) > 40 else "bands" if has_band(r) else "compact")
               for k, r in official.items()}
@@ -65,7 +65,7 @@ def main() -> None:
     assert list(h3) == list(f2) == list(fused) == ids
 
     r06_by: dict[tuple[str, str], list[dict]] = {}
-    for r in r06_rows:
+    for r in r20_rows_all:
         r06_by.setdefault((r["route"], r["id"]), []).append(r)
     for (line, pid), rs in r06_by.items():
         rs.sort(key=lambda r: int(r["stage_order"]))
@@ -117,7 +117,7 @@ def main() -> None:
         ))
     assert saved == 84 and wins == 64, (saved, wins)
 
-    rows = [r for r in r06_rows if r["route"] == "H"] + fusion_rows
+    rows = [r for r in r20_rows_all if r["route"] == "H"] + fusion_rows
     rows.sort(key=lambda r: (r["id"], int(r["stage_order"])))
     by_key: dict[tuple[str, str], list[dict]] = {}
     for r in rows:
@@ -193,7 +193,7 @@ def main() -> None:
                   "gap_to_131000": fused_total - 131000},
             "F": {"base": 137137, "after": f5_total, "optimizer_saved": 137137 - f5_total,
                   "gap_to_131000": f5_total - 131000,
-                  "note": "F 路由 R04、R06、R09、R11、R14、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。"},
+                  "note": "F 路由 R04、R06、R09、R11、R21、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。"},
         },
         "cross_line_before_fusion": {
             "F_strictly_shorter": wins, "ties": 1000 - wins - 82, "H_strictly_shorter": 82,
@@ -202,7 +202,7 @@ def main() -> None:
             "rows": "docs/reports/v17-r22/rows.csv", "rows_sha256": sha(OUT / "rows.csv"),
             "rows_count": len(rows),
             "note": "H 线：R20 H 行（H0→…→H10，前七阶段链）+ 本轮 fusion_F10（H10→min(H10,F10)）；"
-                    "F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
+                    "F 线未变更，其 R04+R06+R09+R11+R21+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
         },
         "conclusion": "H 133,405 → 133,321（−84，64 题）；F 133,477。R04→R22 累计：F 137,137→133,477（−3,660），"
                       "H 136,460→133,321（−3,139）。距 131,000：F 差 2,477，H 差 2,321。两线均千题双回放。",
