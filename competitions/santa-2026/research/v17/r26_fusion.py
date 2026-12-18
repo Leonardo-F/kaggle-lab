@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""V17 R26: per-puzzle fusion of the independent F12 (133,477) into hybrid H12 (133,405).
+"""V17 R26: per-puzzle fusion of the independent F12 (133,411) into hybrid H12 (133,295).
 
-Reads docs/reports/v17-r20/rows.csv (H chain), docs/reports/v17-r21/rows.csv
+Reads docs/reports/v17-r24/rows.csv (H chain), docs/reports/v17-r25/rows.csv
 (F12 source) and experiments/v17-r26-fusion/fused.csv plus its Python/BigInt
 replay reports.  Builds the H-route chain (H4 -> reconnect-long -> H12) plus
 fusion_F12 and writes docs/reports/v17-r26/{rows.csv,summary.json}.
-Run from competitions/santa-2026: python research/v17/r22_fusion.py
+Run from competitions/santa-2026: python research/v17/r26_fusion.py
 """
 from __future__ import annotations
 

@@ -19,7 +19,7 @@ HBASE = ROOT / "submissions/joint-hybrid-score-133295.csv"
 SEED = 604726
 PARAMS = ["2600", "17", "7", "5", "2", "9", "520"]
 JOBS = 10
-STAGE = "multibias"
+STAGE = "long604726"
 
 
 def sha(path: Path) -> str:
@@ -117,7 +117,7 @@ def main() -> None:
         assert all(a[1] > c[1] for a, c in zip(nl, nl[1:]))
         assert nl[-1][1] == asteps
         root_counter[nl[0][0]] += 1; last_counter[nl[-1][0]] += 1
-        rows.append(dict(run_id="v17-r25", split="full1000", route="F", arm="R21-multibias",
+        rows.append(dict(run_id="v17-r25", split="full1000", route="F", arm="R25-long",
                          id=pid, stratum=strata[pid], stage_order=1, stage_id="base", kind="base",
                          input_refs=f"F11@submissions/joint-fresh-score-133447.csv:{bsha}", seed="",
                          before_steps=bsteps, before_program_sha256=bsha,
@@ -126,7 +126,7 @@ def main() -> None:
                          root=blineage[0][0], source=b["source"], last=blineage[-1][0],
                          lineage=fmt(blineage), cpu_seconds="", status="base",
                          reason="本轮起点（F11 / R23 末态）"))
-        rows.append(dict(run_id="v17-r25", split="full1000", route="F", arm="R21-multibias",
+        rows.append(dict(run_id="v17-r25", split="full1000", route="F", arm="R25-long",
                          id=pid, stratum=strata[pid], stage_order=2, stage_id=STAGE,
                          kind="optimizer",
                          input_refs=(f"F11@submissions/joint-fresh-score-133447.csv:{bsha}|"

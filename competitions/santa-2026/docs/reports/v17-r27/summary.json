@@ -19,8 +19,8 @@
       "long-slack4": 105,
       "long604723": 83,
       "long604725": 38,
-      "long604726": 16,
-      "multibias": 248,
+      "long604726": 47,
+      "multibias": 217,
       "product36": 25,
       "reconnect-long": 148,
       "strongF": 134,
@@ -132,7 +132,7 @@
     "note": "本轮 base=F12（继承 R25 F 末态链），stage=multibias。",
     "rows": "docs/reports/v17-r27/rows.csv",
     "rows_count": 2000,
-    "rows_sha256": "6006c00facfa1abe50047242432be3be91b139b27b08620ec826d54e7ac795f5"
+    "rows_sha256": "bfe75e3f52d59c81b19d8a8aa37a9312abf155cda26453672fe743e4a44f53b0"
   },
   "next": "R28：F13 逐题融合进 H13；之后视收益决定新 kernel 变体或收尾。",
   "outputs": {

@@ -117,7 +117,7 @@ def main() -> None:
         assert all(a[1] > c[1] for a, c in zip(nl, nl[1:]))
         assert nl[-1][1] == asteps
         root_counter[nl[0][0]] += 1; last_counter[nl[-1][0]] += 1
-        rows.append(dict(run_id="v17-r27", split="full1000", route="F", arm="R21-multibias",
+        rows.append(dict(run_id="v17-r27", split="full1000", route="F", arm="R27-multibias",
                          id=pid, stratum=strata[pid], stage_order=1, stage_id="base", kind="base",
                          input_refs=f"F12@submissions/joint-fresh-score-133411.csv:{bsha}", seed="",
                          before_steps=bsteps, before_program_sha256=bsha,
@@ -125,8 +125,8 @@ def main() -> None:
                          after_steps=bsteps, program_sha256=bsha, net_saved=0, selected=0,
                          root=blineage[0][0], source=b["source"], last=blineage[-1][0],
                          lineage=fmt(blineage), cpu_seconds="", status="base",
-                         reason="本轮起点（F12 / R23 末态）"))
-        rows.append(dict(run_id="v17-r27", split="full1000", route="F", arm="R21-multibias",
+                         reason="本轮起点（F12 / R25 末态）"))
+        rows.append(dict(run_id="v17-r27", split="full1000", route="F", arm="R27-multibias",
                          id=pid, stratum=strata[pid], stage_order=2, stage_id=STAGE,
                          kind="optimizer",
                          input_refs=(f"F12@submissions/joint-fresh-score-133411.csv:{bsha}|"

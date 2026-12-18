@@ -53,8 +53,8 @@
         "long-slack4": 91,
         "long604723": 77,
         "long604725": 36,
-        "long604726": 19,
-        "multibias": 180,
+        "long604726": 48,
+        "multibias": 151,
         "product36": 24,
         "reconnect-long": 179,
         "strongF": 25,
@@ -111,7 +111,7 @@
     "note": "H 线：R24 H 行（H0→…→H12，前九阶段链）+ 本轮 fusion_F12（H12→min(H12,F12)）；F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21+R23+R25 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21|r23|r25/rows.csv。",
     "rows": "docs/reports/v17-r26/rows.csv",
     "rows_count": 10000,
-    "rows_sha256": "09f340ca1c4d8fdd20fa123e52edbe73d8eb6ccab6f5cffae5f3d20a1336d359"
+    "rows_sha256": "b9a61fe71933083bd83bffd06b9cbdf0477cbf450e77ebc2dcaf9822b170bf9e"
   },
   "next": "下一轮：用全新 seed（R25 与 R23 同 seed，422 inactive 题不新鲜）继续全量；F 距 131,000 差 2,411。",
   "output": {

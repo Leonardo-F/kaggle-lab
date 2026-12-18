@@ -53,8 +53,8 @@
         "long-slack4": 89,
         "long604723": 75,
         "long604725": 33,
-        "long604726": 16,
-        "multibias": 212,
+        "long604726": 45,
+        "multibias": 183,
         "product36": 24,
         "reconnect-long": 171,
         "strongF": 25,
@@ -111,7 +111,7 @@
     "note": "H 线：R26 H 行（H0→…→H13，前十阶段链）+ 本轮 fusion_F13（H13→min(H13,F13)）；F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21+R23+R25+R27 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21|r23|r25|r27/rows.csv。",
     "rows": "docs/reports/v17-r28/rows.csv",
     "rows_count": 11000,
-    "rows_sha256": "4861dcd468a767873d186eaf101559b9610a862ca7fc75c002681606a00c4108"
+    "rows_sha256": "673e13dcf0cf79149040cab4f95d4e2459643124601528dcaacb18b94339e006"
   },
   "next": "下一轮：收益已衰减；考虑新的 kernel 变体筛选或收尾。F 距 131,000 差 2,345。",
   "output": {

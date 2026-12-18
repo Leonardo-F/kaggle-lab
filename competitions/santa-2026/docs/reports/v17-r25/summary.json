@@ -20,8 +20,8 @@
       "long-slack4": 110,
       "long604723": 85,
       "long604725": 41,
-      "long604726": 20,
-      "multibias": 209,
+      "long604726": 51,
+      "multibias": 178,
       "product36": 25,
       "reconnect-long": 156,
       "strongF": 142,
@@ -132,7 +132,7 @@
     "note": "本轮 base=F11（继承 R23 F 末态链），stage=long604726。",
     "rows": "docs/reports/v17-r25/rows.csv",
     "rows_count": 2000,
-    "rows_sha256": "c4c7db9f47ac119891af7e528f1de9682672bd909e0c06db008b92e76f5bd437"
+    "rows_sha256": "a19c83adfc90488b9e50ee635fac92f1804dadbc63732ff16c92843fe657f685"
   },
   "next": "R26：F12 逐题融合进 H12；之后试新 seed 604727（R25 与 R23 同 seed，对 422 inactive 题不新鲜）。",
   "outputs": {
