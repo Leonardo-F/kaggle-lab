@@ -211,7 +211,7 @@ def main() -> None:
         "decision": "stop: no arm reaches saved>=3 & wins>=2; no check/full run",
         "ledger": {"rows": "docs/reports/v17-r13/rows.csv",
                    "rows_sha256": sha(OUT / "rows.csv"), "rows_count": len(rows)},
-        "conclusion": "9 个 Astra 配置在 E3 之外的 v2-dev 24 题上最多只省 1 步（exchange、exchange-deep 各 1/1），"
+        "conclusion": "9 个 Astra 配置在 v2-dev 24 题上最多只省 1 步（exchange、exchange-deep 各 1/1；v2-dev 与 E1–E3 有 4 题重叠，见 R11 审计注记），"
                       "其余 7 个为 0；远低于 3 步 / 2 题门槛。判定 Astra 局部改写对当前 134k 级 F5 无明确增益，"
                       "不扩到 check/千题；记录为负结果。",
         "next": "回到 reconnect 配置族（新 seed / 参数）；R11 之后 F6=134,032，R12 已把 H 融合到 133,792。",

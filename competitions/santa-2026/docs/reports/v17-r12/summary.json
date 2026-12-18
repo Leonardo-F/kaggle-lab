@@ -73,10 +73,10 @@
   },
   "conclusion": "H 134,039 → 133,792（−247，165 题）；F 134,032。R04→R12 累计：F 137,137→134,032（−3,105），H 136,460→133,792（−2,668）。距 131,000：F 差 3,032，H 差 2,792。两线均千题双回放。",
   "config": {
-    "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r12-fusion/fused.csv --input submissions/joint-hybrid-score-134088.csv --input submissions/joint-fresh-score-134336.csv",
+    "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r12-fusion/fused.csv --input submissions/joint-hybrid-score-134039.csv --input submissions/joint-fresh-score-134032.csv",
     "input_order": [
-      "submissions/joint-hybrid-score-134088.csv",
-      "submissions/joint-fresh-score-134336.csv"
+      "submissions/joint-hybrid-score-134039.csv",
+      "submissions/joint-fresh-score-134032.csv"
     ],
     "tie_rule": "等长保留先项 H6",
     "tool": "research/joint-search/run.py --input H6 --input F6 (selection only)"
@@ -88,26 +88,26 @@
   },
   "inputs": {
     "F6": {
-      "path": "submissions/joint-fresh-score-134336.csv",
+      "path": "submissions/joint-fresh-score-134032.csv",
       "score": 134032,
       "sha256": "2040d3b45fcda09565790104cadd0f627f44f8ce1bd049e4d7d466e4870c7716"
     },
     "H6": {
-      "path": "submissions/joint-hybrid-score-134088.csv",
+      "path": "submissions/joint-hybrid-score-134039.csv",
       "score": 134039,
       "sha256": "1d378b1f2ccd5ecee8d1928f07086167e4691050ea895ad423980b57e65012ab"
     }
   },
   "ledger": {
-    "note": "H 线：R09 H 行（H4→reconnect-long→H6）+ 本轮 fusion_F6（H6→min(H6,F6)）；F 线未变更，其 R04+R06+R09+R11 链见 docs/reports/v17-r04|r06|r09|r11/rows.csv。",
+    "note": "H 线：R10 H 行（H0→…→H6，四阶段链前缀）+ 本轮 fusion_F6（H6→min(H6,F6)）；F 线未变更，其 R04+R06+R09+R11 链见 docs/reports/v17-r04|r06|r09|r11/rows.csv。",
     "rows": "docs/reports/v17-r12/rows.csv",
     "rows_count": 4000,
-    "rows_sha256": "9b870e551354452b8c803d465e853ae92013ce3bc38d17dc177d290d4b8614a4"
+    "rows_sha256": "97fe6492d3264294980e637061e0e6f65bc0c7d0499c9d8e686e7d0d8d7208d8"
   },
-  "next": "下一轮：继续 F 的独立优化（F 距 131,000 差 3,032，仍大于 H 的 2,792），小批筛选后再扩样、再融合；Astra 方案已在 E3-dev 试跑 0–1 步，仅作失败记录。",
+  "next": "下一轮：继续 F 的独立优化（F 距 131,000 差 3,032，仍大于 H 的 2,792），小批筛选后再扩样、再融合；Astra 方案已在 v2-dev 试跑 0–1 步，仅作失败记录。",
   "output": {
     "max_steps": 294,
-    "path": "submissions/joint-hybrid-score-134039.csv",
+    "path": "submissions/joint-hybrid-score-133792.csv",
     "score": 133792,
     "sha256": "554a240f0e0a59f935e7921bcfd3b5f15266ebfd7c770c19398186ee25f01905",
     "validation": {
@@ -120,5 +120,5 @@
     }
   },
   "round": "V17 R12",
-  "title": "独立 134,336 逐题融合进入历史融合 134,088：H0→…→H6→fusion_F6，得 134,039"
+  "title": "独立 134,032 逐题融合进入历史融合 134,039：H0→…→H6→fusion_F6，得 133,792"
 }

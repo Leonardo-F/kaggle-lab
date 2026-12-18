@@ -102,7 +102,7 @@ def main() -> None:
         root_counter[lp[0][0]] += 1
         last_counter[lp[-1][0]] += 1
         fusion_rows.append(dict(
-            run_id="v17-r12", split="full1000", route="H", arm="R10-fusion", id=pid,
+            run_id="v17-r12", split="full1000", route="H", arm="R12-fusion", id=pid,
             stratum=strata[pid], stage_order=4, stage_id="fusion_F6", kind="fusion",
             input_refs=f"{ALIAS_H6}:{h_code}|{ALIAS_F6}:{f_code}",
             seed="",
@@ -157,20 +157,20 @@ def main() -> None:
 
     summary = {
         "round": "V17 R12",
-        "title": "独立 134,336 逐题融合进入历史融合 134,088：H0→…→H6→fusion_F6，得 134,039",
+        "title": "独立 134,032 逐题融合进入历史融合 134,039：H0→…→H6→fusion_F6，得 133,792",
         "inputs": {
-            "H6": {"path": "submissions/joint-hybrid-score-134088.csv", "sha256": sha(H6), "score": h5_total},
-            "F6": {"path": "submissions/joint-fresh-score-134336.csv", "sha256": sha(F6), "score": f5_total},
+            "H6": {"path": "submissions/joint-hybrid-score-134039.csv", "sha256": sha(H6), "score": h5_total},
+            "F6": {"path": "submissions/joint-fresh-score-134032.csv", "sha256": sha(F6), "score": f5_total},
         },
         "config": {
             "tool": "research/joint-search/run.py --input H6 --input F6 (selection only)",
-            "input_order": ["submissions/joint-hybrid-score-134088.csv",
-                            "submissions/joint-fresh-score-134336.csv"],
+            "input_order": ["submissions/joint-hybrid-score-134039.csv",
+                            "submissions/joint-fresh-score-134032.csv"],
             "tie_rule": "等长保留先项 H6",
-            "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r12-fusion/fused.csv --input submissions/joint-hybrid-score-134088.csv --input submissions/joint-fresh-score-134336.csv",
+            "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r12-fusion/fused.csv --input submissions/joint-hybrid-score-134039.csv --input submissions/joint-fresh-score-134032.csv",
         },
         "output": {
-            "path": "submissions/joint-hybrid-score-134039.csv",
+            "path": "submissions/joint-hybrid-score-133792.csv",
             "sha256": sha(FUSED), "score": fused_total,
             "max_steps": max(len(fused[k]) for k in ids),
             "validation": validation,
@@ -200,13 +200,13 @@ def main() -> None:
         "ledger": {
             "rows": "docs/reports/v17-r12/rows.csv", "rows_sha256": sha(OUT / "rows.csv"),
             "rows_count": len(rows),
-            "note": "H 线：R09 H 行（H4→reconnect-long→H6）+ 本轮 fusion_F6（H6→min(H6,F6)）；"
+            "note": "H 线：R10 H 行（H0→…→H6，四阶段链前缀）+ 本轮 fusion_F6（H6→min(H6,F6)）；"
                     "F 线未变更，其 R04+R06+R09+R11 链见 docs/reports/v17-r04|r06|r09|r11/rows.csv。",
         },
         "conclusion": "H 134,039 → 133,792（−247，165 题）；F 134,032。R04→R12 累计：F 137,137→134,032（−3,105），"
                       "H 136,460→133,792（−2,668）。距 131,000：F 差 3,032，H 差 2,792。两线均千题双回放。",
         "next": "下一轮：继续 F 的独立优化（F 距 131,000 差 3,032，仍大于 H 的 2,792），"
-                "小批筛选后再扩样、再融合；Astra 方案已在 E3-dev 试跑 0–1 步，仅作失败记录。",
+                "小批筛选后再扩样、再融合；Astra 方案已在 v2-dev 试跑 0–1 步，仅作失败记录。",
     }
     with (OUT / "summary.json").open("w") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2, sort_keys=True)

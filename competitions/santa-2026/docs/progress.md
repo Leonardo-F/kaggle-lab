@@ -1,5 +1,17 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R16 真正互斥 v3-dev/check 配置筛选（multibias）
+
+用新 v3 题组（排除 E1–E3/v2，0 重叠）筛 7 个 reconnect 配置：新 kernel `reconnect_multi` 的 `multibias`（mode&8 强制多根边界，2600 17 15 5 2 9 520，seed 604724）在 v3-dev +10/6 题、v3-check +6/3 题，双批过门槛；slack8 8/7 与 3/2 也过门槛但较弱。列 R17 千题扩样候选。[V17 R16 报告](v17-r16.md) · [逐题台账](reports/v17-r16/rows.csv)
+
+## 2026-12-19 · V17 R15 F7→H7 融合
+
+R14 的 F7=133,863 逐题融合进 H7=133,792：H → **133,644**（−148，121 题），F 仍 133,863。R04→R15 累计 F 137,137→133,863（−3,274）、H 136,460→133,644（−2,816）；距 131,000 差 2,863 / 2,644。新归档 `submissions/joint-hybrid-score-133644.csv`。[V17 R15 报告](v17-r15.md) · [逐题台账](reports/v17-r15/rows.csv)
+
+## 2026-12-19 · V17 R14 F6 上 long seed 604723 千题扩样
+
+`long` 配置（2600 17 7 5 2 9 520）换 seed 604723：F 134,032→**133,863**（−169，136 题）；F 累计 −3,274。新归档 `submissions/joint-fresh-score-133863.csv`。[V17 R14 报告](v17-r14.md) · [逐题台账](reports/v17-r14/rows.csv)
+
 ## 2026-12-19 · V17 R13 V16 Astra exchange/residue 小批筛选（负结果）
 
 v2-dev 24 题（F5=134,336 起点）试 9 个 V16 Astra 配置：exchange、exchange-deep 各 +1 步/1 题，其余 7 个为 0；未过 `saved≥3 且 wins≥2` 门槛，停止、不扩样。[V17 R13 报告](v17-r13.md) · [逐题台账](reports/v17-r13/rows.csv)

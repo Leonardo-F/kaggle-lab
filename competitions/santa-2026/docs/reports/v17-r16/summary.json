@@ -1,0 +1,407 @@
+{
+  "check": {
+    "multibias": {
+      "by_stratum_saved": {
+        "bands": 3,
+        "compact": 1,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 1,
+        "compact": 1,
+        "independent": 1
+      },
+      "csv_sha256": "1f88a1b3e5577975db245e02feda7a187217220cc57c2c0e4d41a35886b51aa6",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        15,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 6,
+      "seed": 604724,
+      "ties": 21,
+      "time": {
+        "real": 136.69,
+        "sys": 5.13,
+        "user": 680.39
+      },
+      "tool": "reconnect_multi",
+      "total_steps": 3877,
+      "wins": 3
+    },
+    "slack8": {
+      "by_stratum_saved": {
+        "bands": 0,
+        "compact": 2,
+        "independent": 1
+      },
+      "by_stratum_wins": {
+        "bands": 0,
+        "compact": 1,
+        "independent": 1
+      },
+      "csv_sha256": "afe249c1ee37d1ae32e58f2cf0a4bcc229f74b9213262113dcf1acbfa2846d97",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        8,
+        9,
+        520
+      ],
+      "saved": 3,
+      "seed": 604724,
+      "ties": 22,
+      "time": {
+        "real": 86.26,
+        "sys": 3.6,
+        "user": 459.35
+      },
+      "tool": "reconnect",
+      "total_steps": 3880,
+      "wins": 2
+    }
+  },
+  "conclusion": "v3-dev 7 臂：long 5/5，slack8 8/7，multibias 10/6（最高）；check multibias 6/3、slack8 3/2。multibias 双批通过，列 R17 扩样候选；slack8 也过门槛但较弱，保留为备选。",
+  "context": {
+    "F_base": {
+      "path": "submissions/joint-fresh-score-133863.csv",
+      "score": 133863,
+      "sha256": "7677f53c9c2a30f5707c473569c22beb5f3b17144b2161a60f4af839fcda343c"
+    },
+    "cohorts": {
+      "check": {
+        "file": "experiments/roadmap-cohorts-v3/v3-check.ids",
+        "n": 24,
+        "sha256": "f59f322f30f9284ee2cc49ae5328bb9eb740847cd59756b7691a5bd095c9ad39"
+      },
+      "dev": {
+        "file": "experiments/roadmap-cohorts-v3/v3-dev.ids",
+        "n": 24,
+        "sha256": "530aec9419f7add5248bf8fc1668f1fec39882846c0cd9a456f2f49bece9ea3b"
+      },
+      "note": "v3 由 cohorts_v3.py 生成：显式排除 E1-E3 六份 cohort 与 v2 的并集后再按 santa131-v3 hash 分 8/8/8；与旧 cohort 0 重叠（脚本断言）。"
+    },
+    "new_kernel": "research/joint-search/reconnect_multi.{cpp,hpp} 为 reconnect 的独立副本，仅增加：mode&8 时 style=5+rng(2)（强制多根边界）。原 reconnect 源文件未改。"
+  },
+  "decision": "both multibias and slack8 pass dev/check; chosen multibias (dev 10/6 > slack8 8/7; check 6/3 > 3/2)",
+  "dev": {
+    "long": {
+      "by_stratum_saved": {
+        "bands": 3,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 3,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "f569d30e4af7bc48b2cca8ec4bf1d0cd42a846aff13c47c4acf15e7a4c3579a8",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 5,
+      "seed": 604724,
+      "ties": 19,
+      "time": {
+        "real": 89.19,
+        "sys": 5.88,
+        "user": 543.77
+      },
+      "tool": "reconnect",
+      "total_steps": 3934,
+      "wins": 5
+    },
+    "multibias": {
+      "by_stratum_saved": {
+        "bands": 8,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 4,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "a91c9bd7c7e1a0e7ca0956f61e0c8aaef5cb926d7b3a84f560ca320ff9bdb1b9",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        15,
+        5,
+        2,
+        9,
+        520
+      ],
+      "saved": 10,
+      "seed": 604724,
+      "ties": 18,
+      "time": {
+        "real": 128.75,
+        "sys": 6.37,
+        "user": 845.78
+      },
+      "tool": "reconnect_multi",
+      "total_steps": 3929,
+      "wins": 6
+    },
+    "multibias-roots8": {
+      "by_stratum_saved": {
+        "bands": 4,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 3,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "723acf8581fd6e4036eeffbd588c8a8a1e620280ae2cfd211c0b0481ca0ef68e",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        15,
+        8,
+        2,
+        9,
+        520
+      ],
+      "saved": 6,
+      "seed": 604724,
+      "ties": 19,
+      "time": {
+        "real": 147.5,
+        "sys": 7.37,
+        "user": 1001.61
+      },
+      "tool": "reconnect_multi",
+      "total_steps": 3933,
+      "wins": 5
+    },
+    "restart1000": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 0,
+        "independent": 2
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 0,
+        "independent": 2
+      },
+      "csv_sha256": "3b236b785f306f983985c6797c7f28be8ef20fa753c736918b72c716763578ba",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        2,
+        9,
+        1000
+      ],
+      "saved": 4,
+      "seed": 604724,
+      "ties": 20,
+      "time": {
+        "real": 73.42,
+        "sys": 3.85,
+        "user": 494.87
+      },
+      "tool": "reconnect",
+      "total_steps": 3935,
+      "wins": 4
+    },
+    "slack4": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 1
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 1
+      },
+      "csv_sha256": "46f9e74bf912a95497dbc599f0bead9958bfc88eca239b8cf3db7ba44e9ec310",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        4,
+        9,
+        520
+      ],
+      "saved": 4,
+      "seed": 604724,
+      "ties": 20,
+      "time": {
+        "real": 135.0,
+        "sys": 6.28,
+        "user": 615.06
+      },
+      "tool": "reconnect",
+      "total_steps": 3935,
+      "wins": 4
+    },
+    "slack6": {
+      "by_stratum_saved": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 1
+      },
+      "by_stratum_wins": {
+        "bands": 2,
+        "compact": 1,
+        "independent": 1
+      },
+      "csv_sha256": "d173107b9685f2cda10b750708d2f2278d43d8197e48b2e020b2065c2049d674",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        6,
+        9,
+        520
+      ],
+      "saved": 4,
+      "seed": 604724,
+      "ties": 20,
+      "time": {
+        "real": 86.89,
+        "sys": 5.19,
+        "user": 572.75
+      },
+      "tool": "reconnect",
+      "total_steps": 3935,
+      "wins": 4
+    },
+    "slack8": {
+      "by_stratum_saved": {
+        "bands": 6,
+        "compact": 1,
+        "independent": 1
+      },
+      "by_stratum_wins": {
+        "bands": 5,
+        "compact": 1,
+        "independent": 1
+      },
+      "csv_sha256": "fea240551e040e3a5ce96b3c3abfaf89ba6f531a0317a4ad3252372fb0cdf1a7",
+      "losses": 0,
+      "params": [
+        2600,
+        17,
+        7,
+        5,
+        8,
+        9,
+        520
+      ],
+      "saved": 8,
+      "seed": 604724,
+      "ties": 17,
+      "time": {
+        "real": 84.3,
+        "sys": 4.75,
+        "user": 563.21
+      },
+      "tool": "reconnect",
+      "total_steps": 3931,
+      "wins": 7
+    }
+  },
+  "dev_winner": "multibias",
+  "gate": {
+    "multibias": {
+      "both_pass": true,
+      "check_saved": 6,
+      "check_wins": 3,
+      "dev_saved": 10,
+      "dev_wins": 6
+    },
+    "slack8": {
+      "both_pass": true,
+      "check_saved": 3,
+      "check_wins": 2,
+      "dev_saved": 8,
+      "dev_wins": 7
+    }
+  },
+  "ledger": {
+    "rows": "docs/reports/v17-r16/rows.csv",
+    "rows_count": 432,
+    "rows_sha256": "f9e6eb6af1f0d5fb4bb9644601253b44a7e2c22e89df8ff327d651a6a8b1c517"
+  },
+  "next": "R17：multibias 扩到千题（F7=133,863 起点），随后 R18 做 F8→H8 融合。",
+  "round": "V17 R16",
+  "title": "真正互斥 v3-dev/check 上筛选 reconnect 新配置：multibias（多根偏置 kernel）双批通过",
+  "validation": {
+    "check/multibias": {
+      "csv_sha256": "1f88a1b3e5577975db245e02feda7a187217220cc57c2c0e4d41a35886b51aa6",
+      "max_steps": 294,
+      "score": 133857
+    },
+    "check/slack8": {
+      "csv_sha256": "afe249c1ee37d1ae32e58f2cf0a4bcc229f74b9213262113dcf1acbfa2846d97",
+      "max_steps": 294,
+      "score": 133860
+    },
+    "dev/long": {
+      "csv_sha256": "f569d30e4af7bc48b2cca8ec4bf1d0cd42a846aff13c47c4acf15e7a4c3579a8",
+      "max_steps": 294,
+      "score": 133858
+    },
+    "dev/multibias": {
+      "csv_sha256": "a91c9bd7c7e1a0e7ca0956f61e0c8aaef5cb926d7b3a84f560ca320ff9bdb1b9",
+      "max_steps": 294,
+      "score": 133853
+    },
+    "dev/multibias-roots8": {
+      "csv_sha256": "723acf8581fd6e4036eeffbd588c8a8a1e620280ae2cfd211c0b0481ca0ef68e",
+      "max_steps": 294,
+      "score": 133857
+    },
+    "dev/restart1000": {
+      "csv_sha256": "3b236b785f306f983985c6797c7f28be8ef20fa753c736918b72c716763578ba",
+      "max_steps": 294,
+      "score": 133859
+    },
+    "dev/slack4": {
+      "csv_sha256": "46f9e74bf912a95497dbc599f0bead9958bfc88eca239b8cf3db7ba44e9ec310",
+      "max_steps": 294,
+      "score": 133859
+    },
+    "dev/slack6": {
+      "csv_sha256": "d173107b9685f2cda10b750708d2f2278d43d8197e48b2e020b2065c2049d674",
+      "max_steps": 294,
+      "score": 133859
+    },
+    "dev/slack8": {
+      "csv_sha256": "fea240551e040e3a5ce96b3c3abfaf89ba6f531a0317a4ad3252372fb0cdf1a7",
+      "max_steps": 294,
+      "score": 133855
+    }
+  }
+}

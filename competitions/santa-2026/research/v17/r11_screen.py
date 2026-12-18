@@ -269,8 +269,10 @@ def main() -> None:
                         "sha256": sha(COHORT / "v2-dev.ids"), "n": 24},
                 "check": {"file": "experiments/roadmap-cohorts-v2/v2-check.ids",
                           "sha256": sha(COHORT / "v2-check.ids"), "n": 24},
-                "note": "E1–E3 的六份 cohort 已按路线图使用；本轮用新 hash 前缀 santa131-v2 生成"
-                        "全新 dev/check（同三组各 8 题），不再复用旧题。",
+                "note": "v2-dev/v2-check 用新 hash 前缀 santa131-v2 生成，但审计报告 REPORT5 发现"
+                        "与 E1–E3 重叠 12 题（dev 4：0235/0419/0629/0786；check 8：0062/0151/0232/0317/"
+                        "0413/0415/0531/0799），并非全新互斥题组。R11 千题 F6 覆盖全 1000 题，结果不受影响；"
+                        "dev/check 筛选 gate 仅作部分参考。后续真正互斥筛选见 cohorts_v3.py / R14。",
             },
         },
         "dev": summaries["dev"],

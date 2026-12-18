@@ -1,0 +1,162 @@
+{
+  "accounting": {
+    "after": 133863,
+    "base": 134032,
+    "by_stratum": {
+      "bands": 56,
+      "compact": 58,
+      "independent": 55
+    },
+    "last_after": {
+      "astra": 6,
+      "cascade0": 7,
+      "fcascade": 20,
+      "fsplit": 2,
+      "fsplit2": 4,
+      "fwalk": 47,
+      "ladder44": 24,
+      "localF": 5,
+      "localRich": 1,
+      "long-slack4": 156,
+      "long604723": 136,
+      "product36": 25,
+      "reconnect-long": 201,
+      "strongF": 203,
+      "strongF2": 138,
+      "v14": 21,
+      "wzero": 4
+    },
+    "optimizer_saved": 169,
+    "optimizer_wins": 136,
+    "roots_after": {
+      "astra": 100,
+      "blind": 40,
+      "free96": 117,
+      "ladder44": 308,
+      "localBands": 17,
+      "localRich": 89,
+      "product36": 170,
+      "productraw": 5,
+      "v14": 154
+    },
+    "wins_by_stratum": {
+      "bands": 43,
+      "compact": 49,
+      "independent": 44
+    }
+  },
+  "conclusion": "F6 134,032→133863（−169，136 题）；F 累计 −3274；H 仍 133,792。距 131,000：F 2863，H 2,792。",
+  "config": {
+    "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+    "jobs": 10,
+    "manifest": {
+      "compiler": "/usr/bin/g++",
+      "flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "sources": {
+        "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+        "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+        "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+        "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+        "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+        "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+        "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+        "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+      },
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "note": "R09 long 配置（2600 17 7 5 2 9 520）换新 seed；F 从 F6 继续，H 不动。",
+    "params": [
+      "2600",
+      "17",
+      "7",
+      "5",
+      "2",
+      "9",
+      "520"
+    ],
+    "seed": 604723,
+    "tool": "research/joint-search/reconnect"
+  },
+  "cross_line_diagnostics": {
+    "F_strictly_shorter": 121,
+    "H_strictly_shorter": 106,
+    "envelope_score": 133644,
+    "note": "仅诊断；R15 可做 F7→H7 逐题融合。",
+    "ties": 773
+  },
+  "cumulative": {
+    "F": {
+      "F0": 137137,
+      "breakdown": {
+        "R04": 1807,
+        "R06": 495,
+        "R09": 499,
+        "R11": 304,
+        "R14": 169
+      },
+      "current": 133863,
+      "gap_to_131000": 2863,
+      "total_saved": 3274
+    },
+    "H": {
+      "current": 133792,
+      "gap_to_131000": 2792,
+      "total_saved": 2668
+    }
+  },
+  "inputs": {
+    "F6": {
+      "path": "submissions/joint-fresh-score-134032.csv",
+      "score": 134032,
+      "sha256": "2040d3b45fcda09565790104cadd0f627f44f8ce1bd049e4d7d466e4870c7716"
+    },
+    "H_before": {
+      "path": "submissions/joint-hybrid-score-133792.csv",
+      "score": 133792,
+      "sha256": "554a240f0e0a59f935e7921bcfd3b5f15266ebfd7c770c19398186ee25f01905"
+    }
+  },
+  "ledger": {
+    "note": "本轮 base=F6（继承 R11 F 末态链），stage=long604723。",
+    "rows": "docs/reports/v17-r14/rows.csv",
+    "rows_count": 2000,
+    "rows_sha256": "b05ddb4fb79af2044bdc4281583fec4cf06ed8f266c5d51bb08d9e4f0070b5e1"
+  },
+  "next": "R15：F7 逐题融合进 H7；之后用 v3-dev/check（真正互斥）筛选下一轮配置。",
+  "outputs": {
+    "F": {
+      "max_steps": 294,
+      "path": "submissions/joint-fresh-score-133863.csv",
+      "score": 133863,
+      "sha256": "7677f53c9c2a30f5707c473569c22beb5f3b17144b2161a60f4af839fcda343c",
+      "source_path": "experiments/v17-r14-long/F7.csv"
+    }
+  },
+  "reconnect_stats": {
+    "accepted": 589516,
+    "cuts": 2041709,
+    "multi": 1240431,
+    "proposals": 676673,
+    "uphill": 11223,
+    "wins": 169
+  },
+  "round": "V17 R14",
+  "timings": {
+    "real": 1815.79,
+    "sys": 134.88,
+    "user": 15157.54
+  },
+  "title": "F6 上 long 配置换 seed 604723 千题扩样：F 134,032→133,863",
+  "validation": {
+    "csv_sha256": "7677f53c9c2a30f5707c473569c22beb5f3b17144b2161a60f4af839fcda343c",
+    "max_steps": 294,
+    "python_bigint_equal": true,
+    "score": 133863,
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+    "validated": 1000
+  }
+}
