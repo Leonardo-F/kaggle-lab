@@ -1,0 +1,19 @@
+{
+ "improved": 184,
+ "weighted_gain": 0.035749596,
+ "baseline_score": 22.73579882,
+ "score_after_merge_estimate": 22.700049224,
+ "best_source": {
+  "thr9": 20,
+  "thr7_sq": 30,
+  "thr9_sq": 30,
+  "thr7": 104
+ },
+ "dp_only_improved": 124,
+ "squeeze_improved": 60,
+ "clear_1e5": 97,
+ "target_rows": 164,
+ "vs_target_beats": 0,
+ "vs_target_within_1e6": 11,
+ "n_top_level_npy_copied_from_thr9": 48
+}

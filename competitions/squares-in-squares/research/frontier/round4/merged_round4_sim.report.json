@@ -1,0 +1,9 @@
+{
+ "input": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/round4/merged_round4.csv",
+ "output": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/round4/merged_round4_sim.csv",
+ "tol": 2e-09,
+ "changed": 998,
+ "score_before": 22.692252410957416,
+ "score_after": 22.69225470651515,
+ "loss": 2.295557735010334e-06
+}

@@ -1,0 +1,9 @@
+{
+ "input": "research/frontier/round5/merged_round5.csv",
+ "output": "research/frontier/round5/merged_round5_sim.csv",
+ "tol": 2e-09,
+ "changed": 998,
+ "score_before": 22.691862509018584,
+ "score_after": 22.691864804579904,
+ "loss": 2.295561319698436e-06
+}

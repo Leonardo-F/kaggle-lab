@@ -1,0 +1,132 @@
+{
+ "kind": "lns",
+ "config": {
+  "submission": "submissions/rectangular_core-score-22.793335259.csv",
+  "out": "research/frontier/candidates/local/lns2/recover",
+  "budget": 20.0,
+  "mode": "lns",
+  "kinds": null,
+  "polish": false,
+  "polish_time": 8.0,
+  "T0": null,
+  "T1": null,
+  "quench_mode": "probe",
+  "rel_probe": 2e-06,
+  "probe_max_iter": 2000,
+  "seeds": [
+   2
+  ],
+  "start": "baseline",
+  "ns": [
+   153
+  ]
+ },
+ "elapsed": 21.86346197128296,
+ "summary": {
+  "n_jobs": 1,
+  "n_done": 1,
+  "n_saved": 1,
+  "n_improved": 1,
+  "n_gt_1e5": 1,
+  "total_gain_vs_baseline": 0.00428381359725627,
+  "total_score_gain": 0.0003463258027832305,
+  "best_gain": 0.00428381359725627
+ },
+ "records": [
+  {
+   "n": 153,
+   "seed": 2,
+   "mode": "lns",
+   "budget_s": 20.0,
+   "quench_mode": "probe",
+   "rel_probe": 2e-06,
+   "L0": 12.885618677940235,
+   "Lbest": 12.881334864342978,
+   "gain": 0.00428381359725627,
+   "trials": 25,
+   "relaxed": 3,
+   "accepted": 3,
+   "improved": 3,
+   "elapsed": 20.000452041625977,
+   "kind_trials": {
+    "row_slide": 0,
+    "band_reangle": 2,
+    "g_mirror": 1,
+    "twist": 0,
+    "g_translate": 1,
+    "g_scale": 0,
+    "jiggle_small": 2,
+    "twist_small": 0,
+    "rot1": 1,
+    "cl_jiggle": 3,
+    "cl_rot": 2,
+    "rigid_region": 0,
+    "teleport": 2,
+    "copy_angle": 1,
+    "reseed": 1,
+    "band_reseed": 1,
+    "band_angle": 1,
+    "pin1": 1,
+    "pin2": 1,
+    "affine": 3,
+    "angle_offset": 1,
+    "swap": 0,
+    "strip_shift": 1
+   },
+   "kind_wins": {
+    "row_slide": 0,
+    "band_reangle": 0,
+    "g_mirror": 0,
+    "twist": 0,
+    "g_translate": 1,
+    "g_scale": 0,
+    "jiggle_small": 0,
+    "twist_small": 0,
+    "rot1": 0,
+    "cl_jiggle": 0,
+    "cl_rot": 0,
+    "rigid_region": 0,
+    "teleport": 0,
+    "copy_angle": 0,
+    "reseed": 0,
+    "band_reseed": 0,
+    "band_angle": 0,
+    "pin1": 0,
+    "pin2": 0,
+    "affine": 1,
+    "angle_offset": 1,
+    "swap": 0,
+    "strip_shift": 0
+   },
+   "best_history": [
+    [
+     8.880535125732422,
+     12.88182555742614
+    ],
+    [
+     13.4447021484375,
+     12.88158643720027
+    ],
+    [
+     17.88541531562805,
+     12.881334864342978
+    ]
+   ],
+   "start_source": "baseline",
+   "L_start": 12.885618677940235,
+   "L_baseline": 12.885618677940235,
+   "gain_vs_start": 0.00428381359725627,
+   "gain_vs_baseline": 0.00428381359725627,
+   "score_gain_vs_baseline": 0.0003463258027832305,
+   "elapsed_total": 20.000558853149414,
+   "certified": true,
+   "saved": true,
+   "L_final": 12.881334864342978,
+   "finalize_ok": true,
+   "L_certified": 12.881334864342978,
+   "certify_reason": "ok",
+   "hash": "0910678691f1a73b",
+   "L_saved": 12.881334864342978
+  }
+ ]
+}
