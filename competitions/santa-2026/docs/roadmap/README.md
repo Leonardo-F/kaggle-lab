@@ -4,6 +4,8 @@
 
 **先选任务。** 想复现最后一次千步里程碑 **134,728**，先读 [M0 复现步骤与提示词](milestone.md)。想试新方法，按优先级一次选一项。每次复制[实验台账](experiment-template.md)和[逐题表头](rows.template.csv)，在新的本地实验目录记录结果。命令从 `competitions/santa-2026/` 执行。
 
+**V17 进展。** [R01（M0）](../v17-r01.md) 已核实 Work 原件缺失，并按本页 M0 完成 64 题流程重建（F −136 / H −119，两线均有合法增益）；按 milestone.md 停止在流程复建。下一轮 E2：在 F0/H0 上做同题小批 reconnect 对照。逐题台账见 [reports/v17-r01/rows.csv](../reports/v17-r01/rows.csv)。
+
 ## 哪个分数可以作为起点
 
 | 证据 | F | F 距目标 | H | H 距目标 |

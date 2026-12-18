@@ -1,0 +1,192 @@
+{
+  "accounting": {
+    "F": {
+      "after": 137001,
+      "base": 137137,
+      "optimizer_saved": 136,
+      "optimizer_wins": 43,
+      "probe_coverage": 64
+    },
+    "H": {
+      "after_fusion_F0": 136460,
+      "after_fusion_freshProbe": 136365,
+      "after_hybridProbe": 136341,
+      "base": 136460,
+      "fusion_F0_saved": 0,
+      "fusion_freshProbe_saved": 95,
+      "fusion_freshProbe_wins": 32,
+      "optimizer_saved": 24,
+      "optimizer_wins": 12,
+      "probe_coverage": 64,
+      "total_saved": 119
+    }
+  },
+  "base_inputs": {
+    "F0": {
+      "path": "submissions/joint-fresh-score-137137.csv",
+      "score": 137137,
+      "sha256": "ba0423e2c16793c457d336df80a222c652a545bab141156902604dc56cfe97e6"
+    },
+    "H0": {
+      "path": "submissions/joint-hybrid-score-136460.csv",
+      "score": 136460,
+      "sha256": "15f49d5f20d40c35fe7f2e82d478b2837fa8fed93fcc9df75cf098d0028a041d"
+    }
+  },
+  "by_stratum": {
+    "F": {
+      "bands": {
+        "freshProbe_saved": 55,
+        "hybridProbe_saved": 0
+      },
+      "compact": {
+        "freshProbe_saved": 32,
+        "hybridProbe_saved": 0
+      },
+      "independent": {
+        "freshProbe_saved": 49,
+        "hybridProbe_saved": 0
+      }
+    },
+    "H": {
+      "bands": {
+        "freshProbe_saved": 43,
+        "hybridProbe_saved": 5
+      },
+      "compact": {
+        "freshProbe_saved": 14,
+        "hybridProbe_saved": 12
+      },
+      "independent": {
+        "freshProbe_saved": 38,
+        "hybridProbe_saved": 7
+      }
+    }
+  },
+  "conclusion": "M0 停在流程复建：两线均有合法增益，不宣称复现 134728/134631/135435，也未恢复原 Work 指纹。下一轮按 E2 在当前 F/H 上做同题小批 reconnect 对照。",
+  "ledger": {
+    "note": "逐题链：F=F0→freshProbe；H=H0→fusion_F0→fusion_freshProbe→optimizer_hybridProbe。失效/去重后的选择净省只计严格缩短；等长保留前项。",
+    "rows": "docs/reports/v17-r01/rows.csv",
+    "rows_count": 6000,
+    "rows_sha256": "7861a17da498a725ace474f1bb534dd2173fdaabbc99d00aa83a457a7f93eeb2",
+    "status_counts": {
+      "F:base:base": 1000,
+      "F:base:saved": 0,
+      "F:optimizer_freshProbe:inherit": 936,
+      "F:optimizer_freshProbe:saved": 136,
+      "F:optimizer_freshProbe:selected": 43,
+      "F:optimizer_freshProbe:unobservable": 21,
+      "H:base:base": 1000,
+      "H:base:saved": 0,
+      "H:fusion_F0:inherit": 1000,
+      "H:fusion_F0:saved": 0,
+      "H:fusion_freshProbe:inherit": 968,
+      "H:fusion_freshProbe:saved": 95,
+      "H:fusion_freshProbe:selected": 32,
+      "H:optimizer_hybridProbe:inherit": 965,
+      "H:optimizer_hybridProbe:saved": 24,
+      "H:optimizer_hybridProbe:selected": 12,
+      "H:optimizer_hybridProbe:unobservable": 23
+    }
+  },
+  "limits": [
+    "本次探针仅 64/1000 题（take 由题目哈希固定）；总分不用于外推千题成绩。",
+    "run.py 只导出严格缩短后的程序；探针内未缩短的落选候选不可观察，台账标 unobservable。",
+    "未记录单题 CPU 秒；日志的最后累计 wall 秒只作参考（freshProbe ~90.5s, hybridProbe ~86.5s）。",
+    "64 题探针配置不是 Work 原算法/原参数；不能称为原 Work 里程碑复现。"
+  ],
+  "next_steps": [
+    "V17 R02：E2-dev 上 A=connect1 配置 vs 同预算 B，F/H 分别裁决；通过后再 E2-check 与全量。",
+    "扩样候选：M0 探针的 reconnect 配置（1620 12 7 4 2 7 310）已在 64 题两线均增益，可作后续全量候选。"
+  ],
+  "outputs": {
+    "freshProbe": {
+      "max_steps": 297,
+      "path": "experiments/v17-r01-m0/freshProbe.csv",
+      "score": 137001,
+      "sha256": "409d1823c71b7212c4dced125fcfca63204e5ae4bb560bbd4f41d902711a9813"
+    },
+    "hybridProbe": {
+      "max_steps": 297,
+      "path": "experiments/v17-r01-m0/hybridProbe.csv",
+      "score": 136348,
+      "sha256": "58095107c31a490b2350714bb317344fbfd6026a2b94820200f3270a7063038d"
+    },
+    "mixed": {
+      "max_steps": 297,
+      "path": "experiments/v17-r01-m0/mixed.csv",
+      "score": 136341,
+      "sha256": "5e89a0860e315dd37410c81d01b83842b405b6741fa504b9cf0ac9d3f729ecff"
+    },
+    "union": {
+      "max_steps": 297,
+      "path": "experiments/v17-r01-m0/union.csv",
+      "score": 136365,
+      "sha256": "0a50edc1beee86d206d86979e21fb9ba3297e2a4876d3a2d7ad839ab953e4d97"
+    }
+  },
+  "probe": {
+    "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+    "compiler_manifest": {
+      "compiler": "/usr/bin/g++",
+      "flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "sources": {
+        "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+        "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+        "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+        "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+        "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+        "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+        "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+        "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+      },
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "jobs": 8,
+    "logged_solve_seconds": {
+      "freshProbe": 90.5,
+      "hybridProbe": 86.5,
+      "mixed": 0.1,
+      "union": 0.1
+    },
+    "note": "每个探针题的实际子种子 = (seed + int(sha256_id_JSON[:8],16)) & 0xffffffff，见 rows.seed。",
+    "params": [
+      "1620",
+      "12",
+      "7",
+      "4",
+      "2",
+      "7",
+      "310"
+    ],
+    "seed": 604717,
+    "selected_ids_sha256": "2c51ff6ea7c6733ce9582e4c3ec200a0b0efac824e19a045a44bed7b737be7f1",
+    "take": 64,
+    "tool": "research/joint-search/reconnect"
+  },
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "reproduction_level": {
+    "file_replay_git_archive": "passed (audit.py check: F0=137137, H0=136460, Python+BigInt)",
+    "file_replay_work_snapshots": "not_run_missing_originals",
+    "per_puzzle_work_ledger": "not_run_missing_originals",
+    "pipeline_rebuild_64": "passed: F0→137001 (−136, 43 wins); H0→union 136365→mixed 136341 (−119: fusion 95/32, optimizer 24/12)",
+    "regenerate_work_milestones": "not_claimed"
+  },
+  "round": "V17 R01 (M0)",
+  "title": "Work 里程碑复现：原件缺失确认 + milestone.md 64 题最小重建",
+  "work_originals": {
+    "result": "四份 Work CSV、santa-134631-rows.csv 与提交 1d76c28 均不存在；无法做文件回放或逐题复算。",
+    "searched": [
+      "git cat-file -t 1d76c28",
+      "git rev-list --all | grep ^1d76c28",
+      "git log --all --full-history --name-only -- *134728* *134631* *135435*",
+      "all refs/remotes/origin trees",
+      "mdfind/local find under home and /tmp"
+    ],
+    "status": "not_available"
+  }
+}
