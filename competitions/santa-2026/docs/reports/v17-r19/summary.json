@@ -104,7 +104,7 @@
       "total_saved": 2997
     }
   },
-  "hypothesis": "R14/R17 的收益高度集中在历史多次改善的题上（R14 136 胜中 125 在 >=2 集合）；若用 --ids 只跑这 578 题，应约用 58% 算力拿到 ~90% 收益。",
+  "hypothesis": "R14/R17 的收益高度集中在历史多次改善的题上（按最终六轮 578 集，R14 136 胜中 128、R17 157 胜中 143 在活跃集）；若用 --ids 只跑这 578 题，应约用 58% 算力拿到 ~90% 收益。",
   "inputs": {
     "F8": {
       "path": "submissions/joint-fresh-score-133641.csv",
@@ -118,7 +118,7 @@
     }
   },
   "ledger": {
-    "note": "1,000 个 base 行 + 578 个活跃题 optimizer 行（422 个非活跃题 status=excluded，保留 F8）；active.ids 由 r19_active.py active_set() 从 R04–R17 F 台账重算并断言 578 题。",
+    "note": "1,000 个 base 行 + 578 个活跃题 optimizer 行；422 个非活跃题只有 status=base 的 base 行（无独立 excluded 行），保留 F8；active.ids 由 r19_active.py active_set() 从 R04–R17 F 台账重算并断言 578 题。",
     "rows": "docs/reports/v17-r19/rows.csv",
     "rows_count": 1578,
     "rows_sha256": "b8d476031d6077ad30e78ef061a72e828e3ddcb74536a665c061eadbbed98309"
@@ -133,7 +133,7 @@
       "source_path": "experiments/v17-r19-active/F9.csv"
     }
   },
-  "result": "假设未成立：578 题仅 +68/53（每活跃题 0.118 步 / 0.092 胜），低于 R17 全量的222/1000（0.222 步 / 0.157 胜）。活跃题已被过度开采，收益反而低于平均水平。",
+  "result": "假设未成立：578 题仅 +68/53（每活跃题 0.118 步 / 0.092 胜），低于 R17 全量的222/1000（0.222 步 / 0.157 胜）。活跃题已被过度开采，收益反而低于平均水平；总收益 68 仅为 R17 222 的 30.6%，单位 CPU 收益 0.00655 步/s 也低于 R17 0.00876、R14 0.01115。",
   "round": "V17 R19",
   "timings": {
     "real": 2687.03,

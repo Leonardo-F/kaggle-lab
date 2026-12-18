@@ -208,10 +208,11 @@ def main() -> None:
     summary = {
         "round": "V17 R19",
         "title": "活跃题聚焦：只优化历史>=2次改善的 578 题（long seed 604725），F 133,641→133,573（−68/53）",
-        "hypothesis": "R14/R17 的收益高度集中在历史多次改善的题上（R14 136 胜中 125 在 >=2 集合）；"
+        "hypothesis": "R14/R17 的收益高度集中在历史多次改善的题上（按最终六轮 578 集，R14 136 胜中 128、R17 157 胜中 143 在活跃集）；"
                       "若用 --ids 只跑这 578 题，应约用 58% 算力拿到 ~90% 收益。",
         "result": "假设未成立：578 题仅 +68/53（每活跃题 0.118 步 / 0.092 胜），低于 R17 全量的"
-                  "222/1000（0.222 步 / 0.157 胜）。活跃题已被过度开采，收益反而低于平均水平。",
+                  "222/1000（0.222 步 / 0.157 胜）。活跃题已被过度开采，收益反而低于平均水平；"
+                  "总收益 68 仅为 R17 222 的 30.6%，单位 CPU 收益 0.00655 步/s 也低于 R17 0.00876、R14 0.01115。",
         "config": {"tool": "research/joint-search/reconnect", "binary_sha256": sha(RUN / "tools/reconnect"),
                    "seed": SEED, "params": PARAMS, "jobs": JOBS,
                    "ids_file": "experiments/v17-r19-active/active.ids",
@@ -241,7 +242,7 @@ def main() -> None:
             "note": "仅诊断；R20 做 F9→H9 逐题融合。"},
         "ledger": {"rows": "docs/reports/v17-r19/rows.csv",
                    "rows_sha256": sha(OUT / "rows.csv"), "rows_count": len(rows),
-                   "note": "1,000 个 base 行 + 578 个活跃题 optimizer 行（422 个非活跃题 status=excluded，保留 F8）；"
+                   "note": "1,000 个 base 行 + 578 个活跃题 optimizer 行；422 个非活跃题只有 status=base 的 base 行（无独立 excluded 行），保留 F8；"
                            "active.ids 由 r19_active.py active_set() 从 R04–R17 F 台账重算并断言 578 题。"},
         "conclusion": (f"活跃题聚焦未兑现预期：578 题只省 {saved} 步（{improved} 题），"
                        f"活跃题均 0.118 步/题 < 全量 0.222 步/题；R04→R19 累计 F −{137137 - accounting['after']}，"
