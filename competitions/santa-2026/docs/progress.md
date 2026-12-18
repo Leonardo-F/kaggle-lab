@@ -1,5 +1,13 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-18 · V17 R05 F→H 逐题融合
+
+R04 的独立 F1=135,330 逐题融合进历史 H1=135,126（等长取 H1）：H 再省 154 步、84 题改善，得 **134,972**；F 不变 **135,330**。新归档 `submissions/joint-hybrid-score-134972.csv`，距 131,000 分别还差 4,330 / 3,972。[V17 R05 报告](v17-r05.md) · [逐题台账](reports/v17-r05/rows.csv)
+
+## 2026-12-18 · V17 R04 M0 重建配置全量扩样
+
+R01 的 reconnect 配置（seed 604717，`1620 12 7 4 2 7 310`）扩到全量：F 137,137→**135,330**（−1,807，662 题），H 136,460→**135,126**（−1,334，566 题）；两线均千题 Python+BigInt 双回放。新归档 `submissions/joint-fresh-score-135330.csv`、`submissions/joint-hybrid-score-135126.csv`。[V17 R04 报告](v17-r04.md) · [逐题台账](reports/v17-r04/rows.csv)
+
 ## 2026-12-18 · V17 R03（E1）原始分数基线
 
 E1-dev 24 题、零 polish 的原始分 A=4,105；等尝试 4+4 组合 B=4,111（Σ(A−B)=−6，7 胜/10 平/7 负），未过门槛停止，未解封 E1-check、未扩样。compact +7，但 independent −8 / bands −5。[V17 R03 报告](v17-r03.md) · [逐题台账](reports/v17-r03/rows.csv)
