@@ -1,0 +1,1221 @@
+{
+ "task": "task-6: round2b baseline small-n LNS rescan + twisted n>324",
+ "baseline_csv": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/round2b/merged_round2b.csv",
+ "baseline_score": 22.69978894548577,
+ "targets_json": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/reference/small_targets_2026-12-19.json",
+ "target_gap_before": 0.14651684421048866,
+ "target_gap_after": 0.14534271833285542,
+ "target_gap_closed": 0.001174125877633242,
+ "n_targets": 105,
+ "n_improved": 33,
+ "weighted_gain_total": 0.0026769048033323368,
+ "n_improved_target": 14,
+ "weighted_gain_target": 0.001174125877633242,
+ "n_improved_twisted": 19,
+ "weighted_gain_twisted": 0.0015027789256990946,
+ "improvements": [
+  {
+   "n": 596,
+   "L_old": 24.928519162303317,
+   "L_new": 24.917583130940077,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 0.00044795729882818086,
+   "weighted_gain": 0.00044795729882818086,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0596__lns_s7031__77e7d33dd024.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7031,
+   "certified": {
+    "ok": true,
+    "L": 24.917583130940077,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 53,
+   "L_old": 7.826507012669223,
+   "L_new": 7.823702413197556,
+   "target": 7.822875655532295,
+   "gap_to_target_after": 0.0008267576652611908,
+   "gain": 0.0003852413650784052,
+   "weighted_gain": 0.0003852413650784052,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0053__lns_s4074__9d32c832d2d0.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4074,
+   "certified": {
+    "ok": true,
+    "L": 7.823702413197556,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 152,
+   "L_old": 12.853105167944857,
+   "L_new": 12.849373742106012,
+   "target": 12.83071880097661,
+   "gap_to_target_after": 0.018654941129401692,
+   "gain": 0.00030265860121076013,
+   "weighted_gain": 0.00030265860121076013,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s4019__0a3daa02935c.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4019,
+   "certified": {
+    "ok": true,
+    "L": 12.849373742106012,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 867,
+   "L_old": 29.92537400086573,
+   "L_new": 29.918503710999214,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 0.00023332727669668672,
+   "weighted_gain": 0.00023332727669668672,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0867__lns_s7078__5dc19401d939.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7078,
+   "certified": {
+    "ok": true,
+    "L": 29.918503710999214,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 813,
+   "L_old": 28.970959855412598,
+   "L_new": 28.9663771468801,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 0.00016072260523954083,
+   "weighted_gain": 0.00016072260523954083,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0813__lns_s7071__ef5a95c8c413.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7071,
+   "certified": {
+    "ok": true,
+    "L": 28.9663771468801,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 204,
+   "L_old": 14.8271946627084,
+   "L_new": 14.824952704855798,
+   "target": 14.802436041461354,
+   "gap_to_target_after": 0.02251666339444469,
+   "gain": 0.00015696844651145908,
+   "weighted_gain": 0.00015696844651145908,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0204__lns_s3042__cb1181713e6d.npy",
+   "source": "report_lns_r2.json",
+   "seed": 3042,
+   "certified": {
+    "ok": true,
+    "L": 14.824952704855798,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 696,
+   "L_old": 26.892958772721336,
+   "L_new": 26.88887891235301,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 0.00015464670816511328,
+   "weighted_gain": 0.00015464670816511328,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0696__lns_s7044__907ad66fa38b.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7044,
+   "certified": {
+    "ok": true,
+    "L": 26.88887891235301,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 700,
+   "L_old": 26.944012118019177,
+   "L_new": 26.9415935031924,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 9.141504784149334e-05,
+   "weighted_gain": 9.141504784149334e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0700__lns_s7047__b66889ccdd7b.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7047,
+   "certified": {
+    "ok": true,
+    "L": 26.9415935031924,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 107,
+   "L_old": 10.85103033925614,
+   "L_new": 10.850114180442842,
+   "target": 10.84666719284349,
+   "gap_to_target_after": 0.003446987599351914,
+   "gain": 8.85684154574862e-05,
+   "weighted_gain": 8.85684154574862e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0107__lns_s4057__ef5252ba039d.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4057,
+   "certified": {
+    "ok": true,
+    "L": 10.850114180442842,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 236,
+   "L_old": 15.887031095726549,
+   "L_new": 15.885870062961976,
+   "target": 15.861934390607358,
+   "gap_to_target_after": 0.02393567235461802,
+   "gain": 7.557679561640853e-05,
+   "weighted_gain": 7.557679561640853e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0236__lns_s4036__9c6ac4f2eb33.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4036,
+   "certified": {
+    "ok": true,
+    "L": 15.885870062961976,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 699,
+   "L_old": 26.93070134681815,
+   "L_new": 26.928755617224176,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 7.359425217092039e-05,
+   "weighted_gain": 7.359425217092039e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0699__lns_s7046__62b6d2e48db1.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7046,
+   "certified": {
+    "ok": true,
+    "L": 26.928755617224176,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 927,
+   "L_old": 30.923819320431303,
+   "L_new": 30.92175077514145,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 6.793994124333062e-05,
+   "weighted_gain": 6.793994124333062e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0927__lns_s7091__fe090502b26b.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7091,
+   "certified": {
+    "ok": true,
+    "L": 30.92175077514145,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 270,
+   "L_old": 16.977621431773816,
+   "L_new": 16.976746023961514,
+   "target": 16.926919632462845,
+   "gap_to_target_after": 0.04982639149866941,
+   "gain": 5.327562286822134e-05,
+   "weighted_gain": 5.327562286822134e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s3008__73dacffb339e.npy",
+   "source": "report_lns_r2.json",
+   "seed": 3008,
+   "certified": {
+    "ok": true,
+    "L": 16.976746023961514,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 930,
+   "L_old": 30.956165486510375,
+   "L_new": 30.95472393454383,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 4.727035116433236e-05,
+   "weighted_gain": 4.727035116433236e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0930__lns_s7094__7b7acc729ffb.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7094,
+   "certified": {
+    "ok": true,
+    "L": 30.95472393454383,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 754,
+   "L_old": 27.939629871325156,
+   "L_new": 27.938584684284198,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 3.8063467008044186e-05,
+   "weighted_gain": 3.8063467008044186e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0754__lns_s7058__c7cd12d40610.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7058,
+   "certified": {
+    "ok": true,
+    "L": 27.938584684284198,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 461,
+   "L_old": 21.979269706404338,
+   "L_new": 21.97859087213332,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 3.1616464021085814e-05,
+   "weighted_gain": 3.1616464021085814e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0461__lns_s7015__44b4f56759d1.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7015,
+   "certified": {
+    "ok": true,
+    "L": 21.97859087213332,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 206,
+   "L_old": 14.887029051178356,
+   "L_new": 14.88657582172377,
+   "target": 14.860133426995782,
+   "gap_to_target_after": 0.026442394727988372,
+   "gain": 3.1577992405900987e-05,
+   "weighted_gain": 3.1577992405900987e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s6024__e76d5778469e.npy",
+   "source": "report_lns_r3.json",
+   "seed": 6024,
+   "certified": {
+    "ok": true,
+    "L": 14.88657582172377,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 925,
+   "L_old": 30.89809660276972,
+   "L_new": 30.897184935791593,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 2.9975425592742794e-05,
+   "weighted_gain": 2.9975425592742794e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0925__lns_s7089__c31bcc501d76.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7089,
+   "certified": {
+    "ok": true,
+    "L": 30.897184935791593,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 932,
+   "L_old": 30.974078690450064,
+   "L_new": 30.973241961750222,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 2.7407959847896992e-05,
+   "weighted_gain": 2.7407959847896992e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0932__lns_s7096__48f570a0d3d9.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7096,
+   "certified": {
+    "ok": true,
+    "L": 30.973241961750222,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 178,
+   "L_old": 13.853078018659552,
+   "L_new": 13.852731348917064,
+   "target": 13.84666719284349,
+   "gap_to_target_after": 0.006064156073573912,
+   "gain": 2.5983995761052757e-05,
+   "weighted_gain": 2.5983995761052757e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0178__lns_s3054__053bb8303089.npy",
+   "source": "report_lns_r2.json",
+   "seed": 3054,
+   "certified": {
+    "ok": true,
+    "L": 13.852731348917064,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 648,
+   "L_old": 25.944012118019078,
+   "L_new": 25.943384633637937,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 2.4649914499640962e-05,
+   "weighted_gain": 2.4649914499640962e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0648__lns_s7039__2321976b0a72.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7039,
+   "certified": {
+    "ok": true,
+    "L": 25.943384633637937,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 928,
+   "L_old": 30.93472515523698,
+   "L_new": 30.934123937120194,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 1.9735951571410007e-05,
+   "weighted_gain": 1.9735951571410007e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0928__lns_s7092__d98ef7eef11c.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7092,
+   "certified": {
+    "ok": true,
+    "L": 30.934123937120194,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 929,
+   "L_old": 30.934722926185913,
+   "L_new": 30.934193161074884,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 1.7381029488349122e-05,
+   "weighted_gain": 1.7381029488349122e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0929__lns_s7093__bfda8bf962e2.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7093,
+   "certified": {
+    "ok": true,
+    "L": 30.934193161074884,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 297,
+   "L_old": 17.74096428298259,
+   "L_new": 17.740713563262478,
+   "target": 17.739455512003524,
+   "gap_to_target_after": 0.0012580512589543957,
+   "gain": 1.4548233726233758e-05,
+   "weighted_gain": 1.4548233726233758e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0297__lns_s4101__d09974bd1f01.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4101,
+   "certified": {
+    "ok": true,
+    "L": 17.740713563262478,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 129,
+   "L_old": 11.881468041290093,
+   "L_new": 11.881312504594991,
+   "target": 11.870013850404465,
+   "gap_to_target_after": 0.011298654190525781,
+   "gain": 1.369424241694861e-05,
+   "weighted_gain": 1.369424241694861e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0129__lns_s2033__40d914e90613.npy",
+   "source": "report_lns_r1.json",
+   "seed": 2033,
+   "certified": {
+    "ok": true,
+    "L": 11.881312504594991,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 598,
+   "L_old": 24.944012114066716,
+   "L_new": 24.943709255189212,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 1.2384820496635848e-05,
+   "weighted_gain": 1.2384820496635848e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0598__lns_s7033__ecd914fa1a67.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7033,
+   "certified": {
+    "ok": true,
+    "L": 24.943709255189212,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 198,
+   "L_old": 14.584464914302794,
+   "L_new": 14.584299438870366,
+   "target": 14.571428571428571,
+   "gap_to_target_after": 0.012870867441794331,
+   "gain": 1.1759826911004101e-05,
+   "weighted_gain": 1.1759826911004101e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0198__lns_s4050__72122e119dc5.npy",
+   "source": "report_lns_r2.json",
+   "seed": 4050,
+   "certified": {
+    "ok": true,
+    "L": 14.584299438870366,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 811,
+   "L_old": 28.943990641130135,
+   "L_new": 28.94369146925376,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 1.0505345454760516e-05,
+   "weighted_gain": 1.0505345454760516e-05,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0811__lns_s7069__84f294bd1880.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7069,
+   "certified": {
+    "ok": true,
+    "L": 28.94369146925376,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 810,
+   "L_old": 28.93368445807677,
+   "L_new": 28.933456415067056,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 8.012614613033795e-06,
+   "weighted_gain": 8.012614613033795e-06,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0810__lns_s7068__6b0e2af01f69.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7068,
+   "certified": {
+    "ok": true,
+    "L": 28.933456415067056,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 181,
+   "L_old": 13.977012332635166,
+   "L_new": 13.976907200721117,
+   "target": 13.950819531022924,
+   "gap_to_target_after": 0.02608766969819243,
+   "gain": 7.814393629641108e-06,
+   "weighted_gain": 7.814393629641108e-06,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0181__lns_s2039__e82346994d27.npy",
+   "source": "report_lns_r1.json",
+   "seed": 2039,
+   "certified": {
+    "ok": true,
+    "L": 13.976907200721117,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 753,
+   "L_old": 27.920046091109437,
+   "L_new": 27.919876713814645,
+   "target": null,
+   "gap_to_target_after": null,
+   "gain": 6.172451755896173e-06,
+   "weighted_gain": 6.172451755896173e-06,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0753__lns_s7057__f51add0736dd.npy",
+   "source": "report_lns_twisted.json",
+   "seed": 7057,
+   "certified": {
+    "ok": true,
+    "L": 27.919876713814645,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 267,
+   "L_old": 16.85893108184766,
+   "L_new": 16.858873171697105,
+   "target": 16.838815269948263,
+   "gap_to_target_after": 0.020057901748842255,
+   "gain": 3.544043659212322e-06,
+   "weighted_gain": 3.544043659212322e-06,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0267__lns_s2009__89912eec6947.npy",
+   "source": "report_lns_r1.json",
+   "seed": 2009,
+   "certified": {
+    "ok": true,
+    "L": 16.858873171697105,
+    "why": "ok"
+   }
+  },
+  {
+   "n": 230,
+   "L_old": 15.684455617165447,
+   "L_new": 15.684411425647832,
+   "target": 15.682926829268293,
+   "gap_to_target_after": 0.001484596379539127,
+   "gain": 2.9139023805078817e-06,
+   "weighted_gain": 2.9139023805078817e-06,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0230__lns_s3100__da878c4b5d40.npy",
+   "source": "report_lns_r2.json",
+   "seed": 3100,
+   "certified": {
+    "ok": true,
+    "L": 15.684411425647832,
+    "why": "ok"
+   }
+  }
+ ],
+ "certification": [
+  {
+   "n": 270,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s1008__c5c30fdd10ab.npy",
+   "ok": true,
+   "L": 16.976910782793198,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 267,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0267__lns_s2009__89912eec6947.npy",
+   "ok": true,
+   "L": 16.858873171697105,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s1019__55adf0699997.npy",
+   "ok": true,
+   "L": 12.852872242764299,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s2019__9e4b1a270be3.npy",
+   "ok": true,
+   "L": 12.852909628695713,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s1024__e19583bd5a0c.npy",
+   "ok": true,
+   "L": 14.886800630214612,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s2024__3fa77cf17347.npy",
+   "ok": true,
+   "L": 14.886749033502312,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 237,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0237__lns_s2032__d7f74cf12d20.npy",
+   "ok": true,
+   "L": 15.912962958651637,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 129,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0129__lns_s1033__f63879cb9fec.npy",
+   "ok": true,
+   "L": 11.881328199710813,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 129,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0129__lns_s2033__40d914e90613.npy",
+   "ok": true,
+   "L": 11.881312504594991,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 181,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0181__lns_s1039__91e2b557df5f.npy",
+   "ok": true,
+   "L": 13.977012332635164,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 181,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0181__lns_s2039__e82346994d27.npy",
+   "ok": true,
+   "L": 13.976907200721117,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 204,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0204__lns_s1042__dd0abefdd2ce.npy",
+   "ok": true,
+   "L": 14.825813052578152,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 204,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0204__lns_s2042__3109b42da929.npy",
+   "ok": true,
+   "L": 14.825786162084151,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 198,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0198__lns_s1050__1585b5752991.npy",
+   "ok": true,
+   "L": 14.584731682769203,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 198,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0198__lns_s2050__7f18c84f0a37.npy",
+   "ok": true,
+   "L": 14.584544887277685,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 178,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0178__lns_s1054__b78bf6c85f3d.npy",
+   "ok": true,
+   "L": 13.852803088867375,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 178,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0178__lns_s2054__ab7d07250ef8.npy",
+   "ok": true,
+   "L": 13.852754588141156,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 107,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0107__lns_s1057__d5c5e832cb65.npy",
+   "ok": true,
+   "L": 10.85618767517145,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 107,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0107__lns_s2057__8e9ee3d9aea5.npy",
+   "ok": true,
+   "L": 10.858893570474093,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 53,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0053__lns_s1074__9188d671675e.npy",
+   "ok": true,
+   "L": 7.8242928022687215,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 53,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0053__lns_s2074__9c5cd55587db.npy",
+   "ok": true,
+   "L": 7.824539129881228,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 297,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0297__lns_s1101__ec588a4d41d0.npy",
+   "ok": true,
+   "L": 17.740976758133613,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 297,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0297__lns_s2101__41e0448e2dac.npy",
+   "ok": true,
+   "L": 17.741001938619846,
+   "why": "ok",
+   "source": "report_lns_r1.json"
+  },
+  {
+   "n": 270,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s3008__73dacffb339e.npy",
+   "ok": true,
+   "L": 16.976746023961514,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 270,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s4008__2152a239c6f5.npy",
+   "ok": true,
+   "L": 16.97684291042336,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s3019__ee5e6181c803.npy",
+   "ok": true,
+   "L": 12.852725918242669,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s4019__0a3daa02935c.npy",
+   "ok": true,
+   "L": 12.849373742106012,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s3024__52e61c103c12.npy",
+   "ok": true,
+   "L": 14.886752832595445,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s4024__a03201a074b9.npy",
+   "ok": true,
+   "L": 14.886753216204395,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 129,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0129__lns_s3033__526d23dccd14.npy",
+   "ok": true,
+   "L": 11.881429751905204,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 129,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0129__lns_s4033__10a71798c23b.npy",
+   "ok": true,
+   "L": 11.881337161075821,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 236,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0236__lns_s3036__82bd3aeece33.npy",
+   "ok": true,
+   "L": 15.8867529235203,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 236,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0236__lns_s4036__9c6ac4f2eb33.npy",
+   "ok": true,
+   "L": 15.885870062961976,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 181,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0181__lns_s3039__69794f04fd24.npy",
+   "ok": true,
+   "L": 13.976964149006886,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 181,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0181__lns_s4039__865ae63fb926.npy",
+   "ok": true,
+   "L": 13.97691302644074,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 204,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0204__lns_s3042__cb1181713e6d.npy",
+   "ok": true,
+   "L": 14.824952704855798,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 198,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0198__lns_s4050__72122e119dc5.npy",
+   "ok": true,
+   "L": 14.584299438870366,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 178,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0178__lns_s3054__053bb8303089.npy",
+   "ok": true,
+   "L": 13.852731348917064,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 178,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0178__lns_s4054__b21dc46d5887.npy",
+   "ok": true,
+   "L": 13.852903510109282,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 107,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0107__lns_s3057__a324b43286be.npy",
+   "ok": true,
+   "L": 10.85027602101115,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 107,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0107__lns_s4057__ef5252ba039d.npy",
+   "ok": true,
+   "L": 10.850114180442842,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 53,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0053__lns_s3074__8d1543ab2f6e.npy",
+   "ok": true,
+   "L": 7.823774996069667,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 53,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0053__lns_s4074__9d32c832d2d0.npy",
+   "ok": true,
+   "L": 7.823702413197556,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 230,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0230__lns_s3100__da878c4b5d40.npy",
+   "ok": true,
+   "L": 15.684411425647832,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 297,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0297__lns_s4101__d09974bd1f01.npy",
+   "ok": true,
+   "L": 17.740713563262478,
+   "why": "ok",
+   "source": "report_lns_r2.json"
+  },
+  {
+   "n": 270,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s5008__927348ae3a67.npy",
+   "ok": true,
+   "L": 16.97687222275695,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 270,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0270__lns_s6008__34c7d28e3fd1.npy",
+   "ok": true,
+   "L": 16.977465337875003,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 267,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0267__lns_s6009__21443be8593a.npy",
+   "ok": true,
+   "L": 16.858885247472333,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s5019__c9a4683ffb5f.npy",
+   "ok": true,
+   "L": 12.852741167935413,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 152,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0152__lns_s6019__c89f5c570488.npy",
+   "ok": true,
+   "L": 12.851592334995797,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s5024__fae2d75fbd27.npy",
+   "ok": true,
+   "L": 14.886747541069905,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 206,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0206__lns_s6024__e76d5778469e.npy",
+   "ok": true,
+   "L": 14.88657582172377,
+   "why": "ok",
+   "source": "report_lns_r3.json"
+  },
+  {
+   "n": 461,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0461__lns_s7015__44b4f56759d1.npy",
+   "ok": true,
+   "L": 21.97859087213332,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 596,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0596__lns_s7031__77e7d33dd024.npy",
+   "ok": true,
+   "L": 24.917583130940077,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 598,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0598__lns_s7033__ecd914fa1a67.npy",
+   "ok": true,
+   "L": 24.943709255189212,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 648,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0648__lns_s7039__2321976b0a72.npy",
+   "ok": true,
+   "L": 25.943384633637937,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 696,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0696__lns_s7044__907ad66fa38b.npy",
+   "ok": true,
+   "L": 26.88887891235301,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 699,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0699__lns_s7046__62b6d2e48db1.npy",
+   "ok": true,
+   "L": 26.928755617224176,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 700,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0700__lns_s7047__b66889ccdd7b.npy",
+   "ok": true,
+   "L": 26.9415935031924,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 753,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0753__lns_s7057__f51add0736dd.npy",
+   "ok": true,
+   "L": 27.919876713814645,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 754,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0754__lns_s7058__c7cd12d40610.npy",
+   "ok": true,
+   "L": 27.938584684284198,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 810,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0810__lns_s7068__6b0e2af01f69.npy",
+   "ok": true,
+   "L": 28.933456415067056,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 811,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0811__lns_s7069__84f294bd1880.npy",
+   "ok": true,
+   "L": 28.94369146925376,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 813,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0813__lns_s7071__ef5a95c8c413.npy",
+   "ok": true,
+   "L": 28.9663771468801,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 867,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0867__lns_s7078__5dc19401d939.npy",
+   "ok": true,
+   "L": 29.918503710999214,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 925,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0925__lns_s7089__c31bcc501d76.npy",
+   "ok": true,
+   "L": 30.897184935791593,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 927,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0927__lns_s7091__fe090502b26b.npy",
+   "ok": true,
+   "L": 30.92175077514145,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 928,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0928__lns_s7092__d98ef7eef11c.npy",
+   "ok": true,
+   "L": 30.934123937120194,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 929,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0929__lns_s7093__bfda8bf962e2.npy",
+   "ok": true,
+   "L": 30.934193161074884,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 930,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0930__lns_s7094__7b7acc729ffb.npy",
+   "ok": true,
+   "L": 30.95472393454383,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  },
+  {
+   "n": 932,
+   "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/squares-frontier/competitions/squares-in-squares/research/frontier/candidates/small2/n0932__lns_s7096__48f570a0d3d9.npy",
+   "ok": true,
+   "L": 30.973241961750222,
+   "why": "ok",
+   "source": "report_lns_twisted.json"
+  }
+ ],
+ "carried_from_task5": [],
+ "lns_runs": [
+  {
+   "file": "report_lns_r1.json",
+   "ns_len": 105,
+   "n_min": 17,
+   "n_max": 308,
+   "seeds": [
+    1,
+    2
+   ],
+   "budget": 12.0,
+   "elapsed": 331.93270921707153,
+   "n_jobs": 210,
+   "n_improved": 23,
+   "weighted_gain": 0.0023588338653820853
+  },
+  {
+   "file": "report_lns_r2.json",
+   "ns_len": 105,
+   "n_min": 17,
+   "n_max": 308,
+   "seeds": [
+    3,
+    4
+   ],
+   "budget": 12.0,
+   "elapsed": 337.3823981285095,
+   "n_jobs": 210,
+   "n_improved": 22,
+   "weighted_gain": 0.0017393379728192523
+  },
+  {
+   "file": "report_lns_r3.json",
+   "ns_len": 30,
+   "n_min": 39,
+   "n_max": 306,
+   "seeds": [
+    5,
+    6
+   ],
+   "budget": 15.0,
+   "elapsed": 123.23295617103577,
+   "n_jobs": 60,
+   "n_improved": 7,
+   "weighted_gain": 0.0002613229850626024
+  },
+  {
+   "file": "report_lns_twisted.json",
+   "ns_len": 113,
+   "n_min": 327,
+   "n_max": 995,
+   "seeds": [
+    7
+   ],
+   "budget": 10.0,
+   "elapsed": 260.4958279132843,
+   "n_jobs": 113,
+   "n_improved": 19,
+   "weighted_gain": 0.0015027789256990946
+  }
+ ],
+ "totals": {
+  "lns_jobs": 593,
+  "lns_seconds": 1053.0,
+  "attempts_total": 43628
+ },
+ "notes": [
+  "LNS/basin-hopping (probe quench) seeded from the given baseline at its own side; every saved candidate is certified by core.certify_arrays and strictly shorter than the baseline.",
+  "candidates/small2 is separate from candidates/small (task-5).",
+  "carried_from_task5 lists task-5 candidates still better than this baseline (their npy stay in candidates/small/)."
+ ]
+}

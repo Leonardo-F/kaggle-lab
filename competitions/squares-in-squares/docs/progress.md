@@ -2,7 +2,7 @@
 
 [项目进展](../../../PROGRESS.md) · [赛题 README](../README.md) · [初版策略笔记](#附-2026-11-11-初版策略笔记)
 
-正方形装箱目前的自研最好总分是 **22.793335259**。最终 CSV 包含 500,500 行，官方 v20 评分器在原始十进制和 pandas 数值读写两条本地路径上均接受了 1,000 题。11-23 上传的 22.849664303 版榜单显示 **22.8496643031**，提交时排名 1817。本版得分来自本地认证。[最新版提交 CSV](../submissions/rectangular_core-score-22.793335259.csv) · [逐题认证报告](../submissions/rectangular_core-score-22.793335259-certification.json)
+正方形装箱目前的自研最好总分是 **22.691862509**（2026-12-19 frontier 重构）。最终 CSV 包含 500,500 行，官方 v20 评分器在原始十进制和 pandas 数值读写两条本地路径上均接受了 1,000 题。本版得分来自本地认证，尚未上传 Kaggle；11-23 上传的 22.849664303 版榜单显示 **22.8496643031**，提交时排名 1817。[最新版提交 CSV](../submissions/rectangular_core-score-22.691862509.csv) · [逐题认证报告](../submissions/rectangular_core-score-22.691862509-certification.json) · [frontier 重构记录](frontier-2026-12-19.md)
 
 ## 求解器工程重构
 
@@ -41,7 +41,12 @@
 | 11-24 · 18 块二次搜索 | 对 18 块再做 15000 次随机起点搜索 + LP 修复，4.823909→**4.822909**。 | 22.810817879 | 22.810817879 |
 | 11-24 · 小 n 深搜与多信赖域修复 | 对 10 道极小 n 的公开边长各做 30000 次随机起点，并用 0.6/0.4/0.2/0.1 四档信赖域 LP 修复。17 块 4.689840→**4.677788**、18 块 4.822909→4.822882。 | 22.807888278 | 22.807888278 |
 | 11-24 · 自研布局起点 + 多信赖域修复 | 在公开边长上以自研布局为起点扰动重启，再四档 LP 修复；28 块 5.828427→**5.824547**，删块闭合再带出一题。 | 22.806533542 | 22.806533542 |
-| 11-24 · 独立布局搜索与合并 | 从自研构造起点做几何搜索与接触约束压紧，将 11 个较优布局并入上一版。 | 22.793335259 | **22.793335259** |
+| 11-24 · 独立布局搜索与合并 | 从自研构造起点做几何搜索与接触约束压紧，将 11 个较优布局并入上一版。 | 22.793335259 | 22.793335259 |
+| 12-19 · frontier 重构 第 1 轮 | 新 fault-line gadget DP（自研 donor）+ DP winners squeeze + LNS + 全量 squeeze 合并。 | 22.735798820 | 22.735798820 |
+| 12-19 · frontier 重构 第 2 轮 | 第 1 轮布局作 donor 再跑 DP（THR9 分档更强）+ squeeze + LNS + 闭包 + 小 n 扫。 | 22.699788945 | 22.699788945 |
+| 12-19 · frontier 重构 第 3 轮 | round2b 作 donor 的第 3 轮 DP + LNS3 + 小 n/twisted LNS + 闭包。 | 22.694986899 | 22.694986899 |
+| 12-19 · frontier 重构 第 4 轮 | LNS4（seed 2）+ 闭包3 等。 | 22.692252411 | 22.692252411 |
+| 12-19 · frontier 重构 第 5 轮 | LNS4 seed 3 增量合并。 | 22.691862509 | **22.691862509** |
 
 模拟器默认打开最新版认证 CSV，离线单文件内嵌同一文件。网页与 Node 共用双边带坐标生成、外扩和择优参数。已有 Python 接触优化的结果通过认证 CSV 载入。
 
@@ -58,6 +63,18 @@ python experiments/apply_layout_patch.py \
 python algorithms/certify.py --input /tmp/packing-next.csv --complete --workers 8 \
   --report /tmp/packing-next-certification.json
 ```
+
+### 12-19 frontier 重构（fault-line gadget DP）
+
+从原最好 22.793335259 出发新开 `research/squares-frontier` 分支，重建一条新流水线：
+
+- **fault-line gadget DP**（`research/frontier/fault_dp.py`）：只用我们自己的 1000 个布局作 donor，按 8 种对称映射裁剪出 `w×h` 格位装 `w*h+dm` 块、overhang `f` 的 gadget；按 `(w,h,dm,ybr,xtl)` 去重支配后沿反对角断层用 DP 串成 `n=K²+D` 的布局。第 1 轮 239 题改善（0.049458），第 2 轮换 THR9 分档再得 0.03575，第 3 轮换用第 2 轮布局作 donor 再得 0.003377，随后递减收尾。
+- **LNS**：结构化移动（band reangle / row slide / mirror / twist）与通用移动（簇旋转、交换、rigid region 等），用两步 relax 的 cheap probe 筛候选；多轮合计贡献约 0.029。
+- 另含 SLP 接触抛光、全量 L-BFGS squeeze、L-border/删块闭包、小 n 与 twisted n 的 LNS 扫；block/diamond 解析扫描 195,447 个设计后确认为负结果（与基线 45° core 重合，收益约 3e-6）。
+- 合并后总分 **22.691862509**（473 题改善，Σ 收益 0.101473），官方 v20 全量两路认证 1000/1000。另发布模拟器兼容版 22.691864805（998 题最小间隙扩到 2e-9，代价 2.3e-6），`latest.json` 指向它。未上传 Kaggle。
+- 逐题快照可见差距 0.714369 → 0.621791；`d≤k` 仍有 0.5489（fault DP 可达区），`d>k` 0.0729。
+
+复现命令、来源与局限见 [frontier 重构记录](frontier-2026-12-19.md)。
 
 ### 同轮对照
 

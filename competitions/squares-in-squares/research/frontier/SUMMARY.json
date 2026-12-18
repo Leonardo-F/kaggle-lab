@@ -1,0 +1,71 @@
+{
+ "date": "2026-12-19",
+ "branch": "research/squares-frontier",
+ "worktree": ".worktrees/squares-frontier",
+ "baseline": {
+  "csv": "submissions/rectangular_core-score-22.793335259.csv",
+  "score": 22.793335258514205
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "score": 22.735798820268652,
+   "gain_vs_baseline": 0.057536438245553,
+   "certified": true,
+   "dir": "research/frontier/round1"
+  },
+  {
+   "round": 2,
+   "score": 22.703631303380757,
+   "gain_vs_baseline": 0.089703955133444,
+   "certified": true,
+   "dir": "research/frontier/round2"
+  },
+  {
+   "round": "2b",
+   "score": 22.699788945485768,
+   "gain_vs_baseline": 0.093546313028434,
+   "certified": true,
+   "dir": "research/frontier/round2b"
+  },
+  {
+   "round": 3,
+   "score": 22.694986898893188,
+   "gain_vs_baseline": 0.098348359621024,
+   "certified": false,
+   "dir": "research/frontier/round3"
+  },
+  {
+   "round": 4,
+   "score": 22.692252410957416,
+   "gain_vs_baseline": 0.101082847556789,
+   "certified": true,
+   "dir": "research/frontier/round4"
+  },
+  {
+   "round": 5,
+   "score": 22.691862509018588,
+   "gain_vs_baseline": 0.1014727494956225,
+   "certified": true,
+   "dir": "research/frontier/round5"
+  }
+ ],
+ "final_research": {
+  "csv": "submissions/rectangular_core-score-22.691862509.csv",
+  "report": "submissions/rectangular_core-score-22.691862509-certification.json",
+  "score": 22.691862509018588,
+  "n_improved": 473,
+  "gain_vs_baseline": 0.1014727494956225,
+  "accepted_literal": 1000,
+  "accepted_transport": 1000
+ },
+ "final_simulator_release": {
+  "csv": "submissions/rectangular_core-score-22.691864805.csv",
+  "report": "submissions/rectangular_core-score-22.691864805-certification.json",
+  "score": 22.691864804579904,
+  "note": "998 layouts inflated to min pair gap 2e-9 so the conservative JS studio accepts all 1000 puzzles (cost 2.3e-6)"
+ },
+ "reference_snapshot": "research/frontier/reference/per-puzzle-best-2026-12-16.json",
+ "gap_after_final": 0.6217908242400586,
+ "gap_targets_remaining": 497
+}
