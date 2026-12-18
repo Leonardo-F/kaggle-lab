@@ -1,0 +1,179 @@
+{
+  "accounting": {
+    "after": 133141,
+    "base": 133204,
+    "by_stratum": {
+      "bands": 19,
+      "compact": 29,
+      "independent": 15
+    },
+    "last_after": {
+      "astra": 5,
+      "cascade0": 5,
+      "connect1": 12,
+      "excludeB": 1,
+      "fcascade": 11,
+      "fsplit": 1,
+      "fsplit2": 3,
+      "fwalk": 31,
+      "h142224": 25,
+      "hp3": 2,
+      "hw1": 2,
+      "hw4": 1,
+      "ladder44": 20,
+      "localF": 2,
+      "long-slack4": 88,
+      "long604723": 72,
+      "long604725": 31,
+      "long604726": 44,
+      "long604729": 47,
+      "multibias": 171,
+      "product36": 23,
+      "reconnect-long": 159,
+      "strongF": 25,
+      "strongF2": 7,
+      "strongH": 101,
+      "strongH2": 86,
+      "v14": 21,
+      "walk1": 1,
+      "wzero": 3
+    },
+    "optimizer_saved": 63,
+    "optimizer_wins": 47,
+    "roots_after": {
+      "astra": 84,
+      "blind": 37,
+      "free96": 112,
+      "h142224": 92,
+      "ladder44": 284,
+      "localBands": 16,
+      "localRich": 80,
+      "product36": 159,
+      "productraw": 5,
+      "v14": 131
+    },
+    "wins_by_stratum": {
+      "bands": 12,
+      "compact": 24,
+      "independent": 11
+    }
+  },
+  "conclusion": "H14 133,204→133141（−63，47 题）；H 累计 −3319；F 仍 133,345。距 131,000：F 2,345，H 2,141。",
+  "config": {
+    "binary_sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+    "jobs": 10,
+    "manifest": {
+      "compiler": "/usr/bin/g++",
+      "flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "sha256": "a89dbd0d44b3da2c5734716c3145f0b00c202ea513f184371a2e0034f5096798",
+      "sources": {
+        "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+        "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+        "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+        "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+        "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+        "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+        "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+        "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+      },
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "note": "long 配置换 seed 604729；--input 是 H14=133,204（H 线直接优化，非 F、非融合）。",
+    "params": [
+      "2600",
+      "17",
+      "7",
+      "5",
+      "2",
+      "9",
+      "520"
+    ],
+    "seed": 604729,
+    "tool": "research/joint-search/reconnect"
+  },
+  "cross_line_diagnostics": {
+    "F13_strictly_shorter_than_H15": 0,
+    "H15_strictly_shorter_than_F13": 110,
+    "envelope_score": 133141,
+    "note": "H15 ≤ H14 ≤ F13（R28 已取 min），所以 F13 无进一步融合空间；仅作诊断。",
+    "ties": 890
+  },
+  "cumulative": {
+    "F": {
+      "F0": 137137,
+      "current": 133345,
+      "gap_to_131000": 2345,
+      "total_saved": 3792
+    },
+    "H": {
+      "H0": 136460,
+      "breakdown": {
+        "R04_optimizer": 1334,
+        "R05_fusion": 154,
+        "R06_optimizer": 428,
+        "R07_fusion": 41,
+        "R09_optimizer": 415,
+        "R10_fusion": 49,
+        "R12_fusion": 247,
+        "R15_fusion": 148,
+        "R18_fusion": 181,
+        "R20_fusion": 58,
+        "R22_fusion": 84,
+        "R24_fusion": 26,
+        "R26_fusion": 34,
+        "R28_fusion": 57,
+        "R30_optimizer": 63
+      },
+      "current": 133141,
+      "gap_to_131000": 2141,
+      "total_saved": 3319
+    }
+  },
+  "hypothesis": "R10 之后 H 线只做 F 逐题融合，自 R09 后未直接优化 H 程序集；对当前 H14 直接跑 long reconnect 是否还有独立收益？",
+  "inputs": {
+    "F13_untouched": {
+      "path": "submissions/joint-fresh-score-133345.csv",
+      "score": 133345,
+      "sha256": "41ead19ec01d2c4a410b2f22584f20d09084923853e112f8d5e04396bcf571e6"
+    },
+    "H14": {
+      "path": "submissions/joint-hybrid-score-133204.csv",
+      "score": 133204,
+      "sha256": "de2dab269fd3e03511235ea8a71bd395f66ed6b0e24e0aee455fbdeada3b480f"
+    }
+  },
+  "ledger": {
+    "note": "R28 H 链（1..11 阶段，11000 行）+ 本轮 stage_order=12 optimizer（1000 行）。",
+    "rows": "docs/reports/v17-r30/rows.csv",
+    "rows_count": 12000,
+    "rows_sha256": "36c6e0ee37085884063de522528e8bf19d20201ea387b8cf256be3ebc7442f00"
+  },
+  "next": "H 线直接优化证明还有空间；可再换 seed / kernel（multibias）继续 H 线，或对 F 也再做；继续小批验证后扩样。",
+  "outputs": {
+    "H": {
+      "max_steps": 294,
+      "path": "submissions/joint-hybrid-score-133141.csv",
+      "score": 133141,
+      "sha256": "8ba2154fa462f59447ac038205ecbaffea395611661cba5cab578b118fdca56c",
+      "source_path": "experiments/v17-r30-hlong/H15.csv"
+    }
+  },
+  "round": "V17 R30",
+  "timings": {
+    "real": 1470.99,
+    "sys": 55.04,
+    "user": 13972.32
+  },
+  "title": "H 线直接 reconnect（long seed 604729）：H 133,204→133,141",
+  "validation": {
+    "csv_sha256": "8ba2154fa462f59447ac038205ecbaffea395611661cba5cab578b118fdca56c",
+    "max_steps": 294,
+    "python_bigint_equal": true,
+    "score": 133141,
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+    "validated": 1000
+  }
+}

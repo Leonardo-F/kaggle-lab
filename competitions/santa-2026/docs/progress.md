@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R30 H 线直接 reconnect（long seed 604729）
+
+R10 后首次直接优化 H 程序集：H 133,204→**133,141**（−63，47 题）；F 仍 133,345。H 累计 −3,319（H0 起）；距 131,000 差 F 2,345 / H 2,141。新归档 `submissions/joint-hybrid-score-133141.csv`。[V17 R30 报告](v17-r30.md) · [逐题台账](reports/v17-r30/rows.csv)
+
 ## 2026-12-19 · V17 R29 v4-dev 新边界 kernel 筛选（负结果）
 
 v4-dev（排除 E1–E3/v2/v3 的 24 题）筛 single/pivot 新变体：long 基线 3/2、multibias 2/1、single 1/1、pivot 2/2；新变体均不优于基线，未 check/full、无新归档。[V17 R29 报告](v17-r29.md) · [逐题台账](reports/v17-r29/rows.csv)
