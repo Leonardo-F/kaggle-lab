@@ -105,7 +105,7 @@
     "note": "H 线：R15 H 行（H0→…→H8，前五阶段链）+ 本轮 fusion_F8（H8→min(H8,F8)）；F 线未变更，其 R04+R06+R09+R11+R14+R17 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17/rows.csv。",
     "rows": "docs/reports/v17-r18/rows.csv",
     "rows_count": 6000,
-    "rows_sha256": "facf67a04b3f69a8c0dfe89c1098098ea3802fe94ba36c021357874a1e53f041"
+    "rows_sha256": "754329fc1bfd3d06441801700a9e25e4a423b5cdb61b68dd4015d2881109922f"
   },
   "next": "下一轮：继续 F 独立优化（距 131,000 差 2,641），优先尝试活跃题聚焦/新 seed/新 kernel 筛选；随后继续融合。",
   "output": {

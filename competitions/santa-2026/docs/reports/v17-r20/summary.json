@@ -1,0 +1,129 @@
+{
+  "accounting": {
+    "F": {
+      "after": 133573,
+      "base": 137137,
+      "gap_to_131000": 2573,
+      "note": "F 路由 R04、R06、R09、R11、R14、R17、R19 七轮优化至 133,573；未导入 H 程序。",
+      "optimizer_saved": 3564
+    },
+    "H": {
+      "after_fusion": 133405,
+      "after_optimizer": 133463,
+      "base": 133463,
+      "by_stratum_fusion": {
+        "bands": 25,
+        "compact": 13,
+        "independent": 20
+      },
+      "cumulative_breakdown": {
+        "R04_optimizer": 1334,
+        "R05_fusion": 154,
+        "R06_optimizer": 428,
+        "R07_fusion": 41,
+        "R09_optimizer": 415,
+        "R10_fusion": 49,
+        "R12_fusion": 247,
+        "R15_fusion": 148,
+        "R18_fusion": 181,
+        "R20_fusion": 58
+      },
+      "fusion_saved": 58,
+      "fusion_wins": 47,
+      "gap_to_131000": 2405,
+      "last_after": {
+        "astra": 5,
+        "cascade0": 7,
+        "connect1": 14,
+        "excludeB": 1,
+        "fcascade": 17,
+        "fsplit": 1,
+        "fsplit2": 3,
+        "fwalk": 38,
+        "h142224": 29,
+        "hp3": 3,
+        "hw1": 2,
+        "hw4": 1,
+        "ladder44": 21,
+        "localF": 3,
+        "localRich": 1,
+        "long-slack4": 105,
+        "long604723": 82,
+        "long604725": 47,
+        "multibias": 111,
+        "product36": 24,
+        "reconnect-long": 191,
+        "strongF": 26,
+        "strongF2": 9,
+        "strongH": 130,
+        "strongH2": 103,
+        "v14": 21,
+        "walk1": 1,
+        "wzero": 4
+      },
+      "roots_after": {
+        "astra": 83,
+        "blind": 37,
+        "free96": 112,
+        "h142224": 97,
+        "ladder44": 284,
+        "localBands": 16,
+        "localRich": 80,
+        "product36": 159,
+        "productraw": 5,
+        "v14": 127
+      },
+      "total_from_H0": 3055
+    }
+  },
+  "conclusion": "H 133,463 → 133,405（−58，47 题）；F 133,573。R04→R20 累计：F 137,137→133,573（−3,564），H 136,460→133,405（−3,055）。距 131,000：F 差 2,573，H 差 2,405。两线均千题双回放。",
+  "config": {
+    "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r20-fusion/fused.csv --input submissions/joint-hybrid-score-133463.csv --input submissions/joint-fresh-score-133573.csv",
+    "input_order": [
+      "submissions/joint-hybrid-score-133463.csv",
+      "submissions/joint-fresh-score-133573.csv"
+    ],
+    "tie_rule": "等长保留先项 H9",
+    "tool": "research/joint-search/run.py --input H9 --input F9 (selection only)"
+  },
+  "cross_line_before_fusion": {
+    "F_strictly_shorter": 47,
+    "H_strictly_shorter": 88,
+    "ties": 865
+  },
+  "inputs": {
+    "F9": {
+      "path": "submissions/joint-fresh-score-133573.csv",
+      "score": 133573,
+      "sha256": "0f9c0061946d2986efc441745cb8e9accba4a281fc33a01ce8863105917a8d87"
+    },
+    "H9": {
+      "path": "submissions/joint-hybrid-score-133463.csv",
+      "score": 133463,
+      "sha256": "625fcb85f43cccde1f5fd342f4bda638798fd004adca14cdff3904dd26085490"
+    }
+  },
+  "ledger": {
+    "note": "H 线：R18 H 行（H0→…→H9，前六阶段链）+ 本轮 fusion_F9（H9→min(H9,F9)）；F 线未变更，其 R04+R06+R09+R11+R14+R17+R19 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19/rows.csv。",
+    "rows": "docs/reports/v17-r20/rows.csv",
+    "rows_count": 7000,
+    "rows_sha256": "78e3c8dbc65ebc61c81da95d0ff2e885405ddbd9ad849ac9ae4186e03e295bc8"
+  },
+  "next": "下一轮：活跃题聚焦已证伪（578 活跃题仅 +68），回到全量/新 seed 或尝试 inactive 422 题；F 距 131,000 差 2,573。",
+  "output": {
+    "max_steps": 294,
+    "path": "submissions/joint-hybrid-score-133405.csv",
+    "score": 133405,
+    "sha256": "8f9d211ac6de5b6fc0752e50465da35af547ed52365d876fba6c98a2b2eb6b38",
+    "validation": {
+      "max_steps": 294,
+      "python_bigint_equal": true,
+      "score": 133405,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "submission_sha256": "8f9d211ac6de5b6fc0752e50465da35af547ed52365d876fba6c98a2b2eb6b38",
+      "validated": 1000
+    }
+  },
+  "round": "V17 R20",
+  "title": "独立 133,573 逐题融合进入历史融合 133,463：H0→…→H9→fusion_F9，得 133,405"
+}
