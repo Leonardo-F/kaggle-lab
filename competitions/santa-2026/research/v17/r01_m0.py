@@ -188,7 +188,7 @@ def main() -> None:
         # ---------------- F route: F0 -> freshProbe ----------------
         route = "F"
         emit(1, "base", "base", fbase, None, fbase, 0, "", "base", "起点", 
-             f"{f0_alias}:{hashes['F0']}|rows@docs/reports/joint-search/rows.csv:{sha(BASE_ROWS)}")
+             f"{f0_alias}:{fbase.code}")
         prog = programs["freshProbe"][pid]
         cand_steps = len(prog)
         cand_code = digest(prog)
@@ -200,7 +200,8 @@ def main() -> None:
             sel = 1
             status = "selected"
             reason = f"freshProbe 短路 {fbase.steps - cand_steps} 步"
-            cand_ref = f"{f0_alias}:{hashes['F0']}|freshProbe@experiments/v17-r01-m0/freshProbe.csv:{hashes['freshProbe']}"
+            cand_ref = (f"{f0_alias}:{fbase.code}|freshProbe@experiments/v17-r01-m0/"
+                        f"freshProbe.csv:{cand.code}")
         elif in_probe:
             # run.py only exports the better of base and candidate; an unimproved
             # candidate is not observable separately from the retained base.
@@ -209,14 +210,15 @@ def main() -> None:
             sel = 0
             status = "unobservable"
             reason = "探针内但未严格缩短；run.py 仅保留胜者，落选候选不可观察"
-            cand_ref = f"{f0_alias}:{hashes['F0']}|freshProbe@experiments/v17-r01-m0/freshProbe.csv:{hashes['freshProbe']}"
+            cand_ref = (f"{f0_alias}:{fbase.code}|freshProbe@experiments/v17-r01-m0/"
+                        f"freshProbe.csv:unobservable")
         else:
             after = fbase
             cand = Line(fbase.steps, fbase.code, fbase.lineage, fbase.source, fbase.file)
             sel = 0
             status = "inherit"
             reason = "不在 take-64 抽样内，原样继承"
-            cand_ref = f"{f0_alias}:{hashes['F0']}"
+            cand_ref = f"{f0_alias}:{fbase.code}"
         step_guard(after)
         emit(2, "optimizer_freshProbe", "optimizer", fbase, cand, after, sel,
              cseed, status, reason, cand_ref)
@@ -224,7 +226,7 @@ def main() -> None:
         # ---------------- H route: H0 -> (F0) -> freshProbe -> hybridProbe ----------------
         route = "H"
         emit(1, "base", "base", hbase, None, hbase, 0, "", "base", "起点",
-             f"{h0_alias}:{hashes['H0']}|rows@docs/reports/joint-search/rows.csv:{sha(BASE_ROWS)}")
+             f"{h0_alias}:{hbase.code}")
         # stage 2: import the complete F0 program (first input order: H0 first).
         f0p = programs["F0"][pid]
         f0_line = Line(len(f0p), digest(f0p), fbase.lineage, "F0-archive",
@@ -232,7 +234,7 @@ def main() -> None:
         fused, fsel = ((f0_line, 1) if f0_line.steps < hbase.steps else (hbase, 0))
         emit(2, "fusion_F0", "fusion", hbase, f0_line, fused, fsel, "", "selected" if fsel else "inherit",
              f"F0 更短 {hbase.steps - f0_line.steps} 步" if fsel else "F0 等长或更长，保留 H0",
-             f"{h0_alias}:{hashes['H0']}|{f0_alias}:{hashes['F0']}")
+             f"{h0_alias}:{hbase.code}|{f0_alias}:{f0_line.code}")
         # stage 3: import the optimized independent probe (F0 + freshProbe on 64).
         fp = programs["freshProbe"][pid]
         fp_steps = len(fp)
@@ -249,7 +251,8 @@ def main() -> None:
              "selected" if usel else "inherit",
              f"导入 freshProbe，净省 {fused.steps - fp_cand.steps} 步" if usel
              else "freshProbe 等长或更长，保留当前程序",
-             f"{fused.file}:{fused.code}|freshProbe@experiments/v17-r01-m0/freshProbe.csv:{hashes['freshProbe']}")
+             f"{fused.file}:{fused.code}|freshProbe@experiments/v17-r01-m0/"
+             f"freshProbe.csv:{fp_cand.code}")
         step_guard(union)
         # stage 4: optimized hybrid candidate hybridProbe (parent H0; 64 probes).
         hp = programs["hybridProbe"][pid]
@@ -265,13 +268,13 @@ def main() -> None:
                        else "hybridProbe 未短于当前融合程序，保留当前")
             hcand = hp_cand
             href = (f"{union.file}:{union.code}|hybridProbe@experiments/v17-r01-m0/"
-                    f"hybridProbe.csv:{hashes['hybridProbe']}")
+                    f"hybridProbe.csv:{hp_cand.code}")
         elif in_probe:
             mixed, hsel = union, 0
             hstatus, hreason = "unobservable", "探针内但未严格缩短；run.py 仅保留胜者，候选不可观察"
             hcand = None
             href = (f"{union.file}:{union.code}|hybridProbe@experiments/v17-r01-m0/"
-                    f"hybridProbe.csv:{hashes['hybridProbe']}")
+                    f"hybridProbe.csv:unobservable")
         else:
             mixed, hsel = union, 0
             hstatus, hreason = "inherit", "不在 take-64 抽样内，原样继承"

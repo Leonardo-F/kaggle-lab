@@ -1,7 +1,7 @@
 # 实验记录　E1-dev：原始分数 R 基线 A 与等尝试预算构造变化 B
 
 **结论：开发门槛未通过 → 停止，不跑 check。**
-正式 B（4+4 组合，副臂 ladder44raw）总分 **4,111** vs A **4,105**：`Σ(A−B) = −6`（B 多 6 步），
+正式 B（4+4 组合，副臂 ladder44raw / bands ladder710549）总分 **4,111** vs A **4,105**：`Σ(A−B) = −6`（B 多 6 步），
 B 胜/平/负 = 7/10/7。改善题数 7 ≥ 3，但净省 −6 < 6，门槛 `净省≥6 且改善≥3` 不成立。
 状态：E1 / 开发 / scout（未跑 check，未做导出后优化，未改共享文件）。
 
@@ -15,7 +15,7 @@ B 胜/平/负 = 7/10/7。改善题数 7 ≥ 3，但净省 −6 < 6，门槛 `净
 | 代码与环境 | 分支 `research/santa-roadmap` @ `8208093bca77345afa9a2169fd15d0433756de95`；工作树干净（本目录被 `competitions/santa-2026/.gitignore` 的 `/experiments/` 忽略，未提交）；Python 3.13.2，node v20.17.0，Apple clang 21.0.0 (`-O3 -std=c++17`)，arm64 macOS，10 核 / 16 GB；`--jobs 1` 单进程 |
 | 工具 | `research/joint-search/build.py --out experiments/v17-e1-scout/tools`：refine `b008555e…`、bands `3e04a537…`、ladder `b27f06da…`、latent `23409215…`（完整 SHA/源码哈希见 `tools/*.json`） |
 | 题面与分组 | `experiments/roadmap-cohorts-v1/E1-dev.csv` SHA-256 `ca79425b…`（24 题；ids SHA `146387c4…`）。1–8 independent、9–16 bands、17–24 compact（`prepare.py` 用 `inputs.starts/has_band` 核实）。三组 subset 与 SHA 见 `prepared.json` |
-| 父输入清单 | **无**。所有 `run.py` 调用不含 `--input`；9 个臂的 `raw/*.json` 的 `fingerprint.inputs == []`、`pre_search == null`；`logs/*.meta.json` 的 argv 无 `--input` |
+| 父输入清单 | **无**。所有 `run.py` 调用不含 `--input`；11 个 run（9 个正式 A/B 臂 + 2 个 B0 诊断 run）的 `raw/*.json` 的 `fingerprint.inputs == []`、`pre_search == null`；`logs/*.meta.json` 的 argv 无 `--input` |
 | A | 见下「配置」；params[0]=8、params[3]=polish=0；seed 按 stages.jsonl |
 | B | 正式 B = 4 次主构造器 + 4 次 ladder44raw，逐题取较短（等长保留主臂）；B0 = 先冻结的 latent/productraw 版，因 latent coverage 早退实际不足 8 次，仅作诊断（见「偏离」） |
 | 停止条件 | 开发门槛 `Σ(A−B)≥6` 且 B 严格改善题数 ≥3；未过则停止、不跑 check、不扩样 |
@@ -101,7 +101,7 @@ bands 每次尝试独立子种子 `child_seed + 0x9e3779b97f4a7c15*j`。所有�
 
 ### 哪些题 B 明显受益 / 受损
 
-- **受益**（7 题，全部由副臂 ladder44raw 贡献）：compact **scored_0787 112→108（−4）**、independent **scored_0445 248→245（−3）**、
+- **受益**（7 题，全部由副臂贡献：6 题来自 ladder44raw，1 题 scored_0504 来自 bands 的 ladder(710549)/compactraw）：compact **scored_0787 112→108（−4）**、independent **scored_0445 248→245（−3）**、
   independent scored_0001 248→246（−2）、compact scored_0419 28→26（−2）、bands scored_0504 192→191（−1）、
   compact scored_0135 102→101（−1）、compact scored_0652 109→108（−1）；另 scored_0191 经副臂 116→114 追平 A。
 - **受损**（7 题）：independent **scored_0799 244→250（+6）**、**scored_0837 239→244（+5）**、bands **scored_0531 192→195（+3）**、
@@ -169,4 +169,4 @@ python experiments/v17-e1-scout/validate.py
 ```
 
 关键产物（均在本目录）：`A-merged.csv`、`B-merged.csv`、`B0-merged.csv`、`rows.csv`、`summary.json`、
-`validation.json`、`PROTOCOL.md`、`raw/`（9 个臂 CSV+JSON+work）、`logs/`（9 份日志与耗时）、`tools/`（4 个内核与 manifest）、`subsets/`。
+`validation.json`、`PROTOCOL.md`、`raw/`（11 个 run CSV+JSON+work）、`logs/`（11 份日志与耗时）、`tools/`（4 个内核与 manifest）、`subsets/`。

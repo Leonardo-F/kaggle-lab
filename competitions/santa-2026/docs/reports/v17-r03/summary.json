@@ -127,10 +127,11 @@
   },
   "inputs": "只读题面；所有臂 fingerprint.inputs=[]，pre_search=null，无历史/融合输入",
   "ledger": {
+    "normalised_root_rows": 9,
     "note": "行内容来自 E1 scout，run_id=v17-e1-scout 对应 V17 R03；A 行 net_saved=0；B 的 net_saved 和=27 是副臂对 4 次主臂的追加净省（4138→4111），不是 B 相对 A 的 −6；相对 A 的配对差单列为 Σ(A−B)=−6。B0 未入逐题表（非等预算诊断，仅摘要）。",
     "rows": "docs/reports/v17-r03/rows.csv",
     "rows_count": 72,
-    "rows_sha256": "579d65f3bf62c235b732260de783471f57cd3b7c1158a19a078b226a6658d384"
+    "rows_sha256": "2b5981f3cfea740dc6d7e83f56151e8d218b70cda9e223a7f5e3baa47a29cc41"
   },
   "next": "若再做 E1，需要新假设：不削主臂预算的 16+16 组合，或只在 compact 分层做ladder44raw 互补性验证（新题）；相同 4+4 配置不再重试。",
   "overall": {

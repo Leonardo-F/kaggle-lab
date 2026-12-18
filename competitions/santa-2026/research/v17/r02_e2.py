@@ -177,9 +177,7 @@ def main() -> None:
                     out_rows.append(dict(
                         run_id="v17-r02", split=split, route=line, arm=arm, id=pid,
                         stratum=strata_all[pid], stage_order=step_order, stage_id="base",
-                        kind="base",
-                        input_refs=(f"{base_alias}:{start_sha[line]}|"
-                                    f"rows@docs/reports/joint-search/rows.csv:{rows_sha}"),
+                        kind="base", input_refs=f"{base_alias}:{code}",
                         seed="", before_steps=steps, before_program_sha256=code,
                         candidate_steps="", candidate_program_sha256="",
                         after_steps=steps, program_sha256=code, net_saved=0, selected=0,
@@ -195,11 +193,12 @@ def main() -> None:
                         assert c_sha != "" and c_steps > 0
                         in_cohort = pid in set(ids)
                         actual_seed = child_seed(seed, pid)
-                        cand_file = f"{stage_id}@experiments/v17-r02-scout/{'' if split == 'dev' else 'e2-check/'}{name}.csv"
-                        refs = f"{state[4]}:{state[1]}|{cand_file}:{hashes[name]}"
+                        cand_file = (f"{stage_id}@experiments/v17-r02-scout/"
+                                     f"{'' if split == 'dev' else 'e2-check/'}{name}")
                         if c_steps < state[0]:
                             new_lineage = state[2] + ((stage_id, c_steps),)
                             new = (c_steps, c_sha, new_lineage, stage_id, cand_file)
+                            refs = f"{state[4]}:{state[1]}|{cand_file}:{c_sha}"
                             out_rows.append(dict(
                                 run_id="v17-r02", split=split, route=line, arm=arm, id=pid,
                                 stratum=strata_all[pid], stage_order=step_order,
@@ -217,6 +216,7 @@ def main() -> None:
                             state = new
                         else:
                             assert c_sha == state[1], (name, pid, "equal-length program changed")
+                            refs = f"{state[4]}:{state[1]}|{cand_file}:unobservable"
                             out_rows.append(dict(
                                 run_id="v17-r02", split=split, route=line, arm=arm, id=pid,
                                 stratum=strata_all[pid], stage_order=step_order,

@@ -68,7 +68,7 @@
     "note": "逐题链：F=F0→freshProbe；H=H0→fusion_F0→fusion_freshProbe→optimizer_hybridProbe。失效/去重后的选择净省只计严格缩短；等长保留前项。",
     "rows": "docs/reports/v17-r01/rows.csv",
     "rows_count": 6000,
-    "rows_sha256": "7861a17da498a725ace474f1bb534dd2173fdaabbc99d00aa83a457a7f93eeb2",
+    "rows_sha256": "93eaaa411ff953f54862c560342221b1c7a08b6eefc95d207e7ee478208adbf5",
     "status_counts": {
       "F:base:base": 1000,
       "F:base:saved": 0,

@@ -42,6 +42,15 @@ def main() -> None:
         reader = csv.DictReader(f)
         assert reader.fieldnames == TEMPLATE, reader.fieldnames
         rows = list(reader)
+    # Normalise root to the lineage's first token (the scout wrote the
+    # secondary arm's root on 9 selected B rows; root must be the original
+    # construction).  Keep the rest of the row bytes unchanged.
+    fixed_roots = 0
+    for r in rows:
+        root = r["lineage"].split(">")[0].rsplit("=", 1)[0]
+        if r["root"] != root:
+            r["root"] = root
+            fixed_roots += 1
     merged = {"A": read_programs(SRC / "A-merged.csv"),
               "B": read_programs(SRC / "B-merged.csv"),
               "B0": read_programs(SRC / "B0-merged.csv")}
@@ -107,7 +116,10 @@ def main() -> None:
     assert summary["overall"]["sum_A_minus_min"] == 14
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "rows.csv").write_bytes((SRC / "rows.csv").read_bytes())
+    with (OUT / "rows.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=TEMPLATE, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
     scout_result = (SRC / "RESULT.md").read_text()
     # Correct a scout report typo: B's secondary-arm net is 27 (4138->4111);
     # 9 (4138->4129) is the B0 diagnostic arm.
@@ -117,6 +129,18 @@ def main() -> None:
     scout_result = scout_result.replace(
         "B `Σnet_saved = 9`（4138→4129）",
         "B `Σnet_saved = 27`（4138→4111；B0 为 4138→4129，+9）")
+    scout_result = scout_result.replace(
+        "所有 `run.py` 调用不含 `--input`；9 个臂的 `raw/*.json`",
+        "所有 `run.py` 调用不含 `--input`；11 个 run（9 个正式 A/B 臂 + 2 个 B0 诊断 run）的 `raw/*.json`")
+    scout_result = scout_result.replace(
+        "- **受益**（7 题，全部由副臂 ladder44raw 贡献）：",
+        "- **受益**（7 题，全部由副臂贡献：6 题来自 ladder44raw，1 题 scored_0504 来自 bands 的 ladder(710549)/compactraw）：")
+    scout_result = scout_result.replace(
+        "`raw/`（9 个臂 CSV+JSON+work）、`logs/`（9 份日志与耗时）",
+        "`raw/`（11 个 run CSV+JSON+work）、`logs/`（11 份日志与耗时）")
+    scout_result = scout_result.replace(
+        "正式 B（4+4 组合，副臂 ladder44raw）",
+        "正式 B（4+4 组合，副臂 ladder44raw / bands ladder710549）")
     (OUT / "scout-RESULT.md").write_text(scout_result)
 
     report = {
@@ -158,6 +182,7 @@ def main() -> None:
                     "A 行 net_saved=0；B 的 net_saved 和=27 是副臂对 4 次主臂的追加净省"
                     "（4138→4111），不是 B 相对 A 的 −6；相对 A 的配对差单列为 Σ(A−B)=−6。"
                     "B0 未入逐题表（非等预算诊断，仅摘要）。",
+            "normalised_root_rows": fixed_roots,
         },
         "conclusion": "E1 开发门槛未通过：Σ(A−B)=−6 < 6（B 多 6 步），虽改善 7 题≥3。"
                       "停止，不跑 E1-check，不做导出后优化，不扩样。",
