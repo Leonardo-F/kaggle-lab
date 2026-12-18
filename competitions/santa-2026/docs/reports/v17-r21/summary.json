@@ -1,0 +1,167 @@
+{
+  "accounting": {
+    "after": 133477,
+    "base": 133573,
+    "by_stratum": {
+      "bands": 34,
+      "compact": 33,
+      "independent": 29
+    },
+    "last_after": {
+      "astra": 5,
+      "cascade0": 7,
+      "fcascade": 16,
+      "fsplit": 1,
+      "fsplit2": 3,
+      "fwalk": 42,
+      "ladder44": 21,
+      "localF": 2,
+      "localRich": 1,
+      "long-slack4": 115,
+      "long604723": 86,
+      "long604725": 46,
+      "multibias": 192,
+      "product36": 25,
+      "reconnect-long": 158,
+      "strongF": 152,
+      "strongF2": 104,
+      "v14": 21,
+      "wzero": 3
+    },
+    "optimizer_saved": 96,
+    "optimizer_wins": 73,
+    "roots_after": {
+      "astra": 100,
+      "blind": 40,
+      "free96": 117,
+      "ladder44": 308,
+      "localBands": 17,
+      "localRich": 89,
+      "product36": 170,
+      "productraw": 5,
+      "v14": 154
+    },
+    "wins_by_stratum": {
+      "bands": 22,
+      "compact": 25,
+      "independent": 26
+    }
+  },
+  "conclusion": "F9 133,573→133477（−96，73 题）；F 累计 −3660；H 仍 133,405。距 131,000：F 2477，H 2,405。",
+  "config": {
+    "binary_sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b",
+    "jobs": 10,
+    "manifest": {
+      "compiler": "/usr/bin/g++",
+      "flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b",
+      "sources": {
+        "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+        "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+        "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+        "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+        "reconnect_multi.hpp": "35b565e3e8c4aa168c2bfa7be282e56ce8023d06a9966630bb588e9788ec0264",
+        "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+        "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+        "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+      },
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "note": "R17 兑现 +222 的 multibias 配置（mode=15，bit8 多根偏置）换 seed 604725；F 从 F9 继续，H 不动。",
+    "params": [
+      "2600",
+      "17",
+      "15",
+      "5",
+      "2",
+      "9",
+      "520"
+    ],
+    "seed": 604725,
+    "tool": "research/joint-search/reconnect_multi"
+  },
+  "cross_line_diagnostics": {
+    "F_strictly_shorter": 64,
+    "H_strictly_shorter": 82,
+    "envelope_score": 133321,
+    "note": "仅诊断；R22 可做 F10→H10 逐题融合。",
+    "ties": 854
+  },
+  "cumulative": {
+    "F": {
+      "F0": 137137,
+      "breakdown": {
+        "R04": 1807,
+        "R06": 495,
+        "R09": 499,
+        "R11": 304,
+        "R14": 169,
+        "R17": 222,
+        "R19": 68,
+        "R21": 96
+      },
+      "current": 133477,
+      "gap_to_131000": 2477,
+      "total_saved": 3660
+    },
+    "H": {
+      "current": 133405,
+      "gap_to_131000": 2405,
+      "total_saved": 3055
+    }
+  },
+  "inputs": {
+    "F9": {
+      "path": "submissions/joint-fresh-score-133573.csv",
+      "score": 133573,
+      "sha256": "0f9c0061946d2986efc441745cb8e9accba4a281fc33a01ce8863105917a8d87"
+    },
+    "H_before": {
+      "path": "submissions/joint-hybrid-score-133405.csv",
+      "score": 133405,
+      "sha256": "8f9d211ac6de5b6fc0752e50465da35af547ed52365d876fba6c98a2b2eb6b38"
+    }
+  },
+  "ledger": {
+    "note": "本轮 base=F9（继承 R19 F 末态链），stage=multibias。",
+    "rows": "docs/reports/v17-r21/rows.csv",
+    "rows_count": 2000,
+    "rows_sha256": "ad95752ec448697141d6caf93e48ca4a7ec340bc66d5177e08ffa9edf496b033"
+  },
+  "next": "R22：F10 逐题融合进 H10；之后继续 F 的 new-seed/kernel 筛选（全量），必要时试 inactive 422 题。",
+  "outputs": {
+    "F": {
+      "max_steps": 294,
+      "path": "submissions/joint-fresh-score-133477.csv",
+      "score": 133477,
+      "sha256": "0f1e832a03425840047ca1621ec3e2ba58e573c901730de3a5ce5d7605717c5a",
+      "source_path": "experiments/v17-r21-multi/F10.csv"
+    }
+  },
+  "reconnect_stats": {
+    "accepted": 817382,
+    "cuts": 2368461,
+    "multi": 2350603,
+    "proposals": 927736,
+    "uphill": 14155,
+    "wins": 96
+  },
+  "round": "V17 R21",
+  "timings": {
+    "real": 4577.91,
+    "sys": 106.67,
+    "user": 22227.29
+  },
+  "title": "multibias 新 seed 604725 千题扩样：F 133,573→133,477",
+  "validation": {
+    "csv_sha256": "0f1e832a03425840047ca1621ec3e2ba58e573c901730de3a5ce5d7605717c5a",
+    "max_steps": 294,
+    "python_bigint_equal": true,
+    "score": 133477,
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+    "validated": 1000
+  }
+}
