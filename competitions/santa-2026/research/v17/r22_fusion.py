@@ -193,7 +193,7 @@ def main() -> None:
                   "gap_to_131000": fused_total - 131000},
             "F": {"base": 137137, "after": f5_total, "optimizer_saved": 137137 - f5_total,
                   "gap_to_131000": f5_total - 131000,
-                  "note": "F 路由 R04、R06、R09、R11、R21、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。"},
+                  "note": "F 路由 R04、R06、R09、R11、R14、R17、R19、R21 八轮优化至 133,477；未导入 H 程序。"},
         },
         "cross_line_before_fusion": {
             "F_strictly_shorter": wins, "ties": 1000 - wins - 82, "H_strictly_shorter": 82,
@@ -202,7 +202,7 @@ def main() -> None:
             "rows": "docs/reports/v17-r22/rows.csv", "rows_sha256": sha(OUT / "rows.csv"),
             "rows_count": len(rows),
             "note": "H 线：R20 H 行（H0→…→H10，前七阶段链）+ 本轮 fusion_F10（H10→min(H10,F10)）；"
-                    "F 线未变更，其 R04+R06+R09+R11+R21+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
+                    "F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21/rows.csv。",
         },
         "conclusion": "H 133,405 → 133,321（−84，64 题）；F 133,477。R04→R22 累计：F 137,137→133,477（−3,660），"
                       "H 136,460→133,321（−3,139）。距 131,000：F 差 2,477，H 差 2,321。两线均千题双回放。",

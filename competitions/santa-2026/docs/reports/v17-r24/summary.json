@@ -1,0 +1,132 @@
+{
+  "accounting": {
+    "F": {
+      "after": 133447,
+      "base": 137137,
+      "gap_to_131000": 2447,
+      "note": "F 路由 R04、R06、R09、R11、R14、R17、R19、R21、R23 九轮优化至 133,447；未导入 H 程序。",
+      "optimizer_saved": 3690
+    },
+    "H": {
+      "after_fusion": 133295,
+      "after_optimizer": 133321,
+      "base": 133321,
+      "by_stratum_fusion": {
+        "bands": 6,
+        "compact": 17,
+        "independent": 3
+      },
+      "cumulative_breakdown": {
+        "R04_optimizer": 1334,
+        "R05_fusion": 154,
+        "R06_optimizer": 428,
+        "R07_fusion": 41,
+        "R09_optimizer": 415,
+        "R10_fusion": 49,
+        "R12_fusion": 247,
+        "R15_fusion": 148,
+        "R18_fusion": 181,
+        "R20_fusion": 58,
+        "R22_fusion": 84,
+        "R24_fusion": 26
+      },
+      "fusion_saved": 26,
+      "fusion_wins": 22,
+      "gap_to_131000": 2295,
+      "last_after": {
+        "astra": 5,
+        "cascade0": 5,
+        "connect1": 12,
+        "excludeB": 1,
+        "fcascade": 13,
+        "fsplit": 1,
+        "fsplit2": 3,
+        "fwalk": 34,
+        "h142224": 27,
+        "hp3": 3,
+        "hw1": 2,
+        "hw4": 1,
+        "ladder44": 20,
+        "localF": 2,
+        "localRich": 1,
+        "long-slack4": 95,
+        "long604723": 78,
+        "long604725": 40,
+        "long604726": 22,
+        "multibias": 160,
+        "product36": 24,
+        "reconnect-long": 181,
+        "strongF": 25,
+        "strongF2": 9,
+        "strongH": 114,
+        "strongH2": 97,
+        "v14": 21,
+        "walk1": 1,
+        "wzero": 3
+      },
+      "roots_after": {
+        "astra": 84,
+        "blind": 37,
+        "free96": 112,
+        "h142224": 92,
+        "ladder44": 284,
+        "localBands": 16,
+        "localRich": 80,
+        "product36": 159,
+        "productraw": 5,
+        "v14": 131
+      },
+      "total_from_H0": 3165
+    }
+  },
+  "conclusion": "H 133,321 → 133,295（−26，22 题）；F 133,447。R04→R24 累计：F 137,137→133,447（−3,690），H 136,460→133,295（−3,165）。距 131,000：F 差 2,447，H 差 2,295。两线均千题双回放。",
+  "config": {
+    "command": "python research/joint-search/run.py data/puzzles.csv experiments/v17-r24-fusion/fused.csv --input submissions/joint-hybrid-score-133321.csv --input submissions/joint-fresh-score-133447.csv",
+    "input_order": [
+      "submissions/joint-hybrid-score-133321.csv",
+      "submissions/joint-fresh-score-133447.csv"
+    ],
+    "tie_rule": "等长保留先项 H11",
+    "tool": "research/joint-search/run.py --input H11 --input F11 (selection only)"
+  },
+  "cross_line_before_fusion": {
+    "F_strictly_shorter": 22,
+    "H_strictly_shorter": 81,
+    "ties": 897
+  },
+  "inputs": {
+    "F11": {
+      "path": "submissions/joint-fresh-score-133447.csv",
+      "score": 133447,
+      "sha256": "363a03522392738b760f422cc584bb6d1920298da5988c090a270a00f7fe7342"
+    },
+    "H11": {
+      "path": "submissions/joint-hybrid-score-133321.csv",
+      "score": 133321,
+      "sha256": "4d91a57d31acfddab03ce4f94bfdfadd737daa8d7062205f84ec69263855b46c"
+    }
+  },
+  "ledger": {
+    "note": "H 线：R22 H 行（H0→…→H11，前八阶段链）+ 本轮 fusion_F11（H11→min(H11,F11)）；F 线未变更，其 R04+R06+R09+R11+R14+R17+R19+R21+R23 链见 docs/reports/v17-r04|r06|r09|r11|r14|r17|r19|r21|r23/rows.csv。",
+    "rows": "docs/reports/v17-r24/rows.csv",
+    "rows_count": 9000,
+    "rows_sha256": "6a23c6abcb20357216a9154be5afb0d01116ea4322d021dc810bd05fb0c0bf2f"
+  },
+  "next": "下一轮：继续 F 的 new-seed/kernel 筛选（R25 long seed 604726 已启动）；F 距 131,000 差 2,447。",
+  "output": {
+    "max_steps": 294,
+    "path": "submissions/joint-hybrid-score-133295.csv",
+    "score": 133295,
+    "sha256": "ab0b861291e74c39800cba29dd3598ef0adad864d2c9a42c71db0f6a3b658804",
+    "validation": {
+      "max_steps": 294,
+      "python_bigint_equal": true,
+      "score": 133295,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "submission_sha256": "ab0b861291e74c39800cba29dd3598ef0adad864d2c9a42c71db0f6a3b658804",
+      "validated": 1000
+    }
+  },
+  "round": "V17 R24",
+  "title": "独立 133,447 逐题融合进入历史融合 133,321：H0→…→H11→fusion_F11，得 133,295"
+}
