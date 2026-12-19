@@ -52,23 +52,40 @@ git ls-tree --name-only 12c4f21 competitions/santa-2026/submissions/
 
 ## 复现
 
-在 `competitions/santa-2026/` 下，从清理前提交取回全部候选后重跑：
+在当前 `competitions/santa-2026/` 下，从清理前提交取回全部候选到本地新目录后重跑（不恢复到 submissions/）：
 
 ```bash
+# 所有候选保持原顺序，旧 CSV 仍只存在 Git 历史。
+archive=$(mktemp -d)
+for file in \
+  elf-calculator-independent-v7-score-198388.csv \
+  elf-calculator-independent-v8-score-194444.csv \
+  elf-calculator-independent-v9-score-175604.csv \
+  elf-calculator-merged-v8-v9-score-174884.csv \
+  elf-calculator-independent-v10-score-164306.csv \
+  joint-fresh-score-137137.csv \
+  joint-milestones/joint-hybrid-score-136743.csv \
+  joint-hybrid-score-136460.csv \
+  joint-fresh-score-133345.csv \
+  joint-hybrid-score-132487.csv
+do
+  mkdir -p "$archive/$(dirname "$file")"
+  git show "12c4f21:competitions/santa-2026/submissions/$file" > "$archive/$file"
+done
 python src/best_of_submissions.py data/puzzles.csv \
-  submissions/elf-calculator-independent-v7-score-198388.csv \
-  submissions/elf-calculator-independent-v8-score-194444.csv \
-  submissions/elf-calculator-independent-v9-score-175604.csv \
-  submissions/elf-calculator-merged-v8-v9-score-174884.csv \
-  submissions/elf-calculator-independent-v10-score-164306.csv \
-  submissions/joint-fresh-score-137137.csv \
-  submissions/joint-milestones/joint-hybrid-score-136743.csv \
-  submissions/joint-hybrid-score-136460.csv \
-  submissions/joint-fresh-score-133345.csv \
-  submissions/joint-hybrid-score-132487.csv \
-  -o /tmp/santa-best.csv --expect-score 132487
+  "$archive/elf-calculator-independent-v7-score-198388.csv" \
+  "$archive/elf-calculator-independent-v8-score-194444.csv" \
+  "$archive/elf-calculator-independent-v9-score-175604.csv" \
+  "$archive/elf-calculator-merged-v8-v9-score-174884.csv" \
+  "$archive/elf-calculator-independent-v10-score-164306.csv" \
+  "$archive/joint-fresh-score-137137.csv" \
+  "$archive/joint-milestones/joint-hybrid-score-136743.csv" \
+  "$archive/joint-hybrid-score-136460.csv" \
+  "$archive/joint-fresh-score-133345.csv" \
+  "$archive/joint-hybrid-score-132487.csv" \
+  -o "$archive/santa-best.csv" --expect-score 132487
 
-cmp /tmp/santa-best.csv submissions/joint-best-per-puzzle-score-132487.csv
+cmp "$archive/santa-best.csv" submissions/joint-best-per-puzzle-score-132487.csv
 python src/verify.py data/puzzles.csv submissions/joint-best-per-puzzle-score-132487.csv
 node research/joint-search/replay.cjs data/puzzles.csv submissions/joint-best-per-puzzle-score-132487.csv
 ```

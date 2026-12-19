@@ -1,6 +1,6 @@
 # 历史架构记录 · V11 等价重构
 
-本页记录 V11 重构时的运行方式和 schema 5 检查点。当前版本、schema 6 和复现命令见 [V12 验收](v12-preview-acceptance.md)。
+本页记录 V11 重构时的运行方式和 schema 5 检查点。当前 CLI、schema 7 和复现命令见 [Santa README](../README.md)；[V12 验收](v12-preview-acceptance.md) 是历史记录。
 
 ## 目标与边界
 
