@@ -3,7 +3,7 @@
 Usage (from the competition directory):
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../../.venv/bin/python \
         -m research.frontier.campaign_local_slp --workers 4 --time-limit 45 \
-        --out research/frontier/candidates/local/slp
+        --out research/frontier/work/local/slp
 
 Every improved layout is finalized (tiny isotropic dilation to clear 2e-12),
 triage-checked, certified with ``core.certify_arrays`` and only then saved as
@@ -25,7 +25,7 @@ from . import core, slp
 from .squeeze import finalize
 
 BASELINE = core.COMPETITION / 'submissions' / 'rectangular_core-score-22.793335259.csv'
-OUT = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'local' / 'slp'
+OUT = core.COMPETITION / 'research' / 'frontier' / 'work' / 'local' / 'slp'
 
 # Representative set from task-3 + a handful of the largest public-gap targets
 # (rotated ones only) + small rotated layouts.

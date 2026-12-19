@@ -3,10 +3,10 @@
 Usage (from the competition directory):
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../../.venv/bin/python \
         -m research.frontier.campaign_local_lns --workers 4 --budget 60 \
-        --seeds 1 2 --start baseline --out research/frontier/candidates/local/lns
+        --seeds 1 2 --start baseline --out research/frontier/work/local/lns
 
 Start layout can be the baseline CSV (``baseline``), an existing squeeze
-candidate in ``candidates/squeeze_all`` when present (``squeeze``), or the
+candidate in ``work/squeeze`` when present (``squeeze``), or the
 best currently known layout from baseline / squeeze / local candidates
 (``best``).  Every improved layout is finalized, triage-checked, certified with
 ``core.certify_arrays`` and only then saved as ``<out>/n<nnnn>.npy`` (the best
@@ -27,9 +27,10 @@ import numpy as np
 from . import core, lns
 from .squeeze import finalize
 
+FRONTIER = core.COMPETITION / 'research' / 'frontier'
 BASELINE = core.COMPETITION / 'submissions' / 'rectangular_core-score-22.793335259.csv'
-SQUEEZE_DIR = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'squeeze_all'
-OUT = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'local' / 'lns'
+SQUEEZE_DIR = FRONTIER / 'work' / 'squeeze'
+OUT = FRONTIER / 'work' / 'local' / 'lns'
 
 DEFAULT_NS = [304, 378, 414, 419, 545, 642, 757, 850, 962, 1000,
               108, 154, 105, 270, 267, 51, 17, 11, 54]
@@ -58,7 +59,7 @@ def _load_start(n, start_mode, submission, out_dir=None):
             b = np.load(p)
             cands.append((float(core.side(b[:, 0], b[:, 1], b[:, 2])), b, 'squeeze'))
     if start_mode in ('best', 'local'):
-        p = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'local' / 'slp' / f'n{n:04d}.npy'
+        p = FRONTIER / 'work' / 'local' / 'slp' / f'n{n:04d}.npy'
         if p.exists():
             b = np.load(p)
             cands.append((float(core.side(b[:, 0], b[:, 1], b[:, 2])), b, 'local_slp'))

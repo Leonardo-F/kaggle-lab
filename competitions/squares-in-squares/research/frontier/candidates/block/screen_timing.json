@@ -1,9 +1,0 @@
-{
- "screen_wall_seconds": 380.6,
- "highf_wall_seconds": 220.0,
- "refine_wall_seconds": 29.8,
- "build_wall_seconds": 613.0,
- "beat_wall_seconds": 122.3,
- "total_wall_seconds": 1365.7,
- "note": "wall times observed from logs for 4-worker (screen/refine/build/beat) and 2-worker (highf) runs; machine shared with other agents"
-}

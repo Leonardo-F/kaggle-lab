@@ -26,8 +26,9 @@ import numpy as np
 from . import core
 
 CLEARANCE_SCALE = 1.00000004
-BASE = core.COMPETITION / 'research' / 'frontier' / 'round1' / 'merged_round1.csv'
-OUT = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'closure'
+FRONTIER = core.COMPETITION / 'research' / 'frontier'
+BASE = core.COMPETITION / 'submissions' / 'rectangular_core-score-22.793335259.csv'
+OUT = FRONTIER / 'work' / 'closure'
 
 
 def border_layout(seed, width):

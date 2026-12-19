@@ -2,7 +2,7 @@
 
 Usage (from the competition directory):
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../../.venv/bin/python \
-        -m research.frontier.campaign_squeeze --workers 8 --out research/frontier/candidates/squeeze_all
+        -m research.frontier.campaign_squeeze --workers 8 --out research/frontier/work/squeeze
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from . import core
 from .squeeze import finalize, squeeze
 
 BASELINE = core.COMPETITION / 'submissions' / 'rectangular_core-score-22.793335259.csv'
-OUT = core.COMPETITION / 'research' / 'frontier' / 'candidates' / 'squeeze_all'
+OUT = core.COMPETITION / 'research' / 'frontier' / 'work' / 'squeeze'
 
 _BASE = None
 

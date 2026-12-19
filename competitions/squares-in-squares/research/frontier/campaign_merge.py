@@ -72,7 +72,7 @@ def _pick(task):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--baseline', type=Path, default=BASE_CSV)
-    ap.add_argument('--candidates', nargs='*', default=['research/frontier/candidates'])
+    ap.add_argument('--candidates', nargs='*', default=['research/frontier/work/candidates'])
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--report', type=Path, default=None)
     ap.add_argument('--dry', action='store_true')
