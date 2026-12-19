@@ -1,0 +1,187 @@
+{
+  "accounting": {
+    "after": 132766,
+    "base": 132787,
+    "by_stratum": {
+      "bands": 10,
+      "compact": 3,
+      "independent": 8
+    },
+    "last_after": {
+      "astra": 5,
+      "cascade0": 4,
+      "connect1": 11,
+      "excludeB": 1,
+      "fcascade": 9,
+      "fsplit2": 2,
+      "fwalk": 28,
+      "h142224": 22,
+      "hp3": 2,
+      "hw4": 1,
+      "ladder44": 19,
+      "localF": 2,
+      "long-slack4": 67,
+      "long604723": 61,
+      "long604725": 27,
+      "long604726": 34,
+      "long604729": 29,
+      "long604730": 26,
+      "multibias": 324,
+      "product36": 23,
+      "reconnect-long": 122,
+      "strongF": 16,
+      "strongF2": 7,
+      "strongH": 70,
+      "strongH2": 63,
+      "v14": 21,
+      "walk1": 1,
+      "wzero": 3
+    },
+    "optimizer_saved": 21,
+    "optimizer_wins": 19,
+    "roots_after": {
+      "astra": 84,
+      "blind": 37,
+      "free96": 112,
+      "h142224": 92,
+      "ladder44": 284,
+      "localBands": 16,
+      "localRich": 80,
+      "product36": 159,
+      "productraw": 5,
+      "v14": 131
+    },
+    "wins_by_stratum": {
+      "bands": 9,
+      "compact": 2,
+      "independent": 8
+    }
+  },
+  "conclusion": "H23 132,787→132,766（−21，19 题）；H 累计 −3,694；F 仍 133,345。距 131,000：F 2,345，H 1,766。",
+  "config": {
+    "binary_sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b",
+    "jobs": 10,
+    "manifest": {
+      "compiler": "/usr/bin/g++",
+      "flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "sha256": "0e3e6de41cdb6d52fdd6177a79e02ed28ccca6d3134e92f9c7315fb41d81490b",
+      "sources": {
+        "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+        "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+        "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+        "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+        "reconnect_multi.hpp": "35b565e3e8c4aa168c2bfa7be282e56ce8023d06a9966630bb588e9788ec0264",
+        "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+        "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+        "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+      },
+      "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+    },
+    "note": "multibias 配置（mode=15，bit8 多根偏置）换 seed 604738；--input 是 H23=132,787（H 线直接优化，非 F、非融合）。",
+    "params": [
+      "2600",
+      "17",
+      "15",
+      "5",
+      "2",
+      "9",
+      "520"
+    ],
+    "seed": 604738,
+    "tool": "research/joint-search/reconnect_multi"
+  },
+  "cross_line_diagnostics": {
+    "F13_strictly_shorter_than_H24": 0,
+    "H24_strictly_shorter_than_F13": 291,
+    "envelope_score": 132766,
+    "note": "H24 ≤ H23 ≤ F13（R28 已取 min），所以 F13 无进一步融合空间；仅作诊断。",
+    "ties": 709
+  },
+  "cumulative": {
+    "F": {
+      "F0": 137137,
+      "current": 133345,
+      "gap_to_131000": 2345,
+      "total_saved": 3792
+    },
+    "H": {
+      "H0": 136460,
+      "breakdown": {
+        "R04_optimizer": 1334,
+        "R05_fusion": 154,
+        "R06_optimizer": 428,
+        "R07_fusion": 41,
+        "R09_optimizer": 415,
+        "R10_fusion": 49,
+        "R12_fusion": 247,
+        "R15_fusion": 148,
+        "R18_fusion": 181,
+        "R20_fusion": 58,
+        "R22_fusion": 84,
+        "R24_fusion": 26,
+        "R26_fusion": 34,
+        "R28_fusion": 57,
+        "R30_optimizer": 63,
+        "R31_optimizer": 48,
+        "R32_optimizer": 71,
+        "R33_optimizer": 47,
+        "R34_optimizer": 52,
+        "R35_optimizer": 45,
+        "R36_optimizer": 33,
+        "R37_optimizer": 26,
+        "R38_optimizer": 32,
+        "R39_optimizer": 21
+      },
+      "current": 132766,
+      "gap_to_131000": 1766,
+      "total_saved": 3694
+    }
+  },
+  "hypothesis": "H 线 direct multibias 七轮 −71/−47/−52/−45/−33/−26/−32（R32–R38）；换 seed 604738 是否还能继续下降？",
+  "inputs": {
+    "F13_untouched": {
+      "path": "submissions/joint-fresh-score-133345.csv",
+      "score": 133345,
+      "sha256": "41ead19ec01d2c4a410b2f22584f20d09084923853e112f8d5e04396bcf571e6"
+    },
+    "H23": {
+      "path": "submissions/joint-hybrid-score-132787.csv",
+      "score": 132787,
+      "sha256": "27bde635e48fc5c31c6a3ec8b7df72162ba4831df7bc615e834df8f1ec3caea3"
+    }
+  },
+  "ledger": {
+    "note": "R38 H 链（1..20 阶段，20000 行）+ 本轮 stage_order=21 optimizer（1000 行）。",
+    "rows": "docs/reports/v17-r39/rows.csv",
+    "rows_count": 21000,
+    "rows_sha256": "a8b3a22920dc7b55a098b0b649597ccedbcbfe1cd5f3828b3eb9cd532d430699"
+  },
+  "next": "H 线 direct multibias 第八轮 −21（R30–R39 累计 −438）；继续 H 线新 seed / slack8 或新 kernel。",
+  "outputs": {
+    "H": {
+      "max_steps": 293,
+      "path": "submissions/joint-hybrid-score-132766.csv",
+      "score": 132766,
+      "sha256": "fc45aa207dc240b89bb04ebebe36b0f77c7ba16603d791ea1f9283e169acd715",
+      "source_path": "experiments/v17-r39-hmulti/H24.csv"
+    }
+  },
+  "round": "V17 R39",
+  "timings": {
+    "real": 2401.42,
+    "sys": 84.36,
+    "user": 22746.31
+  },
+  "title": "H 线 direct multibias（seed 604738）：H 132,787→132,766",
+  "validation": {
+    "csv_sha256": "fc45aa207dc240b89bb04ebebe36b0f77c7ba16603d791ea1f9283e169acd715",
+    "max_steps": 293,
+    "python_bigint_equal": true,
+    "score": 132766,
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+    "validated": 1000
+  }
+}
