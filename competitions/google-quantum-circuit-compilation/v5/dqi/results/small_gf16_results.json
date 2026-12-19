@@ -1,0 +1,85 @@
+{
+  "generated_by": "v5/dqi/run_small_check.py",
+  "runtime_seconds": 0.92,
+  "circuit": {
+    "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/v5/dqi/results/small_gf16_v1.kmb",
+    "sha256": "1126687f209b44ddf52ea452ed2b86ed42925889dd2bf29ac88c1211b13123e2",
+    "qubits": 62,
+    "bits": 65,
+    "toffoli_like": 225,
+    "num_ops": 3462,
+    "readout_toffoli_per_position": 8,
+    "gate_breakdown": {
+      "parts": {
+        "seven_gf16_multiplications_7x9": 63,
+        "one_inverse_with_scaffold": 18,
+        "zero_flag_two_flip_if_equal_2x4": 8,
+        "weight_one_branch_two_arrays_fwd_and_rev_4x4": 16,
+        "chien_root_tests_2x15x4": 120
+      },
+      "total": 225,
+      "readout_per_position": 8
+    }
+  },
+  "official_cli": {
+    "command": [
+      "/tmp/qcc-q1-venv/bin/python",
+      "-B",
+      "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/verifiers/dqi/verify_submission_dqi.py",
+      "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/v5/dqi/results/small_gf16_v1.kmb",
+      "--m",
+      "15",
+      "--n",
+      "4",
+      "--degree",
+      "4",
+      "--r",
+      "6",
+      "--num-shots",
+      "102400",
+      "--batch-size",
+      "256",
+      "--max-workers",
+      "4"
+    ],
+    "status": "PASS",
+    "verified_shots": 102400,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "effective_error_rate": 0.0008660587301657926,
+    "repetition_factor": 1.1912604648115832,
+    "toffoli_count": 225.0,
+    "num_qubits": 62,
+    "circuit_sha256": "1126687f209b44ddf52ea452ed2b86ed42925889dd2bf29ac88c1211b13123e2"
+  },
+  "exhaustive_official_verify": {
+    "masks_per_pattern": 4,
+    "seed": 20261220,
+    "legal_error_patterns": 23851,
+    "unpadded_shots": 95404,
+    "padding_shots": 84,
+    "shots": 95488,
+    "report": {
+      "status": "PASS",
+      "verified_shots": 95488,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "empirical_error_rate": 0.0,
+      "effective_error_rate": 0.0009287201887740352,
+      "repetition_factor": 1.198959728332583,
+      "toffoli_count": 225.0,
+      "max_toffoli_count": 225,
+      "num_qubits": 62,
+      "num_bits": 65,
+      "reaction_depth": 26,
+      "num_ops": 3462,
+      "circuit_sha256": "1126687f209b44ddf52ea452ed2b86ed42925889dd2bf29ac88c1211b13123e2"
+    },
+    "all_pass": true
+  },
+  "gates": {
+    "small_domain_gate_Q_le_64": true,
+    "small_domain_gate_readout_le_15_T_per_position": true,
+    "small_domain_gate_zero_errors": true
+  }
+}
