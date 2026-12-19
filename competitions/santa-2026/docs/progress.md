@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R35 H 线 direct multibias 第四 seed（604734）
+
+H 线 direct multibias 第四轮：H 132,923→**132,878**（−45，36 题）；max_steps 293；F 仍 133,345。H 累计 −3,582（H0 起）；距 131,000 差 F 2,345 / H 1,878。新归档 `submissions/joint-hybrid-score-132878.csv`。[V17 R35 报告](v17-r35.md) · [逐题台账](reports/v17-r35/rows.csv)
+
 ## 2026-12-19 · V17 R34 H 线 direct multibias 第三 seed（604733）
 
 H 线 direct multibias 第三轮：H 132,975→**132,923**（−52，44 题）；max_steps 293；F 仍 133,345。H 累计 −3,537（H0 起）；距 131,000 差 F 2,345 / H 1,923。新归档 `submissions/joint-hybrid-score-132923.csv`。[V17 R34 报告](v17-r34.md) · [逐题台账](reports/v17-r34/rows.csv)

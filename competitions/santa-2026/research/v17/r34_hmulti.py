@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V17 R34: direct H-line multibias (seed 604732), H18=133,022 → H19=132,975."""
+"""V17 R34: direct H-line multibias (seed 604733), H18=132,975 → H19=132,923."""
 from __future__ import annotations
 import csv, hashlib, json, sys
 from collections import Counter
