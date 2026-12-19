@@ -2,6 +2,8 @@
 
 研究分支交接使用 [137,137 步从零解](joint-fresh-score-137137.csv)和 [136,460 步历史融合解](joint-hybrid-score-136460.csv)。[历史里程碑](joint-milestones/joint-hybrid-score-136743.csv)另存。见[逐题来源与双回放](../docs/joint-construction.md)。比赛用 CSV 只含题号和运算程序，不含官方题面。
 
+**V17 最终归档（2026-12-19，均 1,000/1,000 通过 Python+BigInt 双回放）**：独立解 [133,345](joint-fresh-score-133345.csv)，历史融合解 [132,487](joint-hybrid-score-132487.csv)。中间快照已清理；全部尝试、方案与复现命令见 [V17 总结](../docs/v17-2026-12-19.md)。`latest.json` 仍只指向正式 V10 发布，不指向这些研究归档。
+
 ## 正式版本和旧版混合归档
 
 | 文件 | 类型 | 本地验证步数 |
