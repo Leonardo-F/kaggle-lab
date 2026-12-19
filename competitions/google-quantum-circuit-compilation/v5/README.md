@@ -32,7 +32,13 @@ official data directory (the directory containing `verifiers/`).
 - **DQI**: `v5/dqi/` — GF(16) small-domain reversible circuit PASS under the
   original verifier (102,400-shot CLI and 95,488-shot exhaustive); P-preimage
   readout verified 95,404/95,404. Full-size is projection only
-  (`0.76–0.86e12`), no full-size circuit yet.
+  (`0.76–0.86e12`). A ported historical-structure full-size baseline was also
+  reproduced and passed the original 102,400-shot verifier with
+  `score=1,013,400,295,213.04` (`Q=957`, static T=942,378; byte-identical to
+  the old V3.7 circuit, so it is a control, not a new V5 candidate). New
+  `P1 = Omega*(zR')^{-1} mod R` readout after peeling the error-weight factor
+  `q_L` projects `0.732–0.769e12`; the P1 inverse circuit and q_L peeling
+  circuit are still missing.
 - **DFTHCSOS**: `v5/dfthcsos/` — E1 spectral-block numeric prototype **failed
   the continuous gate**: `error_2=0.244` vs `0.016`. Spectral tails and the
   J=13 resource correction (projected `0.588e9` at λ=49.301) are recorded in
@@ -44,3 +50,19 @@ official data directory (the directory containing `verifiers/`).
   64-shot run of byte-identical circuits also PASS with the same score).
   The 64-shot receipt still needs to be re-saved after the machine contention
   clears; see `v5/dfthcsos/results/baseline_loader_v1_*.json`.
+
+### Current verified V5 combination
+
+Using the Invsqrt 64-shot receipt, the DFTHCSOS baseline-loader 1-shot receipt
+and the full-size DQI historical-structure baseline receipt:
+
+| task | cost |
+| --- | ---: |
+| invsqrt | 195,769.4543 |
+| dqi | 1,013,400,295,213.04 |
+| dfthcsos | 2,534,009,229.43 |
+| **overall** | **6.9712** |
+
+This is above the mainline V3.7 record (6.43211) but below the 7.34171 V4
+historical best and below the V5 gate. A ~14.4% reduction in one task (or
+~5% in each of three) closes the gap.
