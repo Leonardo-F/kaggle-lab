@@ -1,5 +1,7 @@
 # Santa 2026 · 多目标算术程序：从构造到计算图优化
 
+> 历史正文与方法记录：当前 CLI 及回放见 [Santa README](../README.md)。本页旧 CSV 命令是对应时代的复现示例；2026-12-20 清理后旧文件从提交 `12c4f21` 恢复，见 [归档整理](submissions-best-2026-12-20.md)。
+
 > 交互学习文档 · V12 默认求解器与历史演进
 
 > 当前命令行求解器默认运行 **V12** 的三个候选组。使用 `--version v11` 可运行原有两组。集成 V12 的本地全量验收为 **1,000/1,000 合法，155,443 步**，详见 [运行与验收](v12-preview-acceptance.md)。下方历史曲线沿用固定的各代报告。早期源码可从 [V1–V8 历史提交 `9337a354`](https://github.com/Leonardo-F/kaggle-lab/tree/9337a3549bea09257cbf36ae1f8da2cbd452942b/competitions/santa-2026) 与各版记录复现。V8 功能化布局基线为 [commit `2875199`](https://github.com/Leonardo-F/kaggle-lab/tree/287519977aa85a19ef9e3074e6bfd2b9e578b5c3/competitions/santa-2026)。V8 和 V9 等价重构的补充记录见 [v8-refactor.json](reports/v8-refactor.json) 与 [v9-integration.json](reports/v9-integration.json)。
@@ -771,7 +773,7 @@ V10 Full 在官方 1,000 道计分题上：
 | Stage 3 → Full 节省 | 804 步 |
 | Full 胜出路线 | Stage 3 767、order_cf 131、order_fast 102 |
 
-逐题分数在 [v10-full1000-metrics.csv](reports/v10-full1000-metrics.csv)（1,000 行，列为 `id,v9,stage3,full,winner,seconds,repeat`）；最终 CSV 为 [elf-calculator-independent-v10-score-164306.csv](../submissions/elf-calculator-independent-v10-score-164306.csv)，SHA-256 `171e6e00…`。本仓库用 `src/verify.py` 对这份 CSV 做了全量回放，1,000/1,000 合法、总分 164,306、最长 349。
+逐题分数在 [v10-full1000-metrics.csv](reports/v10-full1000-metrics.csv)（1,000 行，列为 `id,v9,stage3,full,winner,seconds,repeat`）；最终 CSV 为 [elf-calculator-independent-v10-score-164306.csv](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-independent-v10-score-164306.csv)，SHA-256 `171e6e00…`。本仓库用 `src/verify.py` 对这份 CSV 做了全量回放，1,000/1,000 合法、总分 164,306、最长 349。
 
 **口径：** 164,306 是本地独立验证的指令总数，不是 Kaggle 榜单成绩；本次合并没有重新做 Kaggle 提交。研究运行的环境、耗时和工具链见 [v10.json](reports/v10.json)。
 
@@ -1120,7 +1122,7 @@ V8 的归档 CSV SHA-256：`6f15091bcfddf4335f69126c2088696dfa7a9a3fcb9c4de6dbaa
 
 把两份**独立**结果逐题取较短程序（等长取 V9），可得到 **174,884 步**、最长 392 步：137 题取 V8、863 题取 V9（其中 30 题等长，按平局取 V9），比独立 V9 再省 720 步。该结果由后处理工具 [merge_submissions.py](../src/merge_submissions.py) 生成：先用 [verify.py](../src/verify.py) 完整验证两份输入，再按题号对齐、解析 JSON 程序并按 `len(program)` 取短，平局取第二个输入，最后对输出再做一次独立验证并原子发布。
 
-它是归档后处理，**不是算法版本**：不参与求解、不被求解器/CLI/检查点引用、不进入正式独立版本曲线，当时 `submissions/latest.json` 指向独立 V10 Full（164,306），不指向混合归档（2026-12-20 后指向 V17 逐题最优 132,487）。归档 CSV 为 [elf-calculator-merged-v8-v9-score-174884.csv](../submissions/elf-calculator-merged-v8-v9-score-174884.csv)（SHA-256 `fe973ac4ed3ec8a587e18ce31b922daae4ec1060ad2bdc511d2130960978942a`），报告为 [v8-v9-merged.json](reports/v8-v9-merged.json)。与用户上传的参考混合文件相比 999 / 1,000 程序相同；差异同样是 `scored_0775` 的等长寄存器选择，参考文件不是求解输入。
+它是归档后处理，**不是算法版本**：不参与求解、不被求解器/CLI/检查点引用、不进入正式独立版本曲线，当时 `submissions/latest.json` 指向独立 V10 Full（164,306），不指向混合归档（2026-12-20 后指向 V17 逐题最优 132,487）。归档 CSV 为 [elf-calculator-merged-v8-v9-score-174884.csv](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-merged-v8-v9-score-174884.csv)（SHA-256 `fe973ac4ed3ec8a587e18ce31b922daae4ec1060ad2bdc511d2130960978942a`），报告为 [v8-v9-merged.json](reports/v8-v9-merged.json)。与用户上传的参考混合文件相比 999 / 1,000 程序相同；差异同样是 `scored_0775` 的等长寄存器选择，参考文件不是求解输入。
 
 ```bash
 python3 src/merge_submissions.py data/puzzles.csv \
@@ -1245,7 +1247,7 @@ python3 src/verify.py /absolute/path/puzzles.csv experiments/v8-rerun.csv
 1. 在浏览器离线打开 [simulator.html](../src/simulator.html)。
 2. 在自定义题区域输入练习 A 或 B，查看 JS 求解与寄存器变化；它是独立的教学实现，不是 Python + C++ 的当前求解器。
 3. 在 Python 版本回放区域导入题目 CSV 和各版本真实输出 CSV，选择相同题号并比较；内置 V1–V14、V15 研究和历史融合槽位。V11 之后的研究结果须导入本地 CSV。
-4. 观察目标命中、寄存器覆盖、指令数及共享节点/重算，切换版本比较同一题的不同程序。默认选中 V12；可以使用 [V10 CSV](../submissions/elf-calculator-independent-v10-score-164306.csv)、[V9 CSV](../submissions/elf-calculator-independent-v9-score-175604.csv)、[V8 CSV](../submissions/elf-calculator-independent-v8-score-194444.csv) 与 [V7 CSV](../submissions/elf-calculator-independent-v7-score-198388.csv)；V8+V9 混合 CSV 用页面自定义标签回放，它不是默认算法槽位。
+4. 观察目标命中、寄存器覆盖、指令数及共享节点/重算，切换版本比较同一题的不同程序。默认选中 V12；可以使用 [V10 CSV](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-independent-v10-score-164306.csv)、[V9 CSV](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-independent-v9-score-175604.csv)、[V8 CSV](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-independent-v8-score-194444.csv) 与 [V7 CSV](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/elf-calculator-independent-v7-score-198388.csv)；V8+V9 混合 CSV 用页面自定义标签回放，它不是默认算法槽位。
 
 [互动算法报告](../Santa-2026-Interactive-Report.html) 提供从手算到方法实验的学习路线、独立成绩记录与离线 CSV 回放。V11 和 V12 的对应槽位可导入本地程序。报告由 `docs/build_report.py` 生成。
 

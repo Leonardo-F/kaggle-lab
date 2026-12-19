@@ -49,7 +49,8 @@ class SolverTest(unittest.TestCase):
             self.assertFalse((directory / name).exists())
         self.assertEqual(SOLVER_VERSION, "v12")
         self.assertEqual(set(self.manifest["binaries"]), set(build.KERNELS))
-        self.assertEqual(len(build.KERNELS), 14)
+        self.assertEqual(len(build.KERNELS), 15)
+        self.assertIn("reconnect_multi", build.KERNELS)
         self.assertIn("exchange", build.KERNELS)
 
     def test_malformed_native_protocol(self):

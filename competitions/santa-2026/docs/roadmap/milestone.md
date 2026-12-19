@@ -1,5 +1,7 @@
 # M0　复现 Work 千步里程碑
 
+> 历史复现：此页命令依赖清理前的旧 CSV；使用 `git worktree add --detach /tmp/santa-history 12c4f21` 后在该 worktree 的赛题目录恢复原环境。V17 R01 未找到 Work 原件，当前实验请读 [V18](v18-plan.md)。
+
 [返回路线图](README.md) · [归档起点与双回放](../joint-construction.md) · [台账](experiment-template.md)
 
 先追 **134,728**。它是现有文件中最后一次比上次里程碑至少少 1,000 步的融合解。随后保存的 **134,631 / 135,435** 是核验细节更全的一对快照。以下 Work 文件均在 Git 归档之外，归档 PR 只以 `a578a3d` 为准。本页给出找回原实验及缺少原环境时的复现办法。

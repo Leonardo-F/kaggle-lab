@@ -9,17 +9,22 @@ from .interleave import interleave_priorities
 from .common import arithmetic, replay, unpack
 from .cone_graph import reachable, schedule
 from .schedule import compile_candidate
+from . import reconnect
 
 
 @dataclass(frozen=True)
 class SearchConfig:
     strategy: str = "r22"
-    seed: int = 20261210
-    trials: int = 12
+    seed: int | None = None
+    trials: int | None = None
     pair_budget: int = 2000
 
     def __post_init__(self):
-        if self.strategy not in {"r22", "rewrite", "joint", *RESIDUE, *EXCHANGE} or min(self.trials, self.pair_budget) < 0:
+        if self.seed is None:
+            object.__setattr__(self, "seed", reconnect.DEFAULT_SEED if self.strategy == reconnect.STRATEGY else 20261210)
+        if self.trials is None:
+            object.__setattr__(self, "trials", reconnect.DEFAULT_TRIALS if self.strategy == reconnect.STRATEGY else 12)
+        if self.strategy not in {"r22", "rewrite", "joint", *RESIDUE, *EXCHANGE, reconnect.STRATEGY} or min(self.trials, self.pair_budget) < 0:
             raise ValueError("invalid strategy or optimizer budget")
 
 
@@ -137,6 +142,8 @@ def search_answers(row, seeds, config):
     """Return a legal incumbent and measured improvement for explicit seed programs."""
     if not seeds:
         raise ValueError("answer optimization requires an input program")
+    if config.strategy == reconnect.STRATEGY:
+        return reconnect.reconnect_answers(row, seeds, config)
     q = unpack(row)
     starts, targets, limit, _ = q
     recipes = Recipes(starts,targets,limit)

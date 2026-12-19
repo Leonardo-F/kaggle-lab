@@ -193,7 +193,9 @@ def run(puzzles, rows, output, manifest, *, checkpoint=None, resume=False, jobs=
         if optimizer:
             stats = [saved[pid, "optimizer"]["optimization"] for pid in rows]
             optional = ("accepted", "neutral", "uphill", "downhill", "proposed_nodes",
-                        "linked", "eligible_cuts", "shorter_cones", "beam_rescued", "weave_rescued")
+                        "linked", "eligible_cuts", "shorter_cones", "beam_rescued", "weave_rescued",
+                        "cuts", "multi", "proposals", "wins", "native_timeouts", "native_failures",
+                        "replay_failures", "reconnect_fallbacks", "reconnect_skipped")
             report["optimization"] = {**optimization,
                 **{name: sum(item.get(name, 0) for item in stats)
                    for name in optional if any(name in item for item in stats)},

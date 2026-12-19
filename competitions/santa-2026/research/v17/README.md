@@ -1,4 +1,6 @@
-# Santa 2026 V17 · 最终方案
+# Santa 2026 V17 · 最终方案（研究归档）
+
+当前生产接入使用 [Santa README](../../README.md) 的 `--mode optimize --strategy reconnect-multi`。本目录与 joint-search 原始代码仅供历史复现，不是 CLI 运行依赖。
 
 当前唯一维护的 **1,000 题逐题最优** 归档：
 
