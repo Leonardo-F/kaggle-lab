@@ -1,0 +1,101 @@
+# Q1 task-2 C: 单元测试完整日志 (primary run, 未修改任何测试)
+# command: cd /Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation && /tmp/qcc-q1-venv/bin/python -m unittest discover -s experiments -p 'test_*.py' -v
+# cwd: /Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation
+# python: /tmp/qcc-q1-venv/bin/python (Python 3.13.2, numpy 2.3.5, scipy 1.17.0, kickmix 1.0.0)
+# host: macOS-27.2.1-arm64-arm-64bit-Mach-O
+# started_at(local): ~2026-12-20T03:09:31+08:00
+# completed_at(local, log mtime): 2026-12-20T03:09:42+08:00
+# exit_code: 1
+# wall_seconds: 9
+# result: FAILED (failures=1); Ran 56 tests in 8.291s
+# failure: test_benchmarking.PublicBenchmarkTests.test_verification_routes_the_original_directory_cli
+# note: 该失败为 macOS TMPDIR (/var -> /private/var) 符号链接导致的纯路径字符串差异; 将 TMPDIR 解析为 /private/... 后重跑 56/56 OK.
+#       diagnostic rerun: TMPDIR=/private/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm0000gn/T/ ... -> Ran 56 tests in 8.853s OK (exit 0)
+#       failure 详情与诊断见 benchmark-regression.json (C_unit_tests) 与 benchmark-regression.log.
+# --- unittest output (verbatim) ---
+test_dead_angles_use_exact_zero_propagation_and_strict_proxy_gain (test_benchmarking.ChemistryBenchmarkTests.test_dead_angles_use_exact_zero_propagation_and_strict_proxy_gain) ... ok
+test_precision_preserves_weights_and_rounds_ties_to_even_with_wrap (test_benchmarking.ChemistryBenchmarkTests.test_precision_preserves_weights_and_rounds_ties_to_even_with_wrap) ... ok
+test_psd_rank_bound_keeps_negative_spectrum_in_residual (test_benchmarking.ChemistryBenchmarkTests.test_psd_rank_bound_keeps_negative_spectrum_in_residual) ... ok
+test_structure_cli_checks_tree_and_reports_quantized_support (test_benchmarking.ChemistryBenchmarkTests.test_structure_cli_checks_tree_and_reports_quantized_support) ... ok
+test_compares_full_budgets_and_distinguishes_segmented_dqi (test_benchmarking.PublicBenchmarkTests.test_compares_full_budgets_and_distinguishes_segmented_dqi) ... ok
+test_hash_gate_distinguishes_author_receipt_from_checked_files (test_benchmarking.PublicBenchmarkTests.test_hash_gate_distinguishes_author_receipt_from_checked_files) ... ok
+test_verification_routes_the_original_directory_cli (test_benchmarking.PublicBenchmarkTests.test_verification_routes_the_original_directory_cli) ... FAIL
+test_dfthcsos (test_cost_model.CostModelTests.test_dfthcsos) ... ok
+test_dqi (test_cost_model.CostModelTests.test_dqi) ... ok
+test_invsqrt (test_cost_model.CostModelTests.test_invsqrt) ... ok
+test_overall (test_cost_model.CostModelTests.test_overall) ... ok
+test_saved_circuits (test_dqi_circuits.DqiCircuitTests.test_saved_circuits) ... ok
+test_configuration_is_explicit_and_invalid_widths_fail (test_invsqrt.InverseSquareRootTests.test_configuration_is_explicit_and_invalid_widths_fail) ... ok
+test_powers_of_four_are_exact_and_input_is_bounded (test_invsqrt.InverseSquareRootTests.test_powers_of_four_are_exact_and_input_is_bounded) ... ok
+test_rounding_and_large_inputs_agree_with_independent_decimal_reference (test_invsqrt.InverseSquareRootTests.test_rounding_and_large_inputs_agree_with_independent_decimal_reference) ... ok
+test_vector_scan_matches_scalar_including_exact_failure_count (test_invsqrt.InverseSquareRootTests.test_vector_scan_matches_scalar_including_exact_failure_count) ... ok
+test_midpoint_and_quantization_regressions (test_invsqrt_circuit.LinearPhaseTests.test_midpoint_and_quantization_regressions) ... ok
+test_registers_wraparound_and_clean_workspace (test_invsqrt_circuit.LinearPhaseTests.test_registers_wraparound_and_clean_workspace) ... ok
+test_duplicate_formats_and_angle_number_gaps_are_rejected (test_official_entry.OfficialEntryTests.test_duplicate_formats_and_angle_number_gaps_are_rejected) ... ok
+test_missing_official_data_cannot_produce_a_success_receipt (test_official_entry.OfficialEntryTests.test_missing_official_data_cannot_produce_a_success_receipt) ... ok
+test_angle_batches_xor_the_previous_batch (test_pilot_chemistry.PilotChemistryTests.test_angle_batches_xor_the_previous_batch) ... ok
+test_build_rejects_out_of_range_private_words (test_pilot_chemistry.PilotChemistryTests.test_build_rejects_out_of_range_private_words) ... ok
+test_paired_lookup_preserves_address_and_xors_dirty_outputs (test_pilot_chemistry.PilotChemistryTests.test_paired_lookup_preserves_address_and_xors_dirty_outputs) ... ok
+test_multiplier_xors_a_field_product_into_an_existing_word (test_pilot_dqi.PilotDqiTests.test_multiplier_xors_a_field_product_into_an_existing_word) ... ok
+test_root_readout_applies_mask_phase_without_altering_inputs (test_pilot_dqi.PilotDqiTests.test_root_readout_applies_mask_phase_without_altering_inputs) ... ok
+test_stage_export_preserves_named_registers_and_gate_order (test_pilot_dqi.PilotDqiTests.test_stage_export_preserves_named_registers_and_gate_order) ... ok
+test_stage_export_rejects_a_changed_register_layout (test_pilot_dqi.PilotDqiTests.test_stage_export_rejects_a_changed_register_layout) ... ok
+test_matches_stable_pilot_binary (test_pilot_invsqrt.PilotInvSqrtTests.test_matches_stable_pilot_binary) ... ok
+test_replays_boundary_phases_and_cleans_workspace (test_pilot_invsqrt.PilotInvSqrtTests.test_replays_boundary_phases_and_cleans_workspace) ... ok
+test_baseline_separates_reported_score_and_local_prediction (test_pilot_workflow.PilotWorkflowTests.test_baseline_separates_reported_score_and_local_prediction) ... ok
+test_check_rejects_unexpected_and_duplicate_members (test_pilot_workflow.PilotWorkflowTests.test_check_rejects_unexpected_and_duplicate_members) ... ok
+test_pack_preserves_existing_output_and_rejects_nonpilot (test_pilot_workflow.PilotWorkflowTests.test_pack_preserves_existing_output_and_rejects_nonpilot) ... ok
+test_pack_roundtrip_and_reproducibility (test_pilot_workflow.PilotWorkflowTests.test_pack_roundtrip_and_reproducibility) ... ok
+test_rejects_gap_and_wrong_factorization (test_pilot_workflow.PilotWorkflowTests.test_rejects_gap_and_wrong_factorization) ... ok
+test_verification_routes_all_tasks_and_rejects_an_official_fail (test_pilot_workflow.PilotWorkflowTests.test_verification_routes_all_tasks_and_rejects_an_official_fail) ... ok
+test_verification_supports_the_chemistry_directory_api (test_pilot_workflow.PilotWorkflowTests.test_verification_supports_the_chemistry_directory_api) ... ok
+test_gauge_lowers_lcu_without_changing_augmented_gram (test_research_factorization.GaugeTests.test_gauge_lowers_lcu_without_changing_augmented_gram) ... ok
+test_analytic_spectral_gradient_matches_central_difference (test_research_factorization.IdentityOffsetTests.test_analytic_spectral_gradient_matches_central_difference) ... ok
+test_smooth_offset_stage_improves_physical_objective (test_research_factorization.IdentityOffsetTests.test_smooth_offset_stage_improves_physical_objective) ... ok
+test_packed_target_retains_the_full_pair_tensor_norm (test_research_factorization.RankProjectionTests.test_packed_target_retains_the_full_pair_tensor_norm) ... ok
+test_rank_stage_matches_direct_residual_and_removes_one_channel (test_research_factorization.RankProjectionTests.test_rank_stage_matches_direct_residual_and_removes_one_channel) ... ok
+test_integer_signs_preserve_projectors_at_quadrant_boundaries (test_research_factorization.TreeTests.test_integer_signs_preserve_projectors_at_quadrant_boundaries) ... ok
+test_rejects_unprepared_parent_and_out_of_range_word (test_research_factorization.TreeTests.test_rejects_unprepared_parent_and_out_of_range_word) ... ok
+test_both_bank_layouts_xor_arbitrary_words_in_all_prefixes (test_research_loader.ResearchLoaderTests.test_both_bank_layouts_xor_arbitrary_words_in_all_prefixes) ... ok
+test_build_rejects_an_invalid_word_without_creating_an_output (test_research_loader.ResearchLoaderTests.test_build_rejects_an_invalid_word_without_creating_an_output) ... ok
+test_build_serializes_each_batch_delta_and_omits_checkpoint_words (test_research_loader.ResearchLoaderTests.test_build_serializes_each_batch_delta_and_omits_checkpoint_words) ... ok
+test_resume_fails_for_a_different_seed_configuration (test_research_packets.DqiCheckpointTests.test_resume_fails_for_a_different_seed_configuration) ... ok
+test_resume_rejects_a_toffoli_total_inconsistent_with_gate_counts (test_research_packets.DqiCheckpointTests.test_resume_rejects_a_toffoli_total_inconsistent_with_gate_counts) ... ok
+test_resume_replays_only_unrecorded_batches (test_research_packets.DqiCheckpointTests.test_resume_replays_only_unrecorded_batches) ... ok
+test_condition_safe_partition_preserves_every_simulated_output (test_research_packets.PacketTests.test_condition_safe_partition_preserves_every_simulated_output) ... ok
+test_packet_equivalence_detects_a_valid_same_size_gate_edit (test_research_packets.PacketTests.test_packet_equivalence_detects_a_valid_same_size_gate_edit) ... ok
+test_split_with_no_safe_cut_leaves_no_packet_directory (test_research_packets.PacketTests.test_split_with_no_safe_cut_leaves_no_packet_directory) ... ok
+test_cli_score_requires_distinct_verified_tasks (test_research_workflow.ResearchWorkflowTests.test_cli_score_requires_distinct_verified_tasks) ... ok
+test_research_profile_requires_checkpoint_without_overwriting_output (test_research_workflow.ResearchWorkflowTests.test_research_profile_requires_checkpoint_without_overwriting_output) ... ok
+test_reused_circuits_must_match_pilot (test_research_workflow.ResearchWorkflowTests.test_reused_circuits_must_match_pilot) ... ok
+test_static_resources_reports_gate_counts (test_research_workflow.ResearchWorkflowTests.test_static_resources_reports_gate_counts) ... ok
+
+======================================================================
+FAIL: test_verification_routes_the_original_directory_cli (test_benchmarking.PublicBenchmarkTests.test_verification_routes_the_original_directory_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/experiments/test_benchmarking.py", line 99, in test_verification_routes_the_original_directory_cli
+    self.assertEqual(command[-2:], [str(script), str(self.source / "dfthcsos")])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['/private/var/folders/g8/47vxxjf90dv9kp9zkq[153 chars]sos'] != ['/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm00[137 chars]sos']
+
+First differing element 0:
+'/private/var/folders/g8/47vxxjf90dv9kp9zkq[60 chars]y.py'
+'/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm00[52 chars]y.py'
+
+- ['/private/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm0000gn/T/tmpm4j00mto/official/verifiers/dfthcsos/verify.py',
+?   --------
+
++ ['/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm0000gn/T/tmpm4j00mto/official/verifiers/dfthcsos/verify.py',
+-  '/private/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm0000gn/T/tmpm4j00mto/submission/dfthcsos']
+?   --------
+
++  '/var/folders/g8/47vxxjf90dv9kp9zkqb3pdlm0000gn/T/tmpm4j00mto/submission/dfthcsos']
+
+----------------------------------------------------------------------
+Ran 56 tests in 8.291s
+
+FAILED (failures=1)
+
+# --- end of verbatim unittest output ---
+# summary: tests=56 ok=55 failures=1 errors=0; exit_code=1; wall_seconds=9

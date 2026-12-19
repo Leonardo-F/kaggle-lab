@@ -2,6 +2,10 @@
 
 [项目进展](../../../PROGRESS.md) · [构建、验证与打包](../README.md) · [Pilot 数值与哈希](pilot.json) · [初版策略笔记](#附-2026-11-11-初版策略笔记)
 
+## Q1 化学对照输入门禁（2026-12-20）
+
+[路线图](next-research-roadmap.md) 的 Q1 在本机输入门禁处停止：官方验证器包 34/34 文件哈希通过；V3.7 检查点/28 个输出/3 张回执与 V4.4 候选检查点/最终包均缺失。按 Q2 完成最小输入清单、环境与预算记录及官方样例的默认/4-shot 载入与等价性回归（样例默认 64-shot PASS，score 3,355,599,588.3155375；4-shot 仅 `verified_shots` 不同；单元测试主运行 55/56，解析 macOS TMPDIR 后 56/56）。未运行候选对照，未改 Pilot 或 `main`。详见 [q1-input-audit.md](q1-input-audit.md)。
+
 ## V3.7 研究候选
 
 三题按原版测量预算获得本地组合分 **6.432109817661555**。Invsqrt 与 DFTHCSOS 使用原版验证入口，DQI 用原版抽样和 Kickmix 分段重放。默认方案为 V2.10 Pilot。[复现命令](v3.md) · [运行摘要](v3-validation.json)

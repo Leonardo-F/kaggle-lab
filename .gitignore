@@ -33,4 +33,6 @@ competitions/santa-2026/experiments/
 # not official puzzle data. Keep only files named <version>-score-<steps>.csv.
 !competitions/santa-2026/submissions/*.csv
 
-google-quantum-circuit-compilation/
+# Official Google quantum data bundle (local extraction; do not redistribute).
+# Keep this narrow: the competition source tree itself must stay trackable.
+competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/
