@@ -19,3 +19,5 @@
 ## 本轮执行记录（2026-12-20）
 
 按 Q1 检查后，V3.7 检查点/回执与 V4.4 候选在本机全部缺失；按上文 Q2 先完成工程补缺（最小输入清单、来源哈希、环境/预算记录、官方样例载入与等价性回归），重试 Q1 门禁仍被阻塞，按停止规则结束。没有运行化学候选对照，未改 Pilot 或 `main`，未提交 Kaggle。详见 [q1-input-audit.md](q1-input-audit.md) 与 [q1-input-manifest.json](q1-input-manifest.json)。
+
+随后用户指示搁置现有算法方案、允许删除旧实现，输出全新三题方案并使组合分超过现有分数；新方向见 [v5-cleanroom-plan.md](v5-cleanroom-plan.md)。

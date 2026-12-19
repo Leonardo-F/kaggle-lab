@@ -36,7 +36,7 @@ python qcc.py build --pilot-archive /path/to/your-pilot.zip --output submissions
 
 用 `qcc.py build --profile v37` 显式选择自研化学候选。三题按默认测量预算取得的本地组合分为 **6.432109817661555**，DQI 采用经核验的精确分段执行。`check --resources` 可记录静态门数，`score --report` 根据三题本地验证回执计算几何平均。公开复现入口为 `qcc.py benchmark`。[研究路线、验证与复现](docs/v3.md) · [Q1 输入门禁与 Q2 工程补缺](docs/q1-input-audit.md)
 
-2026-12-20：Q1 输入门禁检查确认官方包 34/34 文件哈希通过，但本机没有 V3.7/V4.4 的自有检查点与回执，候选对照未运行；已按路线图完成 Q2 工程补缺并停止。
+2026-12-20：Q1 输入门禁检查确认官方包 34/34 文件哈希通过，但本机没有 V3.7/V4.4 的自有检查点与回执，候选对照未运行；已按路线图完成 Q2 工程补缺并停止。随后用户要求忽略旧方案、输出全新三题方案，见 [V5 clean-room 方案](docs/v5-cleanroom-plan.md)（目标线 >7.34171，尚未写新线路）。
 
 ## 官方验证与提交格式
 
