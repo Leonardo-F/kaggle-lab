@@ -1,0 +1,177 @@
+{
+  "cohort": "official 1,000 puzzles (data/puzzles.csv)",
+  "experiment": "V18 P1 full 1,000-puzzle expansion",
+  "frozen_full": {
+    "parent_small_frozen_sha256": "623b1529639f64c6f86ceb9eea58f112ac93d9fd88495430aa490d40bc08ccad",
+    "path": "research/v18-p1/frozen-full.json",
+    "sha256": "da36683d5a0f6aed9fe466a3c055938dfc4c7e570d2ce69eff0347410aa10110"
+  },
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "results": {
+    "A": {
+      "cpu_seconds": 750.422747,
+      "max_puzzle_cpu_seconds": 5.741992,
+      "max_steps": 307,
+      "n": 1000,
+      "steps": 146753,
+      "submission_sha256": "7af0b18be6b5880a0f82d6deaf6afafc3b11111f502c836947d60bc350c88400",
+      "validated": 1000,
+      "wall_seconds": 757.615737
+    },
+    "A_B_choose_shortest": {
+      "net_A_minus_min": 888,
+      "note": "diagnostic only; requires both arms and both CPU costs",
+      "steps": 145865,
+      "wins": 333
+    },
+    "B": {
+      "cpu_seconds": 2042.387923,
+      "hub_constructions": 806,
+      "hub_reuse_histogram": {
+        "0": 309,
+        "1": 57,
+        "2": 62,
+        "3": 46,
+        "4": 42,
+        "5": 32,
+        "6": 26,
+        "7": 33,
+        "8": 21,
+        "9": 24,
+        "10": 21,
+        "11": 21,
+        "12": 14,
+        "13": 22,
+        "14": 12,
+        "15": 15,
+        "16": 19,
+        "17": 21,
+        "18": 21,
+        "19": 10,
+        "20": 12,
+        "21": 13,
+        "22": 14,
+        "23": 16,
+        "24": 15,
+        "25": 12,
+        "26": 16,
+        "27": 15,
+        "28": 20,
+        "29": 15,
+        "30": 11,
+        "31": 9,
+        "32": 4
+      },
+      "max_puzzle_cpu_seconds": 14.599316,
+      "max_steps": 307,
+      "n": 1000,
+      "selected_config_counts": {
+        "hub1": 651,
+        "hub1+hub2": 155,
+        "no-shared-candidate": 194
+      },
+      "steps": 146664,
+      "submission_sha256": "a7ccc8d8900c874cb2db2bcb758e4cf38b81a073e108b1d76c8a6edb572c475a",
+      "validated": 1000,
+      "wall_seconds": 2060.414811
+    },
+    "B_first_candidate": {
+      "losses": 386,
+      "net_A_minus_B": -2554,
+      "steps": 149307,
+      "ties": 331,
+      "wins": 283
+    },
+    "by_stratum": {
+      "bands": {
+        "A": 39648,
+        "A_minus_B_first": -112,
+        "B": 39688,
+        "losses": 89,
+        "n": 211,
+        "net_A_minus_B": -40,
+        "ties": 55,
+        "wins": 67
+      },
+      "compact": {
+        "A": 55992,
+        "A_minus_B_first": -211,
+        "B": 56083,
+        "losses": 170,
+        "n": 547,
+        "net_A_minus_B": -91,
+        "ties": 245,
+        "wins": 132
+      },
+      "independent": {
+        "A": 51113,
+        "A_minus_B_first": -2231,
+        "B": 50893,
+        "losses": 71,
+        "n": 242,
+        "net_A_minus_B": 220,
+        "ties": 37,
+        "wins": 134
+      }
+    },
+    "cpu_efficiency": {
+      "A_and_B_net_per_100_cpu_seconds": 3.187,
+      "B_net_per_100_cpu_seconds_vs_A": 4.358
+    },
+    "gate": {
+      "legal_1000": true,
+      "net_ge_6": true,
+      "no_failures": true,
+      "pass": true,
+      "wins_ge_3": true
+    },
+    "paired": {
+      "losses": 330,
+      "net_A_minus_B": 89,
+      "ties": 337,
+      "wins": 333
+    }
+  },
+  "route": "R: from-puzzle raw construction only",
+  "run_id": "v18-p1-full",
+  "validations": {
+    "A": {
+      "bigint": {
+        "max_steps": 307,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 146753,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "7af0b18be6b5880a0f82d6deaf6afafc3b11111f502c836947d60bc350c88400",
+        "validated": 1000
+      },
+      "python": {
+        "max_steps": 307,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 146753,
+        "submission_sha256": "7af0b18be6b5880a0f82d6deaf6afafc3b11111f502c836947d60bc350c88400",
+        "validated": 1000
+      }
+    },
+    "B": {
+      "bigint": {
+        "max_steps": 307,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 146664,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "a7ccc8d8900c874cb2db2bcb758e4cf38b81a073e108b1d76c8a6edb572c475a",
+        "validated": 1000
+      },
+      "python": {
+        "max_steps": 307,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 146664,
+        "submission_sha256": "a7ccc8d8900c874cb2db2bcb758e4cf38b81a073e108b1d76c8a6edb572c475a",
+        "validated": 1000
+      }
+    }
+  }
+}

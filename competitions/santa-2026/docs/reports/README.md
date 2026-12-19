@@ -2,7 +2,7 @@
 
 本目录保存 Santa 2026（The Elf Calculator）的机器可读历史证据：正式版本记录（V1–V11）、研究消融记录、工程等价重构验收和混合归档。V11 是**报告支持、未附 CSV** 的研究记录（`artifact_status: "report-only"`），不改变可下载最佳归档指针。这里只说明每份文件的用途与读取关系，不重复 [algorithm-evolution.md](../algorithm-evolution.md) 的完整成绩表。V10 另附两份逐题指标 CSV（正式 1,000 题与固定留出集 100 题）。
 
-2026-12-20 的 [V18 P1 小批报告](v18-p1/report.md)（24 题 dev + 24 题 check，纯构造 R 对照）是新目录下的研究记录，不是正式版本，也不进入成绩曲线；其逐题台账为 [v18-p1/rows.csv](v18-p1/rows.csv)。
+2026-12-20 的 [V18 P1 小批报告](v18-p1/report.md)（24 题 dev + 24 题 check，纯构造 R 对照）和 [千题扩样报告](v18-p1/full-report.md) 是新目录下的研究记录，不是正式版本，也不进入成绩曲线；其逐题台账为 [v18-p1/rows.csv](v18-p1/rows.csv)、[v18-p1/full-rows.csv](v18-p1/full-rows.csv)。
 
 ## 1. 四类报告
 
