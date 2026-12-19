@@ -2,7 +2,7 @@
 
 将 `n=1…1000` 个可旋转的单位正方形放进尽可能小的轴对齐正方形，允许边缘接触。每题得分为 `L / √n − 1`，1,000 题求和，越低越好。[Kaggle 赛题](https://www.kaggle.com/competitions/squares-in-squares)
 
-历史最佳为 **22.793335259**。官方 v20 本地认证在原始十进制文本和 pandas 数值传输两条路径上均接受全部 1,000 题。[最佳 CSV](submissions/rectangular_core-score-22.793335259.csv) · [认证报告](submissions/rectangular_core-score-22.793335259-certification.json) · [算法沿革](docs/progress.md)
+研究最优为 **22.691862509**（2026-12-19 frontier 重构）；`submissions/latest.json` 与模拟器默认回放指向 **22.691864805** 的模拟器兼容版（998 题最小间隙扩到 2e-9，代价 2.3e-6）。两版均经官方 v20 本地认证，在原始十进制文本和 pandas 数值传输两条路径上接受全部 1,000 题。[研究最优 CSV](submissions/rectangular_core-score-22.691862509.csv) · [认证报告](submissions/rectangular_core-score-22.691862509-certification.json) · [模拟器版 CSV](submissions/rectangular_core-score-22.691864805.csv) · [算法沿革](docs/progress.md) · [frontier 重构记录](docs/frontier-2026-12-19.md)
 
 ## 三种运行模式
 
@@ -46,7 +46,7 @@ python experiments/benchmark.py --split dev100 --no-borders --compare-to /tmp/de
 
 ## 历史复现与模拟器
 
-历史最佳是 22.806533542 自研基线与 11 题自研补丁的合并。旧构造和精修命令仍可用于复现，参数表集中在 `experiments/witnesses/`。[历史复现命令](docs/progress.md#复现历次结果) · [11 题补丁来源](docs/progress.md#11-24-独立布局搜索与合并)
+11-24 的历史最佳是 22.806533542 自研基线与 11 题自研补丁的合并；12-19 的 frontier 重构把总分降到 22.691862509。旧构造和精修命令仍可用于复现，参数表集中在 `experiments/witnesses/`。[历史复现命令](docs/progress.md#复现历次结果) · [11 题补丁来源](docs/progress.md#11-24-独立布局搜索与合并) · [frontier 重构记录](docs/frontier-2026-12-19.md)
 
 双边带和接缝匹配可以用显式几何参数复现单题。下面两条命令直接生成坐标：
 
