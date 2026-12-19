@@ -1,0 +1,54 @@
+{
+  "dimension": 2926,
+  "norm2": 148.4543635781524,
+  "top_eigenvalues": [
+    7.237491670333402,
+    5.091223527657862,
+    3.8028791899538352,
+    3.77903607958994,
+    3.250892664772856,
+    2.9347684489031733,
+    2.9298937316499187,
+    2.290016851935831
+  ],
+  "largest_negative_eigenvalue": -0.00029764978429244076,
+  "tails": {
+    "254": 0.03478710562819792,
+    "290": 0.019858425813203226,
+    "300": 0.016697067692467017,
+    "320": 0.011743128105747134,
+    "350": 0.007551697705127549,
+    "405": 0.0038954995794564027
+  },
+  "lowest_safe_rank_tail_0.016": 303,
+  "lowest_safe_rank_tail_0.020": 290,
+  "interpretation": "Frobenius tail of the shifted pair operator after K leading eigenpairs; necessary rank bound for R*C and R*B, not sufficient for block feasibility.",
+  "official_verifier_hashes": {
+    "invsqrt": {
+      "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/verifiers/invsqrt/verify_submission_invsqrt.py",
+      "expected": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+      "actual": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+      "matches": true
+    },
+    "dqi": {
+      "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/verifiers/dqi/verify_submission_dqi.py",
+      "expected": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+      "actual": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+      "matches": true
+    },
+    "dfthcsos": {
+      "path": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/verifiers/dfthcsos/verify.py",
+      "expected": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+      "actual": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+      "matches": true
+    }
+  },
+  "thresholds": {
+    "error_1_threshold": 0.02,
+    "error_2_threshold": 0.02,
+    "lambda_floor": 49.0,
+    "e_gap_floor": 3.914898,
+    "angle_qubit_cap": 128,
+    "energy_upper": -22140.27335
+  }
+}

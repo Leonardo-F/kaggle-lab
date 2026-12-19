@@ -22,3 +22,18 @@ Current slice (M1):
 
 To run the official verifier wrapper set `V5_OFFICIAL_ROOT` to the extracted
 official data directory (the directory containing `verifiers/`).
+
+## Status (2026-12-20)
+
+- **Invsqrt**: `v5/invsqrt/circuit_full.py` — first legal V5 circuit; original
+  verifier PASS at 1-shot (`score 195,766.92`) and default 64-shot
+  (`score 195,769.45`, `Q=99`, mean Toffoli 1718.5, 37 rotations,
+  `worst_error/tolerance=0.7833`). Receipts under `v5/invsqrt/results/`.
+- **DQI**: `v5/dqi/` — GF(16) small-domain reversible circuit PASS under the
+  original verifier (102,400-shot CLI and 95,488-shot exhaustive); P-preimage
+  readout verified 95,404/95,404. Full-size is projection only
+  (`0.76–0.86e12`), no full-size circuit yet.
+- **DFTHCSOS**: `v5/dfthcsos/` — E1 spectral-block numeric prototype **failed
+  the continuous gate**: `error_2=0.244` vs `0.016`. Spectral tails and the
+  J=13 resource correction (projected `0.588e9` at λ=49.301) are recorded in
+  `v5/dfthcsos/E1_REPORT.md`; no candidate circuit yet.
