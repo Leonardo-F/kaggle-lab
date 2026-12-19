@@ -152,7 +152,7 @@
     "note": "R32 H 链（1..14 阶段，14000 行）+ 本轮 stage_order=15 optimizer（1000 行）。",
     "rows": "docs/reports/v17-r33/rows.csv",
     "rows_count": 15000,
-    "rows_sha256": "ad99e217393103ece5bbf1bb8390f44b7e491bb276e9923fde9d9cba55c3fe04"
+    "rows_sha256": "102f853751252d44600e0783f51b17a5636ebeb1cc6512ea303eabc5dd91f679"
   },
   "next": "H 线 direct multibias 第二轮 −47（累计 R30–R33 −229）；可继续 H 线新 seed / slack8，或尝试新 kernel。",
   "outputs": {

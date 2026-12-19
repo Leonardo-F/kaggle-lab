@@ -151,7 +151,7 @@
     "note": "R31 H 链（1..13 阶段，13000 行）+ 本轮 stage_order=14 optimizer（1000 行）。",
     "rows": "docs/reports/v17-r32/rows.csv",
     "rows_count": 14000,
-    "rows_sha256": "0e656e3a8d9c152649470151239cb46ca64059573bae1ed33c3e2d59780f0928"
+    "rows_sha256": "13ce4b154a810489ec457cb4e8ec9a843a00083b1eaec8a1106ab4d378b28fd5"
   },
   "next": "H 线 direct multibias 又 −71；可继续 H 线新 seed，或尝试 H 线 slack8 等配置。",
   "outputs": {

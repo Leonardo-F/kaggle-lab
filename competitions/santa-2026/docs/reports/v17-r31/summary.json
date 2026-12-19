@@ -151,7 +151,7 @@
     "note": "R30 H 链（1..12 阶段，12000 行）+ 本轮 stage_order=13 optimizer（1000 行）。",
     "rows": "docs/reports/v17-r31/rows.csv",
     "rows_count": 13000,
-    "rows_sha256": "7703782ad18d379a1ceb4325a2b3261c9ac8529bf6c993500d1186b47dbd633c"
+    "rows_sha256": "868b478d2c9ada58676419cf63b7e83b28d2141d503ebd72e9559ffd85b34450"
   },
   "next": "H 线 direct long 第二轮又 −48；可继续 H 线新 seed/multibias，或回到 F。",
   "outputs": {

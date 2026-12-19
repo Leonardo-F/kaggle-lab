@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V17 R33: direct H-line multibias (seed 604731), H17=133,093 → H18=133,022."""
+"""V17 R33: direct H-line multibias (seed 604732), H17=133,022 → H18=132,975."""
 from __future__ import annotations
 import csv, hashlib, json, sys
 from collections import Counter
@@ -105,7 +105,7 @@ def main() -> None:
             csteps = csha = ""
         assert all(x[1] > y[1] for x, y in zip(nl, nl[1:]))
         root_counter[nl[0][0]] += 1; last_counter[nl[-1][0]] += 1
-        new_rows.append(dict(run_id="v17-r33", split="full1000", route="H", arm="R30-hlong",
+        new_rows.append(dict(run_id="v17-r33", split="full1000", route="H", arm="R33-hmulti",
                              id=pid, stratum=strata[pid], stage_order=15, stage_id=STAGE,
                              kind="optimizer",
                              input_refs=(f"H17@submissions/joint-hybrid-score-133022.csv:{bsha}|"

@@ -105,7 +105,7 @@ def main() -> None:
             csteps = csha = ""
         assert all(x[1] > y[1] for x, y in zip(nl, nl[1:]))
         root_counter[nl[0][0]] += 1; last_counter[nl[-1][0]] += 1
-        new_rows.append(dict(run_id="v17-r32", split="full1000", route="H", arm="R30-hlong",
+        new_rows.append(dict(run_id="v17-r32", split="full1000", route="H", arm="R32-hmulti",
                              id=pid, stratum=strata[pid], stage_order=14, stage_id=STAGE,
                              kind="optimizer",
                              input_refs=(f"H16@submissions/joint-hybrid-score-133093.csv:{bsha}|"
