@@ -1,0 +1,66 @@
+{
+ "direction": "S2_D_basin_hopping_diagnostics",
+ "protocol": "research/s2/PLAN.md",
+ "note": "Diagnostic only: basin-hopping LNS (mode=bh, quench_mode=full, seed=1, budget_s=300). The three novel-start runs shared 10 cores and each took ~1177 s wall because a single BH trial overran the budget check; not candidates.",
+ "from_donor": [
+  {
+   "n": 131,
+   "start": "donor",
+   "trials": 494,
+   "relaxed": 448,
+   "accepted": 292,
+   "improved": 0,
+   "Lbest": 12.0,
+   "elapsed_s": 300.0
+  },
+  {
+   "n": 155,
+   "start": "donor",
+   "trials": 465,
+   "relaxed": 407,
+   "accepted": 241,
+   "improved": 0,
+   "Lbest": 13.0,
+   "elapsed_s": 300.4
+  }
+ ],
+ "from_novel_starts": [
+  {
+   "n": 131,
+   "tag": "diamond7",
+   "trials": 563,
+   "relaxed": 500,
+   "accepted": 310,
+   "improved": 0,
+   "Lbest": 12.0,
+   "elapsed_s": 1177.1
+  },
+  {
+   "n": 131,
+   "tag": "band129",
+   "trials": 607,
+   "relaxed": 530,
+   "accepted": 327,
+   "improved": 0,
+   "Lbest": 12.000000000027045,
+   "elapsed_s": 1177.7
+  },
+  {
+   "n": 155,
+   "tag": "band154",
+   "trials": 497,
+   "relaxed": 453,
+   "accepted": 265,
+   "improved": 0,
+   "Lbest": 13.000000162583714,
+   "elapsed_s": 1178.0
+  }
+ ],
+ "config": {
+  "mode": "bh",
+  "quench_mode": "full",
+  "seed": 1,
+  "budget_s": 300.0
+ },
+ "improved": false
+}

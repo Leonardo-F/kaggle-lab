@@ -1,0 +1,448 @@
+{
+ "protocol": {
+  "n": 131,
+  "L0": 12.0,
+  "target": "L_certified < 12.0",
+  "S0_near_miss": 11.949747468305834,
+  "S_supplied": 12.0,
+  "inner_S": 11.999,
+  "official_scorer": "core.certify_arrays (v20 literal text)",
+  "note": "dev only; holdout 209/239 untouched"
+ },
+ "models": "research/s2/nearmiss_models.py",
+ "verdict": "no certified improvement for n=131",
+ "experiments": [
+  {
+   "name": "drop2_relax_scan",
+   "trials": 8778,
+   "S_start": 12.0,
+   "S_relax": 11.999,
+   "feasible": 0,
+   "best": {
+    "E": 1.5408864039251905e-07,
+    "minsep": -8.298312493149052e-05,
+    "L": 11.99916234323378,
+    "pair": [
+     74,
+     131
+    ]
+   },
+   "top5": [
+    {
+     "E": 1.5408864039251905e-07,
+     "minsep": -8.298312493149052e-05,
+     "L": 11.99916234323378,
+     "pair": [
+      74,
+      131
+     ]
+    },
+    {
+     "E": 1.5426841554828026e-07,
+     "minsep": -8.227022046336518e-05,
+     "L": 11.999164371351744,
+     "pair": [
+      74,
+      132
+     ]
+    },
+    {
+     "E": 1.543569513522836e-07,
+     "minsep": -8.35787233839369e-05,
+     "L": 11.999167578223455,
+     "pair": [
+      63,
+      70
+     ]
+    },
+    {
+     "E": 1.5496690074856724e-07,
+     "minsep": -8.554067449784153e-05,
+     "L": 11.99915709456395,
+     "pair": [
+      63,
+      66
+     ]
+    },
+    {
+     "E": 1.5556874182647357e-07,
+     "minsep": -9.338645147316527e-05,
+     "L": 11.999167695840809,
+     "pair": [
+      74,
+      111
+     ]
+    }
+   ],
+   "elapsed_s": 35.7
+  },
+  {
+   "name": "waist_drop_relax",
+   "trials": 456,
+   "feasible": 0,
+   "best": {
+    "E": 1.538461538459662e-07,
+    "minsep": -7.692307692508393e-05,
+    "L": 11.999153846153845,
+    "src": "S0",
+    "drop": [
+     69,
+     70
+    ],
+    "S": 11.999
+   },
+   "elapsed_s": 1.12
+  },
+  {
+   "name": "basin_hop_kicks",
+   "trials": 3000,
+   "feasible": 0,
+   "best": {
+    "E": 3.0373885147101867e-07,
+    "minsep": -0.0001116050434770699,
+    "L": 11.999177239347055,
+    "seed": 463,
+    "sig": 0.15,
+    "sigt": 0.05
+   },
+   "top5": [
+    {
+     "E": 3.0373885147101867e-07,
+     "minsep": -0.0001116050434770699,
+     "L": 11.999177239347055,
+     "seed": 463,
+     "sig": 0.15,
+     "sigt": 0.05
+    },
+    {
+     "E": 3.3531962109623794e-07,
+     "minsep": -9.572188846806995e-05,
+     "L": 11.999163362228778,
+     "seed": 583,
+     "sig": 0.03,
+     "sigt": 0.01
+    },
+    {
+     "E": 3.360720598598511e-07,
+     "minsep": -0.00012585693349120852,
+     "L": 11.999159304918678,
+     "seed": 52,
+     "sig": 0.15,
+     "sigt": 0.05
+    },
+    {
+     "E": 3.409372293127219e-07,
+     "minsep": -9.921630379794433e-05,
+     "L": 11.9991641655322,
+     "seed": 205,
+     "sig": 0.03,
+     "sigt": 0.01
+    },
+    {
+     "E": 3.4399552357687255e-07,
+     "minsep": -9.447348700852842e-05,
+     "L": 11.999130143734579,
+     "seed": 349,
+     "sig": 0.06,
+     "sigt": 0.02
+    }
+   ],
+   "elapsed_s": 33.36
+  },
+  {
+   "name": "staircase_block_kicks",
+   "trials": 600,
+   "feasible": 0,
+   "best": {
+    "E": 1.5420696665908166e-07,
+    "minsep": -8.315823750892903e-05,
+    "L": 11.999162794969104,
+    "seed": 30,
+    "sig": 0.02,
+    "sigr": 0.003
+   },
+   "top5": [
+    {
+     "E": 1.5420696665908166e-07,
+     "minsep": -8.315823750892903e-05,
+     "L": 11.999162794969104,
+     "seed": 30
+    },
+    {
+     "E": 1.5458894513293308e-07,
+     "minsep": -8.54402141110544e-05,
+     "L": 11.99916190518385,
+     "seed": 54
+    },
+    {
+     "E": 1.5462159395248622e-07,
+     "minsep": -8.700070197387166e-05,
+     "L": 11.999174277052429,
+     "seed": 54
+    },
+    {
+     "E": 1.549059750607248e-07,
+     "minsep": -8.999922096786239e-05,
+     "L": 11.999170091515989,
+     "seed": 57
+    },
+    {
+     "E": 1.5499307325451044e-07,
+     "minsep": -8.891386153975223e-05,
+     "L": 11.999161558648868,
+     "seed": 66
+    }
+   ],
+   "elapsed_s": 5.41
+  },
+  {
+   "name": "drop2_plus_staircase_shift",
+   "trials": 896,
+   "feasible": 0,
+   "best": {
+    "E": 1.5460266582534192e-07,
+    "minsep": -8.49619428341386e-05,
+    "L": 11.9991584707015,
+    "drop": [
+     69,
+     70
+    ],
+    "group": 0,
+    "dx": 0.0,
+    "dy": -1.0
+   },
+   "top5": [
+    {
+     "E": 1.5460266582534192e-07,
+     "minsep": -8.49619428341386e-05,
+     "L": 11.9991584707015
+    },
+    {
+     "E": 1.5472329342120167e-07,
+     "minsep": -8.603256493044942e-05,
+     "L": 11.999155977682484
+    },
+    {
+     "E": 1.5566680941202553e-07,
+     "minsep": -9.28437387319736e-05,
+     "L": 11.9991763152122
+    },
+    {
+     "E": 1.572569838076824e-07,
+     "minsep": -8.816743632422686e-05,
+     "L": 11.999161894157979
+    },
+    {
+     "E": 1.6049302125526188e-07,
+     "minsep": -8.812441035555008e-05,
+     "L": 11.99915330937377
+    }
+   ],
+   "elapsed_s": 9.76
+  },
+  {
+   "name": "drop4_waist_to_129",
+   "trials": 420,
+   "feasible": 48,
+   "best": {
+    "E": 0.0,
+    "minsep": -1.1102230246251565e-16,
+    "L": 11.98994530462602,
+    "src": "S12",
+    "drop": [
+     71,
+     72,
+     129,
+     131
+    ],
+    "S": 11.99
+   },
+   "note": "129 is not the dev target (baseline n=129 L=11.8813 is better); this only shows the 4-drop relaxation family is feasible below 12.",
+   "squeeze129": {
+    "drops": [
+     71,
+     72,
+     129,
+     131
+    ],
+    "S_squeezed": 11.949786352450717,
+    "polish": {
+     "L_raw": 11.949786352450747,
+     "L_polished": 11.949786352450747,
+     "squeeze_elapsed_s": 0.146,
+     "finalize_ok": true,
+     "L_final": 11.949786352477755,
+     "triage_ok": true,
+     "certified": true,
+     "L_certified": 11.949786352477755,
+     "certify_reason": "ok",
+     "final_hash": "f2e64cd3d0a30098",
+     "polish_kw": {
+      "rel0": 1e-05,
+      "rel_min": 1e-09,
+      "max_iter": 6000,
+      "max_tries": 40
+     }
+    },
+    "baseline_L0_129": 11.881312483682487,
+    "improved": false
+   },
+   "elapsed_s": 3.2
+  },
+  {
+   "name": "slp_polish",
+   "results": {
+    "slp_131_at_12": {
+     "L_before": 12.0,
+     "L_after": 12.0,
+     "gain": 0.0,
+     "ms_before": -6.661338147750939e-16,
+     "ms_after": -6.661338147750939e-16,
+     "elapsed": 0.17952799797058105,
+     "certified": false,
+     "L_certified": null,
+     "certify_reason": "infeasible: Squares overlap (certified)",
+     "stats": {
+      "iters": 15,
+      "accepted": 0,
+      "lp_calls": 16,
+      "lp_fail": 0,
+      "r_final": 4.3046720999999984e-11,
+      "ms0": -6.661338147750939e-16,
+      "L_final": 12.0,
+      "time": 0.17795491218566895,
+      "first_accept_iter": null,
+      "tol_sep": -1e-13
+     }
+    },
+    "slp_129": {
+     "L_before": 11.949786352450747,
+     "L_after": 11.949785547759495,
+     "gain": 8.046912522985394e-07,
+     "ms_before": -5.46229728115577e-14,
+     "ms_after": 1.1146639167236572e-13,
+     "elapsed": 0.32529568672180176,
+     "stats": {
+      "iters": 39,
+      "accepted": 34,
+      "lp_calls": 40,
+      "lp_fail": 0,
+      "r_final": 3e-11,
+      "ms0": -5.46229728115577e-14,
+      "L_final": 11.949785547759495,
+      "time": 0.3252570629119873,
+      "first_accept_iter": 2,
+      "tol_sep": -1e-13
+     }
+    }
+   },
+   "elapsed_s": 0.52
+  },
+  {
+   "name": "insert2_free_placement_scan",
+   "results": {
+    "133_at_12": {
+     "free_integer_cells": 0,
+     "cells": []
+    },
+    "129_at_12_drop4": {
+     "free_integer_cells": 4,
+     "cells": [
+      [
+       0.5,
+       5.5
+      ],
+      [
+       5.5,
+       0.5
+      ],
+      [
+       5.5,
+       11.5
+      ],
+      [
+       11.5,
+       5.5
+      ]
+     ]
+    }
+   },
+   "elapsed_s": 0.0
+  },
+  {
+   "name": "best_near_feasible_131",
+   "pair": [
+    74,
+    131
+   ],
+   "S_relax": 11.999,
+   "E": 1.5408864039251905e-07,
+   "minsep": -8.298312493149052e-05,
+   "L": 11.99916234323378,
+   "array_hash": "c01db0f78b24220c",
+   "certified": false,
+   "note": "E ~1.5e-7 residual, 63 pairs overlap ~1e-4; not a legal layout.",
+   "elapsed_s": 0.01
+  }
+ ],
+ "artifacts": {
+  "nearmiss_129.npy": {
+   "shape": [
+    129,
+    3
+   ],
+   "sha256": "f2e64cd3d0a30098"
+  },
+  "nearmiss_best131.npy": {
+   "shape": [
+    131,
+    3
+   ],
+   "sha256": "c01db0f78b24220c"
+  },
+  "nearmiss_raw129.npy": {
+   "shape": [
+    129,
+    3
+   ],
+   "sha256": "35055a82cba514ae"
+  },
+  "nearmiss_raw133.npy": {
+   "shape": [
+    133,
+    3
+   ],
+   "sha256": "1bd26ce1aebdadf2"
+  }
+ },
+ "spinoff_129": {
+  "drops": [
+   71,
+   72,
+   129,
+   131
+  ],
+  "S_squeezed": 11.949786352450717,
+  "polish": {
+   "L_raw": 11.949786352450747,
+   "L_polished": 11.949786352450747,
+   "squeeze_elapsed_s": 0.146,
+   "finalize_ok": true,
+   "L_final": 11.949786352477755,
+   "triage_ok": true,
+   "certified": true,
+   "L_certified": 11.949786352477755,
+   "certify_reason": "ok",
+   "final_hash": "f2e64cd3d0a30098",
+   "polish_kw": {
+    "rel0": 1e-05,
+    "rel_min": 1e-09,
+    "max_iter": 6000,
+    "max_tries": 40
+   }
+  },
+  "baseline_L0_129": 11.881312483682487,
+  "improved": false
+ },
+ "total_elapsed_s": 89.11
+}

@@ -1,0 +1,72 @@
+{
+ "protocol": "research/s2/PLAN.md",
+ "report": "docs/s2-2026-12-20.md",
+ "date": "2026-12-20",
+ "dev": [
+  131,
+  155
+ ],
+ "holdout": [
+  209,
+  239
+ ],
+ "holdout_run": false,
+ "reserved": [
+  341,
+  379
+ ],
+ "reserved_run": false,
+ "outcome": "no_improvement",
+ "improved_certified": false,
+ "target": {
+  "131": "L_certified < 12.0",
+  "155": "L_certified < 13.0"
+ },
+ "directions": {
+  "A_diamond_staircase_nearmiss": {
+   "result": "negative",
+   "best_feasible": false,
+   "trials": {
+    "drop2_relax_scan": 8778,
+    "waist_drop_relax": 456,
+    "random_kick": 3000,
+    "block_kick": 600,
+    "shift": 896,
+    "drop4": 420,
+    "slp": 16
+   },
+   "best_relaxed_131_L": 11.99916234323378,
+   "best_relaxed_feasible": false
+  },
+  "B_staircase_fault": {
+   "result": "negative",
+   "best_131_total": 124,
+   "best_155_total": 148
+  },
+  "C_mondrian_v2": {
+   "result": "negative",
+   "best_131_total": 130,
+   "best_131_noncomplement": 125,
+   "best_three_blocks": 124,
+   "interlock": 111
+  },
+  "D_basin_hopping": {
+   "result": "negative",
+   "from_donor": {
+    "131": {
+     "trials": 494,
+     "improved": 0
+    },
+    "155": {
+     "trials": 465,
+     "improved": 0
+    }
+   }
+  }
+ },
+ "notes": [
+  "No candidate reached an official v20 certified L<L0.",
+  "The 129 spin-off (11.949786, certified) is not an improvement over baseline n=129 11.881312 and not a dev target.",
+  "No holdout, submission, latest.json, simulator or main changes; not pushed."
+ ]
+}

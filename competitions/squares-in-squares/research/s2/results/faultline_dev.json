@@ -1,0 +1,187 @@
+{
+ "direction": "B_staircase_fault",
+ "protocol": "research/s2/PLAN.md",
+ "dev": [
+  131,
+  155
+ ],
+ "outcome": "no_improvement",
+ "generated_at_utc": "2026-12-19T20:39:58Z",
+ "summary": "Two-block diagonal staircase fault (k x k upright grid split by i+j, shifted (-a,-a)/(+a,+a), bbox k+2a) cannot reach 131<12 or 155<13. Keeping all k^2 upright cells leaves a shift-created ribbon that hosts no unit square at any tested angle; deleting one diagonal band leaves a 3-wide ribbon whose 45-degree packing is far short (110+14=124 for 131 at a=0.48; 132+16=148 for 155 at a=0.5). No candidate was built or sent to official v20; all trials are geometry/MILP-only negatives.",
+ "runs": [
+  {
+   "k": 11,
+   "cut_a": 10,
+   "cut_b": 11,
+   "shift": 0.5,
+   "step": 0.05,
+   "deg_step": 2.5,
+   "per_degree": {
+    "2.5": 0,
+    "5": 0,
+    "7.5": 0,
+    "10": 0,
+    "12.5": 0,
+    "15": 0,
+    "17.5": 0,
+    "20": 0,
+    "22.5": 0,
+    "25": 0,
+    "27.5": 0,
+    "30": 0,
+    "32.5": 0,
+    "35": 0,
+    "37.5": 0,
+    "40": 0,
+    "42.5": 0,
+    "45": 0,
+    "47.5": 0,
+    "50": 0,
+    "52.5": 0,
+    "55": 0,
+    "57.5": 0,
+    "60": 0,
+    "62.5": 0,
+    "65": 0,
+    "67.5": 0,
+    "70": 0,
+    "72.5": 0,
+    "75": 0,
+    "77.5": 0,
+    "80": 0,
+    "82.5": 0,
+    "85": 0,
+    "87.5": 0
+   },
+   "upright": 121,
+   "bbox_side": 12.0,
+   "total_legal": 0,
+   "kind": "scan",
+   "note": "exhaustive sampled scan (step 0.05, deg 0.5..87.5 step 2.5): 0 legal tilted placements inside 23-cell brick ribbon"
+  },
+  {
+   "kind": "pack",
+   "k": 11,
+   "cut_a": 9,
+   "cut_b": 11,
+   "shift": 0.48,
+   "step": 0.2,
+   "degrees": [
+    45.0
+   ],
+   "bbox_side": 11.96,
+   "upright": 110,
+   "n_candidates": 190,
+   "graph_elapsed_s": 0.0,
+   "pack_elapsed_s": 0.2,
+   "n_tilted": 14,
+   "n_total": 124,
+   "angle_hist": {
+    "45.0": 14
+   },
+   "certified": false,
+   "improved_certified": false,
+   "note": "need 21 tilted squares for n=131, got 14"
+  },
+  {
+   "kind": "pack",
+   "k": 11,
+   "cut_a": 9,
+   "cut_b": 11,
+   "shift": 0.5,
+   "step": 0.2,
+   "degrees": [
+    45.0
+   ],
+   "bbox_side": 12.0,
+   "upright": 110,
+   "n_candidates": 190,
+   "graph_elapsed_s": 0.01,
+   "pack_elapsed_s": 0.22,
+   "n_tilted": 14,
+   "n_total": 124,
+   "angle_hist": {
+    "45.0": 14
+   },
+   "certified": false
+  },
+  {
+   "kind": "pack",
+   "k": 12,
+   "cut_a": 10,
+   "cut_b": 12,
+   "shift": 0.5,
+   "step": 0.25,
+   "degrees": [
+    45.0
+   ],
+   "bbox_side": 13.0,
+   "upright": 132,
+   "n_candidates": 175,
+   "graph_elapsed_s": 0.0,
+   "pack_elapsed_s": 0.22,
+   "n_tilted": 16,
+   "n_total": 148,
+   "angle_hist": {
+    "45.0": 16
+   },
+   "certified": false
+  },
+  {
+   "kind": "pack",
+   "k": 12,
+   "cut_a": 10,
+   "cut_b": 12,
+   "shift": 0.48,
+   "step": 0.25,
+   "degrees": [
+    45.0
+   ],
+   "bbox_side": 12.96,
+   "upright": 132,
+   "n_candidates": 153,
+   "graph_elapsed_s": 0.0,
+   "pack_elapsed_s": 0.18,
+   "n_tilted": 16,
+   "n_total": 148,
+   "angle_hist": {
+    "45.0": 16
+   },
+   "certified": false
+  }
+ ],
+ "negative_results": [
+  {
+   "config": "k=11 cut_a=10 cut_b=11 a=0.5 (all 121 upright kept, 23-cell brick ribbon)",
+   "verdict": "NO_GOUGE: exhaustive scan on 0.05 centre lattice x 0.5-87.5 deg (step 2.5) gives 0 legal tilted unit squares; at a<0.5 corridor shrinks to disconnected (1+2a)x(0.9..) pockets, only axis-aligned 1x1 fit. See runs[0]."
+  },
+  {
+   "config": "k=11 cut_a=9 cut_b=11 a=0.48 (110 upright, 34-cell 3-wide ribbon)",
+   "verdict": "45-deg-only MILP step 0.2: 14 tilted -> 124 total (need 21). 45-deg candidates 190, conflicts 2377, status optimal (0.2s)."
+  },
+  {
+   "config": "k=11 cut_a=9 cut_b=11 a=0.5 (110 upright)",
+   "verdict": "45-deg-only MILP step 0.2: 14 tilted -> 124 total (need 21)."
+  },
+  {
+   "config": "k=11 cut_a=8 cut_b=10 a=0.5 (111 upright, 10 deleted band cells)",
+   "verdict": "mixed-angle MILP (15..75 deg step 5, step 0.2, no axis): 13 tilted -> 124 total (need 20)."
+  },
+  {
+   "config": "k=11 cut_a=9 cut_b=11 a=0.48/0.5 mixed orientation (axis + 20..70 deg)",
+   "verdict": "MILP (1820-1980 candidates) hit 25s limit with no incumbent (HiGHS status 1). Not exhaustive; bound unknown."
+  },
+  {
+   "config": "k=12 cut_a=10 cut_b=12 a=0.5 / a=0.48 (132 upright)",
+   "verdict": "45-deg-only MILP step 0.25: 16 tilted -> 148 total (need 23 for n=155)."
+  }
+ ],
+ "invalidated_earlier_numbers": [
+  "A pre-fix prototype legal_mask checked only the candidate square axes against upright cells (dropped cell x/y SAT axes), producing 10-14 bogus \"legal\" tilted squares at a=0.42..0.48. Built a=0.44 layout: side 11.88 but core.min_sep=-0.177 and shared_polish squeezed it to L=12.00005 (certified but WORSE than 12.0). Those numbers are void; fixed in faultline_models.legal_mask (all 4 SAT axes)."
+ ],
+ "reproduce": [
+  "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../../.venv/bin/python -m research.s2.faultline_search scan --k 11 --cut-a 10 --cut-b 11 --shift 0.5 --step 0.05 --deg-step 2.5",
+  "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../../.venv/bin/python -m research.s2.faultline_search pack --k 11 --cut-a 9 --cut-b 11 --shift 0.48 --step 0.2 --deg-step 45 --time-limit 20 --certify --L0 12.0",
+  "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../../.venv/bin/python -m research.s2.faultline_search pack --k 12 --cut-a 10 --cut-b 12 --shift 0.5 --step 0.25 --deg-step 45 --time-limit 20"
+ ]
+}
