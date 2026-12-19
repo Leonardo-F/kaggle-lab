@@ -1,0 +1,65 @@
+{
+  "status": "audit only; no cost-reducing full-size change was implemented in this round",
+  "target_cost": 867576700901.4589,
+  "existing_verified_baseline": {
+    "Q": 957,
+    "mean_T": 928860.3445605469,
+    "cost": 1013400295213.0432,
+    "note": "102,400-shot default PASS receipt in full_old_verify102400.json"
+  },
+  "threshold_requirements": {
+    "T_max_at_Q957": 795201.6563826038,
+    "needed_T_reduction": 133658.6881779431,
+    "needed_T_fraction": 0.1438953540870327,
+    "Q_max_at_current_T": 885.4730847714939,
+    "needed_Q_reduction": 71.52691522850614,
+    "stage_peak_Q_current": {
+      "selector": 957,
+      "synthesis": 946,
+      "scan": 924,
+      "extraction": 921
+    }
+  },
+  "readout_anatomy_per_position": {
+    "total": 110,
+    "CCX": 79,
+    "CCZ": 31,
+    "parts": {
+      "root_test_init_and_chain": 11,
+      "masked_norm_init_and": 4,
+      "cubic_inverse_factors": 68,
+      "dual_phase_ccz_loop": 27,
+      "note": "sum 11+4+68+27=110; cubic_inverse_factors measured separately as T=68 (CCX64, CCZ4)"
+    },
+    "mask_conditioning_attempt": "splitting the 27-CCZ loop by the 12 classical mask bits costs about 12*27*(1/2)=162 expected CCZ per position, worse than 27; the 68-CCX cubic inverse is mask-independent, so cannot be gated classically"
+  },
+  "extraction_anatomy": {
+    "pairs_per_direction": 595,
+    "invert_extension_calls_two_directions": 1190,
+    "invert_extension_T": 298,
+    "parts_measured": {
+      "multiply_add": 45,
+      "inverse_xor": 95,
+      "inverse_phase_cleanup_duplicate_cubic_inverse": 68,
+      "two_scale_base_word_muls": 90
+    },
+    "possible_cleanup_saving_if_duplicate_68_removed": 80920,
+    "T_after_that_saving": 847940.3445605469,
+    "cost_after_that_saving_at_Q957": 925115385249.063,
+    "Q_needed_after_that_saving": 926.7613769634744,
+    "caveat": "reordering the clearing of norm is blocked because _scale_base_word needs inverse_factor=norm; this is not implemented and would still not reach target alone"
+  },
+  "qL_finding": {
+    "formula": "q_L = product QUADS[L+1], QUADS[L+3], ... <=34; D=q_L R, N=q_L Omega; L=error weight",
+    "verified_samples": 4,
+    "status": "numeric verified; no selection/division circuit built; no cost win until P1 exists"
+  },
+  "p1_blocker": {
+    "formula": "P1 = Omega * (zR')^{-1} mod R; classical per-position 1/POLY(z) applied as linear CNOT map",
+    "field_ops_per_shot": "2365..3905 QQ mults + 30..38 inv (4 samples)",
+    "toffoli_equiv_old_prices": "109275..179335, mean 134026",
+    "projection_with_old_frontend_and_45k_scan": "T=671k, cost=0.732e12 (0.769e12 at 1.25x P overhead)",
+    "status": "NOT implemented: degree<=35 polynomial modular inverse circuit (EEA) is the blocker"
+  },
+  "conclusion": "At Q=957 the baseline needs T<=795,202 (-133,659, -14.39%) or Q<=885 at current T. No safe partial change found that closes this gap; P1 EEA circuit (or equivalent polynomial modular inverse) is the next required component."
+}

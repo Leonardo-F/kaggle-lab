@@ -185,6 +185,28 @@ Measured on this machine (`results/fullsize_frontend_probe.json`):
    and submitted to `verify_submission_dqi.py` (4,096 shots first; the
    hidden-budget 102,400 receipt must then follow).
 
+### Round-2 budget audit (what else would have to change)
+
+`results/readout_budget_audit.json` records the exact arithmetic:
+
+* at Q=957 the verified baseline (mean T=928,860) needs **T <= 795,202**
+  (cut 133,659 = 14.39%) to reach 0.8676e12; at current T it would need
+  **Q <= 885** (cut 72 from the stage peaks: selector 957, synthesis 946,
+  scan 924, extraction 921).
+* readout anatomy per position is **110 = root 11 + masked-norm 4 +
+  cubic-inverse 68 + dual-phase CCZ loop 27**.  The 68-CCX cubic inverse is
+  mask-independent; splitting the 27-CCZ loop per classical mask bit costs
+  ~12*27*(1/2)=162 expected CCZ, worse.  So the old readout has no easy
+  mask-conditioned discount.
+* extraction is 595 pairs/direction x 298 T (`multiply_add` 45 + `inverse_xor`
+  95 + two `_scale_base_word` 90 + duplicate `_inverse_phase` 68).  Removing
+  the duplicate 68 would save at most 80,920 T (T=847,940, cost 0.925e12,
+  still needing Q<=927), and reordering is blocked because
+  `_scale_base_word` needs `inverse_factor=norm` alive; not implemented.
+* therefore the **P1 = Omega*(zR')^{-1} mod R polynomial modular-inverse
+  circuit** remains the required new component; no <=0.868e12 full-size
+  change was achieved this round.
+
 ### Full-size historical baseline reproduced (control, not the target)
 
 The ported front end plus the ported historical readout builds the complete
