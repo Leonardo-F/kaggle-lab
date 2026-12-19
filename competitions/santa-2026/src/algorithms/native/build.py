@@ -28,7 +28,8 @@ ADAPTIVE_SOURCES = {
     "rational": ("fractional_graph", ("-DINDEX_MODE=2", "-DFRACTION_MODE=1")),
     "snapshot_synthesis": ("snapshot_synthesis", ()),
 }
-KERNELS += (*ADAPTIVE_SOURCES, "set_walk", "exchange", "residue", "reconnect_multi")
+KERNELS += (*ADAPTIVE_SOURCES, "set_walk", "exchange", "residue", "reconnect_multi",
+            "refine", "bands", "ladder")
 FLAGS = ("-O3", "-std=c++17")
 MANIFEST_SCHEMA = 5
 COMPILE_TIMEOUT = 180
@@ -66,7 +67,7 @@ def source_files():
         files[Path(source + ".cpp")] = NATIVE_DIR / (source + ".cpp")
     # Reconnect's frozen transitive headers are build inputs, not just
     # checkpoint inputs. Changes must invalidate cached binaries too.
-    for header in ("reconnect_multi", "refine", "beam", "shelf", "network", "walk", "arrange"):
+    for header in ("reconnect_multi", "refine", "latent", "beam", "shelf", "network", "walk", "arrange"):
         files[Path(header + ".hpp")] = NATIVE_DIR / (header + ".hpp")
     for shim in sorted(COMPAT_DIR.rglob("*")):
         if not shim.is_file():
@@ -284,6 +285,12 @@ def _smoke(binary, name):
     if name == "reconnect_multi":
         args = ["604731", "48", "1", "17", "15", "5", "2", "9", "520"]
         data = "100 1 1 1 3 9\n9 * 3 3\n"
+    elif name == "refine":
+        args, data = ["1", "48", "1", "16", "1", "0", "0.69", "31", "48"], "100 1 1 0 3 9\n"
+    elif name == "bands":
+        args, data = ["1", "48", "1", "12", "1", "0", "0.65", "31", "38"], "100 1 1 0 3 9\n"
+    elif name == "ladder":
+        args, data = ["1", "48", "1", "13", "1", "0", "0.52", "31"], "100 1 1 0 3 9\n"
     elif name == "residue":
         args, data = ["3", "6"], "100 1 1 3 9\n"
     elif name == "exchange":

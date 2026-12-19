@@ -49,9 +49,19 @@ class SolverTest(unittest.TestCase):
             self.assertFalse((directory / name).exists())
         self.assertEqual(SOLVER_VERSION, "v12")
         self.assertEqual(set(self.manifest["binaries"]), set(build.KERNELS))
-        self.assertEqual(len(build.KERNELS), 15)
+        self.assertEqual(len(build.KERNELS), 18)
         self.assertIn("reconnect_multi", build.KERNELS)
         self.assertIn("exchange", build.KERNELS)
+        self.assertIn("refine", build.KERNELS)
+        self.assertIn("bands", build.KERNELS)
+        self.assertIn("ladder", build.KERNELS)
+
+    def test_v18_raw_route(self):
+        from algorithms.solver import routes_for
+        self.assertEqual(tuple(routes_for("v18")), ("raw",))
+        pid, program, metrics = solve(ROW, version="v18")
+        self.assertEqual(pid, "tiny")
+        self.assertLessEqual(len(program), 3)
 
     def test_malformed_native_protocol(self):
         with mock.patch.object(construct.subprocess, "run", return_value=mock.Mock(stdout="2\n9 * 3 3\n", stderr="")):
