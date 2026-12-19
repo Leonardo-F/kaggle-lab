@@ -1,5 +1,7 @@
 # Santa V17 接入审查与 V18 路线
 
+> 接入后说明：用户批准将冻结多根重接作为显式生产策略，工程验收与同预算收益裁决分离。当前调用见 [Santa README](../../README.md)，后续唯一执行计划见 [V18](v18-plan.md)。下文保留审查时结论和依据。
+
 > **2026-12-20 后更新：** 用户随后要求对 `submissions/` 的全部自产 CSV 逐题比较并整理唯一维护的逐题最优归档：V17 H 的 132,487 被复制改名为 `submissions/joint-best-per-puzzle-score-132487.csv`，旧 CSV 已从工作区清理（提交 `12c4f21` 可恢复），`submissions/latest.json` 已改指 [`docs/reports/v17.json`](../reports/v17.json)。本文中“latest.json 暂不改 / 指向 V10 Full”是审查基线 `main@0bb4597` 时的结论，已被这次用户要求的整理更新；逐题比较见 [submissions-best-2026-12-20.md](../submissions-best-2026-12-20.md)。
 
 审查基线：`main@0bb4597d75aded6efe7c47a2d53bc5923b61f7d2`。本次为源码审查和归档 CSV 逐题步数复核，不是重新搜索，也没有重新做合法性回放。合法性依据为仓库已提交的 [Python / BigInt 双回放记录](../reports/v17-final/summary.json)。[V17 总结](../v17-2026-12-19.md)保留 53 轮试验与负结果。

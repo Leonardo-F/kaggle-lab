@@ -1,6 +1,6 @@
 # Santa 2026 联合构造与云端交接
 
-2026-12-16，分支 `research/santa-joint-construction`。[云端 Work 提示词](cloud-work.md)可直接交给下一次任务。
+2026-12-16 历史交接，分支 `research/santa-joint-construction`。旧归档已移入 Git 历史；新运行以 [Santa README](../README.md) 和 [V18 计划](roadmap/v18-plan.md) 为准。下面研究命令属于历史复现，需要在清理前提交 `12c4f21` 的独立、detached worktree 中运行（见 [旧 CSV 恢复](submissions-best-2026-12-20.md)），不可对当前唯一维护归档运行旧 milestone 命令。
 
 ## 结果
 
@@ -8,9 +8,9 @@
 
 | 归档 | 步数 | 输入范围 |
 | --- | ---: | --- |
-| [历史融合与重接](../submissions/joint-hybrid-score-136460.csv) | **136,460** | 本轮独立程序、同仓库历史解及两条线的优化 |
-| [从零构造与优化](../submissions/joint-fresh-score-137137.csv) | **137,137** | 只依赖官方题面及本轮自产程序 |
-| [上次千步里程碑](../submissions/joint-milestones/joint-hybrid-score-136743.csv) | 136,743 | [当时的逐题来源](../submissions/joint-milestones/joint-hybrid-score-136743-rows.csv)和[校验值](../submissions/joint-milestones/joint-hybrid-score-136743.json) |
+| [历史融合与重接](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/joint-hybrid-score-136460.csv) | **136,460** | 本轮独立程序、同仓库历史解及两条线的优化 |
+| [从零构造与优化](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/joint-fresh-score-137137.csv) | **137,137** | 只依赖官方题面及本轮自产程序 |
+| [上次千步里程碑](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/joint-milestones/joint-hybrid-score-136743.csv) | 136,743 | [当时的逐题来源](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/joint-milestones/joint-hybrid-score-136743-rows.csv)和[校验值](https://github.com/Leonardo-F/kaggle-lab/blob/12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618/competitions/santa-2026/submissions/joint-milestones/joint-hybrid-score-136743.json) |
 
 [逐题账本](reports/joint-search/rows.csv)包含原始来源、最后一次缩短、各阶段步数和程序哈希。[分阶段报告](reports/joint-search/stages.json)记录每个输入的选中数、累计引入时的节省量、二进制或检查点指纹。[汇总与完整哈希](reports/joint-search/summary.json)记录最终字节和两套解释器的核对结果。V12 默认求解器和正式发布指针均未变更。
 
