@@ -23,8 +23,8 @@ import numpy as np
 from . import core
 from .squeeze import finalize
 
-ROUND4 = core.COMPETITION / 'research' / 'frontier' / 'round4' / 'merged_round4.csv'
-OUT = core.COMPETITION / 'research' / 'frontier' / 'round4' / 'merged_round4_sim.csv'
+ROUND4 = core.COMPETITION / 'submissions' / 'rectangular_core-score-22.691862509.csv'
+OUT = core.COMPETITION / 'research' / 'frontier' / 'work' / 'simulator_release.csv'
 
 
 def main():

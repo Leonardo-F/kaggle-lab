@@ -26,7 +26,7 @@ from . import core
 from .squeeze import finalize, squeeze
 
 FRONTIER_DIR = Path(__file__).resolve().parent
-DEFAULT_OUT = FRONTIER_DIR / 'candidates' / 'fault'
+DEFAULT_OUT = FRONTIER_DIR / 'work' / 'fault'
 
 _STATE = {}
 

@@ -1,8 +1,8 @@
 """Fault-line gadget DP over our own donor packings.
 
-Method re-implemented from the description in ``_research/tools/fault_dp2.py``
-(method only -- no donor coordinates are imported, donors come exclusively
-from our own submissions / candidate archives).
+Method re-implemented from the public "few hints" toolkit's ``fault_dp2.py``
+(description/method only -- no donor coordinates are imported; donors come
+exclusively from our own self-generated layouts).
 
 Construction
 ------------
@@ -36,7 +36,7 @@ decimal text) before it is called certified.
 Run from ``competitions/squares-in-squares``::
 
     ../../.venv/bin/python -m research.frontier.fault_dp \
-        --out research/frontier/candidates/fault
+        --out research/frontier/work/fault
 
 Stage outputs (all inside ``--out``): ``gadgets.npz``, ``dp.npz``,
 ``n{n:04d}.npy`` candidates and ``report.json``.
@@ -57,7 +57,7 @@ from .squeeze import finalize, squeeze
 FRONTIER_DIR = Path(__file__).resolve().parent
 COMPETITION_DIR = FRONTIER_DIR.parents[1]
 DEFAULT_BASELINE = COMPETITION_DIR / 'submissions' / 'rectangular_core-score-22.793335259.csv'
-DEFAULT_OUT = FRONTIER_DIR / 'candidates' / 'fault'
+DEFAULT_OUT = FRONTIER_DIR / 'work' / 'fault'
 
 SYMS = tuple((sx, sy, tr) for sx in (1, -1) for sy in (1, -1) for tr in (0, 1))
 
@@ -617,7 +617,7 @@ def main(argv=None):
     ap.add_argument('--min-f-gap', type=float, default=1e-8)
     ap.add_argument('--state-limit', type=int, default=12)
     ap.add_argument('--thr', default='', help='comma list override for tip bins')
-    ap.add_argument('--snapshot', default=str(FRONTIER_DIR.parents[4] / '_research' / 'lb_snapshot_rows.json'))
+    ap.add_argument('--snapshot', default=str(FRONTIER_DIR / 'reference' / 'per-puzzle-best-2026-12-16.json'))
     args = ap.parse_args(argv)
 
     global THR, NB

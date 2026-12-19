@@ -1,6 +1,6 @@
 """Small-n (<=324) directed search at the public per-puzzle target sides.
 
-Baseline: ``research/frontier/round1/merged_round1.csv``.
+Baseline: default is the original submission CSV (``--baseline`` overrides it).
 Targets:  ``research/frontier/reference/small_targets_2026-12-19.json``
           ([[n, L], ...], 105 entries, sorted by weighted gap; target values
           only -- no public coordinates are read).
@@ -17,7 +17,7 @@ After a batch the best (most feasible) pose is run through the fixed-angle LP
 ``contact.repair`` chain (trust 0.6, 0.4, 0.2, 0.1); any valid layout whose
 side is below the baseline is finalized, certified with
 ``core.certify_arrays`` and saved as a ``(n,3)`` float64 npy in
-``research/frontier/candidates/small/``.
+``research/frontier/work/small/``.
 
 Run from ``competitions/squares-in-squares``::
 
@@ -42,9 +42,9 @@ from . import core
 from .squeeze import relax_at
 
 COMP = core.COMPETITION
-BASE_CSV = COMP / 'research' / 'frontier' / 'round1' / 'merged_round1.csv'
+BASE_CSV = COMP / 'submissions' / 'rectangular_core-score-22.793335259.csv'
 TARGETS_JSON = COMP / 'research' / 'frontier' / 'reference' / 'small_targets_2026-12-19.json'
-OUT = COMP / 'research' / 'frontier' / 'candidates' / 'small'
+OUT = COMP / 'research' / 'frontier' / 'work' / 'small'
 REPORT = OUT / 'report.json'
 STATE = OUT / 'state.json'
 LIB = Path('/tmp/packing-pressure.so')
@@ -356,7 +356,7 @@ def cmd_run(args):
         notes=[
             'Every accepted layout is certified by core.certify_arrays on the '
             'exact repr(float) text; only certified layouts with L < baseline '
-            'are saved to candidates/small/.',
+            'are saved to work/small/.',
             'best_sep is the largest per-batch core.min_sep (>= -1e-11 is legal).',
         ],
     )
@@ -455,8 +455,8 @@ def cmd_lns(args):
         n_improved=len(saved),
         weighted_gain=sum(r['gain'] for r in saved),
         saved=saved, records=recs,
-        notes=['LNS/basin-hopping from the round1 baseline at its own side; '
-               'any certified L < baseline is saved to candidates/small/.'])
+        notes=['LNS/basin-hopping from the baseline at its own side; '
+               'any certified L < baseline is saved to work/small/.'])
     rname = f'report_lns_{args.tag}.json' if getattr(args, 'tag', '') else 'report_lns.json'
     (OUT / rname).write_text(json.dumps(report, indent=1))
     print(f'[lns-small] done {elapsed:.0f}s: {len(saved)} improvements, '
