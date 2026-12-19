@@ -1,0 +1,14 @@
+{
+  "status": "built",
+  "output": "/tmp/v5-dfthcsos-baseline",
+  "num_circuits": 38,
+  "batch_width": 2,
+  "angle_bits": 12,
+  "angle_qubits_max": 118,
+  "angles_toffoli_per_pass": 32178,
+  "angles_toffoli_both_passes": 64356,
+  "seconds": 4.8,
+  "source_npz": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/sample_submission/dfthcsos/submission.npz",
+  "source_npz_sha256": "14d5cc25eb3bf82a9ccb87c811db28d127bef6d28697dd190dc1e875de3bfe69",
+  "submission_npz_sha256": "af2c1a7243964853247dfa76eac5ade32da29171cecadc5f1846f674e1184963"
+}

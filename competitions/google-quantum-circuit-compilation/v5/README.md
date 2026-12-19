@@ -37,3 +37,10 @@ official data directory (the directory containing `verifiers/`).
   the continuous gate**: `error_2=0.244` vs `0.016`. Spectral tails and the
   J=13 resource correction (projected `0.588e9` at λ=49.301) are recorded in
   `v5/dfthcsos/E1_REPORT.md`; no candidate circuit yet.
+  Fallback **legal V5 candidate** (first result): `baseline_candidate.py`
+  rebuilds the official baseline's 12-bit angle table with the V5 XOR loader
+  (38 circuits x 2 words, 118 qubits max). Q=658, T=78,113, angle T=64,356;
+  original verifier 1-shot PASS, `score=2,534,009,229.43` (and an earlier
+  64-shot run of byte-identical circuits also PASS with the same score).
+  The 64-shot receipt still needs to be re-saved after the machine contention
+  clears; see `v5/dfthcsos/results/baseline_loader_v1_*.json`.

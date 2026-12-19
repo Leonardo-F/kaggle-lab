@@ -47,3 +47,25 @@ def run_invsqrt(circuit: Path, data_root: Path, *, shots_per_x: int = 64,
 
 def invsqrt_spec() -> dict:
     return dict(INVSQRT)
+
+
+def run_dfthcsos(directory: Path, data_root: Path, *,
+                 shots_per_address: int = 64, salt: str = '',
+                 timeout: float | None = None) -> dict:
+    """Run ``verifiers/dfthcsos/verify.py`` on a submission directory."""
+    data_root = Path(data_root).resolve()
+    hashes = check_verifier_hashes(data_root)
+    if not hashes['dfthcsos']['matches']:
+        raise RuntimeError(f'official dfthcsos verifier hash mismatch: {hashes["dfthcsos"]}')
+    script = data_root / 'verifiers' / 'dfthcsos' / 'verify.py'
+    command = [sys.executable, str(script), str(Path(directory).resolve()),
+               '--shots-per-address', str(shots_per_address), '--salt', salt]
+    done = subprocess.run(command, cwd=script.parent.parent, env=_base_env(),
+                          capture_output=True, text=True, timeout=timeout)
+    try:
+        report = json.loads(done.stdout)
+    except json.JSONDecodeError:
+        report = {'status': 'FAIL', 'error': done.stdout[-2000:] + done.stderr[-2000:]}
+    report['_exit_code'] = done.returncode
+    report['_command'] = command
+    return report
