@@ -190,21 +190,24 @@ class ReportContentTests(unittest.TestCase):
         latest = json.loads(LATEST.read_text(encoding='utf-8'))
         scores = embedded_report_json('score-data')
         self.assertEqual([row['version'] for row in scores],
-                         [f'V{index}' for index in range(1, 12)])
-        for index, row in enumerate(scores, start=1):
-            data = json.loads((REPORTS / f'v{index}.json').read_text(encoding='utf-8'))
+                         [f'V{index}' for index in range(1, 12)] + ['V17'])
+        for row in scores:
+            data = json.loads((REPORTS / f"{row['version'].lower()}.json").read_text(encoding='utf-8'))
             self.assertEqual(row['score'], data['score'])
             self.assertEqual(row['validated'], data['validated'])
             self.assertEqual(row['status'], data.get('artifact_status', 'archived-csv'))
             self.assertIn(f"{data['score']:,}", self.html)
-        # The downloadable best pointer stays on the archived V10 CSV; V11 is
+        # The downloadable best pointer is the maintained V17 archive; V11 is
         # a report-only research record and must not be presented as a CSV.
         archive = next(row for row in scores if row['version'] == latest['version'].upper())
         self.assertEqual(archive['score'], latest['score'])
         self.assertEqual(archive['status'], 'archived-csv')
-        self.assertEqual(scores[-1]['version'], 'V11')
-        self.assertEqual(scores[-1]['status'], 'report-only')
-        self.assertNotEqual(scores[-1]['score'], latest['score'])
+        self.assertEqual(scores[-1]['version'], 'V17')
+        self.assertEqual(scores[-1]['status'], 'archived-csv')
+        self.assertEqual(scores[-1]['score'], latest['score'])
+        v11 = next(row for row in scores if row['version'] == 'V11')
+        self.assertEqual(v11['status'], 'report-only')
+        self.assertNotEqual(v11['score'], latest['score'])
 
     def test_required_interaction_anchors_exist_exactly_once(self):
         for element_id in report_mod.REQUIRED_IDS:
@@ -272,7 +275,7 @@ class ReportContentTests(unittest.TestCase):
         self.assertEqual(embedded_report_json('paired-data'), paired['rows'])
 
     def test_historical_versions_and_verified_scope_are_shown(self):
-        for version in range(1, 12):
+        for version in [*range(1, 12), 17]:
             self.assertIn(f'V{version}', self.html)
         self.assertIn('1,000 / 1,000', self.html)
         self.assertIn('不是 Kaggle 榜单成绩', self.html)
@@ -313,7 +316,7 @@ class OptionalRefactorReportTests(unittest.TestCase):
         archived = data['reports']['v8']
         self.assertEqual(archived['score'], self.archived['score'])
         self.assertEqual([row['version'] for row in data['historical']],
-                         [f'v{number}' for number in range(1, 12)])
+                         [f'v{number}' for number in range(1, 12)] + ['v17'])
         self.assertEqual(data['statuses']['v11'], 'report-only')
         self.assertEqual(data['statuses']['v10'], 'archived-csv')
         status = report_mod.load_refactor_status(REFACTOR_REPORT, archived)
@@ -351,16 +354,17 @@ class OptionalRefactorReportTests(unittest.TestCase):
         self.assertNotIn('class="refactor-bad"', content)
         scores = extract_json(content, 'score-data')
         self.assertEqual([row['version'] for row in scores],
-                         [f'V{number}' for number in range(1, 12)])
+                         [f'V{number}' for number in range(1, 12)] + ['V17'])
         latest = json.loads(LATEST.read_text(encoding='utf-8'))
         archive = next(row for row in scores if row['version'] == latest['version'].upper())
         self.assertEqual(archive['score'], latest['score'])
         self.assertEqual(archive['status'], 'archived-csv')
-        self.assertEqual(scores[-1]['status'], 'report-only')
+        self.assertEqual(next(row for row in scores if row['version'] == 'V11')['status'],
+                         'report-only')
         self.assertNotIn('V8 Refactored', content.split('id="score-data"')[1])
 
-    def test_v8_acceptance_survives_a_simulated_v12_best_version(self):
-        # Test-only fixtures: a future V12 formal report with its own CSV and
+    def test_v8_acceptance_survives_a_simulated_v18_best_version(self):
+        # Test-only fixtures: a future V18 formal report with its own CSV and
         # latest pointer.  Nothing is written under docs/reports.
         with tempfile.TemporaryDirectory() as tmp:
             tmpdir = Path(tmp)
@@ -369,18 +373,19 @@ class OptionalRefactorReportTests(unittest.TestCase):
                     (REPORTS / f'v{number}.json').read_text(encoding='utf-8'))
                 for number in range(1, 12)
             }
-            reports['v12'] = formal_payload('v12', SIMULATED_SCORE)
-            reports_dir, latest_path = make_reports_env(tmpdir, reports, 'v12')
+            reports['v17'] = json.loads((REPORTS / 'v17.json').read_text(encoding='utf-8'))
+            reports['v18'] = formal_payload('v18', SIMULATED_SCORE)
+            reports_dir, latest_path = make_reports_env(tmpdir, reports, 'v18')
             markdown_text = SOURCE.read_text(encoding='utf-8')
-            v11_row = markdown_row('| V11 |')
-            v12_row = ('| V12 | 模拟的未来版本（仅测试夹具） | 185,000 | 9,444 | 0/0/0 | '
-                       '[测试夹具](reports/v12.json) |')
-            markdown_text = markdown_text.replace(v11_row, v11_row + '\n' + v12_row)
+            v17_row = markdown_row('| V17 |')
+            v18_row = ('| V18 | 模拟的未来版本（仅测试夹具） | 185,000 | 9,444 | 0/0/0 | '
+                       '[测试夹具](reports/v18.json) |')
+            markdown_text = markdown_text.replace(v17_row, v17_row + '\n' + v18_row)
             source = tmpdir / 'algorithm-evolution.md'
             source.write_text(markdown_text, encoding='utf-8')
             content, _ = render(history_source=source, docs_dir=DOCS,
                                 reports_dir=reports_dir, latest_path=latest_path)
-        self.assertIn('V12', content)
+        self.assertIn('V18', content)
         self.assertIn('185,000', content)
         self.assertIn('报告通过本页一致性校验：与原始 V8 报告一致', content)
         self.assertIn(f'等价重构复现：{V8_SCORE:,} 步', content)
@@ -388,13 +393,14 @@ class OptionalRefactorReportTests(unittest.TestCase):
         self.assertNotIn('class="refactor-bad"', content)
         scores = extract_json(content, 'score-data')
         self.assertEqual([row['version'] for row in scores],
-                         [f'V{number}' for number in range(1, 13)])
+                         [f'V{number}' for number in range(1, 12)] + ['V17', 'V18'])
         self.assertEqual(scores[7], {'version': 'V8', 'score': V8_SCORE,
                                      'validated': 1000, 'status': 'archived-csv'})
         self.assertEqual(scores[9]['version'], 'V10')
         self.assertEqual(scores[10]['version'], 'V11')
         self.assertEqual(scores[10]['status'], 'report-only')
-        self.assertEqual(scores[-1]['version'], 'V12')
+        self.assertEqual(scores[11]['version'], 'V17')
+        self.assertEqual(scores[-1]['version'], 'V18')
         self.assertEqual(scores[-1]['status'], 'archived-csv')
         self.assertNotIn('V8 Refactored', content.split('id="score-data"')[1])
 

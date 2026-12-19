@@ -1,40 +1,56 @@
 # Santa 2026 提交 CSV
 
-研究分支交接使用 [137,137 步从零解](joint-fresh-score-137137.csv)和 [136,460 步历史融合解](joint-hybrid-score-136460.csv)。[历史里程碑](joint-milestones/joint-hybrid-score-136743.csv)另存。见[逐题来源与双回放](../docs/joint-construction.md)。比赛用 CSV 只含题号和运算程序，不含官方题面。
+当前**唯一维护**的 Santa 2026 全题最优归档是 [`joint-best-per-puzzle-score-132487.csv`](joint-best-per-puzzle-score-132487.csv)：
 
-**V17 最终归档（2026-12-19，均 1,000/1,000 通过 Python+BigInt 双回放）**：独立解 [133,345](joint-fresh-score-133345.csv)，历史融合解 [132,487](joint-hybrid-score-132487.csv)。中间快照已清理；全部尝试、方案与复现命令见 [V17 总结](../docs/v17-2026-12-19.md)。`latest.json` 仍只指向正式 V10 发布，不指向这些研究归档。
+- **132,487 步、最长 293 步、1,000 / 1,000 合法**。
+- 它是把我们全部自产 Santa 提交 CSV 按题取最短合法程序的结果：**1,000 题逐题最优**，等长时以后列候选（最新 V17 H）为准。
+- 结果与 V17 历史融合线 H（原 `joint-hybrid-score-132487.csv`）逐字节相同，SHA-256 `2b276c525df24f996375e3c2a8260ac0366bd3cb54634a9806ff7523e2426fc9`。
+- [latest.json](latest.json) 指向它；正式报告是 [`docs/reports/v17.json`](../docs/reports/v17.json)。
+- 1,000 题 Python（`src/verify.py`）与 BigInt（`research/joint-search/replay.cjs`）双回放均通过。
 
-## 正式版本和旧版混合归档
+逐文件比较、逐题长度和复现命令见 [submissions-best-2026-12-20.md](../docs/submissions-best-2026-12-20.md) 与 [机器可读结果](../docs/reports/submissions-best-2026-12-20.json)。
 
-| 文件 | 类型 | 本地验证步数 |
-| --- | --- | ---: |
-| `elf-calculator-independent-v10-score-164306.csv` | **正式发布指针 V10 Full** | **164,306** |
-| `elf-calculator-independent-v9-score-175604.csv` | 独立 V9（历史，从对应 Git 提交复现） | 175,604 |
-| `elf-calculator-independent-v8-score-194444.csv` | 独立 V8 Final（历史） | 194,444 |
-| `elf-calculator-independent-v7-score-198388.csv` | 独立 V7（历史） | 198,388 |
-| `elf-calculator-merged-v8-v9-score-174884.csv` | V8+V9 混合归档（非算法版本） | 174,884 |
+## 逐题最优比较的结论
 
-命名规则：`elf-calculator-independent-<版本>-score-<本地验证步数>.csv`；混合归档为 `elf-calculator-merged-v8-v9-score-<步数>.csv`。分数写在文件名里，不同结果不会重名，也不会覆盖旧文件；旧版本按同一规则并存，方便逐题对照。
+在清理前，`submissions/` 里共有 10 份完整提交 CSV。对每份文件与 132,487 逐题比较：
 
-`latest.json` 是**当前可下载、已验证的独立发布指针**，现在指向 **V10 Full**（164,306 步、1,000/1,000 题通过独立验证、最长 349、输出 SHA-256 `171e6e00…`）。它不指向混合归档：174,884 是两份独立结果逐题取短后的后处理结果，不是独立算法版本，也不进入正式版本曲线。
+- 旧文件没有任何一题严格短于 132,487；`joint-fresh-score-133345.csv`（V17 F）是 400 题长、600 题等长，其余旧文件全部更长或持平。
+- 逐题最短的并集仍是 132,487；1,000 题中有 391 题只有 H 达到最短，609 题有等长候选，按“后列优先”均取 H。
+- 所以新文件就是 H 的副本改名，不是新的算法版本，也没有改动任何程序。
 
-V11 的冻结研究成绩是 **158,955**（1,000/1,000 本地验证、最长 348），但原研究交付没有正式提交 CSV；`docs/reports/v11.json` 以 `artifact_status: "report-only"` 记录它，构建器会拒绝把它当作可下载最佳。V8–V11 归档择优 **158,585** 同样只有验证记录（`docs/v11/merged_validation.json`），不进入本目录。当前默认 V12 的本地运行与跨版本逐题择优另见 [V12 验收](../docs/v12-preview-acceptance.md)。
+## 清理与历史 CSV 的恢复
 
-V10 CSV 由用户交付的 Linux/GCC 研究运行生成；本仓库用 `src/verify.py` 对官方 1,000 题做了全量回放，确认 1,000/1,000 合法、164,306 步。本次合入没有重新跑完整 1,000 题，因此 `latest.json` 指向的是**已验证的研究结果**，不是本机全量重解结果；本机独立重解的证据见 [v10.json](../docs/reports/v10.json) 与 [逐题指标](../docs/reports/v10-full1000-metrics.csv)。
-
-混合归档必须由独立后处理工具从两份独立 CSV 重新生成并独立验证，不能作为求解输入：
+2026-12-20 清理时移出工作区：10 份完整的旧提交 CSV（V7、V8、V9、V8+V9 混合、V10、F0 137,137、H0 136,460、136,743 里程碑、F 133,345、H 132,487）以及 `joint-milestones/` 下的 `rows.csv` 和 JSON 元数据。它们都保存在清理前提交 `12c4f21` 的 Git 历史中，需要时可恢复：
 
 ```bash
-python src/merge_submissions.py data/puzzles.csv \
-  submissions/elf-calculator-independent-v8-score-194444.csv \
-  submissions/elf-calculator-independent-v9-score-175604.csv \
-  -o /tmp/v8-v9-merged.csv --expect-score 174884
-python src/verify.py data/puzzles.csv /tmp/v8-v9-merged.csv
+git show 12c4f21:competitions/santa-2026/submissions/elf-calculator-independent-v10-score-164306.csv > /tmp/v10.csv
+git ls-tree --name-only 12c4f21 competitions/santa-2026/submissions/
 ```
 
-`../docs/reports/` 保存每次全量复跑的认证报告（题数、最长程序、来源哈希、阶段分数和命令）；V10 的报告是 `../docs/reports/v10.json`，V9 的报告是 `../docs/reports/v9.json`，混合归档是 `../docs/reports/v8-v9-merged.json`，原始研究交接证据在 `../docs/reports/v9-stage2-ablation.json`。
+## 重新生成逐题最优（从清理前状态）
 
-## 历史版本
+```bash
+cd competitions/santa-2026
+git worktree add /tmp/santa-preclean 12c4f21   # 或直接从 Git 历史取回旧 CSV
+python src/best_of_submissions.py data/puzzles.csv \
+  submissions/elf-calculator-independent-v7-score-198388.csv \
+  submissions/elf-calculator-independent-v8-score-194444.csv \
+  submissions/elf-calculator-independent-v9-score-175604.csv \
+  submissions/elf-calculator-merged-v8-v9-score-174884.csv \
+  submissions/elf-calculator-independent-v10-score-164306.csv \
+  submissions/joint-fresh-score-137137.csv \
+  submissions/joint-milestones/joint-hybrid-score-136743.csv \
+  submissions/joint-hybrid-score-136460.csv \
+  submissions/joint-fresh-score-133345.csv \
+  submissions/joint-hybrid-score-132487.csv \
+  -o /tmp/santa-best.csv --expect-score 132487
+python src/verify.py data/puzzles.csv submissions/joint-best-per-puzzle-score-132487.csv
+node research/joint-search/replay.cjs data/puzzles.csv submissions/joint-best-per-puzzle-score-132487.csv
+```
+
+`src/best_of_submissions.py` 是归档后处理工具：先验证全部输入，逐题取最短，等长时后列优先；输出先写临时文件、独立回放通过才原子发布。它不属于求解器，也不在检查点指纹内。
+
+## 更早的文件
 
 263,575 到 270,771 的 9 份 `elf-calculator-score-*.csv` 已移出工作区，原文保存在提交 `64db409` 中，需要时按原名取回：
 

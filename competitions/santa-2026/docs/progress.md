@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · submissions 逐题最优归档与清理
+
+在 `research/santa-roadmap` 对 `submissions/` 的 10 份完整提交 CSV（含 `joint-milestones`）做逐题比较：所有输入通过 `src/verify.py`，每份文件都没有任何一题严格短于 V17 H 的 132,487；逐题取最短后仍为 **132,487 步、最长 293、1,000/1,000**（391 题唯一最短、609 题等长后列优先选 H）。据此把 H 复制改名为 [`submissions/joint-best-per-puzzle-score-132487.csv`](../submissions/joint-best-per-puzzle-score-132487.csv) 作为当前唯一维护的全题最优归档，并通过 Python + BigInt 双回放。其余 10 份完整 CSV 及 milestone `rows.csv`/JSON 已移出工作区，均可从清理前提交 `12c4f21` 的 Git 历史取回。`submissions/latest.json` 改指这份新归档与 [`docs/reports/v17.json`](reports/v17.json)（v17 正式报告）；V17 属于联合构造/归档后处理路线，不改默认 V12 求解器。逐文件比较、逐题长度和复现命令见 [submissions-best-2026-12-20.md](submissions-best-2026-12-20.md)、[submissions-best-2026-12-20.json](reports/submissions-best-2026-12-20.json)。
+
 ## 2026-12-19 · V17 最终方案（F 133,345 / H 132,487）
 
 V17 从交接的 F0 137,137 / H0 136,460 出发，经 53 轮（reconnect、multibias、slack8、逐题融合）收束为 **独立 F 133,345**、**历史融合 H 132,487**；均 1,000 题 Python+BigInt 双回放通过，H 在 400 题严格短于 F、600 题等长。累计 −3,792 / −3,973，距 130,000 还差 3,345 / 2,487（目标未达成）。逐轮尝试、最终方案和复现入口见 [V17 总结](v17-2026-12-19.md)；最终验证为 [research/v17/verify_final.py](../research/v17/verify_final.py)。中间轮次材料已从 main 树清理，保留在 Git 历史中。

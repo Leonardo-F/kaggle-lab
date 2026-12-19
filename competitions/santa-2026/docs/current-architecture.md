@@ -114,4 +114,4 @@
 - 千题全量复跑与独立验证已完成（重构版 159,057、1,000/1,000 合法；基线同环境逐字节相同），详见 [refactor-acceptance.md](refactor-acceptance.md)。
 - 旧 V9/V10 与冻结 V11 只能从 Git 提交 `01567f3` 复现，不能与 schema 5 检查点混用。
 - MILP 使用墙钟时间预算，因此跨机器、不同负载下不能保证逐题完全复现；本机 Dev100 与研究记录差 12 步即属于此类环境差异，已用原版对照排除重构回归。
-- `submissions/latest.json` 仍指向真实存在的 V10 CSV（164,306）；V11 的 158,955 记录为 report-only，没有伪造 CSV。
+- 2026-12-20 起 `submissions/latest.json` 指向 V17 逐题最优 132,487（唯一维护 CSV `submissions/joint-best-per-puzzle-score-132487.csv`，见 [submissions 整理记录](submissions-best-2026-12-20.md)）；V11 的 158,955 记录为 report-only，没有伪造 CSV。

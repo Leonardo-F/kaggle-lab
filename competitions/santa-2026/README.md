@@ -98,7 +98,7 @@ src/
 
 ## 历史归档
 
-[正式发布指针](submissions/latest.json)为 V10 Full（164,306 步）。V11 冻结研究为 158,955 步，冻结 V12 为 156,567 步。将已有 V1–V12 历史存档与集成版的程序逐题择优得到 155,157 步，属于本地后处理。版本出处与验证范围见 [算法演进](docs/algorithm-evolution.md)和 [V12 验收](docs/v12-preview-acceptance.md)。
+[正式发布指针](submissions/latest.json)为 V17 逐题最优归档（**132,487** 步；唯一维护 CSV 为 [`joint-best-per-puzzle-score-132487.csv`](submissions/joint-best-per-puzzle-score-132487.csv)，等于 V17 H 线，详见 [submissions 整理记录](docs/submissions-best-2026-12-20.md)）。V11 冻结研究为 158,955 步，冻结 V12 为 156,567 步。将已有 V1–V12 历史存档与集成版的程序逐题择优得到 155,157 步，属于本地后处理。版本出处与验证范围见 [算法演进](docs/algorithm-evolution.md)和 [V12 验收](docs/v12-preview-acceptance.md)。
 
 ## 测试
 

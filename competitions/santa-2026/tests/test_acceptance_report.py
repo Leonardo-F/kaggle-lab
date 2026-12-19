@@ -8,6 +8,7 @@ tracked submission files and the current integrated sources.
 import hashlib
 import importlib.util
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -26,6 +27,25 @@ _SPEC.loader.exec_module(build_report)
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+# The historical CSVs were removed from the worktree on 2026-12-20 and stay
+# recoverable from this commit; hashes are checked against that Git archive.
+CLEANED_ARCHIVE_COMMIT = "12c4f213b41ac4a7ddc56b58ffe8c6aaa798f618"
+
+
+def archived_bytes(relative):
+    path = SANTA / relative
+    if path.is_file():
+        return path.read_bytes()
+    repo = SANTA.parents[1]
+    proc = subprocess.run(
+        ["git", "show", f"{CLEANED_ARCHIVE_COMMIT}:competitions/santa-2026/{relative}"],
+        cwd=repo, capture_output=True, check=False,
+    )
+    if proc.returncode != 0:
+        raise AssertionError(
+            f"archive CSV is neither in the worktree nor in {CLEANED_ARCHIVE_COMMIT}: {relative}")
+    return proc.stdout
 
 
 class AcceptanceReportTests(unittest.TestCase):
@@ -91,7 +111,8 @@ class AcceptanceReportTests(unittest.TestCase):
             ("merged", "submissions/elf-calculator-merged-v8-v9-score-174884.csv"),
         ):
             entry = archives[key]
-            self.assertEqual(sha(SANTA / relative), entry["sha256"], key)
+            self.assertEqual(hashlib.sha256(archived_bytes(relative)).hexdigest(),
+                             entry["sha256"], key)
             self.assertEqual(entry["sha256"], entry["report_sha256"], key)
             self.assertTrue(entry["consistent"], key)
         regeneration = archives["mixed_regeneration"]
@@ -121,7 +142,7 @@ class AcceptanceReportTests(unittest.TestCase):
         self.assertFalse(build_report.FORMAL_REPORT_RE.fullmatch(self.path.name))
         data = build_report.load_report_data()
         self.assertEqual([row["version"] for row in data["historical"]],
-                         [f"v{number}" for number in range(1, 12)])
+                         [f"v{number}" for number in range(1, 12)] + ["v17"])
         self.assertEqual(data["statuses"]["v11"], "report-only")
         self.assertNotIn("v9-integration", {row["version"] for row in data["historical"]})
 

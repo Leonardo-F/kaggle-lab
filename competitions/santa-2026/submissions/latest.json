@@ -1,9 +1,9 @@
 {
-  "version": "v10",
-  "score": 164306,
+  "version": "v17",
+  "score": 132487,
   "validated": 1000,
-  "submission_sha256": "171e6e002919bd23669540df92d5b5746337bdb9ca276bdd0b3fdc4a37143a28",
+  "submission_sha256": "2b276c525df24f996375e3c2a8260ac0366bd3cb54634a9806ff7523e2426fc9",
   "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
-  "local_filename": "elf-calculator-independent-v10-score-164306.csv",
-  "report": "../docs/reports/v10.json"
+  "local_filename": "joint-best-per-puzzle-score-132487.csv",
+  "report": "../docs/reports/v17.json"
 }

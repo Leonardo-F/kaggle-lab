@@ -35,7 +35,7 @@
 
 早期 7 份报告在提交 `35a688d`（`Simplify Santa test and report layout`）中从 `experiments/reports/` 移到 `docs/reports/`；[v6.json](v6.json) 起直接写在本目录。历史版本化源码基线仍可从固定提交 `9337a3549bea09257cbf36ae1f8da2cbd452942b` 复现。
 
-当前**可下载**正式提交的最佳指针是 [submissions/latest.json](../../submissions/latest.json)（见 §4），仍指向 V10 Full（164,306 步）。[v1.json](v1.json)–[v10.json](v10.json) 是历史归档，不会因新版本改写；[v11.json](v11.json) 是 V11 的冻结研究报告，分数 158,955，但 `artifact_status` 为 `report-only`，没有 CSV，因此 latest.json 不能指向它，构建器也会拒绝这种指向。报告生成器只按版本号读取，新的正式版本需要新增 `vN.json` 并同步 `submissions/latest.json` 与 Markdown 正式成绩表。
+当前**可下载**最佳指针是 [submissions/latest.json](../../submissions/latest.json)（见 §4），指向 [v17.json](v17.json) 的 V17 逐题最优归档 **132,487** 步（唯一维护 CSV `submissions/joint-best-per-puzzle-score-132487.csv`）。[v1.json](v1.json)–[v10.json](v10.json) 是历史归档，不会因新版本改写；[v11.json](v11.json) 是 V11 的冻结研究报告，分数 158,955，但 `artifact_status` 为 `report-only`，没有 CSV，因此 latest.json 不能指向它，构建器也会拒绝这种指向。v17 是 2026-12-20 对全部自产 Santa 提交 CSV 逐题取最短后的归档（等于 V17 H 线），不是新的独立求解器版本；逐题比较见 [../submissions-best-2026-12-20.md](../submissions-best-2026-12-20.md)。报告生成器只按版本号读取，新的正式版本需要新增 `vN.json` 并同步 `submissions/latest.json` 与 Markdown 正式成绩表。
 
 [v10.json](v10.json) 记录 V10 Full 的正式结果：164,306 步、最长 349、1,000/1,000 合法，V9 175,604、Stage 3 165,110；逐题分数见 [v10-full1000-metrics.csv](v10-full1000-metrics.csv)，留出集消融见 [v10-holdout100.json](v10-holdout100.json)。该 CSV 由用户交付的 Linux/GCC 研究运行产生；本仓库用 `src/verify.py` 做了全量回放，并用本机 10 道代表性题和固定留出集 100 题独立重解，4 道差异题与冻结实现逐题对照。报告明确区分"研究全量成绩""本次回放验证"与"本次独立重解"，不声称本次合入完整重跑了 1,000 题。
 
@@ -115,7 +115,7 @@ python3 docs/build_report.py --check
 python3 -m unittest discover -s tests -p 'test_report.py' -v
 ```
 
-默认求解器为 V12，复现命令和本地验收见 [V12 验收](../v12-preview-acceptance.md)。本仓库可下载的最佳正式 CSV 为 V10 Full。V1–V10 的历史代码使用原发布提交，以下是 V1–V8 的固定提交。
+默认求解器为 V12，复现命令和本地验收见 [V12 验收](../v12-preview-acceptance.md)。2026-12-20 起本仓库可下载的最佳指针为 V17 逐题最优 132,487（唯一维护 CSV `submissions/joint-best-per-puzzle-score-132487.csv`）。V1–V10 的历史代码使用原发布提交，以下是 V1–V8 的固定提交。
 
 ```bash
 # 在仓库根目录创建临时 worktree（已知提交，不依赖 Tag）

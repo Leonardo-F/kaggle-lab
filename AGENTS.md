@@ -43,7 +43,7 @@
 - 算法变更必须从官方题目独立求解，并用 `src/verify.py` 与测试验证；等价重构必须逐题比较程序、候选指标与组内结果，不能只比较总分。冻结的候选顺序、随机种子、等长规则、MILP 墙钟预算、原生超时与调度参数不得在没有全量证据时改动。
 - 原生构造必须先执行 `python competitions/santa-2026/src/algorithms/native/build.py`，二进制输出到被忽略的 `experiments/native-current/`；不提交编译产物，也不使用研究归档中的预编译二进制作为发布依赖。八个内核为 `order`、`factor`、`bilayer`、`congruence`、`hyper`、`synth`、`basis`、`synth_extended`，源码须与冻结研究逐字节一致。构建记录编译器、flags、源码与二进制 SHA-256。`SANTA_CXX` 等显式工具链选择优先于缓存，切换编译器必须触发重新构建；不能用旧 manifest 的二进制冒充当前显式工具链。
 - 检查点（schema 7）绑定输入 SHA-256、固定分层、V11 两组、V12 三组或 V13、V14 各一组任务，V14 另绑定所选题的家族标签、全部生产 Python（含 `algorithms/**`）、全部生产 C++ 源、兼容头与 `native/build.py`、实际二进制哈希、编译器/平台、Python/NumPy/SciPy 与线程环境；旧源码生成的数据库只能回到产生它的提交续跑，不得放宽指纹校验。`--stop-after` 限制新组任务数（V11 每题两组，V12 三组，V13、V14 各一组），有该参数时不导出；只有全题完成并独立验证通过才原子导出。
-- `submissions/latest.json` 只指向有真实 CSV、全量独立验证与哈希的最佳归档（当前 V10 Full，164,306）。V11 的 158,955 记录在 `docs/reports/v11.json`（`artifact_status: "report-only"`）与 `docs/v11/` 证据中，**没有**正式 CSV，不得把 latest.json 改指 V11，也不得创建虚假 CSV。V8–V11 归档择优 158,585 由后处理得到，不是独立算法版本，不进入正式版本曲线。
+- `submissions/latest.json` 只指向有真实 CSV、全量独立验证与哈希的最佳归档（当前 V17 逐题最优，132,487，唯一维护 CSV `submissions/joint-best-per-puzzle-score-132487.csv`）；2026-12-20 按用户要求清理的旧 CSV 留在提交 `12c4f21` 的 Git 历史中，见 `docs/submissions-best-2026-12-20.md`。V11 的 158,955 记录在 `docs/reports/v11.json`（`artifact_status: "report-only"`）与 `docs/v11/` 证据中，**没有**正式 CSV，不得把 latest.json 改指 V11，也不得创建虚假 CSV。V8–V11 归档择优 158,585 由后处理得到，不是独立算法版本，不进入正式版本曲线。
 - 历史报告、提交 CSV、互动报告与离线回放是研究证据，不得随源码重组删除。官方题目数据、SQLite 检查点和临时结果不提交到 Git。
 - 修改 `src/` 求解入口、验证器或算法模块后，同步检查模拟器回放、`web/build/santa-review.json` 与统一入口的构建状态。
 
