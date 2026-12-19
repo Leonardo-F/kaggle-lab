@@ -147,8 +147,16 @@ def _emit_column(builder, columns, high_flags, low_flags, temporary, target,
 
 def compile_xor_table(delta: np.ndarray, *, bits: int = ANGLE_BITS,
                       low_bits: int = LOW_BITS, bank_bits: int = BANK_BITS,
-                      shared_high: bool = True) -> km.Circuit:
-    """XOR one padded lookup table into the word register bits."""
+                      shared_high: bool = True,
+                      bit_order: tuple[int, ...] | None = None) -> km.Circuit:
+    """XOR one padded lookup table into the word register bits.
+
+    ``bit_order`` optionally maps the decoder's bit positions (low bank,
+    high bank, prefix, from least to most significant) onto selection-register
+    bits.  Callers must pass the matching row permutation of ``delta`` (row
+    index b maps to original address a with bit k of b equal to bit
+    ``bit_order[k]`` of a).
+    """
     if delta.ndim != 2 or not delta.size or delta.dtype.kind not in 'iu':
         raise ValueError('Expected a nonempty integer lookup table')
     num_rows, num_words = delta.shape
@@ -167,7 +175,13 @@ def compile_xor_table(delta: np.ndarray, *, bits: int = ANGLE_BITS,
     rows = [sum(int(value) << (bits * i) for i, value in enumerate(row)) for row in delta]
     rows.extend([0] * ((1 << address_bits) - num_rows))
     builder = km.CircuitBuilder()
-    address = builder.create_quantum_register(address_bits, 'selection')
+    selection = builder.create_quantum_register(address_bits, 'selection')
+    if bit_order is None:
+        address = selection
+    else:
+        if sorted(bit_order) != list(range(address_bits)):
+            raise ValueError('bit_order must be a permutation of the address bits')
+        address = [selection[i] for i in bit_order]
     output = km.array([wire for i in range(num_words)
                        for wire in builder.create_quantum_register(bits, f'word_{i}')])
     low_flags = builder.alloc_qubits(low_size)

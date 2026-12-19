@@ -1,14 +1,23 @@
 # V5 DFTHCSOS E1 numerical prototype
 
-Scope: the **continuous numerical E1** step only (no angle quantization, no
-circuits, no official 64-shot verifier receipt).  The active result is
-[`results/e1_results.json`](results/e1_results.json) and the human summary is
-[`E1_REPORT.md`](E1_REPORT.md).  The current outcome is a negative gate result:
-the continuous block-dictionary fit at `R=9, B=146, C=45`, seed 0, 600 Adam
-steps ends at `error_2 = 0.24416`, far above the `0.016` quantization-entry
-gate.  The result is still useful: it fixes the exact pair-space target, the
-rank lower bound, a gradient-checked optimizer, official metric plumbing and a
-corrected QROM/J resource projection.
+This directory now contains two slices.  The **continuous E1** result is in
+[`results/e1_results.json`](results/e1_results.json) / [`E1_REPORT.md`](E1_REPORT.md):
+the `R=9, B=146, C=45` block-dictionary fit ends at `error_2 = 0.24416`, far
+above the `0.016` quantization-entry gate.  The post-E1 **weighted-loader**
+candidate is the verified result: see the next section and
+[`COST_PROBE.md`](COST_PROBE.md).  Neither slice uses legacy modules.
+
+## Post-E1 weighted-loader candidate
+
+[`baseline_j3_candidate.py`](baseline_j3_candidate.py) rebuilds the official
+baseline's unchanged 12-bit table and six factorization arrays with a J=3,
+low=3/bank=6, shared-high loader: 25 ANGLE circuits, 123 qubits, Q=670,
+T=74,939, **score 2,475,378,857.88**.  Original verifier receipts: 1-shot,
+4-shot and default **64-shot (254,464 shots) PASS** — see
+[`results/cost_probe_summary.json`](results/cost_probe_summary.json) and
+[`COST_PROBE.md`](COST_PROBE.md).  The updated `loader.py` keeps the optional
+`bit_order` selection-bit hook (default behaviour unchanged); the 44 tested
+permutations all gave the same J=2 cost, so it is not used by this candidate.
 
 ## Files
 

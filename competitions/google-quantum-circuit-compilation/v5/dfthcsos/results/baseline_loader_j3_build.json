@@ -1,0 +1,23 @@
+{
+  "status": "built",
+  "output": "/tmp/v5-dfthcsos-j3",
+  "num_circuits": 25,
+  "batch_width": 3,
+  "batch_size_J": 3,
+  "brot": 12,
+  "low_bits": 3,
+  "bank_bits": 6,
+  "shared_high": true,
+  "angle_bits": 12,
+  "angle_qubits_max": 123,
+  "angles_toffoli_per_pass": 30591,
+  "angles_toffoli_both_passes": 61182,
+  "heuristic_toffoli": 13757,
+  "T_total_projected": 74939,
+  "Q_total_projected": 670,
+  "score_projected_at_baseline_lambda": 2475378857.8800917,
+  "seconds": 16.1,
+  "source_npz": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/sample_submission/dfthcsos/submission.npz",
+  "source_npz_sha256": "14d5cc25eb3bf82a9ccb87c811db28d127bef6d28697dd190dc1e875de3bfe69",
+  "submission_npz_sha256": "af2c1a7243964853247dfa76eac5ade32da29171cecadc5f1846f674e1184963"
+}

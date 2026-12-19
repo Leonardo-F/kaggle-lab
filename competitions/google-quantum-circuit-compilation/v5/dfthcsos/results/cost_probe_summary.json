@@ -1,0 +1,90 @@
+{
+  "schema": "v5.dfthcsos.cost_probe.v1",
+  "candidate": "baseline_loader_j3_low3_bank6",
+  "factorization": {
+    "source": "official sample_submission/dfthcsos/submission.npz",
+    "arrays_unchanged": [
+      "U",
+      "W",
+      "H2_I",
+      "H1_I",
+      "Hsym_lower",
+      "tree_edges"
+    ],
+    "angle_words": "official 12-bit table unchanged"
+  },
+  "loader": {
+    "batch_size_J": 3,
+    "brot": 12,
+    "low_bits": 3,
+    "bank_bits": 6,
+    "shared_high": true,
+    "num_circuits": 25,
+    "angle_qubits_max": 123,
+    "angles_toffoli_per_pass": 30591,
+    "angles_toffoli_both_passes": 61182
+  },
+  "resources": {
+    "heuristic_toffoli": 13757,
+    "T_total": 74939,
+    "Q_total": 670,
+    "lambda_eff": 49.301369250574396
+  },
+  "metrics": {
+    "error_1": 0.003185195031799497,
+    "error_2": 0.018639570630974378,
+    "Lambda": 308.4559397330945,
+    "E_SOS": -22144.23882724429,
+    "E_gap": 3.965477244291833,
+    "lambda_eff": 49.301369250574396,
+    "gap_in_domain": true
+  },
+  "receipts": {
+    "1shot": {
+      "status": "PASS",
+      "score": 2475378857.8800926,
+      "verified_shots": 3976,
+      "wall_seconds": 37.5,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/baseline_loader_j3_1shot.json"
+    },
+    "4shot": {
+      "status": "PASS",
+      "score": 2475378857.8800926,
+      "verified_shots": 15904,
+      "wall_seconds": 45.8,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/baseline_loader_j3_4shot.json"
+    },
+    "64shot": {
+      "status": "PASS",
+      "score": 2475378857.8800926,
+      "verified_shots": 254464,
+      "wall_seconds": 217.4,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/baseline_loader_j3_64shot.json"
+    }
+  },
+  "score": 2475378857.8800926,
+  "baseline_v1_j2_score": 2534009229.4257374,
+  "reduction_fraction": 0.02313739463329878,
+  "overall_with_current_invsqrt_dqi": 7.025779003815758,
+  "overall_inputs": {
+    "invsqrt": 195769.4543,
+    "dqi": 1013400295213.04
+  },
+  "eleven_bit_probe": {
+    "status": "STOPPED_ERROR2_ABOVE_THRESHOLD",
+    "onebody_error1_after_reencode": 0.006447,
+    "error2_raw": 0.025035371582835374,
+    "error2_after_weight_refit": 0.021313,
+    "best_projected_score_11bit_J3_at_lambda49.3": 2263000000.0,
+    "note": "error_2 still >0.020; no 11-bit circuit built",
+    "evidence": "/tmp probes; see COST_PROBE.md"
+  },
+  "notes": [
+    "bit_order permutations gave identical Tpass=32178 at J2; optional hook only",
+    "per-circuit config selection gave no saving over fixed best config",
+    "64-shot default-budget receipt PASS; 4-shot and 1-shot also PASS"
+  ]
+}
