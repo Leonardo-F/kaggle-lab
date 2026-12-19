@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R52 H 线 direct slack8 首轮（604751）
+
+H 线 direct slack8（reconnect，`2600 17 7 5 8 9 520`）首轮：H 132,510→**132,493**（−17，14 题）；max_steps 293；F 仍 133,345。H 累计 −3,967（H0 起）；距 131,000 差 F 2,345 / H 1,493。wall 1,646s（比 multibias 快）。新归档 `submissions/joint-hybrid-score-132493.csv`。[V17 R52 报告](v17-r52.md) · [逐题台账](reports/v17-r52/rows.csv)
+
 ## 2026-12-19 · V17 R51 H 线 direct multibias 第二十 seed（604750）
 
 H 线 direct multibias 第二十轮：H 132,517→**132,510**（−7，6 题）；max_steps 293；F 仍 133,345。H 累计 −3,950（H0 起）；距 131,000 差 F 2,345 / H 1,510。新归档 `submissions/joint-hybrid-score-132510.csv`。[V17 R51 报告](v17-r51.md) · [逐题台账](reports/v17-r51/rows.csv)
