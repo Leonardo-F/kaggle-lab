@@ -1,0 +1,9 @@
+{
+  "qubits": 957,
+  "static_toffoli_like": 942378,
+  "num_ops": 63904669,
+  "ops": {
+    "CCX": 804777,
+    "CCZ": 137601
+  }
+}

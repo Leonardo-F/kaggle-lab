@@ -1,0 +1,36 @@
+{
+  "status": "PROJECTION ONLY; the P-preimage circuit, q-factor removal and full-size verifier receipt are NOT implemented",
+  "inputs": {
+    "forward_circuit_Q": 957,
+    "forward_static_T": 245964,
+    "p_toffoli_equiv_per_shot": [
+      109275,
+      131875,
+      179335,
+      115620
+    ],
+    "p_toffoli_equiv_mean": 134026.25,
+    "root_test_scan_T": 45045,
+    "scan_note": "4095 positions x 11 CCX zero-test (historical Chien prototype height)",
+    "multiplier_assumption": "historical multiply_add 45 CCX, inverse_xor 95 CCX"
+  },
+  "first_version_projection": {
+    "Q": 957,
+    "T_low": 670999.25,
+    "T_with_1.25x_P_overhead": 704505.8125,
+    "cost_low": 732070049087.348,
+    "cost_with_1.25x_P_overhead": 768626201503.4994,
+    "R_zero": 1.1912604648115832,
+    "assumptions": [
+      "P-preimage EEA circuit control/uncomputation overhead ignored in low case",
+      "q-factor removal/selection cost not included (needs L)",
+      "front-end and P operations use historical 45-CCX multiplier and 95-CCX inverse_xor"
+    ],
+    "comparison_threshold_0.868e12": 867576700901.4589
+  },
+  "blockers": [
+    "No circuit for polynomial modular inverse P1=Omega*(zR')^{-1} mod R has been built; 3,900-9,600 field mults per shot depend on input (old multiplier 45 T each).",
+    "Old front-end denominator D contains a spurious factor q_L=prod QUADS[L+1],QUADS[L+3],... where L=number of errors; D/N must be divided by q_L (and L determined from quantum state) before R,Omega/P1 can be used; no circuit for this selection/division yet.",
+    "P1 count excludes POLY(z) because its inverse is a fixed classical scalar per position (linear CNOT map), valid only if scan multiplies P1(z) by 1/POLY(z) before mask phase."
+  ]
+}

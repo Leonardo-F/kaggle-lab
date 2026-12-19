@@ -135,3 +135,71 @@ Outputs are overwritten under `v5/dqi/results/`:
    to make the 600--750k T band and the <500e9 path plausible.
 5. Test Q reduction from 957 toward 930/900; at Q=930 the zero-error
    threshold for 900e9 is T <= 873.5k and for 500e9 T <= 485.3k.
+
+## Full-size front-end probe (toward task-6; not yet a verified candidate)
+
+`fullsize_frontend.py` ports the historical Schur rational-interpolation front
+end into the `v5.dqi.frontend` namespace **for measurement only**; it is not a
+clean-room candidate by itself.  `frontend/` is a verbatim copy kept to make
+the next integration step runnable without importing the legacy tree.
+
+Measured on this machine (`results/fullsize_frontend_probe.json`):
+
+* forward front end (`samples -> extraction -> affine -> selector ->
+  synthesis`): **Q=957, static T=245,964, num_ops=11,711,804**, 95 MB KMB;
+  by stage group (earlier stage-level re-sum): extraction 177,310,
+  synthesis 58,765, selector 9,889, samples 0.
+* four official samples (weights L=27,30,35,28) were simulated through the
+  forward circuit; the final 876 qubits hold numerator N (deg D-1) and
+  denominator D.  D's roots in GF(4096) are exactly the error positions
+  `z=alpha^j`.
+* **new algebraic finding:** D and N contain a spurious factor
+  `q_L = prod_{t=1,3,5,...; L+t <= 34} QUADS[L+t]` (verified: `q_L | D`,
+  `q_L | N`, `deg q_L = 2*ceil((34-L)/2)`, and R=D/q_L has exactly the error
+  roots).  After peeling `q_L`, `Omega=N/q_L` satisfies
+  `e_j = Omega(z_j)/(z_j R'(z_j) POLY(z_j))`.
+* With `P1 = Omega * (z R')^{-1} mod R` (the fixed `1/POLY(z)` factor is a
+  per-position classical linear map), all four samples verify P1 at roots,
+  mask readout phase, and official phase.  Field-operation count for P1:
+  2,365..3,905 quantum-dependent GF(2^12) multiplications + 30..38 inversions
+  per shot (0.109M..0.179M T-equivalent at the historical 45-CCX multiply /
+  95-CCX inverse prices; mean 134k).
+* lower-bound projection if both a P1 circuit and q_L peeling existed:
+  `T = 2*245,964 + 134,026 + 45,045 = 670,999`, Q=957, R=1.191
+  -> **0.732e12** (0.769e12 with 1.25x P1 overhead), below the 0.868e12
+  threshold.  This is a projection only; it excludes EEA control/cleanup
+  overhead and q_L selection/division cost.
+
+### Remaining blocker (no verified full-size candidate yet)
+
+1. No circuit for the polynomial modular inverse
+   `P1 = Omega * (z R')^{-1} mod R` (degree <=35 extended Euclid).  The
+   numerical count above is not yet a gate-level circuit; control/uncompute
+   overhead of a reversible EEA is unknown and could be large.
+2. `q_L` depends on the error weight L (input-dependent).  D/N must be divided
+   by the fixed polynomial q_L and L must be selected from quantum state;
+   neither a degree/L circuit nor a proof that a cheap selection exists is
+   implemented.  Without peeling q_L, the derivative inverse is not coprime
+   to D (`gcd(D, zD'POLY)=q_L`, observed).
+3. Only after those two circuits exist can a full-size candidate be built
+   and submitted to `verify_submission_dqi.py` (4,096 shots first; the
+   hidden-budget 102,400 receipt must then follow).
+
+### Full-size historical baseline reproduced (control, not the target)
+
+The ported front end plus the ported historical readout builds the complete
+circuit (`fullsize_frontend.build_full_baseline`, 414 s, 542,881,010 bytes in
+`/tmp`): **Q=957, static T=942,378, num_ops=63,904,669**, SHA-256
+`49e65ae7c58115fb4d4cacae0edaa3fc8fdcb73812fd2d5e9a04022d36720baa` — byte-identical
+to the historical V3.7 DQI pilot.  A 1,536-shot official run at
+`--m 4095 --n 70 --degree 12 --r 2016` returned **PASS** with
+`value_errors=0`, `phase_errors=0`, `toffoli_count=928,861.74`,
+`max_toffoli_count=942,378`, `num_qubits=957` (about 20 s, one worker;
+receipt: `results/full_old_verify1536.json`, static resources:
+`results/full_old_static.json`).  The full **102,400-shot default-budget run**
+also returned **PASS**: `value_errors=0`, `phase_errors=0`,
+`toffoli_count=928,860.34`, `num_qubits=957`, **score 1,013,400,295,213.0432**,
+`eps+=8.6606e-4`, `R=1.19126` (`results/full_old_verify102400.json`; about
+3.5 minutes with two workers).  This is the byte-identical historical V3.7
+circuit, so it is a verified full-size baseline but **not** yet the
+≤0.868e12 target; replacing the readout is what the P1/q_L work above is for.

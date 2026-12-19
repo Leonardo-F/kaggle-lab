@@ -1,0 +1,130 @@
+{
+  "generated_by": "v5.dqi.fullsize_frontend",
+  "scope": "historical Schur front-end port; diagnostics for P-preimage integration",
+  "build": null,
+  "forward_stats": {
+    "qubits": 957,
+    "bits": 49165,
+    "num_ops": 11711804,
+    "toffoli_like_static": 245964,
+    "raw": {
+      "BIT_INVERT": 66600,
+      "BIT_STORE0": 59400,
+      "X": 3411,
+      "Z": 99213,
+      "R": 4368,
+      "HMR": 63768,
+      "CX": 8115995,
+      "CZ": 1262133,
+      "CCX": 240636,
+      "CCZ": 5328,
+      "POP_CONDITION": 895476,
+      "PUSH_CONDITION": 895476
+    }
+  },
+  "semantics": {
+    "scope": "full-size forward front-end state vs clean-room BM decoder",
+    "forward_circuit": "/tmp/dqi-cleanroom/forward.kmb",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "num_samples": 4,
+    "seed": 20261220,
+    "per_shot": [
+      {
+        "shot": 0,
+        "L": 27,
+        "degree_D": 35,
+        "degree_N": 34,
+        "degree_q": 8,
+        "q_degrees_expected": 8,
+        "q_divides_D": true,
+        "q_divides_N": true,
+        "roots_match": true,
+        "values_ok": 27,
+        "num_root_positions": 27,
+        "preimage_ok": true,
+        "phase": 0,
+        "official_phase": 0,
+        "phase_ok": true
+      },
+      {
+        "shot": 1,
+        "L": 30,
+        "degree_D": 34,
+        "degree_N": 33,
+        "degree_q": 4,
+        "q_degrees_expected": 4,
+        "q_divides_D": true,
+        "q_divides_N": true,
+        "roots_match": true,
+        "values_ok": 30,
+        "num_root_positions": 30,
+        "preimage_ok": true,
+        "phase": 1,
+        "official_phase": 1,
+        "phase_ok": true
+      },
+      {
+        "shot": 2,
+        "L": 35,
+        "degree_D": 35,
+        "degree_N": 34,
+        "degree_q": 0,
+        "q_degrees_expected": 0,
+        "q_divides_D": true,
+        "q_divides_N": true,
+        "roots_match": true,
+        "values_ok": 35,
+        "num_root_positions": 35,
+        "preimage_ok": true,
+        "phase": 0,
+        "official_phase": 0,
+        "phase_ok": true
+      },
+      {
+        "shot": 3,
+        "L": 28,
+        "degree_D": 34,
+        "degree_N": 33,
+        "degree_q": 6,
+        "q_degrees_expected": 6,
+        "q_divides_D": true,
+        "q_divides_N": true,
+        "roots_match": true,
+        "values_ok": 28,
+        "num_root_positions": 28,
+        "preimage_ok": true,
+        "phase": 0,
+        "official_phase": 0,
+        "phase_ok": true
+      }
+    ],
+    "field_op_counts_for_P": [
+      {
+        "shot": 0,
+        "p_qq_mul": 2365,
+        "p_inv": 30,
+        "p_toffoli_equiv_old_mul45_inv95": 109275
+      },
+      {
+        "shot": 1,
+        "p_qq_mul": 2863,
+        "p_inv": 32,
+        "p_toffoli_equiv_old_mul45_inv95": 131875
+      },
+      {
+        "shot": 2,
+        "p_qq_mul": 3905,
+        "p_inv": 38,
+        "p_toffoli_equiv_old_mul45_inv95": 179335
+      },
+      {
+        "shot": 3,
+        "p_qq_mul": 2506,
+        "p_inv": 30,
+        "p_toffoli_equiv_old_mul45_inv95": 115620
+      }
+    ],
+    "all_pass": true
+  },
+  "runtime_seconds": 0.52
+}
