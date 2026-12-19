@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-19 · V17 R31 H 线 direct reconnect 第二 seed（long 604730）
+
+H 线直接 long 优化第二轮：H 133,141→**133,093**（−48，41 题）；F 仍 133,345。H 累计 −3,367（H0 起）；距 131,000 差 F 2,345 / H 2,093。新归档 `submissions/joint-hybrid-score-133093.csv`。[V17 R31 报告](v17-r31.md) · [逐题台账](reports/v17-r31/rows.csv)
+
 ## 2026-12-19 · V17 R30 H 线直接 reconnect（long seed 604729）
 
 R10 后首次直接优化 H 程序集：H 133,204→**133,141**（−63，47 题）；F 仍 133,345。H 累计 −3,319（H0 起）；距 131,000 差 F 2,345 / H 2,141。新归档 `submissions/joint-hybrid-score-133141.csv`。[V17 R30 报告](v17-r30.md) · [逐题台账](reports/v17-r30/rows.csv)
