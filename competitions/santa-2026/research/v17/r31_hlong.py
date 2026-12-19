@@ -19,7 +19,7 @@ F13 = ROOT / "submissions/joint-fresh-score-133345.csv"
 SEED = 604730
 PARAMS = ["2600", "17", "7", "5", "2", "9", "520"]
 JOBS = 10
-STAGE = "long604729"
+STAGE = "long604730"
 
 
 def sha(p: Path) -> str:
@@ -187,7 +187,7 @@ def main() -> None:
             "note": "H16 ≤ H15 ≤ F13（R28 已取 min），所以 F13 无进一步融合空间；仅作诊断。"},
         "ledger": {"rows": "docs/reports/v17-r31/rows.csv",
                    "rows_sha256": sha(OUT / "rows.csv"), "rows_count": len(all_rows),
-                   "note": "R28 H 链（1..12 阶段，12000 行）+ 本轮 stage_order=13 optimizer（1000 行）。"},
+                   "note": "R30 H 链（1..12 阶段，12000 行）+ 本轮 stage_order=13 optimizer（1000 行）。"},
         "conclusion": (f"H15 133,141→133,093（−{saved}，{wins} 题）；"
                        f"H 累计 −3,367；F 仍 133,345。"
                        f"距 131,000：F 2,345，H 2,093。"),
