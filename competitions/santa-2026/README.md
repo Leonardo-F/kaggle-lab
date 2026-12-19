@@ -4,7 +4,7 @@
 
 当前默认命令行求解器是 **V12**。三组候选从官方千题独立生成，本地回放确认 **1,000/1,000 合法，155,443 步**。同一次运行只取原有两组为 158,955 步，加入自适应组省 3,512 步（2.21%）。用 `--version v11` 可运行原两组。详见 [V12 全量验收与复现](docs/v12-preview-acceptance.md)。
 
-研究分支已有两份千题双回放归档。[从零求解与优化](submissions/joint-fresh-score-137137.csv) **137,137 步**，[历史融合与优化](submissions/joint-hybrid-score-136460.csv) **136,460 步**。见[逐题贡献和接续命令](docs/joint-construction.md)与[云端 Work 提示词](docs/cloud-work.md)。默认版本和正式发布指针不变。
+研究分支已有两份 **V17 最终**千题双回放归档：独立 F [**133,345 步**](submissions/joint-fresh-score-133345.csv)、历史融合 H [**132,487 步**](submissions/joint-hybrid-score-132487.csv)（从交接的 137,137 / 136,460 继续优化而来，距 130,000 目标还差 3,345 / 2,487）。全部尝试与复现见 [V17 研究总结](docs/v17-2026-12-19.md)；交接起点、逐题贡献见[联合构造](docs/joint-construction.md)与[云端 Work 提示词](docs/cloud-work.md)。默认版本和正式发布指针不变。
 
 ## 互动算法报告
 

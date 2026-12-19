@@ -115,7 +115,7 @@ public:
     bool prepare(int maxRoots,int mode) {
         if (net.n<=net.s) return false;
         int style=rng(10);
-        if (mode&8) style=5+rng(2);  // V17 R16: bias to multi-root boundaries
+        if (mode&8) style=5+rng(2);  // V17: bias to multi-root boundaries
         int a=draw(2+rng(8),rng(2));
         if (a<net.s) return false;
         if (style<5 || maxRoots<2) cut(a);
