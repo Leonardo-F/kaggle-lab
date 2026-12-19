@@ -1,0 +1,250 @@
+{
+ "protocol": "research/s1/PROTOCOL.md",
+ "report": "docs/s1-2026-12-20.md",
+ "date": "2026-12-20",
+ "dev": [
+  131,
+  155
+ ],
+ "holdout": [
+  209,
+  239
+ ],
+ "holdout_run": false,
+ "reserved": [
+  341,
+  379
+ ],
+ "reserved_run": false,
+ "donor": {
+  "csv": "submissions/rectangular_core-score-22.691862509.csv",
+  "file_sha256": "e9675b84b4bf79d7197131c02fe0ac1a0c66cecd068e628a8419fe683e68fb08",
+  "layout_hash": {
+   "131": "d1c4e422c8a5407a",
+   "155": "ef56061cfaac5260"
+  },
+  "L0": {
+   "131": 12.0,
+   "155": 13.0
+  }
+ },
+ "arm_a": {
+  "probe": [
+   {
+    "n": 131,
+    "L0": 12.0,
+    "L_raw": 12.0,
+    "L_polished": 12.0,
+    "L_certified": 12.000000000026409,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "d1c4e422c8a5407a",
+    "final_hash": "b42e25680c4a1046",
+    "elapsed_s": 300.87421145802364
+   },
+   {
+    "n": 155,
+    "L0": 13.0,
+    "L_raw": 13.0,
+    "L_polished": 13.0,
+    "L_certified": 13.000000000028813,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "ef56061cfaac5260",
+    "final_hash": "569661e2c02e1343",
+    "elapsed_s": 301.0701605831273
+   }
+  ],
+  "full_diagnostic": [
+   {
+    "n": 131,
+    "L0": 12.0,
+    "L_raw": 12.0,
+    "L_polished": 12.0,
+    "L_certified": 12.000000000026409,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "d1c4e422c8a5407a",
+    "final_hash": "b42e25680c4a1046",
+    "elapsed_s": 301.0497079999186
+   },
+   {
+    "n": 155,
+    "L0": 13.0,
+    "L_raw": 13.0,
+    "L_polished": 13.0,
+    "L_certified": 13.000000000028813,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "ef56061cfaac5260",
+    "final_hash": "569661e2c02e1343",
+    "elapsed_s": 301.2423534579575
+   }
+  ]
+ },
+ "arm_b": {
+  "mondrian": [
+   {
+    "n": 131,
+    "candidate": "diamond7",
+    "L0": 12.0,
+    "L_raw": 12.0,
+    "L_polished": 12.0,
+    "L_certified": 12.000000000026425,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "5d39178fc20fcf41",
+    "final_hash": "08cbeba181271c0c",
+    "elapsed_s": null
+   },
+   {
+    "n": 131,
+    "candidate": "block174",
+    "L0": 12.0,
+    "L_raw": 12.000000000244393,
+    "L_polished": 12.000000000244393,
+    "L_certified": 12.000000000270807,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "94f367f4e58716ce",
+    "final_hash": "65fb739a2affea36",
+    "elapsed_s": null
+   },
+   {
+    "n": 131,
+    "candidate": "complement150_149",
+    "L0": 12.0,
+    "L_raw": 12.000000001238329,
+    "L_polished": 12.000000001238329,
+    "L_certified": 12.000000001264752,
+    "certified": true,
+    "improved_certified": false,
+    "raw_hash": "ec555bc1e360823e",
+    "final_hash": "9be901be9986b6e5",
+    "elapsed_s": null
+   }
+  ],
+  "band": [
+   {
+    "n": 131,
+    "candidate": "ins130_corner_18deg",
+    "L_raw": 12.0000044101532,
+    "L_polished": 12.00000438193417,
+    "L_certified": 12.000004381960443,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "2d7238df620473aa",
+    "elapsed_s": 0.714
+   },
+   {
+    "n": 131,
+    "candidate": "beam129_2",
+    "L_raw": 12.000000000027045,
+    "L_polished": 12.000000000027045,
+    "L_certified": 12.000000000027045,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "e2cd118a541f2f23",
+    "elapsed_s": 41.674
+   },
+   {
+    "n": 131,
+    "candidate": "beam126_5",
+    "L_raw": 12.000000000027077,
+    "L_polished": 12.000000000027077,
+    "L_certified": 12.000000000027077,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "e9b1c45978e096ae",
+    "elapsed_s": 33.44
+   },
+   {
+    "n": 131,
+    "candidate": "ins130_center",
+    "L_raw": 12.143573364992609,
+    "L_polished": 12.143573364992609,
+    "L_certified": 12.143573364992609,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "3e8aa8962c115e3a",
+    "elapsed_s": 0.514
+   },
+   {
+    "n": 155,
+    "candidate": "ins154_corner_46deg",
+    "L_raw": 13.000000162583714,
+    "L_polished": 13.000000162583714,
+    "L_certified": 13.000000162583714,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "cb7fe2651d03463a",
+    "elapsed_s": 0.838
+   },
+   {
+    "n": 155,
+    "candidate": "ins154_corner_45deg",
+    "L_raw": 13.000002882245157,
+    "L_polished": 13.000002882245157,
+    "L_certified": 13.000002882245157,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "29afe830522bf3d4",
+    "elapsed_s": 0.23
+   },
+   {
+    "n": 155,
+    "candidate": "ins154_axis_corner",
+    "L_raw": 13.060326176903706,
+    "L_polished": 13.060326176903706,
+    "L_certified": 13.060326176903706,
+    "certified": true,
+    "improved_certified": false,
+    "final_hash": "79b5948143596bcc",
+    "elapsed_s": 0.241
+   }
+  ],
+  "band_formal": {
+   "131": {
+    "candidate": "beam129_2",
+    "budget_s": 300.0,
+    "formal_within_budget": true
+   },
+   "155": {
+    "candidate": "ins154_corner_46deg",
+    "budget_s": 300.0,
+    "formal_within_budget": true
+   }
+  },
+  "band_best": {
+   "131": {
+    "candidate": "beam129_2",
+    "L_certified": 12.000000000027045,
+    "L_raw": 12.000000000027045,
+    "raw_hash": "e2cd118a541f2f23",
+    "final_hash": "e2cd118a541f2f23",
+    "improved_certified": false,
+    "formal_candidate": "beam129_2",
+    "formal_L_certified": 12.000000000027045,
+    "formal_elapsed_s": 41.674
+   },
+   "155": {
+    "candidate": "ins154_corner_46deg",
+    "L_certified": 13.000000162583714,
+    "L_raw": 13.000000162583714,
+    "raw_hash": "cb7fe2651d03463a",
+    "final_hash": "cb7fe2651d03463a",
+    "improved_certified": false,
+    "formal_candidate": "ins154_corner_46deg",
+    "formal_L_certified": 13.000000162583714,
+    "formal_elapsed_s": 0.838
+   }
+  }
+ },
+ "improved_certified": false,
+ "decision": "stop_s1_no_development_improvement_holdout_not_run",
+ "notes": [
+  "A: 0 accepted / 0 improved in both probe and full quench (300 s each n).",
+  "B: best certified 131=12.000000000027045, 155=13.000000162583714; all strictly > L0.",
+  "No submission, latest.json, simulator or main changes; not pushed."
+ ]
+}

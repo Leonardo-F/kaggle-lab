@@ -1,0 +1,208 @@
+{
+ "arm": "B",
+ "direction": "mondrian_composition",
+ "n": 131,
+ "L0": 12.0,
+ "donor_sha256": "e9675b84b4bf79d7197131c02fe0ac1a0c66cecd068e628a8419fe683e68fb08",
+ "donor_layout_hash": "d1c4e422c8a5407a",
+ "protocol": {
+  "shared_polish_kw": {
+   "rel0": 1e-05,
+   "rel_min": 1e-09,
+   "max_iter": 6000,
+   "max_tries": 40
+  },
+  "finalize_tol": 2e-12,
+  "budget_s": 300.0
+ },
+ "candidates": [
+  {
+   "n": 131,
+   "candidate": "diamond7",
+   "config": {
+    "template": "diamond7",
+    "diamond": 7,
+    "fill_cells": 84,
+    "n_dropped": 2,
+    "drop": [
+     0,
+     1
+    ],
+    "S": 12.0
+   },
+   "raw_hash": "5d39178fc20fcf41",
+   "min_sep_raw": -1.1102230246251565e-15,
+   "eval_elapsed_s": 0.32,
+   "L_raw": 12.0,
+   "L_polished": 12.0,
+   "squeeze_elapsed_s": 0.085,
+   "finalize_ok": true,
+   "L_final": 12.000000000026425,
+   "triage_ok": true,
+   "certified": true,
+   "L_certified": 12.000000000026425,
+   "certify_reason": "ok",
+   "final_hash": "08cbeba181271c0c",
+   "polish_kw": {
+    "rel0": 1e-05,
+    "rel_min": 1e-09,
+    "max_iter": 6000,
+    "max_tries": 40
+   },
+   "L0": 12.0,
+   "improved_certified": false,
+   "gain": -2.6425084342918126e-11,
+   "score_gain": -2.3087703388017644e-12,
+   "raw_npy": "research/s1/work/mondrian_raw_diamond7.npy"
+  },
+  {
+   "n": 131,
+   "candidate": "block174",
+   "config": {
+    "template": "block174",
+    "src_n": 174,
+    "window": [
+     1.213477318628975e-09,
+     3.7071067823797694,
+     10.0,
+     10.0
+    ],
+    "block_tiles": 89,
+    "source_window_found": [
+     0.0,
+     3.707107
+    ],
+    "drop_cells": [
+     0,
+     1
+    ],
+    "S": 12.0
+   },
+   "raw_hash": "94f367f4e58716ce",
+   "min_sep_raw": -1.1102230246251565e-16,
+   "eval_elapsed_s": 0.266,
+   "L_raw": 12.000000000244393,
+   "L_polished": 12.000000000244393,
+   "squeeze_elapsed_s": 0.157,
+   "finalize_ok": true,
+   "L_final": 12.000000000270807,
+   "triage_ok": true,
+   "certified": true,
+   "L_certified": 12.000000000270807,
+   "certify_reason": "ok",
+   "final_hash": "65fb739a2affea36",
+   "polish_kw": {
+    "rel0": 1e-05,
+    "rel_min": 1e-09,
+    "max_iter": 6000,
+    "max_tries": 40
+   },
+   "L0": 12.0,
+   "improved_certified": false,
+   "gain": -2.708073765234076e-10,
+   "score_gain": -2.366055034422343e-11,
+   "raw_npy": "research/s1/work/mondrian_raw_block174.npy"
+  },
+  {
+   "n": 131,
+   "candidate": "complement150_149",
+   "config": {
+    "template": "complement_two_blocks",
+    "src_n": [
+     150,
+     149
+    ],
+    "blockA": {
+     "n": 23,
+     "bbox": [
+      6.0,
+      4.0
+     ]
+    },
+    "blockB": {
+     "n": 40,
+     "bbox": [
+      5.0,
+      8.0
+     ]
+    },
+    "fill_cells": 68,
+    "S": 12.000000001238329
+   },
+   "raw_hash": "ec555bc1e360823e",
+   "min_sep_raw": -8.881784197001252e-16,
+   "eval_elapsed_s": 0.314,
+   "L_raw": 12.000000001238329,
+   "L_polished": 12.000000001238329,
+   "squeeze_elapsed_s": 0.229,
+   "finalize_ok": true,
+   "L_final": 12.000000001264752,
+   "triage_ok": true,
+   "certified": true,
+   "L_certified": 12.000000001264752,
+   "certify_reason": "ok",
+   "final_hash": "9be901be9986b6e5",
+   "polish_kw": {
+    "rel0": 1e-05,
+    "rel_min": 1e-09,
+    "max_iter": 6000,
+    "max_tries": 40
+   },
+   "L0": 12.0,
+   "improved_certified": false,
+   "gain": -1.2647518587982631e-09,
+   "score_gain": -1.1050188297016307e-10,
+   "raw_npy": "research/s1/work/mondrian_raw_complement150_149.npy"
+  }
+ ],
+ "best": {
+  "n": 131,
+  "candidate": "diamond7",
+  "config": {
+   "template": "diamond7",
+   "diamond": 7,
+   "fill_cells": 84,
+   "n_dropped": 2,
+   "drop": [
+    0,
+    1
+   ],
+   "S": 12.0
+  },
+  "raw_hash": "5d39178fc20fcf41",
+  "min_sep_raw": -1.1102230246251565e-15,
+  "eval_elapsed_s": 0.32,
+  "L_raw": 12.0,
+  "L_polished": 12.0,
+  "squeeze_elapsed_s": 0.085,
+  "finalize_ok": true,
+  "L_final": 12.000000000026425,
+  "triage_ok": true,
+  "certified": true,
+  "L_certified": 12.000000000026425,
+  "certify_reason": "ok",
+  "final_hash": "08cbeba181271c0c",
+  "polish_kw": {
+   "rel0": 1e-05,
+   "rel_min": 1e-09,
+   "max_iter": 6000,
+   "max_tries": 40
+  },
+  "L0": 12.0,
+  "improved_certified": false,
+  "gain": -2.6425084342918126e-11,
+  "score_gain": -2.3087703388017644e-12,
+  "raw_npy": "research/s1/work/mondrian_raw_diamond7.npy"
+ },
+ "improved_certified": false,
+ "verdict": "no certified L<L0 candidate",
+ "n155": {
+  "status": "not explored (time); same templates not run on 155"
+ },
+ "negative_results": [
+  "squeeze of every S=12 composition returns S=12.000000 (contact-locked); starts scaled to 12.27/12.46 also converge back to 12.000000",
+  "n=124..130 scaled to side ~12: no empty axis-aligned unit cell over a 50x50 offset scan; n=130 at its own L: no tilted unit square over 37 angles x 0.06 grid",
+  "pure complement diagonal template over the pieces catalog: best total 130 (S<12); with S=12 exactly only 131-tile compositions (e.g. complement150_149) are reachable",
+  "integer-bbox corner sub-blocks of rotated donors are all pure unit grids (density 1.0)"
+ ]
+}
