@@ -52,6 +52,8 @@
 - 全局当前最佳仍为 [H 132,487](../../submissions-best-2026-12-20.md)；本轮只是把 R 从 0 建立为 A=146,753 / B=146,664，未在 R 上做固定后处理，也没有与 F/H 混合。按 [V18 计划](../../roadmap/v18-plan.md)，下一步若继续 R 路线，应先冻结固定后处理预算再单列 S/F；若直接追求 131,000，则本轮不提供足够证据，仍需新的优化算子，不应继续只加共享枢纽候选或加 seed。
 - 本轮没有修改 `src/`、默认 V12、`submissions/latest.json`、`main` 或 joint；未提交 Kaggle；官方数据没有进入 Git（Kaggle 规则禁止再分发 Competition Data）。
 
+后续旧优化器/r22/reconnect 新 seed/cone 与配方并集探针见 [post-full-probes.md](post-full-probes.md)：在已测范围内同样没有降低 H=132,487。
+
 ## 复现与验证
 
 从 `competitions/santa-2026/`，在已有冻结配置上运行：
