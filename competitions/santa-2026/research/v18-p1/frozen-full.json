@@ -1,0 +1,202 @@
+{
+  "authorization": "user message: 先扩大到1000题测试吧，然后去探索新的方案或优化",
+  "bloom": {
+    "args": [
+      "6",
+      "3",
+      "2",
+      "1909"
+    ],
+    "path": "experiments/native-current/bloom",
+    "sha256": "4b1f1b3f81d7599e80302ed5ab483b7a18ec6b727622361077461b02ac2e0044"
+  },
+  "budgets": {
+    "batch_cap_note": "180 CPU seconds per 24-puzzle batch x 1000/24 = 7500; per-puzzle cap unchanged",
+    "batch_cpu_cap_seconds_per_arm": 7500.0,
+    "bloom_proposal_wall_timeout_seconds": 20.0,
+    "constructor_call_wall_timeout_seconds": 25.0,
+    "order": "official 1000-row order; 1st row A then B, 2nd B then A, alternating",
+    "puzzle_cpu_cap_seconds": 20.0,
+    "single_process_alternating": true
+  },
+  "created_utc": "2026-12-19T19:32:12.655300+00:00",
+  "data": {
+    "n": 1000,
+    "path": "data/puzzles.csv",
+    "sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+  },
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2"
+  },
+  "experiment": "V18 P1 full 1,000-puzzle expansion",
+  "outputs": {
+    "dir": "experiments/v18-p1/full",
+    "records": "records.jsonl",
+    "verification": "full-A.csv / full-B.csv"
+  },
+  "parent_frozen": {
+    "path": "research/v18-p1/frozen.json",
+    "sha256": "623b1529639f64c6f86ceb9eea58f112ac93d9fd88495430aa490d40bc08ccad"
+  },
+  "raw_config": {
+    "bands": {
+      "label": "bands88raw",
+      "params": [
+        "8",
+        "12",
+        "1",
+        "0",
+        "0.65",
+        "31",
+        "38"
+      ],
+      "seed": 524944,
+      "tool": "bands"
+    },
+    "compact": {
+      "label": "compactraw",
+      "params": [
+        "8",
+        "13",
+        "1",
+        "0",
+        "0.52",
+        "31"
+      ],
+      "seed": 710549,
+      "tool": "ladder"
+    },
+    "independent": {
+      "label": "richraw",
+      "params": [
+        "8",
+        "16",
+        "1",
+        "0",
+        "0.69",
+        "31",
+        "48"
+      ],
+      "seed": 84974,
+      "tool": "refine"
+    }
+  },
+  "schema": "v18-p1-full-freeze-1",
+  "shared_hub_config": {
+    "B_configs": [
+      "top1 hub",
+      "top1 + top2 hubs"
+    ],
+    "bloom_args": [
+      "6",
+      "3",
+      "2",
+      "1909"
+    ],
+    "candidate_cap": 2,
+    "candidate_filters": [
+      "0 < h <= value_limit",
+      "h not in starting_values",
+      "h not in targets",
+      "deduplicate",
+      "covered target group size is 2 or 3 under the frozen common-dependency cost"
+    ],
+    "extra_outputs": "hub values are appended to a copy of the puzzle target list; verification is against the original targets",
+    "fallback": "no usable shared-hub candidate: run the same raw constructor without extra targets",
+    "proposer": "frozen native bloom global_basis candidate ranking from stderr",
+    "selection": "shortest legal program; ties keep the earlier config (top1 only)"
+  },
+  "source_sha256": {
+    "research/joint-search/replay.cjs": "5f20423a22d9c52768d706186cf4daee619e5e1439f2f3d53c3331f9840c838b",
+    "research/joint-search/run.py": "0d1591c2fdad10597f66c106d55e482376b0b786e4e762b6438c1fc6abff6278",
+    "research/v18-p1/cohorts.py": "113f23aa798cc3d16a7ffcbe4962f2314ef685352b8802877029fbdb7fed1f94",
+    "research/v18-p1/freeze.py": "0f937256da5973b95e063f506582ce4b2d626f10baea81b754e9b048aa3678e7",
+    "research/v18-p1/freeze_full.py": "ac3b5e416ce1cc9a2b6a387ae78c72f30bf7f6ffdd2d4ae7d35d97595389032e",
+    "research/v18-p1/run_batch.py": "2306a4f5bd1a4d1ad93b016fca1c299a952e6372e38d69737f0bdb117ee356bc",
+    "research/v18-p1/run_full.py": "fe309659a126de9eff3890caa64d2825f86a4b0588fcf4efb6c502c170914d4c",
+    "research/v18-p1/shared_hub.py": "0fe6b99c9ae2d885493e54f504972be595e67a83714dd3bc0c498295db90cbec",
+    "src/algorithms/common.py": "bc54261a460c2bfbfd412374cfff716f12b637f4f7bffd2bcfae15db214ee934",
+    "src/algorithms/cone_graph.py": "493b73fe70275d9a1a45635d1ca0d463a6287678d2fbb00e252aed2472e63c00",
+    "src/algorithms/construct.py": "d4663100a0db5d4710bb0aa081ca81e3abc5699026f17e19b2f040748c6301a6",
+    "src/algorithms/graph.py": "bfb908bfe9c9284ebc1d7832dfbf59a710c81bbd73114a1151634232f3f26edf",
+    "src/algorithms/native/build.py": "4473a6c4ad4593e974e01331f839f88252b7a4a74ba077d6363706bfdd1be1c4",
+    "src/algorithms/native/fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
+    "src/algorithms/optimizer_inputs.py": "395f033a9d8732f0ae2b662b5d30081495b30d30049e877944125522306586b0",
+    "src/algorithms/schedule.py": "adbf47d2c350eccbcc3630e31d34287d46c0731ea1ac29aa5dc2e362abbfced2",
+    "src/algorithms/schedule_local.py": "50d1d343422573a7ada6a016cdef257f8bcf2da64bf313ac2a7b90d54ee5115a",
+    "src/verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"
+  },
+  "tools": {
+    "bands": {
+      "manifest": {
+        "compiler": "/usr/bin/clang++",
+        "flags": [
+          "-O3",
+          "-std=c++17"
+        ],
+        "sha256": "3e04a537f5a7337d4743eec07db3341623a071752c03b390f4070b07224aaee0",
+        "sources": {
+          "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+          "bands.cpp": "4c782279303754d12c8915c0a4f4ad4fe543898c1339973983c8a93e578e6293",
+          "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+          "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+          "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+          "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+          "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+          "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+          "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+        },
+        "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+      },
+      "path": "experiments/v18-p1/tools/bands",
+      "sha256": "3e04a537f5a7337d4743eec07db3341623a071752c03b390f4070b07224aaee0"
+    },
+    "ladder": {
+      "manifest": {
+        "compiler": "/usr/bin/clang++",
+        "flags": [
+          "-O3",
+          "-std=c++17"
+        ],
+        "sha256": "b27f06da7f1937b807856b5cd7aac4e9f1a483be7845adaca0d842bd0985cd93",
+        "sources": {
+          "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+          "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+          "ladder.cpp": "7da0d2e223e5377e2fba6e81c908175c0b3ffee04602c7d08ec8bd097601f5da",
+          "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+          "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+          "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+          "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+          "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+        },
+        "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+      },
+      "path": "experiments/v18-p1/tools/ladder",
+      "sha256": "b27f06da7f1937b807856b5cd7aac4e9f1a483be7845adaca0d842bd0985cd93"
+    },
+    "refine": {
+      "manifest": {
+        "compiler": "/usr/bin/clang++",
+        "flags": [
+          "-O3",
+          "-std=c++17"
+        ],
+        "sha256": "b008555e70ebf622d7d6d0682fc02886a4224871a98f615e9589215e944a88ae",
+        "sources": {
+          "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+          "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+          "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+          "refine.cpp": "82913bc6f47e91f44d22bbca1bc92233f7c8a39826b502cfee5cb0721dda3bda",
+          "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+          "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+          "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+        },
+        "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+      },
+      "path": "experiments/v18-p1/tools/refine",
+      "sha256": "b008555e70ebf622d7d6d0682fc02886a4224871a98f615e9589215e944a88ae"
+    }
+  }
+}
