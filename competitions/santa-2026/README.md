@@ -6,17 +6,17 @@
 
 | 口径 | 本地成绩 | 含义 |
 | --- | ---: | --- |
-| R：纯构造裸分 | 未取得千题成绩 | 禁用内外图改写，只构造、合法调度；V18 优先研究 |
+| R：纯构造裸分 | 未取得千题成绩 | 禁用内外图改写，只构造、合法调度；V18 P1 24+24 小批通过（未扩样），见 [报告](docs/reports/v18-p1/report.md) |
 | 默认 V12 | 155,443 | 1,000 题从题面独立求解，含自身构造/搜索，不能当作 R |
 | S：联合构造导出 | 139,435 | 历史独立构造组合，含部分内层图交换，不是 R |
 | F：V17 独立优化 | 133,345 | 137,137 步独立父解经 11 次接续优化，未混入历史答案 |
 | H：V17 历史融合归档 | **132,487** | 136,460 步融合父解经多轮优化与 F 融合，现为唯一维护的逐题最短归档 |
 
-F/H 均已通过官方千题 Python 与 BigInt 双回放，非 Kaggle 榜单分数；目标严格低于 130,000 尚未达到。现有 V17 多根重接在生产 CLI 中是**显式可选优化器**，不是一次调用生成 132,487 的求解器；默认 V12、默认优化策略 r22 及 [latest.json](submissions/latest.json) 保持原样。详见 [V17 历史记录](docs/v17-2026-12-19.md)、[逐题来源及归档整理](docs/submissions-best-2026-12-20.md)、[V18 计划](docs/roadmap/v18-plan.md)。
+F/H 均已通过官方千题 Python 与 BigInt 双回放，非 Kaggle 榜单分数；目标严格低于 130,000 尚未达到。现有 V17 多根重接在生产 CLI 中是**显式可选优化器**，不是一次调用生成 132,487 的求解器；默认 V12、默认优化策略 r22 及 [latest.json](submissions/latest.json) 保持原样。详见 [V17 历史记录](docs/v17-2026-12-19.md)、[逐题来源及归档整理](docs/submissions-best-2026-12-20.md)、[V18 P1 小批报告](docs/reports/v18-p1/report.md) 与 [V18 计划](docs/roadmap/v18-plan.md)。
 
 ## 运行
 
-从仓库根目录进入 `competitions/santa-2026/`。需要 POSIX（Linux/macOS）、支持 `__int128` 的 C++17 编译器、Python（推荐 3.13），双回放另需 Node.js。官方题面自行放入本地 `data/puzzles.csv`（不提交 Git）。练习集或官方格式子集也可运行。
+从仓库根目录进入 `competitions/santa-2026/`。需要 POSIX（Linux/macOS）、支持 `__int128` 的 C++17 编译器、Python（推荐 3.13），双回放另需 Node.js。官方题面自行放入本地 `data/puzzles.csv`；Kaggle 规则不允许再分发 Competition Data，因此 `data/` 不提交 Git。练习集或官方格式子集也可运行。
 
 ```bash
 python -m pip install -r requirements.txt

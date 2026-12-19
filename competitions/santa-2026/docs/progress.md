@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · V18 P1 共享分解对照（dev/check 过门槛，未扩样）
+
+按 [V18 计划](roadmap/v18-plan.md) 只做 P1：冻结与 V17 R03 不重叠的 24+24 固定分层题单；A 为 E1 原始构造（richraw/bands88raw/compactraw，8 次、关闭 walk/polish），B 仅从 Bloom `global_basis` 的共同依赖成本排名中取覆盖 2–3 个目标的共享枢纽，最多两个候选配置，用相同原始构造器强制计算共享枢纽并逐题择短。dev `3,953→3,942`（+11，9/11/4 胜平负），check `4,085→4,078`（+7，12/1/11），两批各 24/24 合法并通过 Python+BigInt 回放，无超时/失败，单臂实际 CPU 低于 180 秒。B 仅 top1 单构造在 check 为 −3，compact 两批净负，B 成本约 2.5–2.8× A，因此只列为扩样候选：未跑千题，未做固定后处理，未启动 P2/P3，未改默认或 `latest.json`。逐题来源、成本、回退结构、冻结哈希与复现命令见 [V18 P1 报告](reports/v18-p1/report.md)、[逐题台账](reports/v18-p1/rows.csv) 和 [指标](reports/v18-p1/metrics.csv)。
+
 ## 2026-12-20 · V17 可选生产接入与 V18 计划
 
 `src/graph_solver.py --mode optimize --strategy reconnect-multi` 接入冻结多根重接。官方确定性 12 题 F0 样本 2,414→2,376，9 改善/3 持平/0 退化；千题 H 低预算接口冒烟 132,487→132,487，输出字节一致，均通过 Python + BigInt。默认 V12/r22、归档指针均未改。详见 [接入验收](v17-src-acceptance.md)，[V18 计划](roadmap/v18-plan.md) 尚未启动，先降低真实裸分 R，再做同预算优化器对照。
