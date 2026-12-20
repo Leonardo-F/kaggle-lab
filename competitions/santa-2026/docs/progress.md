@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · 新从零基线接 V17 R04/R06：134,821；与 H 逐题择短到 132,340
+
+在 137,031 新从零基线上按 V17 F 序列跑 R04（135,296，−1,735；历史同轮 135,330）与 R06（134,821，−475；历史 134,835）。R06 结果与当前 H 逐题严格取短为 **132,340**（74 题省 147）。R09 reconnect-long 正在跑。证据 [r04-r06-summary.json](reports/v17f/r04-r06-summary.json)、[V17-F 接入](v17f-src-continuation.md)。
+
 ## 2026-12-20 · V17 F 线 11 轮续跑入口接入 `src`（`--strategy v17-f`）
 
 之前 `src` 只有单轮 `reconnect-multi`；本次新增 `v17-f` 冻结 11 轮（R04–R27）续跑策略与 `reconnect` 原生 kernel（KERNELS 18→19），`graph_solver.py --mode optimize --strategy v17-f --baseline ...` 可在显式基线上执行整条 V17 独立 F 序列。定向测试 7 项通过、4 题真实 CLI smoke 通过（11×4 次调用、0 失败、输出不变为合法基线）；R19/R23 生产入口按全量运行。千题收益验证正在新 from-scratch 137,031 基线上进行。详见 [V17-F 接入记录](v17f-src-continuation.md)。

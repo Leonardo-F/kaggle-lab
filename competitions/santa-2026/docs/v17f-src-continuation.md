@@ -51,3 +51,14 @@ python src/verify.py data/puzzles.csv experiments/v17f-out.csv
 - 还没有用 `v17-f` 对 F0 做完整 11 轮千题复跑并声明复现 133,345；不能把“代码接入”说成“已复现历史 F”。
 - 也没有改变 `submissions/latest.json`、默认 `SOLVER_VERSION` 或当前唯一归档 H=132,487。
 - `docs/reports/v17.json` 与 H 的 `latest.json` 指针保持原样；该策略是优化器入口，不冒充新的独立构造版本。
+
+## 千题实测进展（新 from-scratch 137,031 基线）
+
+实际用研究 `run.py` 按同一 R04→R27 参数序列运行（`src --strategy v17-f` 的完整千题复跑仍待结束）：
+
+| 轮 | 基线 | 结果 | 净省 | 严格改善 | 与当前 H 逐题择短 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R04 | 137,031 | **135,296** | −1,735 | 676 | 132,389（51 题省 98） |
+| R06 | 135,296 | **134,821** | −475 | 311 | 132,340（74 题省 147） |
+
+两轮均有 Python + BigInt 1,000/1,000 回放一致；历史同序列 R04/R06 为 135,330/134,835，新基线到 R06 已比历史低 14 步。R09（reconnect-long，seed 347019，trials 2600）正在运行；后续按 R11→R14→R17→R19→R21→R23→R25→R27 继续。逐轮证据在 [r04-r06-summary.json](reports/v17f/r04-r06-summary.json) 与 `reports/v17f/validation/`。
