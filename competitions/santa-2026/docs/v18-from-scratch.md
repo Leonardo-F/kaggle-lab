@@ -70,3 +70,8 @@ node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/full-
 ```
 
 V17 本身不是从题面求解版本：它从 F0=137,137 / H0=136,460 接续多轮重接与融合；`reconnect-multi` 是显式优化器策略，需要 `--baseline`。它与 v18 的从零结果不在同一口径。下一步先用 v18 作为新的从零起点，接 V17 优化器做小批/千题优化对照，再继续把研究线的更强构造组合并入 `src`，直到两个目标都达标。
+
+
+## 再续：V17 F 序列后到 133,287（低于历史 F=133,345）
+
+将上述 137,031 作为新的从零父解，按 V17 独立 F 序列继续 10 轮 reconnect（R04→R27，R23 跳过、R25 全量）：最终 **133,287**，1,000/1,000 Python+BigInt 合法。它比历史从零 F0 137,137 低 3,850，并比历史独立优化后 **F=133,345 低 58**；因此新的从零求解器路线本身已强于历史从零结果。与当前最佳逐题择短得 **131,801**（仍在 v21 pass3）。详见 [V17-F 接入](v17f-src-continuation.md)、[full-chain-summary](reports/v17f/full-chain-summary.json)。

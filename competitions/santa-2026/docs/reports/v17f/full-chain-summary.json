@@ -1,0 +1,111 @@
+{
+  "chain": "V17 independent F sequence on new from-scratch base (research run.py; R23 skipped, R25 runs seed604726 full)",
+  "delta_vs_F": -58,
+  "delta_vs_F0": -3850,
+  "final": 133287,
+  "historical_F": 133345,
+  "historical_F0": 137137,
+  "start": 137031,
+  "steps": [
+    {
+      "after": 135296,
+      "before": 137031,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R04",
+      "saved": 1735,
+      "submission_sha256": "6f0682d1f496ac6154090b797045b0b54e1615aad9b2d2603dce20678c6687b3",
+      "wins": 1000
+    },
+    {
+      "after": 134821,
+      "before": 135296,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R06",
+      "saved": 475,
+      "submission_sha256": "b26ecdc22f15ee4b6a79453c32cf977000936acc44d53164d3aff1223ba1cebe",
+      "wins": 1000
+    },
+    {
+      "after": 134301,
+      "before": 134821,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R09",
+      "saved": 520,
+      "submission_sha256": "3999fc033fd3b91b0a6735d807986ddf7db45b40b30343edfeea025d71652805",
+      "wins": 1000
+    },
+    {
+      "after": 133987,
+      "before": 134301,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R11",
+      "saved": 314,
+      "submission_sha256": "857038576b2b78eb345f74e461c33ae24058eb3d8eb51fd2fdc0ed6b100444e7",
+      "wins": 1000
+    },
+    {
+      "after": 133807,
+      "before": 133987,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R14",
+      "saved": 180,
+      "submission_sha256": "f08acb2b8136d5da3c28ac34d29bf5419b3e50139a8765c2c20eb8cc4bd11156",
+      "wins": 1000
+    },
+    {
+      "after": 133573,
+      "before": 133807,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R17",
+      "saved": 234,
+      "submission_sha256": "281f33b04bd814e7257e09cacb6a4f7430dad3e4a03b186e103efe61dd8a3090",
+      "wins": 1000
+    },
+    {
+      "after": 133494,
+      "before": 133573,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R19",
+      "saved": 79,
+      "submission_sha256": "8504b273798e98702bdfdfd05a03a1b17f636047ce09252c67a92580030e4c60",
+      "wins": 1000
+    },
+    {
+      "after": 133406,
+      "before": 133494,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R21",
+      "saved": 88,
+      "submission_sha256": "373035a62e017ba97b8ae5705289331db9267817ee4cd785444d86ce45ee4910",
+      "wins": 1000
+    },
+    {
+      "after": 133360,
+      "before": 133406,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R25",
+      "saved": 46,
+      "submission_sha256": "564b39f8a03e25bad77955cc92c47934817bf63b6c4c733dcb2fb8ab889fec06",
+      "wins": 1000
+    },
+    {
+      "after": 133287,
+      "before": 133360,
+      "max_steps": 295,
+      "python_bigint_equal": true,
+      "round": "R27",
+      "saved": 73,
+      "submission_sha256": "49774103e99d6fc50a684681ac7622015266ee607222d17b7f9296c1ad2c6345",
+      "wins": 1000
+    }
+  ]
+}
