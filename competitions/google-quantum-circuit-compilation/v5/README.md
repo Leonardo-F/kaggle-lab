@@ -74,4 +74,4 @@ receipt and the full-size DQI historical-structure baseline receipt
 This is above both the mainline V3.7 record (6.43211) and the 7.34171 V4
 historical best / V5 gate. **Caveat:** the DQI entry is still the ported
 historical-structure baseline (a verified control), not a new V5 readout;
-the new DQI readout (`P1/q_L`) remains projection only. To reach the >=8.0 target another 1.169x product improvement is needed (e.g. DQI <=0.803e12, chemistry <=1.96e9, or Invsqrt <=132.6k with the other two fixed).
+the new DQI readout (`P1/q_L`) remains projection only. To reach the >=8.0 target another 1.155x product improvement is needed (e.g. DQI <=0.877e12, chemistry <=1.983e9, or Invsqrt <=143.3k with the other two fixed).

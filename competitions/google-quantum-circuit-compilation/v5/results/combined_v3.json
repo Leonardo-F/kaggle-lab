@@ -18,5 +18,5 @@
     "dfthcsos": "new V5 quant11 candidate (11-bit angles + V5 loader, weight/row optimization); 64-shot original verifier PASS (254,464 shots)",
     "dqi": "ported historical-structure full-size baseline; 102,400-shot original verifier PASS; NOT a new V5 readout"
   },
-  "caveat": "DQI is a control baseline (byte-identical to the old V3.7 circuit); the new P1/q_L readout is projection only. Gate crossed at 7.62445; target >=8.0 (product gap 1.169x) not yet reached; the DQI clean-room readout remains missing."
+  "caveat": "DQI is a control baseline (byte-identical to the old V3.7 circuit); the new P1/q_L readout is projection only. Gate crossed at 7.62445; target >=8.0 (product gap 1.155x) not yet reached; the DQI clean-room readout remains missing."
 }
