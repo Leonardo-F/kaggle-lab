@@ -1,6 +1,6 @@
 # V19：把 137,031 的从零阶段链接入 `src`（`--version v19`）
 
-状态：**实现与 6 题逐字节等价核对已完成；千题认证已从 checkpoint 续跑（此前 137/1000 行全部与 research 链逐字节一致，尚未宣称认证）。**
+状态：**已接入 `src` 并通过千题认证：`--version v19` 1,000/1,000 = 137,031，输出与研究链逐字节相同（SHA-256 `4bd4c2ce…b0621`）。**
 
 2026-12-20 的从零研究链把 `--version v18` 的 145,865 压到 **137,031**（比历史从零父解
 F0=137,137 低 106），证据见 [V18 从零接入](v18-from-scratch.md) 与
@@ -52,7 +52,7 @@ F0=137,137 低 106），证据见 [V18 从零接入](v18-from-scratch.md) 与
 `fromscratch-...-split2-cascade.csv`**。另用 5 道最短题走完整 CLI
 （`--version v19 --checkpoint ...`），5/5 合法、11 步，3.7 秒。
 
-## 千题运行（进行中）
+## 千题认证（完成）
 
 ```sh
 python src/algorithms/native/build.py
@@ -63,7 +63,11 @@ python src/verify.py data/puzzles.csv experiments/v19-full/v19.csv
 node research/joint-search/replay.cjs data/puzzles.csv experiments/v19-full/v19.csv
 ```
 
-运行目录：`experiments/v19-full/`（本地、git-ignored）。checkpoint 至 2026-12-20 11:39 已有 137/1000 行，**137/137 与 research 链 `fromscratch-...-split2-cascade.csv` 程序逐字节一致**；2026-12-20 晚用 `--resume` 以 8 jobs 继续剩余 863 行。完成前不把 v19 的千题分数写成已认证；若与 137,031 有逐题差异，以该次输出和双回放为准并在此记录。
+2026-12-21 00:35，`--version v19` 千题运行完成（此前 checkpoint 137/1000，11:39 后用 `--resume`、8 jobs 续跑剩余 863 行）：
+
+- **137,031 步、最长 295、1,000/1,000 合法**；`src/verify.py` 与 BigInt 回放一致。
+- 输出 SHA-256 `4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621`，与研究链 `fromscratch-...-split2-cascade.csv` **逐字节相同**。
+- 证据：[summary.json](reports/v19-from-scratch/summary.json)、[python](reports/v19-from-scratch/validation/v19.python.json)、[bigint](reports/v19-from-scratch/validation/v19.bigint.json)；运行目录 `experiments/v19-full/`（本地、git-ignored）。
 
 ## 与 V17 `v17-f` 的关系
 

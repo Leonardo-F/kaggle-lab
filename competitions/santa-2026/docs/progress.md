@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-21 00:35 · `--version v19` 千题认证完成：137,031，输出与研究链逐字节相同
+
+`--version v19` 从 checkpoint 137/1000 以 `--resume`、8 jobs 续跑完成 1,000/1,000：**137,031 步、最长 295**，`src/verify.py` 与 BigInt 双回放一致；输出 SHA-256 `4bd4c2ce…b0621` 与研究链 `fromscratch-...-split2-cascade.csv` **逐字节相同**，说明 `src` 的 v19 实现与 research 链完全等价。证据 [summary.json](reports/v19-from-scratch/summary.json)、[python](reports/v19-from-scratch/validation/v19.python.json)、[bigint](reports/v19-from-scratch/validation/v19.bigint.json)。
+
 ## 2026-12-20 晚 · 131,590 提升为当前最佳：V18 正式报告与 `latest.json`
 
 按用户指示把最终候选 `merged-H-r27-v21-pass5.csv` 复制为 [`submissions/joint-best-per-puzzle-score-131590.csv`](../submissions/joint-best-per-puzzle-score-131590.csv)（SHA-256 `1c1a7f3b…ad4c5`，1,000/1,000 Python+BigInt 一致，最长 290），新增 [V18 正式报告](reports/v18.json) 并把 [submissions/latest.json](../submissions/latest.json) 从 V17 改为指向 V18；正式成绩表新增 V18 行（相对 V17 改善 415 / 持平 585 / 0 退化，省 897 步）。V17 的 132,487 CSV 作为前一代归档保留。互动报告重建、报告/统一构建 `--check` 与报告测试通过。
