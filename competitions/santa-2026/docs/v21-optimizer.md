@@ -1,0 +1,40 @@
+# v21.6 value-set annealer：对现有 CSV 的新优化器（2026-12-20）
+
+状态：**已接入 research 驱动的完整千题 10 秒 pass 正在运行；随机 12 题探针 3/12 改善（−4）。**
+
+## 为什么用它
+
+H=132,487 上，之前的本地算子已几乎饱和：V17 R08 的 walk/split/cascade、r22/reconnect 新种子、Rudolph polish、CP-SAT 单题重组等都只有 0–3 步或 0 收益（[公开方案笔记](public-solution-notes.md)、[V18 探针](reports/v18-p1/post-full-probes.md)）。公开的 **v21.6 triwalk_pro** 是值集合退火器，和 `walk` 不同：它有 ±6 cost-0 anchor windows、overshoot division lift、SLACK 排序、Depth-3 MITM、目标锥嫁接等新移动；在 12 道随机 H 题、10 秒/题、`--multi-temp` 下实测：
+
+- 改善 **3/12** 题，合计 **1,193 → 1,189（−4）**；三条改善分别 −1/−2/−1。
+- 输出经 `src/verify.py` 12/12 合法回放（独立于 v21 自身校验）。
+- 这是一个小样本探针，不是全量成绩；说明它能在 H 上找到之前本地算子找不到的合法改进。
+
+## 来源、许可与边界
+
+- 唯一来源：Kaggle 公开数据集 [v21.6 Frontier 126756 & CPU/GPU Solvers](https://www.kaggle.com/datasets/vibekaggler/santa-2026-v216-frontier-126756) 的 `v21_triwalk_pro.cpp`、`reg_compiler.cpp`（Apache-2.0，作者 `vibekaggler`/Catalyst；文件头保留 upstream credits）。
+- 文件原样放在 [research/v21/](../research/v21/)，SHA-256 与来源见 [NOTICE.md](../research/v21/NOTICE.md)。
+- **没有读取、复制或合并任何公开前沿程序 CSV**（包括 v21_126756.csv、Hillside frontier 等）；输入只是我们自己的 H、新从零候选或它们的逐题择短结果。公开前沿只用于差距对照。
+- 它不是 `src` 生产求解器的依赖；目前是 `research/v21` 的可复现优化器驱动。若后续全量收益通过并稳定，可再评估是否作为显式策略接入。
+
+## 复现
+
+```sh
+cd competitions/santa-2026
+python research/v21/build.py
+python research/v21/run.py data/puzzles.csv \
+  experiments/v18-src/v17f/merged-H-r14.csv \
+  experiments/v18-src/v17f/merged-H-r14-v21-10s.csv \
+  --time 10 --seed 20261220 --shards 8 --jobs 8 \
+  --report experiments/v18-src/v17f/merged-H-r14-v21-10s.json
+python src/verify.py data/puzzles.csv experiments/v18-src/v17f/merged-H-r14-v21-10s.csv
+node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/v17f/merged-H-r14-v21-10s.csv
+```
+
+本机 macOS 没有 OpenMP，`build.py` 不带 `-fopenmp` 编译，v21 以单线程运行；驱动按题号切 8 个 shard 并发运行（每 shard 单线程），总时间约 `time × ceil(1000/8)`。驱动只接受严格更短且回放合法的候选，输出后再由独立 verifier 与 BigInt 回放验证。
+
+## 与 V17 `v17-f` 的关系
+
+- `v17-f` 是 V17 独立 F 序列的冻结 `reconnect` 多轮策略（见 [V17-F 接入](v17f-src-continuation.md)）。
+- v21 是**外部开源**值集合退火优化器，作用于显式输入 CSV（如 H+新从零逐题最佳）。它可以作为 H 的进一步优化 pass，而不是从零构造器。
+- 当前验证中：H + R14 逐题最佳为 **132,174**（141 题省 313，Python 回放通过）；以此作为 v21 10 秒 pass 的输入。R17…R27 的 V17 F 续跑与 v21 余下 pass 仍待运行。
