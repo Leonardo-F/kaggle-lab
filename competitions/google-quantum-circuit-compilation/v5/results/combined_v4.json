@@ -1,0 +1,22 @@
+{
+  "label": "V5 verified combination v4 (2026-12-20)",
+  "gate": 7.341710432748212,
+  "overall_score": 7.649034990414156,
+  "passes_gate": true,
+  "costs": {
+    "invsqrt": 163945.57875952683,
+    "dqi": 1013400295213.0432,
+    "dfthcsos": 2290606086.121069
+  },
+  "receipts": {
+    "invsqrt": "v5/invsqrt/results/invsqrt_v5_64shot.json",
+    "dqi": "v5/dqi/results/full_old_verify102400.json",
+    "dfthcsos": "v5/dfthcsos/results/quant11_64shot.json"
+  },
+  "scope": {
+    "invsqrt": "new V5 circuit_v5 (3-block carry split); 64-shot original verifier PASS (200,540,928 shots)",
+    "dfthcsos": "new V5 quant11 candidate (11-bit angles + V5 loader, weight/row optimization); 64-shot original verifier PASS (254,464 shots)",
+    "dqi": "ported historical-structure full-size baseline; 102,400-shot original verifier PASS; NOT a new V5 readout"
+  },
+  "caveat": "DQI is a control baseline (byte-identical to the old V3.7 circuit); the new half-Euclid readout is numerical-only. Gate crossed at 7.64903; target >=8.0 needs 1.144x product improvement (DQI <=0.886e12, chemistry <=2.002e9, or Invsqrt <=143.3k); clean-room DQI readout remains missing."
+}

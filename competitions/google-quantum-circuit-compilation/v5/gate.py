@@ -20,7 +20,7 @@ from v5.spec import DEFAULT_SHOTS, V4_BEST_OVERALL, V37_OVERALL
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_RECEIPTS = {
-    'invsqrt': ROOT / 'invsqrt' / 'results' / 'invsqrt_v4_64shot.json',
+    'invsqrt': ROOT / 'invsqrt' / 'results' / 'invsqrt_v5_64shot.json',
     'dqi': ROOT / 'dqi' / 'results' / 'full_old_verify102400.json',
     'dfthcsos': ROOT / 'dfthcsos' / 'results' / 'quant11_64shot.json',
 }
