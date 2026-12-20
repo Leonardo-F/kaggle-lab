@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · v21 第五轮 pass：当前候选 131,590
+
+在 131,642 上以 10 秒×8 分片（seed 20261225）得 **131,590**（−52，45 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 897；距 130,000 尚差 1,590。v21 各轮收益 142/113/80/44/52，趋于收敛。见 [v21 优化器](v21-optimizer.md)、[pass5-summary](reports/v21/pass5-summary.json)。
+
 ## 2026-12-20 · 带自有历史 variants 的 v21 pass4：当前候选 131,642
 
 在 131,686 上以 `--variants-jsonl history-variants.jsonl` 跑 10 秒 pass（seed 20261224，8 分片）：**131,642**（−44，41 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 845；目标 130,000 仍未达到。见 [v21 优化器](v21-optimizer.md)、[pass4-summary](reports/v21/pass4-summary.json)。

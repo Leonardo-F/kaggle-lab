@@ -1,0 +1,49 @@
+{
+  "bigint": {
+    "max_steps": 290,
+    "puzzles": 1000,
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "score": 131590,
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+    "submission_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+    "validated": 1000
+  },
+  "improved": 45,
+  "input": "previous best 131,642",
+  "input_score": 131642,
+  "output_score": 131590,
+  "output_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+  "params": {
+    "seed": 20261225,
+    "shards": 8,
+    "temp_mode": "multi",
+    "time": 10.0
+  },
+  "pass": 5,
+  "python": {
+    "max_steps": 290,
+    "puzzles": 1000,
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "score": 131590,
+    "submission_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+    "validated": 1000
+  },
+  "python_bigint_equal": true,
+  "raw_report": {
+    "improved": 45,
+    "input": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass4-var.csv",
+    "input_score": 131642,
+    "invalid_candidates": [],
+    "log_dir": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass5.v21",
+    "missing_from_shards": [],
+    "output": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass5.csv",
+    "puzzles": 1000,
+    "saved": 52,
+    "score": 131590,
+    "seed": 20261225,
+    "shards": 8,
+    "temp_mode": "multi",
+    "time": 10.0
+  },
+  "saved": 52
+}

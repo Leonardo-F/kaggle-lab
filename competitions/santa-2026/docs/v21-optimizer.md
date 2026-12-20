@@ -1,6 +1,6 @@
 # v21.6 value-set annealer：对现有 CSV 的新优化器（2026-12-20）
 
-状态：**三轮千题 10 秒 pass + top-200 30 秒 + 带自有历史 variant 的第四轮 10 秒 pass 已完成：当前候选 **131,642**（自 H 132,487 起 −845）。**
+状态：**五轮千题 10 秒 pass（第四轮带自有 variants）+ top-200 30 秒完成：当前候选 **131,590**（自 H 132,487 起 −897）。**
 
 ## 为什么用它
 
@@ -81,3 +81,10 @@ node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/v17f/
 - 输出 **131,642**（−44，41 题；0 非法/缺失），Python+BigInt 1,000/1,000 一致，SHA-256 `6cba51c7…`。
 - 相比不带 variants 的 pass 收益更小（耗时也更长，约 30 分钟）；保留为证据，不把 variants 当成主要收益来源。
 - 证据：[pass4-summary.json](reports/v21/pass4-summary.json)、[pass4-report.json](reports/v21/pass4-report.json)。
+
+
+## 第五轮 pass（无 variants）
+
+- 输入 131,642；`--time 10 --seed 20261225 --shards 8`；输出 **131,590**（−52，45 题；0 非法/缺失），Python+BigInt 一致，SHA-256 `1c1a7f3b…`。
+- 证据：[pass5-summary.json](reports/v21/pass5-summary.json)、[pass5-report.json](reports/v21/pass5-report.json)。
+- 当前混合候选 131,590；距离 130,000 还差 1,590。v21 单轮边际收益已从 142 → 113 → 80 → 44 → 52，趋于收敛。
