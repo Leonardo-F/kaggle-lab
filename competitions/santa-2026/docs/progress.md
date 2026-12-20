@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · v21 值集合退火首轮千题 pass：132,174 → 132,032（−142）
+
+公开 Apache-2.0 v21.6 退火器接入 research 驱动后，首轮在 H+新从零 R14（132,174）上以 10 秒/题、8 分片跑完：**132,032**，109 题缩短、共省 142 步；Python+BigInt 双回放 1,000/1,000 一致，0 个非法候选。较原 H=132,487 低 455；纯从零 R14 为 133,807，R17 正在继续。证据 [v21 优化器](v21-optimizer.md)、[pass1-summary](reports/v21/pass1-summary.json)。
+
 ## 2026-12-20 · V19 从零阶段链接入 `src`（`--version v19`）
 
 把 137,031 的研究从零链实现为生产 `--version v19`：新增 `staged_v19.py`（v18 raw → ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2/cascade 的冻结配置与题域筛选），把 `cold/split/cascade/walk/latent` 五个原生工具及其头文件合入 `src/algorithms/native/`（KERNELS 19→24），新增 v19 路由与源码/题域单测。六道覆盖三层的题与 research 链输出程序**逐字节相同**（239/255/197/110/136/178）；Santa 全量测试 152 项通过（1 skip），Web 源码指纹 `web/build/santa-review.json` 已按审核刷新，统一构建与报告 `--check` 通过。千题 v19 运行（`experiments/v19-full/v19.sqlite` 检查点）进行中，完成前不宣称 137,031 已由 v19 认证。见 [V19 从零接入](v19-from-scratch.md)。
