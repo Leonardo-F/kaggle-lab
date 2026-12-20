@@ -1,5 +1,7 @@
 # DFTHCSOS post-E1 cost probe (J=3 12-bit candidate)
 
+> Historical: superseded by the verified 11-bit candidate in [`QUANT11_REPORT.md`](QUANT11_REPORT.md) (score 2,290,606,086.12).
+
 **Result: legal, officially verified candidate at `score = 2,475,378,857.88`
 (Q=670, T=74,939), 1-shot, 4-shot and default 64-shot official `PASS`.  This is 2.31% below
 the V5 J=2 baseline-loader candidate (2,534,009,229.43).** The overall V5

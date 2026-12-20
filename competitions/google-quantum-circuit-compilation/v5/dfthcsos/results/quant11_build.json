@@ -1,0 +1,20 @@
+{
+  "status": "built",
+  "output": "/tmp/v5-dfthcsos-q11",
+  "num_circuits": 25,
+  "batch_size_J": 3,
+  "brot": 11,
+  "low_bits": 6,
+  "bank_bits": 4,
+  "shared_high": false,
+  "angle_qubits_max": 127,
+  "angles_toffoli_per_pass": 27689,
+  "angles_toffoli_both_passes": 55378,
+  "heuristic_toffoli": 13457,
+  "T_total_projected": 68835,
+  "Q_total_projected": 667,
+  "seconds": 4.3,
+  "source_npz": "v5/dfthcsos/results/quant11_candidate.npz",
+  "source_npz_sha256": "6e9c9c415a92d3da8fc8be88f0f82926340d9741c7b6b420ed8f7db5dfb2f264",
+  "submission_npz_sha256": "08be5c7f22795349c248b2856cd31f545dcaed5acdde7f9eaeab7dada6494f89"
+}

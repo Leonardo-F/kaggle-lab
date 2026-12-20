@@ -9,7 +9,7 @@ cd competitions/google-quantum-circuit-compilation
 PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B \
   -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
 PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B -m v5.gate \
-  --output v5/results/gate_v2.json
+  --output v5/results/gate_v3.json
 ```
 
 Current slice (M1):
@@ -49,26 +49,28 @@ official data directory (the directory containing `verifiers/`).
   the continuous gate**: `error_2=0.244` vs `0.016`. Spectral tails and the
   J=13 resource correction (projected `0.588e9` at λ=49.301) are recorded in
   `v5/dfthcsos/E1_REPORT.md`; no candidate circuit yet.
-  **Current legal V5 candidate** (`baseline_j3_candidate.py`, J=3, low3/bank6):
-  25 ANGLE circuits, 123 qubits, Q=670, T=74,939 (angle 61,182 + heuristic
-  13,757), λeff=49.301; original verifier 1-shot, 4-shot and default 64-shot
-  PASS, `score=2,475,378,857.88`. The earlier J=2 loader candidate
-  (`baseline_candidate.py`) was 2,534,009,229.43.
+  **Current best legal V5 candidate** (`quant11_candidate.py`): 11-bit angle
+  table (weight L-BFGS + row-wise discrete angle optimization), J=3,
+  low=6/bank=4, 25 ANGLE circuits, 127 qubits max; Q=667, T=68,835 (angle
+  55,378 + heuristic 13,457), λeff=49.890; error_1=0.00658, error_2=0.01899,
+  Λ=308.722, E_gap=4.058; original verifier 1-shot, 4-shot and default
+  64-shot PASS, `score=2,290,606,086.12`. Previous J=3 12-bit candidate was
+  2,475,378,857.88; the J=2 loader candidate was 2,534,009,229.43.
 
-### Current verified V5 combination (v2)
+### Current verified V5 combination (v3)
 
-Using the Invsqrt v4 64-shot receipt, the DFTHCSOS J=3 baseline-loader 64-shot
+Using the Invsqrt v4 64-shot receipt, the DFTHCSOS 11-bit candidate 64-shot
 receipt and the full-size DQI historical-structure baseline receipt
-(`v5/results/combined_v2.json`, `v5/results/gate_v2.json`):
+(`v5/results/combined_v3.json`, `v5/results/gate_v3.json`):
 
 | task | cost |
 | --- | ---: |
 | invsqrt | 165,536.7094 |
 | dqi | 1,013,400,295,213.04 |
-| dfthcsos | 2,475,378,857.88 |
-| **overall** | **7.42982** |
+| dfthcsos | 2,290,606,086.12 |
+| **overall** | **7.62445** |
 
 This is above both the mainline V3.7 record (6.43211) and the 7.34171 V4
 historical best / V5 gate. **Caveat:** the DQI entry is still the ported
 historical-structure baseline (a verified control), not a new V5 readout;
-the new DQI readout (`P1/q_L`) remains projection only.
+the new DQI readout (`P1/q_L`) remains projection only. To reach the >=8.0 target another 1.169x product improvement is needed (e.g. DQI <=0.803e12, chemistry <=1.96e9, or Invsqrt <=132.6k with the other two fixed).

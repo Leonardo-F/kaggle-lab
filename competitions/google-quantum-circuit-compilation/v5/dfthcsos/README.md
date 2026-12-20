@@ -7,17 +7,23 @@ above the `0.016` quantization-entry gate.  The post-E1 **weighted-loader**
 candidate is the verified result: see the next section and
 [`COST_PROBE.md`](COST_PROBE.md).  Neither slice uses legacy modules.
 
-## Post-E1 weighted-loader candidate
+## Current verified best: 11-bit candidate
 
-[`baseline_j3_candidate.py`](baseline_j3_candidate.py) rebuilds the official
-baseline's unchanged 12-bit table and six factorization arrays with a J=3,
-low=3/bank=6, shared-high loader: 25 ANGLE circuits, 123 qubits, Q=670,
-T=74,939, **score 2,475,378,857.88**.  Original verifier receipts: 1-shot,
-4-shot and default **64-shot (254,464 shots) PASS** — see
-[`results/cost_probe_summary.json`](results/cost_probe_summary.json) and
-[`COST_PROBE.md`](COST_PROBE.md).  The updated `loader.py` keeps the optional
-`bit_order` selection-bit hook (default behaviour unchanged); the 44 tested
-permutations all gave the same J=2 cost, so it is not used by this candidate.
+[`quant11_candidate.py`](quant11_candidate.py) builds the optimized 11-bit
+candidate: 25 ANGLE circuits, 127 qubits, Q=667, T=68,835,
+**score 2,290,606,086.12**, original verifier **PASS** at 1-shot, 4-shot and
+default **64-shot (254,464 shots)**.  See
+[`QUANT11_REPORT.md`](QUANT11_REPORT.md),
+[`results/quant11_summary.json`](results/quant11_summary.json) and the
+`quant11_*.json` receipts.  Numeric gates: `error_1=0.006579`,
+`error_2=0.018992`, `Lambda=308.722`, `E_gap=4.057859`,
+`lambda_eff=49.890202`.
+
+The previous 12-bit J=3 candidate remains documented in
+[`COST_PROBE.md`](COST_PROBE.md): score 2,475,378,857.88 (also 1/4/64-shot
+official PASS).  The updated `loader.py` keeps the optional `bit_order`
+selection-bit hook (default behaviour unchanged); the 44 tested permutations
+all gave the same J=2 cost, so it is not used by either candidate.
 
 ## Files
 

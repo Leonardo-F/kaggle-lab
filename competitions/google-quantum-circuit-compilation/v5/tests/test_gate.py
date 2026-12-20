@@ -13,7 +13,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(report['failures'], [])
         self.assertTrue(report['gate_passed'])
         self.assertTrue(report['above_v4_best'])
-        self.assertAlmostEqual(report['overall_score'], 7.429815381366016, places=12)
+        self.assertAlmostEqual(report['overall_score'], 7.624448665874292, places=12)
         self.assertEqual(report['tasks']['invsqrt']['verified_shots'], 200540928)
         self.assertEqual(report['tasks']['dqi']['verified_shots'], 102400)
         self.assertEqual(report['tasks']['dfthcsos']['verified_shots'], 254464)

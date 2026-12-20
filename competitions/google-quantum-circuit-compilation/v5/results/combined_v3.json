@@ -1,0 +1,22 @@
+{
+  "label": "V5 verified combination v3 (2026-12-20)",
+  "gate": 7.341710432748212,
+  "overall_score": 7.624448665874292,
+  "passes_gate": true,
+  "costs": {
+    "invsqrt": 165536.70937632336,
+    "dqi": 1013400295213.0432,
+    "dfthcsos": 2290606086.121069
+  },
+  "receipts": {
+    "invsqrt": "v5/invsqrt/results/invsqrt_v4_64shot.json",
+    "dqi": "v5/dqi/results/full_old_verify102400.json",
+    "dfthcsos": "v5/dfthcsos/results/quant11_64shot.json"
+  },
+  "scope": {
+    "invsqrt": "new V5 circuit_v4; 64-shot original verifier PASS (200,540,928 shots)",
+    "dfthcsos": "new V5 quant11 candidate (11-bit angles + V5 loader, weight/row optimization); 64-shot original verifier PASS (254,464 shots)",
+    "dqi": "ported historical-structure full-size baseline; 102,400-shot original verifier PASS; NOT a new V5 readout"
+  },
+  "caveat": "DQI is a control baseline (byte-identical to the old V3.7 circuit); the new P1/q_L readout is projection only. Gate crossed at 7.62445; target >=8.0 (product gap 1.169x) not yet reached; the DQI clean-room readout remains missing."
+}

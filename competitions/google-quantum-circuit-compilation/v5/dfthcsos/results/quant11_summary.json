@@ -1,0 +1,82 @@
+{
+  "schema": "v5.dfthcsos.quant11_probe.v1",
+  "candidate": "quant11_candidate",
+  "status": "VERIFIED_PASS",
+  "arrays": "v5/dfthcsos/results/quant11_candidate.npz",
+  "loader": {
+    "bits": 11,
+    "batch_size_J": 3,
+    "low_bits": 6,
+    "bank_bits": 4,
+    "shared_high": false,
+    "num_circuits": 25,
+    "angle_qubits_max": 127,
+    "angles_toffoli_per_pass": 27689,
+    "angles_toffoli_both_passes": 55378
+  },
+  "resources": {
+    "heuristic_toffoli": 13457,
+    "T_total": 68835,
+    "Q_total": 667,
+    "lambda_eff": 49.89020168758656
+  },
+  "score": 2290606086.121069,
+  "metrics": {
+    "error_1": 0.006579096841625573,
+    "error_2": 0.018991876516263155,
+    "Lambda": 308.72171851396547,
+    "E_SOS": -22144.33120905934,
+    "E_gap": 4.057859059339535,
+    "lambda_eff": 49.89020168758656,
+    "gap_in_domain": true
+  },
+  "receipts": {
+    "1shot": {
+      "status": "PASS",
+      "score": 2290606086.121069,
+      "verified_shots": 3976,
+      "wall_seconds": 11.2,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/quant11_1shot.json"
+    },
+    "4shot": {
+      "status": "PASS",
+      "score": 2290606086.121069,
+      "verified_shots": 15904,
+      "wall_seconds": 14.6,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/quant11_4shot.json"
+    },
+    "64shot": {
+      "status": "PASS",
+      "score": 2290606086.121069,
+      "verified_shots": 254464,
+      "wall_seconds": 78.3,
+      "exit_code": 0,
+      "file": "v5/dfthcsos/results/quant11_64shot.json"
+    }
+  },
+  "optimization_history": {
+    "initial_error2": 0.025035371582835374,
+    "error2_after_weight_lbfgs": 0.021312707630709554,
+    "error2_after_restart": 0.02092578934224629,
+    "error2_after_round1_angle_rows": 0.019763316353747,
+    "error2_after_round1_weight": 0.01940200670304822,
+    "error2_after_round2_angle_rows": 0.01909708,
+    "error2_after_round2_weight": 0.01899187642700285,
+    "onebody_error1_after_reencode": 0.006579096841625573
+  },
+  "baseline_v1_j2_score": 2534009229.4257374,
+  "previous_best_j3_12bit_score": 2475378857.8800926,
+  "reduction_vs_previous_best": 0.07464423927303898,
+  "overall_with_current_invsqrt_dqi": 7.595334689199774,
+  "overall_inputs": {
+    "invsqrt": 167447.64,
+    "dqi": 1013400000000.0
+  },
+  "remaining_to_8": {
+    "geometric_gap": 1.053278140774447,
+    "product_gap": 1.1685013363909142,
+    "chemistry_cost_for_8_at_current_other_tasks": 1960293937.870827
+  }
+}
