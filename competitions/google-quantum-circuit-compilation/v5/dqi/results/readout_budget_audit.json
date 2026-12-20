@@ -61,5 +61,24 @@
     "projection_with_old_frontend_and_45k_scan": "T=671k, cost=0.732e12 (0.769e12 at 1.25x P overhead)",
     "status": "NOT implemented: degree<=35 polynomial modular inverse circuit (EEA) is the blocker"
   },
-  "conclusion": "At Q=957 the baseline needs T<=795,202 (-133,659, -14.39%) or Q<=885 at current T. No safe partial change found that closes this gap; P1 EEA circuit (or equivalent polynomial modular inverse) is the next required component."
+  "conclusion": "At Q=957 the baseline needs T<=795,202 (-133,659, -14.39%) or Q<=885 at current T. No safe partial change found that closes this gap; P1 EEA circuit (or equivalent polynomial modular inverse) is the next required component.",
+  "target_cost_round3": 803000000000.0,
+  "threshold_at_target_0.803e12": {
+    "T_max_at_Q957": 736012.0775624176,
+    "Q_max_at_current_T": 851.8815201057471,
+    "T_after_80920_extraction_cleanup_saving": 847940.3445605469,
+    "Q_max_after_saving": 891.6034876279462,
+    "cost_if_Q957_and_saving_only": 925115385249.063,
+    "T_needed_at_Q957_for_0.803e12": 736012.0775624176,
+    "projection_if_P1_exists": {
+      "T": 670999,
+      "cost": 732069776333.6716
+    }
+  },
+  "round3_status": "no new full-size candidate; P1 polynomial inverse circuit not implemented; only budget audit updated",
+  "qL_divisibility_experiment": {
+    "samples": 8,
+    "finding": "q_ell | D for every ell >= L with the same parity as L (divisibility is monotone); L is the smallest parity-matching ell with q_ell | D, or equivalently the largest q_ell divisor. DegD=34+(L mod 2) also holds on the 4 probe samples.",
+    "implication": "L can be found by 36 fixed linear remainder tests plus boundary logic, but a controlled division/selection circuit was not built and would add T/Q; still no cost win until P1 exists"
+  }
 }
