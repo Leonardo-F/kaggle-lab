@@ -1,5 +1,8 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 晚 · 131,590 提升为当前最佳：V18 正式报告与 `latest.json`
+
+按用户指示把最终候选 `merged-H-r27-v21-pass5.csv` 复制为 [`submissions/joint-best-per-puzzle-score-131590.csv`](../submissions/joint-best-per-puzzle-score-131590.csv)（SHA-256 `1c1a7f3b…ad4c5`，1,000/1,000 Python+BigInt 一致，最长 290），新增 [V18 正式报告](reports/v18.json) 并把 [submissions/latest.json](../submissions/latest.json) 从 V17 改为指向 V18；正式成绩表新增 V18 行（相对 V17 改善 415 / 持平 585 / 0 退化，省 897 步）。V17 的 132,487 CSV 作为前一代归档保留。互动报告重建、报告/统一构建 `--check` 与报告测试通过。
 ## 2026-12-20 · v21 第五轮 pass：当前候选 131,590
 
 在 131,642 上以 10 秒×8 分片（seed 20261225）得 **131,590**（−52，45 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 897；距 130,000 尚差 1,590。v21 各轮收益 142/113/80/44/52，趋于收敛。见 [v21 优化器](v21-optimizer.md)、[pass5-summary](reports/v21/pass5-summary.json)。

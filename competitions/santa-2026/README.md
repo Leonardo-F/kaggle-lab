@@ -6,15 +6,16 @@
 
 | 口径 | 本地成绩 | 含义 |
 | --- | ---: | --- |
-| R：纯构造裸分 | 146,753 / 146,664（A/B 千题） | 禁用内外图改写，只构造、合法调度；V18 P1 千题 B 仅 +89，B 单构造更差；H=132,487 未改，见 [千题报告](docs/reports/v18-p1/full-report.md) |
+| R：纯构造裸分 | 146,753 / 146,664（A/B 千题） | 禁用内外图改写，只构造、合法调度；V18 P1 千题 B 仅 +89，B 单构造更差；当前逐题最佳 V18 归档 131,590，见 [千题报告](docs/reports/v18-p1/full-report.md) |
 | **V18 从零版本（`--version v18`）** | **145,865** | raw 构造 + 共享枢纽候选逐题择短（无历史/无优化）；1,000/1,000 双回放，较 V14 149,374 低 3,509，见 [V18 从零接入](docs/v18-from-scratch.md) |
 | **V19 从零版本（`--version v19`）** | **137,031** | 在 v18 上合入 ladder44/product36/free96/bands88、fwalk、fsplit、rich96、split2、cascade，逐题择短；比历史从零父解 F0=137,137 低 106，仍高于 F=133,345。阶段链已接入 `src`（6 题逐字节等价，千题认证运行中），见 [V19 从零接入](docs/v19-from-scratch.md) |
 | 默认 V12 | 155,443 | 1,000 题从题面独立求解，含自身构造/搜索，不能当作 R |
 | S：联合构造导出 | 139,435 | 历史独立构造组合，含部分内层图交换，不是 R |
 | F：V17 独立优化 | 133,345 | 137,137 步独立父解经 11 次接续优化，未混入历史答案 |
-| H：V17 历史融合归档 | **132,487** | 136,460 步融合父解经多轮优化与 F 融合，现为唯一维护的逐题最短归档 |
+| H：V17 历史融合归档 | **132,487** | 136,460 步融合父解经多轮优化与 F 融合；V17 前一代逐题最优归档 |
+| **V18 逐题最优归档（当前最佳）** | **131,590** | V17 H 132,487 + 新从零 137,031（V17 F 续跑 R04–R27 至 133,287）+ H 重接 + v21.6 值集合退火多轮，逐题严格取短；最长 290，1,000/1,000 双回放；`latest.json` 指向，见 [V18 报告](docs/reports/v18.json) 与 [v21 优化器](docs/v21-optimizer.md) |
 
-F/H 均已通过官方千题 Python 与 BigInt 双回放，非 Kaggle 榜单分数；目标严格低于 130,000 尚未达到。现有 V17 多根重接在生产 CLI 中是**显式可选优化器**，不是一次调用生成 132,487 的求解器；默认 V12、默认优化策略 r22 及 [latest.json](submissions/latest.json) 保持原样。详见 [V17 历史记录](docs/v17-2026-12-19.md)、[逐题来源及归档整理](docs/submissions-best-2026-12-20.md)、[V18 P1 小批报告](docs/reports/v18-p1/report.md)、[V18 从零版本](docs/v18-from-scratch.md) 与 [V18 计划](docs/roadmap/v18-plan.md)。
+F/H 均已通过官方千题 Python 与 BigInt 双回放，非 Kaggle 榜单分数；目标严格低于 130,000 尚未达到。当前 [latest.json](submissions/latest.json) 指向 **V18 逐题最优归档 131,590**（[submissions/joint-best-per-puzzle-score-131590.csv](submissions/joint-best-per-puzzle-score-131590.csv)，正式报告 [v18.json](docs/reports/v18.json)），它由历史 H、新从零与 v21 退火逐题融合得到，不是新的独立从零求解器代际。现有 V17 多根重接在生产 CLI 中是**显式可选优化器**；默认 V12 与默认优化策略 r22 保持原样。详见 [V17 历史记录](docs/v17-2026-12-19.md)、[逐题来源及归档整理](docs/submissions-best-2026-12-20.md)、[V18 P1 小批报告](docs/reports/v18-p1/report.md)、[V18 从零版本](docs/v18-from-scratch.md)、[V19 从零接入](docs/v19-from-scratch.md) 与 [V18 计划](docs/roadmap/v18-plan.md)。
 
 ## 运行
 
@@ -54,7 +55,7 @@ python src/verify.py data/puzzles.csv experiments/v17.csv
 node research/joint-search/replay.cjs data/puzzles.csv experiments/v17.csv
 ```
 
-亦可把 `--baseline` 换成当前 [H 132,487 CSV](submissions/joint-best-per-puzzle-score-132487.csv)，但输出仍属历史融合路线。独立 F 的 133,345 CSV 可从 Git 恢复到本地实验目录：
+亦可把 `--baseline` 换成当前最佳 [V18 131,590 CSV](submissions/joint-best-per-puzzle-score-131590.csv) 或前一代 [H 132,487 CSV](submissions/joint-best-per-puzzle-score-132487.csv)，但输出仍属历史融合路线。独立 F 的 133,345 CSV 可从 Git 恢复到本地实验目录：
 
 ```bash
 mkdir -p experiments
@@ -100,7 +101,7 @@ python ../../web/build/build.py --check
 - `src/graph_solver.py` 是通用 CLI；`checkpoint.py` 负责批处理、SQLite 与独立验证后导出；`algorithms/` 按构造、算术图、调度及优化职责组织（`reconnect.py` 与 `native/reconnect_multi.cpp` 为 V17 接入；`raw_v18.py` 与 `native/{refine,bands,ladder}.cpp` 为 V18 从零接入；`staged_v19.py` 与 `native/{cold,split,cascade,walk,latent}.cpp` 为 V19 阶段链接入）。
 - `src/verify.py` 独立验证；`src/merge_submissions.py` 和 `src/best_of_submissions.py` 是归档后处理，不参与独立求解。
 - `research/` 是历史研究、原始构建及复现；`docs/` 是 [历史进展](docs/progress.md)、[版本证据](docs/reports/README.md)、[V17 53 轮](docs/v17-2026-12-19.md) 与 [V18 研究计划](docs/roadmap/v18-plan.md)。旧 CSV 从清理前提交 `12c4f21` 恢复，见 [归档索引](docs/submissions-best-2026-12-20.md)。
-- `submissions/` 仅维护 [132,487 步逐题最佳](submissions/joint-best-per-puzzle-score-132487.csv)，并不等于默认 solver 出分。所有官方题面、运行缓存、SQLite、编译产物留在本地。
+- `submissions/` 维护当前 [131,590 步 V18 逐题最佳](submissions/joint-best-per-puzzle-score-131590.csv) 并保留前一代 [132,487 步 V17 归档](submissions/joint-best-per-puzzle-score-132487.csv)，均不等于默认 solver 出分。所有官方题面、运行缓存、SQLite、编译产物留在本地。
 
 ## 测试
 

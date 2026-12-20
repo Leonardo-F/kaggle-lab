@@ -18,7 +18,7 @@ H=132,487 上，之前的本地算子已几乎饱和：V17 R08 的 walk/split/ca
 - Python `src/verify.py` + BigInt 回放均 1,000/1,000 合法，输出 SHA-256
   `c0a223d8eec1e830f5f249f95a312f783ad583304974369687cbe49de274f7b0`，最长 291。
 - 相对原 H=132,487 已低 **455 步**；证据 [pass1-summary.json](reports/v21/pass1-summary.json) 与 `reports/v21/validation/pass1.*.json`。
-- 这是“新从零候选逐题择优 + v21 优化器”的**混合候选**，不是纯从零分数；它尚未更新 `latest.json`，等待后续 R17…R27 与更多 v21 pass 后再定稿。
+- 这是“新从零候选逐题择优 + v21 优化器”的**混合候选**，不是纯从零分数。后续 R17…R27 与 v21 pass2–5 / top-200 / variants 继续融合后最终到 **131,590**；2026-12-20 晚已提升为 V18 当前最佳归档（[`submissions/joint-best-per-puzzle-score-131590.csv`](../submissions/joint-best-per-puzzle-score-131590.csv)，`submissions/latest.json` → [v18.json](reports/v18.json)）。
 
 ## 第二轮 v21 pass（seed 20261221）
 

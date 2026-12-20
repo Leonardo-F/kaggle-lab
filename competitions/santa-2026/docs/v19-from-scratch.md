@@ -77,4 +77,4 @@ python src/graph_solver.py data/puzzles.csv --mode optimize --strategy v17-f \
 ```
 
 `v17-f` 见 [v17f-src-continuation.md](v17f-src-continuation.md)。默认 `SOLVER_VERSION` 仍为 v12，
-`latest.json` 不改。
+`latest.json` 当时不改；2026-12-20 晚已由 V18 归档 131,590 指向（见 [v18.json](reports/v18.json)）。

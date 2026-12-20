@@ -83,4 +83,4 @@ python src/verify.py data/puzzles.csv experiments/v17f-out.csv
 
 **133,287 比历史从零父解 F0=137,137 低 3,850 步，并首次比历史独立优化后 F=133,345 低 58 步**（本序列从 137,031 新的从零基线出发，没有使用历史答案）。每轮 Python+BigInt 双回放均 1,000/1,000 合法；逐轮 SHA 与合并记录见 [full-chain-summary.json](reports/v17f/full-chain-summary.json)。
 
-把 133,287 与当前最佳逐题取短后为 **131,801**（R27 作用后，16 题省 18；见 `reports/v17f` 相关记录）；随后 v21 pass3 正在跑。此分数仍高于目标 130,000；`submissions/latest.json` 尚未更新，默认版本亦未改。
+把 133,287 与当前最佳逐题取短后为 **131,801**（R27 作用后，16 题省 18；见 `reports/v17f` 相关记录）；随后 v21 pass3 正在跑。此分数仍高于目标 130,000；默认版本未改。其后与 v21 多轮结果继续逐题融合，最终 131,590 于 2026-12-20 晚提升为 V18 当前最佳归档（`submissions/latest.json` 已指向 [v18.json](reports/v18.json)）。
