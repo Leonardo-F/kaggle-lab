@@ -1,0 +1,41 @@
+{
+  "ids": [
+    "scored_0565",
+    "scored_0357",
+    "scored_0580",
+    "scored_0251",
+    "scored_0186",
+    "scored_0523"
+  ],
+  "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "subset_sha256": "59d867c797906c061964011da430e1018bd1fd0c0b7ca30936536452dae58dc7",
+  "selection": "exclude previous 24 dev + 24 holdout and diagnostic IDs; stratify production V18; min sum targets bit lengths 1400/1400/800; first 2 per stratum in SHA256(santa-cone-count-v1|id) order",
+  "strata": [
+    "independent",
+    "independent",
+    "bands",
+    "bands",
+    "compact",
+    "compact"
+  ],
+  "bit_sums": [
+    1483,
+    1581,
+    1606,
+    1586,
+    1236,
+    923
+  ],
+  "arm_cpu_seconds": 150,
+  "puzzle_arm_cpu_seconds": 40,
+  "thresholds": {
+    "net_steps": 6,
+    "wins": 3,
+    "excluding_best": 1,
+    "main_net": 1,
+    "compact_min": -2,
+    "N_net": 1,
+    "max_B_A_cpu_ratio": 1.1
+  },
+  "criterion": "strictly smaller number of distinct noninitial non-original-target values in covered original-target union, same newly achieved original-target set; all scored legal proposals, no additional search; arm A observes without replacing; B switches on strict reduction only"
+}

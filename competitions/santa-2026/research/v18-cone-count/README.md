@@ -32,3 +32,23 @@ python research/v18-cone-count/baseline.py --puzzles data/puzzles.csv \
 ```
 
 每次从空图运行 raw/hub1/hub12，严格择短；两次输出的候选/native/program/选择及 Bloom 指纹必须完全相同，各输出 CSV 双回放。不得用历史程序作为输入。该明确求值顺序为本地云端基线，并不默认是旧 Apple Clang P1 基线。
+
+历史兼容见证也可以指定 probe build 和 --order left（默认关闭逐条探针日志）复跑。此模式已在三个见证上匹配 P1 全部八个候选程序哈希，尚未核验其余漂移题。
+
+## 直接依赖锥计数原型（已停止，禁止自动扩样）
+
+仅一次六题 A/B，先通过诊断稳定性和 A 同一性检查。题单、成本和门槛在 [freeze.json](freeze.json)；完整结果在 [基线诊断](../../docs/reports/v18-cone-count/diagnosis.md) 和 [原型报告](../../docs/reports/v18-cone-count/ab.md)。
+
+```sh
+g++ -O3 -std=c++17 -Iresearch/v18-cone-count -Isrc/algorithms/native \
+  -o /tmp/santa-cone-test research/v18-cone-count/test_cone.cpp
+/tmp/santa-cone-test
+python research/v18-cone-count/build.py prototype experiments/v18-cone-count/prototype
+python research/v18-cone-count/experiment.py --puzzles data/puzzles.csv \
+  --diag experiments/v18-cone-count/diagnosis --build experiments/v18-cone-count/prototype \
+  --bloom experiments/v18-cone-count/plain/bloom --out experiments/v18-cone-count/ab
+python research/v18-cone-count/export_report.py experiment \
+  --run experiments/v18-cone-count/ab --out experiments/v18-cone-count/audit-export
+```
+
+上面的命令只供复现，正式运行不得覆盖已有 evidence 目录，不得运行原复核集。
