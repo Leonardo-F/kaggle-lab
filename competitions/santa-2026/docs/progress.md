@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · 合入 polished ladder44：从零 145,865 → 140,538
+
+在 `--version v18` 的 raw 组合上追加 research `ladder44`（ladder 44 tries / width 9 / polish 44 / mode 31，structured 758 题），逐题验证择短：千题 **140,538**（1,000/1,000，Python+BigInt 双回放一致），713 题缩短、287 题保留 v18；bands −755、compact −4,572。研究脚本 `research/v18-p1/choose_stages.py` 与证据在 [V18 从零接入](v18-from-scratch.md)、[ladder44 汇总](reports/v18-from-scratch/ladder44-summary.json)。这是从零路线的新最好裸分，仍未改默认版本/全局最佳，`product36` 等 polished 构造继续运行。
+
 ## 2026-12-20 · V18 从零版本 `v18` 接入 src（145,865）
 
 把 V18 P1 的 raw 构造器与共享枢纽候选合入生产 CLI：新增 `--version v18`（默认 V12 不变），将 `refine`/`bands`/`ladder` 加入原生内核（15→18）。v18 只读官方题面，raw 8 次零 polish 构造 + Bloom 共享枢纽 top1/top1+top2 候选，再逐题择短；千题 **145,865**、1,000/1,000 合法、最长 301、Python+BigInt 双回放一致。较 src 原最好从零 V14（149,374）低 **3,509 步**；其中 333 题由共享枢纽候选严格缩短（合计 888 步），667 题保留 raw。当前全局最佳 H=132,487 未变，下一步用该新从零版本接 V17 优化器并继续合入更强研究构造。详见 [V18 从零接入](v18-from-scratch.md) 与 [机器可读汇总](reports/v18-from-scratch/summary.json)。

@@ -18,6 +18,16 @@
 
 v18 的结果等于 [V18 P1 千题报告](reports/v18-p1/full-report.md) 中 A+B 逐题择短：A（原始构造）单独 146,753；加入 shared-hub 候选后 333 题严格缩短，合计 888 步，667 题保留 A。它仍比 V17 的优化后 H=132,487 和独立 F=133,345 高，因此**没有改变全局最佳归档**；当前目标仍是继续把从零与优化后的分数压低到 13 万附近/以下。
 
+## 追加：polished `ladder44` 已把从零分数降到 140,538
+
+在上述 raw v18 基础上，用 research 的 `ladder` 构造器 **44 次尝试、width 9、polish 44、pressure 0.57、mode 31、seed 878758**（`structured` 域：758 道 starts≤40 题）重新从题面构造，经 `choose_stages.py` 逐题回放择短。结果：
+
+- 千题 **140,538**（1,000/1,000 Python+BigInt 一致），较 v18 145,865 再降 **5,327**；其中 713 题由 `ladder44` 严格缩短，287 题保留 v18。
+- 分层：independent 50,722（未动）；bands 39,476→38,721；compact 55,667→51,095。
+- 输出 SHA-256 `d16be1f9caa185ac0fef743fad8aa42284f322fe3824666f254b5573193d2d83`；证据 [summary](reports/v18-from-scratch/ladder44-summary.json)、`validation/fromscratch-v18-ladder44.*.json`。
+
+这仍是显式研究步骤，不是默认版本；更强的 `product36`/`free96`/`rich96` 等 polished 构造仍在运行。脚本 [choose_stages.py](../research/v18-p1/choose_stages.py) 只做已验证候选的逐题择短，不会用历史答案。
+
 ## 合入内容
 
 - 复制 research 的 `refine.cpp`、`bands.cpp`、`ladder.cpp`、`ladder.hpp`、`latent.hpp` 到 `src/algorithms/native/`；`native/build.py` 的 KERNELS 由 15 增至 18，并加入对应的 smoke 输入（`refine`/`bands`/`ladder` 使用 `limit 1 1 0 3 9` 的零图协议）。
