@@ -1,6 +1,6 @@
 # V19：把 137,031 的从零阶段链接入 `src`（`--version v19`）
 
-状态：**实现与 6 题逐字节等价核对已完成；千题运行进行中（尚未宣称认证）。**
+状态：**实现与 6 题逐字节等价核对已完成；千题认证已从 checkpoint 续跑（此前 137/1000 行全部与 research 链逐字节一致，尚未宣称认证）。**
 
 2026-12-20 的从零研究链把 `--version v18` 的 145,865 压到 **137,031**（比历史从零父解
 F0=137,137 低 106），证据见 [V18 从零接入](v18-from-scratch.md) 与
@@ -63,8 +63,7 @@ python src/verify.py data/puzzles.csv experiments/v19-full/v19.csv
 node research/joint-search/replay.cjs data/puzzles.csv experiments/v19-full/v19.csv
 ```
 
-运行目录：`experiments/v19-full/`（本地、git-ignored）。完成前不把 v19 的千题分数写成已认证；
-若与 137,031 有逐题差异，以该次输出和双回放为准并在此记录。
+运行目录：`experiments/v19-full/`（本地、git-ignored）。checkpoint 至 2026-12-20 11:39 已有 137/1000 行，**137/137 与 research 链 `fromscratch-...-split2-cascade.csv` 程序逐字节一致**；2026-12-20 晚用 `--resume` 以 8 jobs 继续剩余 863 行。完成前不把 v19 的千题分数写成已认证；若与 137,031 有逐题差异，以该次输出和双回放为准并在此记录。
 
 ## 与 V17 `v17-f` 的关系
 
