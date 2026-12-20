@@ -253,6 +253,37 @@ Verified on 4 official full-size samples (weights 27,30,35,28),
    is also not implemented; without it the naive half-Euclid path only
    reaches ~0.916e12.
 
+## Minimal reversible generic half-Euclid prototypes (round 5)
+
+`half_euclid_small.py` builds and simulates two reversible generic-branch
+Bezout circuits (`results/half_euclid_small_results.json`):
+
+| circuit | field | model | Q | T | checked |
+| --- | --- | --- | ---: | ---: | --- |
+| linear `A E + B O = 1` (deg E=O=1) | GF(16) | 4 mul + 1 inv | 44 | 54 | all 61,200 generic inputs, 0 bad, ancilla 0 |
+| 2-elimination quadratic (deg E=2, O=1) | GF(16) | 6 mul + 3 inv | 80 | 108 | 2,000 random generic, 0 bad, ancilla 0 |
+| linear | GF(4096) | 4 mul + 1 inv | 168 | 567 | 2,000 random generic, 0 bad, ancilla 0 |
+| 2-elimination quadratic | GF(4096) | 6 mul + 3 inv | 348 | 1,323 | 2,000 random generic, 0 bad, ancilla 0 |
+
+Details:
+
+* linear: `Delta=o1*e0+e1*o0`, `A=o1/Delta`, `B=e1/Delta` (all 61,200
+  inputs with e1,o1 not both 0 and Delta!=0 tested, inputs restored, every
+  ancilla measured to 0);
+* quadratic: `q1=e2/o1`, `r1=e1+q1*o0`, `q2=o1/r1`, `r3=o0+q2*e0`,
+  `A=q2/r3`, `B0=1/r3`, `B1=q1*A`; verified `A E + B O = 1` and inputs
+  restored/ancilla 0;
+* cost matches 9 T per GF(16) multiply and 18 per inverse (54 = 4*9+18;
+  108 = 6*9+3*18); GF(4096) uses 63/315 (567, 1323); all cleanup is
+  `del_gf2_*` measurement-based at 0 extra T.
+
+Still missing: (a) **pivot/degree routing** for the full degree-17 half-Euclid
+(these prototypes assume the generic top coefficients are nonzero and no
+pivot drops; the quadratic circuit would need conditional degree swaps);
+(b) the 70-word workspace layout needed to run it on the full state
+((N,D) currently uses 73 words, so the (A,B) cofactors have no zeroed
+home); (c) transposed K product.
+
 ### Full-size historical baseline reproduced (control, not the target)
 
 The ported front end plus the ported historical readout builds the complete

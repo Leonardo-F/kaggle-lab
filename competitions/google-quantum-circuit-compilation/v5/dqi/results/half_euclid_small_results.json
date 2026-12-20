@@ -1,0 +1,66 @@
+{
+  "gf16": {
+    "field_degree": 4,
+    "linear": {
+      "qubits": 44,
+      "toffoli_like": 54,
+      "manual_cost": {
+        "gf_mul": 4,
+        "gf_inv": 1
+      },
+      "check": {
+        "cases": 61200,
+        "ok": 61200,
+        "bad": 0,
+        "ancilla_nonzero": 0
+      }
+    },
+    "quadratic": {
+      "qubits": 80,
+      "toffoli_like": 108,
+      "manual_cost": {
+        "gf_mul": 6,
+        "gf_inv": 3
+      },
+      "check": {
+        "cases": 2000,
+        "ok": 2000,
+        "bad": 0,
+        "ancilla_nonzero": 0
+      }
+    },
+    "all_pass": true
+  },
+  "gf4096": {
+    "field_degree": 12,
+    "linear": {
+      "qubits": 168,
+      "toffoli_like": 567,
+      "manual_cost": {
+        "gf_mul": 4,
+        "gf_inv": 1
+      },
+      "check": {
+        "cases": 2000,
+        "ok": 2000,
+        "bad": 0,
+        "ancilla_nonzero": 0
+      }
+    },
+    "quadratic": {
+      "qubits": 348,
+      "toffoli_like": 1323,
+      "manual_cost": {
+        "gf_mul": 6,
+        "gf_inv": 3
+      },
+      "check": {
+        "cases": 2000,
+        "ok": 2000,
+        "bad": 0,
+        "ancilla_nonzero": 0
+      }
+    },
+    "all_pass": true
+  }
+}
