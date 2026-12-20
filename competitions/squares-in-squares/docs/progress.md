@@ -2,7 +2,7 @@
 
 [项目进展](../../../PROGRESS.md) · [赛题 README](../README.md) · [初版策略笔记](#附-2026-11-11-初版策略笔记)
 
-正方形装箱目前的自研最好总分是 **22.691862509**（2026-12-19 frontier 重构）。最终 CSV 包含 500,500 行，官方 v20 评分器在原始十进制和 pandas 数值读写两条本地路径上均接受了 1,000 题。本版得分来自本地认证，尚未上传 Kaggle；11-23 上传的 22.849664303 版榜单显示 **22.8496643031**，提交时排名 1817。[最新版提交 CSV](../submissions/rectangular_core-score-22.691862509.csv) · [逐题认证报告](../submissions/rectangular_core-score-22.691862509-certification.json) · [frontier 重构记录](frontier-2026-12-19.md)
+正方形装箱目前的自研最好总分是 **22.691777921**（2026-12-20 S3 全量 squeeze 残余；此前 2026-12-19 frontier 重构后为 22.691862509）。最终 CSV 包含 500,500 行，官方 v20 评分器在原始十进制和 pandas 数值读写两条本地路径上均接受了 1,000 题。本版得分来自本地认证，尚未上传 Kaggle；11-23 上传的 22.849664303 版榜单显示 **22.8496643031**，提交时排名 1817。[最新版提交 CSV](../submissions/rectangular_core-score-22.691777921.csv) · [逐题认证报告](../submissions/rectangular_core-score-22.691777921-certification.json) · [S3 记录](s3-2026-12-20.md) · [frontier 重构记录](frontier-2026-12-19.md)
 
 ## 求解器工程重构
 
@@ -47,6 +47,7 @@
 | 12-19 · frontier 重构 第 3 轮 | round2b 作 donor 的第 3 轮 DP + LNS3 + 小 n/twisted LNS + 闭包。 | 22.694986899 | 22.694986899 |
 | 12-19 · frontier 重构 第 4 轮 | LNS4（seed 2）+ 闭包3 等。 | 22.692252411 | 22.692252411 |
 | 12-19 · frontier 重构 第 5 轮 | LNS4 seed 3 增量合并。 | 22.691862509 | **22.691862509** |
+| 12-20 · S3 全量 squeeze 残余 | 全 1000 题重跑 shared squeeze→finalize→官方 v20；69 题改善，再迭代 8 轮。 | 22.691777921 | **22.691777921** |
 
 模拟器默认打开最新版认证 CSV，离线单文件内嵌同一文件。网页与 Node 共用双边带坐标生成、外扩和择优参数。已有 Python 接触优化的结果通过认证 CSV 载入。
 
@@ -75,6 +76,24 @@ python algorithms/certify.py --input /tmp/packing-next.csv --complete --workers 
 - 逐题快照可见差距 0.714369 → 0.621791；`d≤k` 仍有 0.5489（fault DP 可达区），`d>k` 0.0729。
 
 完整方法、所有尝试过的方案与负结果见 [frontier 重构记录](frontier-2026-12-19.md)；中间候选 npy、轮次合并 CSV 与逐次报告已在整理后清理，仓库保留最终方案代码、记录与两版认证 CSV。
+
+### 12-20 S1/S2 新拓扑对照（否定）与 S3 全量 squeeze 残余
+
+S1 预注册对照（dev n=131、155；同 donor、300 s/臂、共享后处理 + 官方 v20）：
+A 臂现有 LNS（probe 与 full 两种模式）与 B 臂新拓扑（Mondrian 拼合、斜带、相邻
+自有布局插入）都没有认证 `L<L0`；按停止规则未跑 209/239 holdout。S2 继续换
+接触图（`diamond_staircase(7,7)` 近失变形、staircase fault、Mondrian v2、
+basin-hopping 诊断）也没有改善。两轮负结果与排除的模板见
+[s1-2026-12-20.md](s1-2026-12-20.md)、[s2-2026-12-20.md](s2-2026-12-20.md)。
+
+随后 S3 对全 1000 题重跑 S1 的共享后处理（`squeeze(rel0=1e-5, rel_min=1e-9,
+max_iter=6000, max_tries=40)` → `finalize(2e-12)` → 官方 v20 literal）：69 题
+认证改善（pass 1，Σ得分收益 4.472e-5），再对改善的 69 题迭代 8 轮（Σ3.987e-5），
+总分 **22.691862509 → 22.691777921**（69 题，Σ收益 8.4588e-5）。随后发布
+模拟器兼容版 **22.691780217**（998 题最小间隙扩到 2e-9，代价 2.296e-6），
+`latest.json` 指向它。两版都通过官方 v20 `--complete` literal/transport
+1000/1000；模拟器 JS 对发布版 1000/1000 合法。这只是数值残余优化，不是新拓扑。
+完整记录、逐轮数字与复现命令见 [s3-2026-12-20.md](s3-2026-12-20.md)。
 
 ### 同轮对照
 
