@@ -25,3 +25,5 @@ python research/v18-equal-length/run.py --batch holdout --puzzles data/puzzles.c
 ```
 
 两个臂使用同一个研究二进制，以环境变量区分 A 旁记或 B 严格降低 D 才换。编译、验证分别计时；原生尝试的额外日志和 Python 尝试级审计计入本臂 CPU。影子源码、输入子集、四份程序 CSV、逐题原始日志保留在实验目录，禁止继续覆盖该目录。旧 P1 比较在四份输出双回放、封存之后执行。若工具链不同引起基线长度漂移，仍按定稿停止，不能把它解释成新机制增益。
+
+2026-12-21 唯一开发批已结束：见 [正式实验报告](../../docs/reports/v18-equal-length/report.md)。门槛未通过，不执行 holdout 命令。
