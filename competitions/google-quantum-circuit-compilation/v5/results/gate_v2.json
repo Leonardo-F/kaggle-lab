@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "tasks": {
+    "invsqrt": {
+      "score": 165536.70937632336,
+      "verified_shots": 200540928,
+      "receipt": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/v5/invsqrt/results/invsqrt_v4_64shot.json",
+      "status": "PASS"
+    },
+    "dqi": {
+      "score": 1013400295213.0432,
+      "verified_shots": 102400,
+      "receipt": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/v5/dqi/results/full_old_verify102400.json",
+      "status": "PASS"
+    },
+    "dfthcsos": {
+      "score": 2475378857.8800926,
+      "verified_shots": 254464,
+      "receipt": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/google-quantum-roadmap/competitions/google-quantum-circuit-compilation/v5/dfthcsos/results/baseline_loader_j3_64shot.json",
+      "status": "PASS"
+    }
+  },
+  "failures": [],
+  "overall_score": 7.429815381366016,
+  "above_v37": true,
+  "above_v4_best": true,
+  "gate_passed": true
+}

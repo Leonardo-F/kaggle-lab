@@ -9,7 +9,7 @@ cd competitions/google-quantum-circuit-compilation
 PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B \
   -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
 PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B -m v5.gate \
-  --output v5/results/gate_v1.json
+  --output v5/results/gate_v2.json
 ```
 
 Current slice (M1):
@@ -31,10 +31,10 @@ official data directory (the directory containing `verifiers/`).
   verifier PASS at 1-shot (`score 195,766.92`) and default 64-shot
   (`score 195,769.45`, `Q=99`, mean Toffoli 1718.5, 37 rotations,
   `worst_error/tolerance=0.7833`).
-  **v3 best** (`v5/invsqrt/circuit_v3.py`): default 64-shot PASS
-  `score=167,447.64`, `Q=91`, mean Toffoli 1592.0, `toffoli_equivalent=1840.08`,
-  35 rotations, `worst_error/tolerance=0.9175`; 1-shot 167,447.50. v2 was
-  173,778.00. Receipts under `v5/invsqrt/results/`.
+  **v4 best** (`v5/invsqrt/circuit_v4.py`): default 64-shot PASS
+  `score=165,536.71`, `Q=91`, mean Toffoli 1571.0, `toffoli_equivalent=1819.08`,
+  35 rotations, `worst_error/tolerance=0.9175`; 1-shot 165,535.59. v3 was
+  167,447.64, v2 173,778.00. Receipts under `v5/invsqrt/results/`.
 - **DQI**: `v5/dqi/` — GF(16) small-domain reversible circuit PASS under the
   original verifier (102,400-shot CLI and 95,488-shot exhaustive); P-preimage
   readout verified 95,404/95,404. Full-size is projection only
@@ -49,26 +49,24 @@ official data directory (the directory containing `verifiers/`).
   the continuous gate**: `error_2=0.244` vs `0.016`. Spectral tails and the
   J=13 resource correction (projected `0.588e9` at λ=49.301) are recorded in
   `v5/dfthcsos/E1_REPORT.md`; no candidate circuit yet.
-  Fallback **legal V5 candidate** (first result): `baseline_candidate.py`
-  rebuilds the official baseline's 12-bit angle table with the V5 XOR loader
-  (38 circuits x 2 words, 118 qubits max). Q=658, T=78,113, angle T=64,356;
-  original verifier 1-shot PASS, `score=2,534,009,229.43` (and an earlier
-  64-shot run of byte-identical circuits also PASS with the same score).
-  The 64-shot receipt still needs to be re-saved after the machine contention
-  clears; see `v5/dfthcsos/results/baseline_loader_v1_*.json`.
+  **Current legal V5 candidate** (`baseline_j3_candidate.py`, J=3, low3/bank6):
+  25 ANGLE circuits, 123 qubits, Q=670, T=74,939 (angle 61,182 + heuristic
+  13,757), λeff=49.301; original verifier 1-shot, 4-shot and default 64-shot
+  PASS, `score=2,475,378,857.88`. The earlier J=2 loader candidate
+  (`baseline_candidate.py`) was 2,534,009,229.43.
 
-### Current verified V5 combination (v1: crosses the gate)
+### Current verified V5 combination (v2)
 
-Using the Invsqrt v3 64-shot receipt, the DFTHCSOS J=3 baseline-loader 64-shot
+Using the Invsqrt v4 64-shot receipt, the DFTHCSOS J=3 baseline-loader 64-shot
 receipt and the full-size DQI historical-structure baseline receipt
-(`v5/results/combined_v1.json`):
+(`v5/results/combined_v2.json`, `v5/results/gate_v2.json`):
 
 | task | cost |
 | --- | ---: |
-| invsqrt | 167,447.6431 |
+| invsqrt | 165,536.7094 |
 | dqi | 1,013,400,295,213.04 |
 | dfthcsos | 2,475,378,857.88 |
-| **overall** | **7.40144** |
+| **overall** | **7.42982** |
 
 This is above both the mainline V3.7 record (6.43211) and the 7.34171 V4
 historical best / V5 gate. **Caveat:** the DQI entry is still the ported
