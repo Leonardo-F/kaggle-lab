@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · V17 F 线 11 轮续跑入口接入 `src`（`--strategy v17-f`）
+
+之前 `src` 只有单轮 `reconnect-multi`；本次新增 `v17-f` 冻结 11 轮（R04–R27）续跑策略与 `reconnect` 原生 kernel（KERNELS 18→19），`graph_solver.py --mode optimize --strategy v17-f --baseline ...` 可在显式基线上执行整条 V17 独立 F 序列。定向测试 7 项通过、4 题真实 CLI smoke 通过（11×4 次调用、0 失败、输出不变为合法基线）；R19/R23 生产入口按全量运行。千题收益验证正在新 from-scratch 137,031 基线上进行。详见 [V17-F 接入记录](v17f-src-continuation.md)。
+
 ## 2026-12-20 · 新从零线追过 F0：137,031（−106 相对历史 F0）
 
 在 `--version v18` 基础上逐题合入 polished 构造与值图优化：ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2 → cascade，千题 **137,031**（1,000/1,000 Python+BigInt 一致，最长 295，SHA-256 `4bd4c2ce…b0621`）。这比历史从零父解 F0=137,137 低 106 步，但仍高于独立优化后 F=133,345；下一步按用户要求把 V17 F 线的续跑方案合入 `src`，并继续压目前最佳 CSV。证据 [from-scratch-chain](reports/v18-from-scratch/from-scratch-chain.json)、[V18 从零接入](v18-from-scratch.md)。

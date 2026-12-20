@@ -49,12 +49,13 @@ class SolverTest(unittest.TestCase):
             self.assertFalse((directory / name).exists())
         self.assertEqual(SOLVER_VERSION, "v12")
         self.assertEqual(set(self.manifest["binaries"]), set(build.KERNELS))
-        self.assertEqual(len(build.KERNELS), 18)
+        self.assertEqual(len(build.KERNELS), 19)
         self.assertIn("reconnect_multi", build.KERNELS)
         self.assertIn("exchange", build.KERNELS)
         self.assertIn("refine", build.KERNELS)
         self.assertIn("bands", build.KERNELS)
         self.assertIn("ladder", build.KERNELS)
+        self.assertIn("reconnect", build.KERNELS)
 
     def test_v18_raw_route(self):
         from algorithms.solver import routes_for

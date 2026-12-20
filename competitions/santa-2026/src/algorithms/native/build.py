@@ -29,7 +29,7 @@ ADAPTIVE_SOURCES = {
     "snapshot_synthesis": ("snapshot_synthesis", ()),
 }
 KERNELS += (*ADAPTIVE_SOURCES, "set_walk", "exchange", "residue", "reconnect_multi",
-            "refine", "bands", "ladder")
+            "refine", "bands", "ladder", "reconnect")
 FLAGS = ("-O3", "-std=c++17")
 MANIFEST_SCHEMA = 5
 COMPILE_TIMEOUT = 180
@@ -67,7 +67,8 @@ def source_files():
         files[Path(source + ".cpp")] = NATIVE_DIR / (source + ".cpp")
     # Reconnect's frozen transitive headers are build inputs, not just
     # checkpoint inputs. Changes must invalidate cached binaries too.
-    for header in ("reconnect_multi", "refine", "latent", "beam", "shelf", "network", "walk", "arrange"):
+    for header in ("reconnect_multi", "reconnect", "refine", "latent", "beam",
+                   "shelf", "network", "walk", "arrange"):
         files[Path(header + ".hpp")] = NATIVE_DIR / (header + ".hpp")
     for shim in sorted(COMPAT_DIR.rglob("*")):
         if not shim.is_file():
@@ -282,8 +283,10 @@ def _smoke(binary, name):
             if result.returncode or witnesses != [expected] * 3:
                 raise RuntimeError(f"native smoke test failed for {name}: {result.stderr.strip()}")
         return
-    if name == "reconnect_multi":
-        args = ["604731", "48", "1", "17", "15", "5", "2", "9", "520"]
+    if name in ("reconnect_multi", "reconnect"):
+        args = (["604731", "48", "1", "17", "15", "5", "2", "9", "520"]
+                if name == "reconnect_multi"
+                else ["604717", "48", "1", "12", "7", "4", "2", "7", "310"])
         data = "100 1 1 1 3 9\n9 * 3 3\n"
     elif name == "refine":
         args, data = ["1", "48", "1", "16", "1", "0", "0.69", "31", "48"], "100 1 1 0 3 9\n"

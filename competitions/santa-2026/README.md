@@ -65,6 +65,17 @@ git show 12c4f21:competitions/santa-2026/submissions/joint-fresh-score-133345.cs
 
 未指定策略的 `--mode optimize` 仍使用 r22；`--mode hybrid`（不支持 reconnect-multi）同时运行独立求解器与现有优化器。见 [R22 验收](docs/v15-r22.md)。
 
+#### V17 独立 F 线的 11 轮冻结续跑（`--strategy v17-f`）
+
+如果要把 V17 研究中“F0=137,137 → 11 轮 reconnect → F=133,345”的整条序列接在一份显式基线上：
+
+```bash
+python src/graph_solver.py data/puzzles.csv --mode optimize --strategy v17-f \
+  --baseline experiments/f0.csv --jobs 8 --output experiments/v17f.csv
+```
+
+`v17-f` 按 V17 记录冻结 `reconnect`/`reconnect_multi` 的 11 组 seed、trials、profile（R04–R27），逐题串行执行；不接收 `--seed/--trials/--pair-budget`。基线可以是历史 F0 或新 from-scratch 输出；它是优化器策略，不是 `--version` 独立构造器。R19/R23 在生产入口对全量运行（历史只跑活跃子集），因此不保证逐字节等于 133,345。新增原生 `reconnect` kernel（KERNELS 18→19）与定向测试/4题实跑见 [V17-F 接入记录](docs/v17f-src-continuation.md)。
+
 ### 3. 断点及抽样
 
 首跑指定新 `--checkpoint`；中断时用原命令加 `--resume`，不要修改题面、父 CSV、策略、预算或源码。可用 `--stop-after N` 限制新组任务而不导出，恢复时移除此参数。V12 每题三组、V11 两组、V13/V14 与优化/混合每题一组。schema 7 绑定全部生产源码、构建工具链和二进制、Python 环境、输入和配置；旧检查点回到对应提交。 `--split dev/holdout` 仅接受原始官方题面哈希，输出仅含选中题（回放请使用对应题面子集）。默认 `all`。MILP 墙钟预算与工具链差异可能改变结果。
