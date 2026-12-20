@@ -17,6 +17,8 @@
 
 F/H 均已通过官方千题 Python 与 BigInt 双回放，非 Kaggle 榜单分数；目标严格低于 130,000 尚未达到。当前 [latest.json](submissions/latest.json) 指向 **V18 逐题最优归档 131,590**（[submissions/joint-best-per-puzzle-score-131590.csv](submissions/joint-best-per-puzzle-score-131590.csv)，正式报告 [v18.json](docs/reports/v18.json)），它由历史 H、新从零与 v21 退火逐题融合得到，不是新的独立从零求解器代际。现有 V17 多根重接在生产 CLI 中是**显式可选优化器**；默认 V12 与默认优化策略 r22 保持原样。详见 [V17 历史记录](docs/v17-2026-12-19.md)、[逐题来源及归档整理](docs/submissions-best-2026-12-20.md)、[V18 P1 小批报告](docs/reports/v18-p1/report.md)、[V18 从零版本](docs/v18-from-scratch.md)、[V19 从零接入](docs/v19-from-scratch.md) 与 [V18 计划](docs/roadmap/v18-plan.md)。
 
+下一轮 R 研究入口：[V18 等长分解对照](research/v18-equal-length/README.md)，遵循 [冻结定稿](docs/roadmap/next-research-plan.md)，与默认生产版本隔离。
+
 ## 运行
 
 从仓库根目录进入 `competitions/santa-2026/`。需要 POSIX（Linux/macOS）、支持 `__int128` 的 C++17 编译器、Python（推荐 3.13），双回放另需 Node.js。官方题面自行放入本地 `data/puzzles.csv`；Kaggle 规则不允许再分发 Competition Data，因此 `data/` 不提交 Git。练习集或官方格式子集也可运行。
