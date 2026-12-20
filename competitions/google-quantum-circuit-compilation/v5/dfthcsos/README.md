@@ -17,7 +17,7 @@ default **64-shot (254,464 shots)**.  See
 [`results/quant11_summary.json`](results/quant11_summary.json) and the
 `quant11_*.json` receipts.  Numeric gates: `error_1=0.006579`,
 `error_2=0.018992`, `Lambda=308.722`, `E_gap=4.057859`,
-`lambda_eff=49.890202`.
+`lambda_eff=49.890202`.  A follow-up lambda_eff/W/T probe found no material improvement (best W-gradient moved lambda_eff only to 49.869; no new candidate); see [`LAMBDA_PROBE.md`](LAMBDA_PROBE.md).
 
 The previous 12-bit J=3 candidate remains documented in
 [`COST_PROBE.md`](COST_PROBE.md): score 2,475,378,857.88 (also 1/4/64-shot

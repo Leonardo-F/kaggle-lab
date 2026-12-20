@@ -1,0 +1,57 @@
+{
+  "schema": "v5.dfthcsos.lambda_probe.v1",
+  "status": "NO_MATERIAL_IMPROVEMENT_KEEP_QUANT11",
+  "verified_best": {
+    "score": 2290606086.121069,
+    "lambda_eff": 49.89020168758656,
+    "Q": 667,
+    "T": 68835,
+    "receipt": "v5/dfthcsos/results/quant11_64shot.json"
+  },
+  "attempts": {
+    "W_H2_gradient": {
+      "lambda_eff_before": 49.89020168758656,
+      "lambda_eff_after": 49.869331327,
+      "E_gap_before": 4.057859059339535,
+      "E_gap_after": 4.054499642,
+      "Lambda_before": 308.72171851396547,
+      "Lambda_after": 308.717399849,
+      "error1_after": 0.006096594,
+      "error2_after": 0.018991877,
+      "projected_score": 2289647866.3922853,
+      "delta_fraction": -0.000418414,
+      "promoted": false,
+      "reason": "only 0.042%, below useful 5-8% target; no new circuit built"
+    },
+    "H2_nullspace": {
+      "nullity": 1733,
+      "lambda_eff_after": 49.88991325509317,
+      "delta": "negligible"
+    },
+    "scaling": {
+      "H2_0.98_lambda_eff": 55.80291356050748,
+      "H2_1.02_lambda_eff": 55.519592641221166,
+      "w_0.99_error2": 0.243169,
+      "conclusion": "no safe tradeoff"
+    },
+    "random_W": {
+      "samples": 2000,
+      "found_below_49_80": 0
+    },
+    "loader_resweep_final_table": {
+      "configs": 50,
+      "best_config": {
+        "J": 3,
+        "low": 6,
+        "bank": 4,
+        "shared_high": false
+      },
+      "Tpass": 27689,
+      "width": 127,
+      "score": 2290606086.121069,
+      "same_as_current": true
+    }
+  },
+  "new_candidate_created": false,
+  "note": "Only v5/dfthcsos and /tmp touched; no commit/push."
+}
