@@ -78,3 +78,20 @@ DQI 新读出投影最大（0.732–0.769e12 → 8.1–8.25）；但它卡在可
 - `v5/results/{combined_v1,v2,v3,v4}.json`、`gate_v1..4.json`。
 - 候选与回执：`v5/invsqrt/results/`、`v5/dfthcsos/results/`、`v5/dqi/results/`。
 - 方案：[v5-cleanroom-plan.md](v5-cleanroom-plan.md)。
+
+
+## Goal round 3 结局（阻塞）
+
+组合停在 **7.64903**；超过 7.34171 的门槛已达成，但 ≥8.0 与 DQI 全新读出未达。
+本轮两条 DQI 局部路线均得到否定证据：
+
+- 删 extraction 重复 `_inverse_phase`（省 80,920 T）：小域实验相位 7/8 错，不能白拿；
+- Q 压缩：selector Q=957 = 876 state + 48 状态字 + 12 inverse target + 21 cubic
+  workspace，无局部压到 ≤941 的办法；`_scale_frame` 重排仅能把 synthesis
+  946→922，selector 仍卡住。
+- half-Euclid 路线：`D=E²+zO²`、Bezout `Ψ=B²+zA²`、`ΨD'≡1 mod D` 全尺寸 4/4
+  数值通过；GF(16)/GF(4096) 小可逆 Bezout 原型 PASS（1 步 567 T、2 步 1,323 T）。
+  仍缺可逆 half-EEA 的 pivot/degree 路由、70-word 布局、transposed K。
+
+要跨 8.0 必须结构性重写 DQI 前端/空间布局（或更低 workspace 的 12-bit 逆元）。
+旧运行时未替换；旧 `qcc.py`/`algorithms/` 仍保留在分支中。
