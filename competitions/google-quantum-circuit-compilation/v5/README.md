@@ -28,7 +28,11 @@ official data directory (the directory containing `verifiers/`).
 - **Invsqrt**: `v5/invsqrt/circuit_full.py` — first legal V5 circuit; original
   verifier PASS at 1-shot (`score 195,766.92`) and default 64-shot
   (`score 195,769.45`, `Q=99`, mean Toffoli 1718.5, 37 rotations,
-  `worst_error/tolerance=0.7833`). Receipts under `v5/invsqrt/results/`.
+  `worst_error/tolerance=0.7833`).
+  **v3 best** (`v5/invsqrt/circuit_v3.py`): default 64-shot PASS
+  `score=167,447.64`, `Q=91`, mean Toffoli 1592.0, `toffoli_equivalent=1840.08`,
+  35 rotations, `worst_error/tolerance=0.9175`; 1-shot 167,447.50. v2 was
+  173,778.00. Receipts under `v5/invsqrt/results/`.
 - **DQI**: `v5/dqi/` — GF(16) small-domain reversible circuit PASS under the
   original verifier (102,400-shot CLI and 95,488-shot exhaustive); P-preimage
   readout verified 95,404/95,404. Full-size is projection only
@@ -51,18 +55,20 @@ official data directory (the directory containing `verifiers/`).
   The 64-shot receipt still needs to be re-saved after the machine contention
   clears; see `v5/dfthcsos/results/baseline_loader_v1_*.json`.
 
-### Current verified V5 combination
+### Current verified V5 combination (v1: crosses the gate)
 
-Using the Invsqrt 64-shot receipt, the DFTHCSOS baseline-loader 1-shot receipt
-and the full-size DQI historical-structure baseline receipt:
+Using the Invsqrt v3 64-shot receipt, the DFTHCSOS J=3 baseline-loader 64-shot
+receipt and the full-size DQI historical-structure baseline receipt
+(`v5/results/combined_v1.json`):
 
 | task | cost |
 | --- | ---: |
-| invsqrt | 195,769.4543 |
+| invsqrt | 167,447.6431 |
 | dqi | 1,013,400,295,213.04 |
-| dfthcsos | 2,534,009,229.43 |
-| **overall** | **6.9712** |
+| dfthcsos | 2,475,378,857.88 |
+| **overall** | **7.40144** |
 
-This is above the mainline V3.7 record (6.43211) but below the 7.34171 V4
-historical best and below the V5 gate. A ~14.4% reduction in one task (or
-~5% in each of three) closes the gap.
+This is above both the mainline V3.7 record (6.43211) and the 7.34171 V4
+historical best / V5 gate. **Caveat:** the DQI entry is still the ported
+historical-structure baseline (a verified control), not a new V5 readout;
+the new DQI readout (`P1/q_L`) remains projection only.

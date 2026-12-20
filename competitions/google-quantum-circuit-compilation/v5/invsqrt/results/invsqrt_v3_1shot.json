@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "score": 167447.50122851323,
+  "toffoli_equivalent": 1840.082431082563,
+  "toffoli_count": 1591.9987528131912,
+  "max_toffoli_count": 1677,
+  "t_count": 1.0,
+  "rotation_count": 35.0,
+  "rotation_eps": 4.2019216463802534e-13,
+  "num_qubits": 91,
+  "reaction_depth": 683,
+  "num_ops": 27843,
+  "verified_shots": 3133452,
+  "worst_error_over_tolerance": 0.9175357652383185,
+  "worst_x": 973132,
+  "circuit_sha256": "61ffd14092ce105fa6953c9b7159f8b3b8dbeb188263e41a01d10e4bac07e98f",
+  "_exit_code": 0,
+  "_command": [
+    "/tmp/qcc-q1-venv/bin/python",
+    "/Users/fangaoming/Desktop/clawbot/kaggle-lab/competitions/google-quantum-circuit-compilation/google-verifiable-quantum-circuit-compilation/verifiers/invsqrt/verify_submission_invsqrt.py",
+    "/private/tmp/invsqrt_probe/cand5.kmb",
+    "--shots-per-x",
+    "1",
+    "--batch-size",
+    "219",
+    "--salt",
+    "",
+    "--max-workers",
+    "8"
+  ],
+  "_elapsed_seconds": 4.802412033081055
+}
