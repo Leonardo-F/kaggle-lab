@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · V19 从零阶段链接入 `src`（`--version v19`）
+
+把 137,031 的研究从零链实现为生产 `--version v19`：新增 `staged_v19.py`（v18 raw → ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2/cascade 的冻结配置与题域筛选），把 `cold/split/cascade/walk/latent` 五个原生工具及其头文件合入 `src/algorithms/native/`（KERNELS 19→24），新增 v19 路由与源码/题域单测。六道覆盖三层的题与 research 链输出程序**逐字节相同**（239/255/197/110/136/178）；Santa 全量测试 152 项通过（1 skip），Web 源码指纹 `web/build/santa-review.json` 已按审核刷新，统一构建与报告 `--check` 通过。千题 v19 运行（`experiments/v19-full/v19.sqlite` 检查点）进行中，完成前不宣称 137,031 已由 v19 认证。见 [V19 从零接入](v19-from-scratch.md)。
+
 ## 2026-12-20 · 新从零基线接 V17 R04/R06：134,821；与 H 逐题择短到 132,340
 
 在 137,031 新从零基线上按 V17 F 序列跑 R04（135,296，−1,735；历史同轮 135,330）与 R06（134,821，−475；历史 134,835）。R06 结果与当前 H 逐题严格取短为 **132,340**（74 题省 147）。R09 reconnect-long 正在跑。证据 [r04-r06-summary.json](reports/v17f/r04-r06-summary.json)、[V17-F 接入](v17f-src-continuation.md)。
