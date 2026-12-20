@@ -69,3 +69,29 @@ def run_dfthcsos(directory: Path, data_root: Path, *,
     report['_exit_code'] = done.returncode
     report['_command'] = command
     return report
+
+
+def run_dqi(circuit: Path, data_root: Path, *, num_shots: int = 102_400,
+            batch_size: int = 256, max_workers: int = 4,
+            salt: str = '', seed: int | None = None,
+            timeout: float | None = None) -> dict:
+    """Run ``verifiers/dqi/verify_submission_dqi.py`` on a circuit."""
+    data_root = Path(data_root).resolve()
+    hashes = check_verifier_hashes(data_root)
+    if not hashes['dqi']['matches']:
+        raise RuntimeError(f'official dqi verifier hash mismatch: {hashes["dqi"]}')
+    script = data_root / 'verifiers' / 'dqi' / 'verify_submission_dqi.py'
+    command = [sys.executable, str(script), str(Path(circuit).resolve()),
+               '--num-shots', str(num_shots), '--batch-size', str(batch_size),
+               '--max-workers', str(max_workers), '--salt', salt]
+    if seed is not None:
+        command += ['--seed', str(seed)]
+    done = subprocess.run(command, cwd=script.parent.parent, env=_base_env(),
+                          capture_output=True, text=True, timeout=timeout)
+    try:
+        report = json.loads(done.stdout)
+    except json.JSONDecodeError:
+        report = {'status': 'FAIL', 'error': done.stdout[-2000:] + done.stderr[-2000:]}
+    report['_exit_code'] = done.returncode
+    report['_command'] = command
+    return report

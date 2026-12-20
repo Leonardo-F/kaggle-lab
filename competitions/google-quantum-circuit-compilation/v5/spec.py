@@ -57,6 +57,17 @@ REFERENCE_COSTS = {
     'dfthcsos': 3_355_599_588.3155375,
 }
 
+# Historical overall scores used as gates.
+V37_OVERALL = 6.432109817661555
+V4_BEST_OVERALL = 7.341710432748212
+
+# Default-budget receipt shot counts for the V5 candidates.
+DEFAULT_SHOTS = {
+    'invsqrt': 64 * 3_133_452,
+    'dqi': 102_400,
+    'dfthcsos': 64 * 3_976,
+}
+
 
 def official_root() -> Path:
     """Return the extracted official data root (``V5_OFFICIAL_ROOT`` or ``--data-root``)."""

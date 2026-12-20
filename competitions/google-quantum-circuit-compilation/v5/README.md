@@ -8,6 +8,8 @@ import-hygiene test enforces that.
 cd competitions/google-quantum-circuit-compilation
 PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B \
   -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
+PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B -m v5.gate \
+  --output v5/results/gate_v1.json
 ```
 
 Current slice (M1):
