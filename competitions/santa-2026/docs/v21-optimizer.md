@@ -1,6 +1,6 @@
 # v21.6 value-set annealer：对现有 CSV 的新优化器（2026-12-20）
 
-状态：**三轮完整千题 10 秒 pass 已完成并双回放通过：132,174 → 132,032 → 131,865 → 131,721（第三轮 −80，73 题）。**
+状态：**三轮千题 10 秒 pass + 一轮 top-200 缺口 30 秒 pass 已完成：当前候选中位 **131,686**（自 H 132,487 起 −801）。**
 
 ## 为什么用它
 
@@ -63,3 +63,13 @@ node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/v17f/
 - 10 秒/题、8 分片、`--multi-temp`；输出 **131,721**（−80，73 题；0 非法/缺失）。
 - Python+BigInt 1,000/1,000 双回放一致，SHA-256 `bb0645f0…`；见 [pass3-summary.json](reports/v21/pass3-summary.json)。
 - 三轮 v21 共省 142+113+80=335 步；当前混合候选 **131,721**，比原 H=132,487 低 766。仍未达到 130,000。
+
+
+## 定向补齐：top-200 缺口题 30 秒 pass
+
+对当前 131,721 与公开 v21 126,756 的长度差最大的 200 题，再跑 v21 `--time 30 --seed 20261223`、8 分片：
+
+- 子集 200 题：42,151 → 42,116（**23 题、35 步**）；0 非法/缺失。
+- 合并回全量：**131,686**（1,000/1,000 Python+BigInt 一致，SHA-256 `a1035b87…`，最长 290）。
+- 自原 H 132,487 起，v21 三轮 + 定向一轮与 R14…R27 融合后共低 **801 步**；仍高于 130,000。
+- 证据：[top200-summary.json](reports/v21/top200-summary.json)、`reports/v21/validation/top200-pass.*.json`、[top200-report.json](reports/v21/top200-report.json)。
