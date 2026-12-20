@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · 带自有历史 variants 的 v21 pass4：当前候选 131,642
+
+在 131,686 上以 `--variants-jsonl history-variants.jsonl` 跑 10 秒 pass（seed 20261224，8 分片）：**131,642**（−44，41 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 845；目标 130,000 仍未达到。见 [v21 优化器](v21-optimizer.md)、[pass4-summary](reports/v21/pass4-summary.json)。
+
 ## 2026-12-20 · top-200 缺口 30 秒 v21 pass：当前候选 131,686
 
 在 131,721 上取与公开 v21 126,756 长度差最大的 200 题，跑 30 秒/题、seed 20261223、8 分片：子集 42,151→42,116（23 题省 35），合并回全量得 **131,686**（Python+BigInt 双回放一致，最长 290）。自原 H=132,487 低 801；仍高于 130,000。见 [v21 优化器](v21-optimizer.md)、[top200-summary](reports/v21/top200-summary.json)。

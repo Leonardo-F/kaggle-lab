@@ -1,6 +1,6 @@
 # v21.6 value-set annealer：对现有 CSV 的新优化器（2026-12-20）
 
-状态：**三轮千题 10 秒 pass + 一轮 top-200 缺口 30 秒 pass 已完成：当前候选中位 **131,686**（自 H 132,487 起 −801）。**
+状态：**三轮千题 10 秒 pass + top-200 30 秒 + 带自有历史 variant 的第四轮 10 秒 pass 已完成：当前候选 **131,642**（自 H 132,487 起 −845）。**
 
 ## 为什么用它
 
@@ -73,3 +73,11 @@ node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/v17f/
 - 合并回全量：**131,686**（1,000/1,000 Python+BigInt 一致，SHA-256 `a1035b87…`，最长 290）。
 - 自原 H 132,487 起，v21 三轮 + 定向一轮与 R14…R27 融合后共低 **801 步**；仍高于 130,000。
 - 证据：[top200-summary.json](reports/v21/top200-summary.json)、`reports/v21/validation/top200-pass.*.json`、[top200-report.json](reports/v21/top200-report.json)。
+
+
+## 第四轮 pass（带自有历史 variants）
+
+- 输入 131,686；`--time 10 --seed 20261224 --shards 8 --variants-jsonl experiments/v18-src/variants/history-variants.jsonl`（4,324 条自有联合研究程序的 value-set 变体，无公开程序）。
+- 输出 **131,642**（−44，41 题；0 非法/缺失），Python+BigInt 1,000/1,000 一致，SHA-256 `6cba51c7…`。
+- 相比不带 variants 的 pass 收益更小（耗时也更长，约 30 分钟）；保留为证据，不把 variants 当成主要收益来源。
+- 证据：[pass4-summary.json](reports/v21/pass4-summary.json)、[pass4-report.json](reports/v21/pass4-report.json)。
