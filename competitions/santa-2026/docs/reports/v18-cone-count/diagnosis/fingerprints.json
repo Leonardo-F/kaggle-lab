@@ -1,0 +1,998 @@
+{
+  "plain": {
+    "scored_0312": {
+      "winner": "hub1",
+      "a": {
+        "steps": 265,
+        "N": 265,
+        "intermediates": 237,
+        "excess": 0,
+        "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+        "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+        "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+      },
+      "R": {
+        "steps": 264,
+        "N": 264,
+        "intermediates": 236,
+        "excess": 0,
+        "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+        "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+        "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+      },
+      "ranked_sha256": "7dab4fe8d9e0b615ec359e69d876bd78a27c0fd0a22bfcd1ce552f66df7072e6",
+      "usable_sha256": "dfdad8744ed8cd700ff113107c80a878e0d999d744b7b4699a1d2a746a622602",
+      "candidates": {
+        "raw": {
+          "seed": 3269184887,
+          "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+          "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+          "metric": {
+            "steps": 265,
+            "N": 265,
+            "intermediates": 237,
+            "excess": 0,
+            "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+            "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+            "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+          },
+          "native_summary": {
+            "try": 0,
+            "raw_nodes": 265,
+            "flavor": 0,
+            "rejected": 1
+          }
+        },
+        "hub1": {
+          "seed": 3269184887,
+          "input_sha256": "9d9622d809cc512e29c205d2b93c61d761af83fddbfb58b4921cdee93f53fd15",
+          "native_sha256": "ed0cd488128633a98b11255dda7cf263f1de18d0e15c79fcc07816f0edc5190b",
+          "metric": {
+            "steps": 264,
+            "N": 264,
+            "intermediates": 236,
+            "excess": 0,
+            "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+            "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+            "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+          },
+          "native_summary": {
+            "try": 5,
+            "raw_nodes": 264,
+            "flavor": 0,
+            "rejected": 1
+          }
+        }
+      }
+    },
+    "scored_0681": {
+      "winner": "raw",
+      "a": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "R": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "ranked_sha256": "dccffa86ae033ef1720bb78b6b858cb6754e78d29161661059c27c45645e4cd8",
+      "usable_sha256": "ef80ca48c7d5b89fc23fbaa13621eaf0da0b18fa39c01137b04aa5cfdd30c2b8",
+      "candidates": {
+        "raw": {
+          "seed": 1176936090,
+          "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+          "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+          "metric": {
+            "steps": 199,
+            "N": 199,
+            "intermediates": 171,
+            "excess": 0,
+            "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+            "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+            "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 199,
+            "raw_schedulable": 199
+          }
+        },
+        "hub1": {
+          "seed": 1176936090,
+          "input_sha256": "57a11a98d263a88404a3e0910b6f063f2803f41fbe745cbf20b55d2050a6a6ac",
+          "native_sha256": "575ff3005ebc4403069c564099d88bca06a9daae53c6a95a257cc97653b299c0",
+          "metric": {
+            "steps": 203,
+            "N": 203,
+            "intermediates": 175,
+            "excess": 0,
+            "program_sha256": "b2046a444ebef8c6780187fa334f0370d817ff1487b3d970458044790f6ffcec",
+            "output_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba",
+            "cone_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 203,
+            "raw_schedulable": 203
+          }
+        },
+        "hub12": {
+          "seed": 1176936090,
+          "input_sha256": "e174cf31e25268fd38e6fcb2f97dd202189928252f09ae94b633a249b3a69c57",
+          "native_sha256": "635fa89cee54a3c3d57b1fc73586e1f472318077df79f725cda9a7fc137e865f",
+          "metric": {
+            "steps": 205,
+            "N": 205,
+            "intermediates": 177,
+            "excess": 0,
+            "program_sha256": "db2bcebf2015c5d3dc70cda7669af6ffb0e54fa60fd8de9a5d9aaf31f682753a",
+            "output_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25",
+            "cone_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 0,
+            "polished": 0,
+            "raw_nodes": 205,
+            "raw_schedulable": 205
+          }
+        }
+      }
+    },
+    "scored_0027": {
+      "winner": "raw",
+      "a": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "R": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "ranked_sha256": "ccefb6ad27b0da6b640b738c5fe1ea8eacd2f4327365ade993bdfe6b596935fd",
+      "usable_sha256": "2e892bbcc4450a06586b3aa8256a4a18aeb897e827367ca7870a27ea41c1b0d7",
+      "candidates": {
+        "raw": {
+          "seed": 1864071294,
+          "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+          "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+          "metric": {
+            "steps": 119,
+            "N": 119,
+            "intermediates": 87,
+            "excess": 0,
+            "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+            "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+            "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 119
+          }
+        },
+        "hub1": {
+          "seed": 1864071294,
+          "input_sha256": "877835ea223fc2beb2b3a7f3a1ba8091bdbbc4917c75798b2b5c6d51f1d541df",
+          "native_sha256": "856c6795a391b564aa9f0a1cf95c5895ef4bf3728e1b2e9d418d783230a85365",
+          "metric": {
+            "steps": 122,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 1,
+            "program_sha256": "d3c16f653894fef9ae9a75389e873b1b8b2539ff0f4feae699d44f7f17dd5354",
+            "output_values_sha256": "055ccfb62f4552a4fc462d890b4bcb9a2e3b00db41403c78ff16f9eaed179d1a",
+            "cone_values_sha256": "cd4066aa2915659c2d263f198b1b2c5cd8e5d7ed18bdfd4c28702f5e48e76f02"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 122
+          }
+        },
+        "hub12": {
+          "seed": 1864071294,
+          "input_sha256": "5bc5d7d9d4f7141dadf907f2233aeb4bcbbda3fc34bc067dd27ad10cef64dbba",
+          "native_sha256": "d55f9b9a9c7f6dcc31e84dfddca25c861f3207d7015bd479e90ca480fe44db1d",
+          "metric": {
+            "steps": 121,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 0,
+            "program_sha256": "ab722aea9f025769d3f71e3d600e88e8d17319eb6327ac235bec5b6a6c5c9ceb",
+            "output_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277",
+            "cone_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277"
+          },
+          "native_summary": {
+            "coverage": 33,
+            "strength": 11.5522,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 4,
+            "raw_nodes": 121
+          }
+        }
+      }
+    }
+  },
+  "right_1": {
+    "scored_0312": {
+      "winner": "hub1",
+      "a": {
+        "steps": 265,
+        "N": 265,
+        "intermediates": 237,
+        "excess": 0,
+        "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+        "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+        "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+      },
+      "R": {
+        "steps": 264,
+        "N": 264,
+        "intermediates": 236,
+        "excess": 0,
+        "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+        "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+        "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+      },
+      "ranked_sha256": "7dab4fe8d9e0b615ec359e69d876bd78a27c0fd0a22bfcd1ce552f66df7072e6",
+      "usable_sha256": "dfdad8744ed8cd700ff113107c80a878e0d999d744b7b4699a1d2a746a622602",
+      "candidates": {
+        "raw": {
+          "seed": 3269184887,
+          "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+          "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+          "metric": {
+            "steps": 265,
+            "N": 265,
+            "intermediates": 237,
+            "excess": 0,
+            "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+            "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+            "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+          },
+          "native_summary": {
+            "try": 0,
+            "raw_nodes": 265,
+            "flavor": 0,
+            "rejected": 1
+          }
+        },
+        "hub1": {
+          "seed": 3269184887,
+          "input_sha256": "9d9622d809cc512e29c205d2b93c61d761af83fddbfb58b4921cdee93f53fd15",
+          "native_sha256": "ed0cd488128633a98b11255dda7cf263f1de18d0e15c79fcc07816f0edc5190b",
+          "metric": {
+            "steps": 264,
+            "N": 264,
+            "intermediates": 236,
+            "excess": 0,
+            "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+            "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+            "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+          },
+          "native_summary": {
+            "try": 5,
+            "raw_nodes": 264,
+            "flavor": 0,
+            "rejected": 1
+          }
+        }
+      }
+    },
+    "scored_0681": {
+      "winner": "raw",
+      "a": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "R": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "ranked_sha256": "dccffa86ae033ef1720bb78b6b858cb6754e78d29161661059c27c45645e4cd8",
+      "usable_sha256": "ef80ca48c7d5b89fc23fbaa13621eaf0da0b18fa39c01137b04aa5cfdd30c2b8",
+      "candidates": {
+        "raw": {
+          "seed": 1176936090,
+          "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+          "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+          "metric": {
+            "steps": 199,
+            "N": 199,
+            "intermediates": 171,
+            "excess": 0,
+            "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+            "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+            "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 199,
+            "raw_schedulable": 199
+          }
+        },
+        "hub1": {
+          "seed": 1176936090,
+          "input_sha256": "57a11a98d263a88404a3e0910b6f063f2803f41fbe745cbf20b55d2050a6a6ac",
+          "native_sha256": "575ff3005ebc4403069c564099d88bca06a9daae53c6a95a257cc97653b299c0",
+          "metric": {
+            "steps": 203,
+            "N": 203,
+            "intermediates": 175,
+            "excess": 0,
+            "program_sha256": "b2046a444ebef8c6780187fa334f0370d817ff1487b3d970458044790f6ffcec",
+            "output_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba",
+            "cone_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 203,
+            "raw_schedulable": 203
+          }
+        },
+        "hub12": {
+          "seed": 1176936090,
+          "input_sha256": "e174cf31e25268fd38e6fcb2f97dd202189928252f09ae94b633a249b3a69c57",
+          "native_sha256": "635fa89cee54a3c3d57b1fc73586e1f472318077df79f725cda9a7fc137e865f",
+          "metric": {
+            "steps": 205,
+            "N": 205,
+            "intermediates": 177,
+            "excess": 0,
+            "program_sha256": "db2bcebf2015c5d3dc70cda7669af6ffb0e54fa60fd8de9a5d9aaf31f682753a",
+            "output_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25",
+            "cone_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 0,
+            "polished": 0,
+            "raw_nodes": 205,
+            "raw_schedulable": 205
+          }
+        }
+      }
+    },
+    "scored_0027": {
+      "winner": "raw",
+      "a": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "R": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "ranked_sha256": "ccefb6ad27b0da6b640b738c5fe1ea8eacd2f4327365ade993bdfe6b596935fd",
+      "usable_sha256": "2e892bbcc4450a06586b3aa8256a4a18aeb897e827367ca7870a27ea41c1b0d7",
+      "candidates": {
+        "raw": {
+          "seed": 1864071294,
+          "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+          "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+          "metric": {
+            "steps": 119,
+            "N": 119,
+            "intermediates": 87,
+            "excess": 0,
+            "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+            "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+            "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 119
+          }
+        },
+        "hub1": {
+          "seed": 1864071294,
+          "input_sha256": "877835ea223fc2beb2b3a7f3a1ba8091bdbbc4917c75798b2b5c6d51f1d541df",
+          "native_sha256": "856c6795a391b564aa9f0a1cf95c5895ef4bf3728e1b2e9d418d783230a85365",
+          "metric": {
+            "steps": 122,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 1,
+            "program_sha256": "d3c16f653894fef9ae9a75389e873b1b8b2539ff0f4feae699d44f7f17dd5354",
+            "output_values_sha256": "055ccfb62f4552a4fc462d890b4bcb9a2e3b00db41403c78ff16f9eaed179d1a",
+            "cone_values_sha256": "cd4066aa2915659c2d263f198b1b2c5cd8e5d7ed18bdfd4c28702f5e48e76f02"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 122
+          }
+        },
+        "hub12": {
+          "seed": 1864071294,
+          "input_sha256": "5bc5d7d9d4f7141dadf907f2233aeb4bcbbda3fc34bc067dd27ad10cef64dbba",
+          "native_sha256": "d55f9b9a9c7f6dcc31e84dfddca25c861f3207d7015bd479e90ca480fe44db1d",
+          "metric": {
+            "steps": 121,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 0,
+            "program_sha256": "ab722aea9f025769d3f71e3d600e88e8d17319eb6327ac235bec5b6a6c5c9ceb",
+            "output_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277",
+            "cone_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277"
+          },
+          "native_summary": {
+            "coverage": 33,
+            "strength": 11.5522,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 4,
+            "raw_nodes": 121
+          }
+        }
+      }
+    }
+  },
+  "right_2": {
+    "scored_0312": {
+      "winner": "hub1",
+      "a": {
+        "steps": 265,
+        "N": 265,
+        "intermediates": 237,
+        "excess": 0,
+        "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+        "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+        "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+      },
+      "R": {
+        "steps": 264,
+        "N": 264,
+        "intermediates": 236,
+        "excess": 0,
+        "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+        "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+        "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+      },
+      "ranked_sha256": "7dab4fe8d9e0b615ec359e69d876bd78a27c0fd0a22bfcd1ce552f66df7072e6",
+      "usable_sha256": "dfdad8744ed8cd700ff113107c80a878e0d999d744b7b4699a1d2a746a622602",
+      "candidates": {
+        "raw": {
+          "seed": 3269184887,
+          "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+          "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+          "metric": {
+            "steps": 265,
+            "N": 265,
+            "intermediates": 237,
+            "excess": 0,
+            "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+            "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+            "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+          },
+          "native_summary": {
+            "try": 0,
+            "raw_nodes": 265,
+            "flavor": 0,
+            "rejected": 1
+          }
+        },
+        "hub1": {
+          "seed": 3269184887,
+          "input_sha256": "9d9622d809cc512e29c205d2b93c61d761af83fddbfb58b4921cdee93f53fd15",
+          "native_sha256": "ed0cd488128633a98b11255dda7cf263f1de18d0e15c79fcc07816f0edc5190b",
+          "metric": {
+            "steps": 264,
+            "N": 264,
+            "intermediates": 236,
+            "excess": 0,
+            "program_sha256": "b625bce33e22e4d177f2adfe228d7e0e9f47ed8a9f89a40d627c81cdf572201b",
+            "output_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05",
+            "cone_values_sha256": "259542a6bb6e798b20aa312347af9534f896dda2eb05536499aed28cb9df7c05"
+          },
+          "native_summary": {
+            "try": 5,
+            "raw_nodes": 264,
+            "flavor": 0,
+            "rejected": 1
+          }
+        }
+      }
+    },
+    "scored_0681": {
+      "winner": "raw",
+      "a": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "R": {
+        "steps": 199,
+        "N": 199,
+        "intermediates": 171,
+        "excess": 0,
+        "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+        "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+        "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+      },
+      "ranked_sha256": "dccffa86ae033ef1720bb78b6b858cb6754e78d29161661059c27c45645e4cd8",
+      "usable_sha256": "ef80ca48c7d5b89fc23fbaa13621eaf0da0b18fa39c01137b04aa5cfdd30c2b8",
+      "candidates": {
+        "raw": {
+          "seed": 1176936090,
+          "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+          "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+          "metric": {
+            "steps": 199,
+            "N": 199,
+            "intermediates": 171,
+            "excess": 0,
+            "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+            "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+            "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 199,
+            "raw_schedulable": 199
+          }
+        },
+        "hub1": {
+          "seed": 1176936090,
+          "input_sha256": "57a11a98d263a88404a3e0910b6f063f2803f41fbe745cbf20b55d2050a6a6ac",
+          "native_sha256": "575ff3005ebc4403069c564099d88bca06a9daae53c6a95a257cc97653b299c0",
+          "metric": {
+            "steps": 203,
+            "N": 203,
+            "intermediates": 175,
+            "excess": 0,
+            "program_sha256": "b2046a444ebef8c6780187fa334f0370d817ff1487b3d970458044790f6ffcec",
+            "output_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba",
+            "cone_values_sha256": "f724452a70c3d4e8340635e4fb9f089ca1220464610ccb26034f51a7544c3dba"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 203,
+            "raw_schedulable": 203
+          }
+        },
+        "hub12": {
+          "seed": 1176936090,
+          "input_sha256": "e174cf31e25268fd38e6fcb2f97dd202189928252f09ae94b633a249b3a69c57",
+          "native_sha256": "635fa89cee54a3c3d57b1fc73586e1f472318077df79f725cda9a7fc137e865f",
+          "metric": {
+            "steps": 205,
+            "N": 205,
+            "intermediates": 177,
+            "excess": 0,
+            "program_sha256": "db2bcebf2015c5d3dc70cda7669af6ffb0e54fa60fd8de9a5d9aaf31f682753a",
+            "output_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25",
+            "cone_values_sha256": "7b53f6dfe0f417cbde7070a398d95c2e149d4d4e10ca5a84d373d6913c634e25"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 0,
+            "polished": 0,
+            "raw_nodes": 205,
+            "raw_schedulable": 205
+          }
+        }
+      }
+    },
+    "scored_0027": {
+      "winner": "raw",
+      "a": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "R": {
+        "steps": 119,
+        "N": 119,
+        "intermediates": 87,
+        "excess": 0,
+        "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+        "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+        "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+      },
+      "ranked_sha256": "ccefb6ad27b0da6b640b738c5fe1ea8eacd2f4327365ade993bdfe6b596935fd",
+      "usable_sha256": "2e892bbcc4450a06586b3aa8256a4a18aeb897e827367ca7870a27ea41c1b0d7",
+      "candidates": {
+        "raw": {
+          "seed": 1864071294,
+          "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+          "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+          "metric": {
+            "steps": 119,
+            "N": 119,
+            "intermediates": 87,
+            "excess": 0,
+            "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+            "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+            "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 119
+          }
+        },
+        "hub1": {
+          "seed": 1864071294,
+          "input_sha256": "877835ea223fc2beb2b3a7f3a1ba8091bdbbc4917c75798b2b5c6d51f1d541df",
+          "native_sha256": "856c6795a391b564aa9f0a1cf95c5895ef4bf3728e1b2e9d418d783230a85365",
+          "metric": {
+            "steps": 122,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 1,
+            "program_sha256": "d3c16f653894fef9ae9a75389e873b1b8b2539ff0f4feae699d44f7f17dd5354",
+            "output_values_sha256": "055ccfb62f4552a4fc462d890b4bcb9a2e3b00db41403c78ff16f9eaed179d1a",
+            "cone_values_sha256": "cd4066aa2915659c2d263f198b1b2c5cd8e5d7ed18bdfd4c28702f5e48e76f02"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 0,
+            "raw_nodes": 122
+          }
+        },
+        "hub12": {
+          "seed": 1864071294,
+          "input_sha256": "5bc5d7d9d4f7141dadf907f2233aeb4bcbbda3fc34bc067dd27ad10cef64dbba",
+          "native_sha256": "d55f9b9a9c7f6dcc31e84dfddca25c861f3207d7015bd479e90ca480fe44db1d",
+          "metric": {
+            "steps": 121,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 0,
+            "program_sha256": "ab722aea9f025769d3f71e3d600e88e8d17319eb6327ac235bec5b6a6c5c9ceb",
+            "output_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277",
+            "cone_values_sha256": "93ca638a7269ba509a06a64e5927fa171fd07afd1c5d08cb26844a0f72388277"
+          },
+          "native_summary": {
+            "coverage": 33,
+            "strength": 11.5522,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 4,
+            "raw_nodes": 121
+          }
+        }
+      }
+    }
+  },
+  "left_counterfactual": {
+    "scored_0312": {
+      "winner": "hub1",
+      "a": {
+        "steps": 269,
+        "N": 269,
+        "intermediates": 241,
+        "excess": 0,
+        "program_sha256": "a93d8971c967c710f3a48a004c874bca7032e23fe2f3d226aac0a2dfd4d9efc0",
+        "output_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63",
+        "cone_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63"
+      },
+      "R": {
+        "steps": 267,
+        "N": 267,
+        "intermediates": 239,
+        "excess": 0,
+        "program_sha256": "2155e3c6ae3b89fdfb482e5abbc8c7ce60f176f2d61b7f8babc388659e82bf7f",
+        "output_values_sha256": "d96d1cd28f87aa90a025347526ca36bcbed3d27234a7b198d1222bb45104919f",
+        "cone_values_sha256": "d96d1cd28f87aa90a025347526ca36bcbed3d27234a7b198d1222bb45104919f"
+      },
+      "ranked_sha256": "7dab4fe8d9e0b615ec359e69d876bd78a27c0fd0a22bfcd1ce552f66df7072e6",
+      "usable_sha256": "dfdad8744ed8cd700ff113107c80a878e0d999d744b7b4699a1d2a746a622602",
+      "candidates": {
+        "raw": {
+          "seed": 3269184887,
+          "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+          "native_sha256": "f57f6d4385ce7dfb2fc79371b2fc79f45bc7c166d217abc05d031b15ace9c493",
+          "metric": {
+            "steps": 269,
+            "N": 269,
+            "intermediates": 241,
+            "excess": 0,
+            "program_sha256": "a93d8971c967c710f3a48a004c874bca7032e23fe2f3d226aac0a2dfd4d9efc0",
+            "output_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63",
+            "cone_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63"
+          },
+          "native_summary": {
+            "try": 1,
+            "raw_nodes": 269,
+            "flavor": 8,
+            "rejected": 2
+          }
+        },
+        "hub1": {
+          "seed": 3269184887,
+          "input_sha256": "9d9622d809cc512e29c205d2b93c61d761af83fddbfb58b4921cdee93f53fd15",
+          "native_sha256": "9987b213251e6ca19190b9175c319474da12958cf04ce39e5a42024ff5d8e430",
+          "metric": {
+            "steps": 267,
+            "N": 267,
+            "intermediates": 239,
+            "excess": 0,
+            "program_sha256": "2155e3c6ae3b89fdfb482e5abbc8c7ce60f176f2d61b7f8babc388659e82bf7f",
+            "output_values_sha256": "d96d1cd28f87aa90a025347526ca36bcbed3d27234a7b198d1222bb45104919f",
+            "cone_values_sha256": "d96d1cd28f87aa90a025347526ca36bcbed3d27234a7b198d1222bb45104919f"
+          },
+          "native_summary": {
+            "try": 5,
+            "raw_nodes": 267,
+            "flavor": 11,
+            "rejected": 2
+          }
+        }
+      }
+    },
+    "scored_0681": {
+      "winner": "raw",
+      "a": {
+        "steps": 201,
+        "N": 201,
+        "intermediates": 173,
+        "excess": 0,
+        "program_sha256": "34bfaafbc4da8e337f847bbccf2f10ce4e2ed715e2a23657e650c9df20bf901f",
+        "output_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d",
+        "cone_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d"
+      },
+      "R": {
+        "steps": 201,
+        "N": 201,
+        "intermediates": 173,
+        "excess": 0,
+        "program_sha256": "34bfaafbc4da8e337f847bbccf2f10ce4e2ed715e2a23657e650c9df20bf901f",
+        "output_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d",
+        "cone_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d"
+      },
+      "ranked_sha256": "dccffa86ae033ef1720bb78b6b858cb6754e78d29161661059c27c45645e4cd8",
+      "usable_sha256": "ef80ca48c7d5b89fc23fbaa13621eaf0da0b18fa39c01137b04aa5cfdd30c2b8",
+      "candidates": {
+        "raw": {
+          "seed": 1176936090,
+          "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+          "native_sha256": "04db239a141c423baa7dbbd4c44524c55510c4cc9b782b66c43df93f474c97eb",
+          "metric": {
+            "steps": 201,
+            "N": 201,
+            "intermediates": 173,
+            "excess": 0,
+            "program_sha256": "34bfaafbc4da8e337f847bbccf2f10ce4e2ed715e2a23657e650c9df20bf901f",
+            "output_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d",
+            "cone_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 0,
+            "polished": 0,
+            "raw_nodes": 201,
+            "raw_schedulable": 201
+          }
+        },
+        "hub1": {
+          "seed": 1176936090,
+          "input_sha256": "57a11a98d263a88404a3e0910b6f063f2803f41fbe745cbf20b55d2050a6a6ac",
+          "native_sha256": "260cc8464a94e69226fd3af8c36d59f14abacd094cd0819dd771a0b666ead64b",
+          "metric": {
+            "steps": 203,
+            "N": 203,
+            "intermediates": 175,
+            "excess": 0,
+            "program_sha256": "2624585efad7211d4777abe3847cbce50487615d29f78cc818a121a7596434db",
+            "output_values_sha256": "7896e2fc17762ba722fc5fff6f275c9cf5b985b789163a38467958518b385789",
+            "cone_values_sha256": "7896e2fc17762ba722fc5fff6f275c9cf5b985b789163a38467958518b385789"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 1,
+            "polished": 0,
+            "raw_nodes": 203,
+            "raw_schedulable": 203
+          }
+        },
+        "hub12": {
+          "seed": 1176936090,
+          "input_sha256": "e174cf31e25268fd38e6fcb2f97dd202189928252f09ae94b633a249b3a69c57",
+          "native_sha256": "0c01769dd196c0ccb1914a45c8e878f2a1df2332340c0f3200233b7e6f06d1c0",
+          "metric": {
+            "steps": 206,
+            "N": 206,
+            "intermediates": 178,
+            "excess": 0,
+            "program_sha256": "b15a9d5352490a11019f9de4c3cb743c4ba28d2875cb4ec49bbd3417026a2711",
+            "output_values_sha256": "6104483e045070be62ecda10ac32cfb1ca097e66180a9003cfe104482e8526e1",
+            "cone_values_sha256": "6104483e045070be62ecda10ac32cfb1ca097e66180a9003cfe104482e8526e1"
+          },
+          "native_summary": {
+            "digits": 18,
+            "band": 15,
+            "try": 6,
+            "polished": 0,
+            "raw_nodes": 206,
+            "raw_schedulable": 206
+          }
+        }
+      }
+    },
+    "scored_0027": {
+      "winner": "raw",
+      "a": {
+        "steps": 121,
+        "N": 121,
+        "intermediates": 89,
+        "excess": 0,
+        "program_sha256": "15d1fae05b817278752f4e20f84b69673edc9401d32a00332aea9855cbeba720",
+        "output_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38",
+        "cone_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38"
+      },
+      "R": {
+        "steps": 121,
+        "N": 121,
+        "intermediates": 89,
+        "excess": 0,
+        "program_sha256": "15d1fae05b817278752f4e20f84b69673edc9401d32a00332aea9855cbeba720",
+        "output_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38",
+        "cone_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38"
+      },
+      "ranked_sha256": "ccefb6ad27b0da6b640b738c5fe1ea8eacd2f4327365ade993bdfe6b596935fd",
+      "usable_sha256": "2e892bbcc4450a06586b3aa8256a4a18aeb897e827367ca7870a27ea41c1b0d7",
+      "candidates": {
+        "raw": {
+          "seed": 1864071294,
+          "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+          "native_sha256": "cab1f1485c523eabfc33cc6fd5d6c1cc282523ada510ecd0a85c9ba519d00f67",
+          "metric": {
+            "steps": 121,
+            "N": 121,
+            "intermediates": 89,
+            "excess": 0,
+            "program_sha256": "15d1fae05b817278752f4e20f84b69673edc9401d32a00332aea9855cbeba720",
+            "output_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38",
+            "cone_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 2,
+            "raw_nodes": 121
+          }
+        },
+        "hub1": {
+          "seed": 1864071294,
+          "input_sha256": "877835ea223fc2beb2b3a7f3a1ba8091bdbbc4917c75798b2b5c6d51f1d541df",
+          "native_sha256": "dbfddbadb59776b3b7e1b5fb5702acf1ade5ac8b45b841dbef7cfe0f7d9feff8",
+          "metric": {
+            "steps": 122,
+            "N": 120,
+            "intermediates": 88,
+            "excess": 2,
+            "program_sha256": "fbdf3bf091201189c42f065eb1d4be2384fc27dfd6e46de6a8425c42cc0d4a71",
+            "output_values_sha256": "6a45c86675d288d9413f13492dda7f75b676900ca2010a506cee882728258de0",
+            "cone_values_sha256": "b6c6866c976c7f338c71e5ba1931c1df1f60543655409c2136d1ab7de3cf7511"
+          },
+          "native_summary": {
+            "coverage": 32,
+            "strength": 11.5403,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 2,
+            "raw_nodes": 122
+          }
+        },
+        "hub12": {
+          "seed": 1864071294,
+          "input_sha256": "5bc5d7d9d4f7141dadf907f2233aeb4bcbbda3fc34bc067dd27ad10cef64dbba",
+          "native_sha256": "489e5aec36cd64184e2d5762d6aa875f7d09bc65a727a60591e0e21beccb4e44",
+          "metric": {
+            "steps": 121,
+            "N": 118,
+            "intermediates": 86,
+            "excess": 3,
+            "program_sha256": "5882fa61c1fe4cbef2fe5f659fc58ea477f75e2ba03d09f0b0dda699a5937815",
+            "output_values_sha256": "c566ed26aa90f1f0f2485ef1a0145b22905bb31400e342ccf9aa837148fc5a81",
+            "cone_values_sha256": "70ac810636fe41d6c344a1610cdc504c8e565ec9ff4e20f6466e0eec5b03f734"
+          },
+          "native_summary": {
+            "coverage": 33,
+            "strength": 11.5522,
+            "ladder_length": 8,
+            "polished": 0,
+            "try": 1,
+            "raw_nodes": 121
+          }
+        }
+      }
+    }
+  }
+}

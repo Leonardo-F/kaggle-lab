@@ -1,0 +1,800 @@
+[
+  {
+    "id": "scored_0312",
+    "mode": "plain",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/plain/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+    "native_summary": {
+      "try": 0,
+      "raw_nodes": 265,
+      "flavor": 0,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 7.305915487000002,
+    "wall_seconds": 7.312542034999979
+  },
+  {
+    "id": "scored_0312",
+    "mode": "right",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/right/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+    "native_summary": {
+      "try": 0,
+      "raw_nodes": 265,
+      "flavor": 0,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 7.351171013999998,
+    "wall_seconds": 7.391733224000006
+  },
+  {
+    "id": "scored_0312",
+    "mode": "NN",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+    "native_summary": {
+      "try": 0,
+      "raw_nodes": 265,
+      "flavor": 0,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 7.384061760999998,
+    "wall_seconds": 7.3903988190000405
+  },
+  {
+    "id": "scored_0312",
+    "mode": "RR",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+    "native_summary": {
+      "try": 0,
+      "raw_nodes": 265,
+      "flavor": 0,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 7.6504904980000035,
+    "wall_seconds": 7.658890995999968
+  },
+  {
+    "id": "scored_0312",
+    "mode": "LR",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "718d65f4a6cb975de3e23abb410cc535cbc686d6a2381a1a43c340402f78a28d",
+    "native_summary": {
+      "try": 4,
+      "raw_nodes": 268,
+      "flavor": 10,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 268,
+      "N": 268,
+      "intermediates": 240,
+      "excess": 0,
+      "program_sha256": "46993c537a8153a68c32727d26536188e06e9ac992da276cebbbfe91eea3af84",
+      "output_values_sha256": "a5fa47e0825187769ab4e638814f7770fa4a7a35ce2663d90fa49756c4c1ae39",
+      "cone_values_sha256": "a5fa47e0825187769ab4e638814f7770fa4a7a35ce2663d90fa49756c4c1ae39"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 7.362852109000002,
+    "wall_seconds": 7.3657616269999835
+  },
+  {
+    "id": "scored_0312",
+    "mode": "LL",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "f57f6d4385ce7dfb2fc79371b2fc79f45bc7c166d217abc05d031b15ace9c493",
+    "native_summary": {
+      "try": 1,
+      "raw_nodes": 269,
+      "flavor": 8,
+      "rejected": 2
+    },
+    "metric": {
+      "steps": 269,
+      "N": 269,
+      "intermediates": 241,
+      "excess": 0,
+      "program_sha256": "a93d8971c967c710f3a48a004c874bca7032e23fe2f3d226aac0a2dfd4d9efc0",
+      "output_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63",
+      "cone_values_sha256": "63553f144d1ed0ecce78fc46f4430623d29ca7e50faa96337e14ee03ae09cd63"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 9.855518253,
+    "wall_seconds": 9.859940267999946
+  },
+  {
+    "id": "scored_0312",
+    "mode": "RL",
+    "seed": 3269184887,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/refine",
+      "3269184887",
+      "48",
+      "8",
+      "16",
+      "1",
+      "0",
+      "0.69",
+      "31",
+      "48"
+    ],
+    "input_sha256": "38002fcd5d85cd3c3580a22eb68e6212d6aacefc5decd3e07111d27ec4b1d0b1",
+    "native_sha256": "6f32a09e00e8bc1bd147238fea5cf660511cb8c133d07f54ad534f9fec6393ae",
+    "native_summary": {
+      "try": 0,
+      "raw_nodes": 265,
+      "flavor": 0,
+      "rejected": 1
+    },
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "62731b5f30f14d966923f6dc586593480512ba488c726bd9016b7db3f4d4c8e5",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 9.352012763000005,
+    "wall_seconds": 9.356211127000051
+  },
+  {
+    "id": "scored_0681",
+    "mode": "plain",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/plain/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 1,
+      "polished": 0,
+      "raw_nodes": 199,
+      "raw_schedulable": 199
+    },
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.0910254789999954,
+    "wall_seconds": 3.09342394600003
+  },
+  {
+    "id": "scored_0681",
+    "mode": "right",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/right/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 1,
+      "polished": 0,
+      "raw_nodes": 199,
+      "raw_schedulable": 199
+    },
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.038515065999988,
+    "wall_seconds": 3.0435078379999823
+  },
+  {
+    "id": "scored_0681",
+    "mode": "NN",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 1,
+      "polished": 0,
+      "raw_nodes": 199,
+      "raw_schedulable": 199
+    },
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.14633783299999,
+    "wall_seconds": 3.1498793240000396
+  },
+  {
+    "id": "scored_0681",
+    "mode": "RR",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 1,
+      "polished": 0,
+      "raw_nodes": 199,
+      "raw_schedulable": 199
+    },
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.132731733000014,
+    "wall_seconds": 3.1355344160000413
+  },
+  {
+    "id": "scored_0681",
+    "mode": "LR",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "04db239a141c423baa7dbbd4c44524c55510c4cc9b782b66c43df93f474c97eb",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 0,
+      "polished": 0,
+      "raw_nodes": 201,
+      "raw_schedulable": 201
+    },
+    "metric": {
+      "steps": 201,
+      "N": 201,
+      "intermediates": 173,
+      "excess": 0,
+      "program_sha256": "34bfaafbc4da8e337f847bbccf2f10ce4e2ed715e2a23657e650c9df20bf901f",
+      "output_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d",
+      "cone_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.1848406830000044,
+    "wall_seconds": 3.188010016000021
+  },
+  {
+    "id": "scored_0681",
+    "mode": "LL",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "04db239a141c423baa7dbbd4c44524c55510c4cc9b782b66c43df93f474c97eb",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 0,
+      "polished": 0,
+      "raw_nodes": 201,
+      "raw_schedulable": 201
+    },
+    "metric": {
+      "steps": 201,
+      "N": 201,
+      "intermediates": 173,
+      "excess": 0,
+      "program_sha256": "34bfaafbc4da8e337f847bbccf2f10ce4e2ed715e2a23657e650c9df20bf901f",
+      "output_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d",
+      "cone_values_sha256": "cfc72972d3e27922f1ee6fafe4f7a402b213a938fe3f19ba66906063f831561d"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.27675806500001,
+    "wall_seconds": 3.2810709629999337
+  },
+  {
+    "id": "scored_0681",
+    "mode": "RL",
+    "seed": 1176936090,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/bands",
+      "1176936090",
+      "48",
+      "8",
+      "12",
+      "1",
+      "0",
+      "0.65",
+      "31",
+      "38"
+    ],
+    "input_sha256": "423bc1b0b3f7aad3dcebdf869b8c302bba5e43b3dc76cf2e2b7843fd65116bf8",
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "native_summary": {
+      "digits": 18,
+      "band": 15,
+      "try": 1,
+      "polished": 0,
+      "raw_nodes": 199,
+      "raw_schedulable": 199
+    },
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 3.1096110820000007,
+    "wall_seconds": 3.1114610719999973
+  },
+  {
+    "id": "scored_0027",
+    "mode": "plain",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/plain/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 0,
+      "raw_nodes": 119
+    },
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.3090130450000004,
+    "wall_seconds": 0.30901061800000207
+  },
+  {
+    "id": "scored_0027",
+    "mode": "right",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/right/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 0,
+      "raw_nodes": 119
+    },
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.3043961809999871,
+    "wall_seconds": 0.304424876999974
+  },
+  {
+    "id": "scored_0027",
+    "mode": "NN",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 0,
+      "raw_nodes": 119
+    },
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.3947116449999868,
+    "wall_seconds": 0.3972178599999552
+  },
+  {
+    "id": "scored_0027",
+    "mode": "RR",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 0,
+      "raw_nodes": 119
+    },
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.51284375500002,
+    "wall_seconds": 0.5139326639999808
+  },
+  {
+    "id": "scored_0027",
+    "mode": "LR",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "cab1f1485c523eabfc33cc6fd5d6c1cc282523ada510ecd0a85c9ba519d00f67",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 2,
+      "raw_nodes": 121
+    },
+    "metric": {
+      "steps": 121,
+      "N": 121,
+      "intermediates": 89,
+      "excess": 0,
+      "program_sha256": "15d1fae05b817278752f4e20f84b69673edc9401d32a00332aea9855cbeba720",
+      "output_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38",
+      "cone_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.37032170499999495,
+    "wall_seconds": 0.3721947160000809
+  },
+  {
+    "id": "scored_0027",
+    "mode": "LL",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "cab1f1485c523eabfc33cc6fd5d6c1cc282523ada510ecd0a85c9ba519d00f67",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 2,
+      "raw_nodes": 121
+    },
+    "metric": {
+      "steps": 121,
+      "N": 121,
+      "intermediates": 89,
+      "excess": 0,
+      "program_sha256": "15d1fae05b817278752f4e20f84b69673edc9401d32a00332aea9855cbeba720",
+      "output_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38",
+      "cone_values_sha256": "043b17695f2f9b766a0e841ac39fa55b8962ff047349e6bcc423583014ab8c38"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.3649294889999908,
+    "wall_seconds": 0.36597736999999597
+  },
+  {
+    "id": "scored_0027",
+    "mode": "RL",
+    "seed": 1864071294,
+    "command": [
+      "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/probe/ladder",
+      "1864071294",
+      "48",
+      "8",
+      "13",
+      "1",
+      "0",
+      "0.52",
+      "31"
+    ],
+    "input_sha256": "284680460f8893f86dd27cb9d47f3185fa9e6def8b01c387a30edad780f575e2",
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "native_summary": {
+      "coverage": 32,
+      "strength": 11.5403,
+      "ladder_length": 8,
+      "polished": 0,
+      "try": 0,
+      "raw_nodes": 119
+    },
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cone_trace": [],
+    "cpu_seconds": 0.36878289099999506,
+    "wall_seconds": 0.4243154709999999
+  }
+]
