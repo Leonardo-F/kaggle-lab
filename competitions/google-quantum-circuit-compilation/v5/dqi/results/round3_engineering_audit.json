@@ -1,0 +1,46 @@
+{
+  "target_cost": 885790000000.0,
+  "thresholds": {
+    "T_limit_Q957": 811895.5643636537,
+    "Qmax_T847940": 936.4387412261359,
+    "Qmax_T838420": 941.7402186245986
+  },
+  "removing_inverse_phase_small_test": {
+    "inputs": 8,
+    "values_correct_without_phase": true,
+    "values_correct_with_phase": true,
+    "phase_mismatch_without_phase": 7,
+    "note": "skipping _inverse_phase leaves values correct but flips phase on some extension inputs; cannot simply delete it"
+  },
+  "q_peaks": {
+    "base_registers_only": 840,
+    "selector": 957,
+    "synthesis_first": 946,
+    "selector_peak_breakdown": {
+      "base": 876,
+      "four_state_regs": 48,
+      "inverse_target": 12,
+      "cubic_inverse_workspace": 21,
+      "sum": 957
+    },
+    "synthesis_peak_breakdown": {
+      "base": 876,
+      "flag": 1,
+      "scale_product": 24,
+      "norm": 12,
+      "inverse_norm": 12,
+      "cubic_workspace": 21,
+      "sum": 946
+    },
+    "required_cut": {
+      "selector": 16,
+      "synthesis": 5
+    }
+  },
+  "candidate_q_saves_evaluated": [
+    "cubic workspace is 5 four-bit words +1 scratch =21; no obvious 5/16-qubit reduction",
+    "reducing selector 4 state words to3 would save12 but determinant relation is not constant (numeric test: det=u*t+v*s varied over GF(16) random runs), so no free elimination",
+    "Itoh-Tsujii inverse with one scratch costs about 5 GF mults (~225T) vs inverse_xor 95T: would reduce workspace only if scratch<=... and costs ~130T/call"
+  ],
+  "conclusion": "engineering route blocked without a smaller-workspace 12-bit inverse or a fundamentally smaller selector/synthesis state; _inverse_phase cannot be deleted as-is"
+}

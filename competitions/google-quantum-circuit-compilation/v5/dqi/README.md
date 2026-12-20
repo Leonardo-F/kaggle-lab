@@ -284,6 +284,41 @@ pivot drops; the quadratic circuit would need conditional degree swaps);
 ((N,D) currently uses 73 words, so the (A,B) cofactors have no zeroed
 home); (c) transposed K product.
 
+## Round-3 engineering route audit (blocked)
+
+Recorded in `results/round3_engineering_audit.json`.
+
+* Target 0.88579e12 at Q=957 requires T <= 811,896.  Removing all 1,330
+  `_inverse_phase` calls in `invert_extension` would save 90,440 T
+  (T=838,420, Q<=941.74 needed); the extraction-only 80,920 T saving gives
+  T=847,940 (Q<=936.44 needed).  Both still require Q reduction.
+* **Cannot delete `_inverse_phase` as-is:** a small 24-bit-extension circuit
+  test (8 random inputs) gives correct values after skipping it, but the
+  phase is wrong on 7/8 inputs.  `_inverse_phase` computes `<bits, norm>`
+  after HMR(norm) using only inverse_norm; no cheaper replacement found.
+  Reusing the earlier cubic cofactors would require adj(inverse_norm)
+  (3 quartic macs = 27 T) plus a 4-bit inverse, leaving no meaningful gain
+  over the 68 T being removed.
+* **Q peaks (measured, v5 port):**
+  - selector 957 = 876 state + 48 four-word state + 12 inverse target +
+    21 cubic-inverse workspace (5 four-bit words + 1 scratch).
+  - synthesis 946 = 876 state + 1 flag + 24 scale product + 12 norm +
+    12 inverse_norm + 21 cubic workspace.
+  - scan 924, extraction 921.
+  To reach <=941 one must remove 16 from selector and 5 from synthesis.
+  For synthesis there is a promising free reordering (swap frame/product,
+  HMR and free product *before* `invert_extension`, then correct with
+  value^{-1} and the new frame): estimate Q 946 -> 922, no T change — not
+  built/verified yet.  For selector no safe allocation removal was found:
+  the four state words are all required by the reversed selector loop;
+  the determinant relation det=u*t+v*s is not constant (checked on random
+  GF(16) runs), so one word cannot be derived for free; the cubic workspace
+  cannot drop from 21 to 5.
+* **Blocked:** without a <=17-qubit cubic workspace, a <=12-qubit selector
+  inverse, or a fundamentally smaller selector state, the Q<=941 route does
+  not close.  Next actionable option remains a new 70-word front end +
+  transposed half-Euclid, or a custom low-workspace 12-bit inverse.
+
 ### Full-size historical baseline reproduced (control, not the target)
 
 The ported front end plus the ported historical readout builds the complete
