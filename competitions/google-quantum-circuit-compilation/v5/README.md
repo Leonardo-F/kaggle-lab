@@ -2,7 +2,8 @@
 
 Implementation of the three-task V5 design in [../docs/v5-cleanroom-plan.md](../docs/v5-cleanroom-plan.md).
 V5 never imports the legacy `algorithms/`, `experiments/`, or `qcc.py` modules; the
-import-hygiene test enforces that.
+import-hygiene test enforces that.  Stage results and the current gate are in
+[../docs/v5-results.md](../docs/v5-results.md).
 
 ```bash
 cd competitions/google-quantum-circuit-compilation

@@ -1,0 +1,77 @@
+# Google VQCC V5 clean-room 阶段结果（2026-12-20）
+
+本地原版验证器、默认测量预算的合法组合为 **7.62445**；高于 V3.7 主线
+`6.43211` 与 V4 历史最佳 `7.34171`。**不是 Kaggle 成绩**，也还没有替换
+主线运行时。最大保留：DQI 项仍是移植的历史结构 baseline，不是新读出。
+
+## 当前三题（V5 组合 v3）
+
+| 子题 | 成本 | 关键资源 | 原版默认预算回执 |
+| --- | ---: | --- | --- |
+| Invsqrt | 165,536.71 | Q=91，mean Toffoli 1571，35 rot，err/tol 0.9175 | 64-shot PASS，200,540,928 shots |
+| DQI | 1,013,400,295,213.04 | Q=957，mean T 928,860 | 102,400-shot PASS，0 错（**旧结构 baseline**） |
+| DFTHCSOS | 2,290,606,086.12 | Q=667，T=68,835，λeff=49.890，err1/err2=0.00658/0.01899 | 64-shot PASS，254,464 shots |
+
+组合 `overall_score = 7.624448665874292`，见
+[`v5/results/combined_v3.json`](../v5/results/combined_v3.json) 与
+[`v5/results/gate_v3.json`](../v5/results/gate_v3.json)。复算命令（赛题目录）：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B -m v5.gate \
+  --output v5/results/gate_v3.json
+```
+
+## 本轮推进轨迹
+
+| 组合 | Invsqrt | DQI | DFTHCSOS | 组合分 |
+| --- | ---: | ---: | ---: | ---: |
+| V3.7 主线 | 304,936.67 | 1,013,400,295,213.04 | 2,071,095,156.03 | 6.43211 |
+| V4 历史 | 258,237.05 | 996,155,842,651.56 | 1,673,067,618.95 | 7.34171 |
+| V5 v1 | 167,447.64 | 1,013,400,295,213.04 | 2,475,378,857.88 | 7.40144 |
+| V5 v2 | 165,536.71 | 同上 | 2,475,378,857.88 | 7.42982 |
+| **V5 v3** | **165,536.71** | 同上 | **2,290,606,086.12** | **7.62445** |
+
+## 各题本轮成果
+
+### Invsqrt（新算法，v4 最佳）
+
+`v5/invsqrt/circuit_v4.py`：奇偶归一化 + 256 项中心二次表（F=(28,19,8)）+
+有符号数字 Horner + deferred-phase 加法器对；去掉 V0 恒一位、parity 并入
+归一化、长窗口 deferred / 短窗口 ripple。v1 195,769.45 → v4 165,536.71
+（−15.44%）。64-shot `worst_error/tolerance=0.9175`，Q=91、mean Toffoli
+1571、35 rotations。回执：`v5/invsqrt/results/invsqrt_v4_64shot.json`。
+
+### DFTHCSOS（新 loader + 新 11-bit 角表，最佳 2.2906e9）
+
+来源是官方基线 12 位角表，自主做 11-bit 量化与重编码：权重 L-BFGS →
+两轮高分梯度行角字离散优化 + 权重重拟合（error_2 0.02504→0.01899），
+one-body 行重编码到 11-bit 提交 h1' 本征基（error_1=0.00658）；H2_I 固定
+官方基线。`brot=11`、J=3、low6/bank4、shared-low：25 路 ANGLE、127 qubits
+上限、angle T=55,378、heuristic 13,457；`v5/dfthcsos/quant11_candidate.py`
+与原版 1/4/64-shot 回执在 `v5/dfthcsos/results/quant11_*`。
+此前 J=3 12-bit 候选 2.475e9、J=2 12-bit 候选 2.534e9。
+E1 谱–块字典仍是连续门失败（error_2=0.244），见 `E1_REPORT.md`。
+
+### DQI（旧结构 baseline；新读出仍缺电路）
+
+全尺寸旧结构 baseline 经原版 102,400-shot PASS（与 V3.7 电路逐字节相同，
+控制项）。新读出 `P1=Ω(zR')⁻¹ mod R` 在剥离 q_L 后已在 4/4 官方样本上验证
+数值；预算投影 0.732–0.769e12，但缺 **degree≤35 的可逆模逆 P1 电路** 与
+q_L 剥离电路。预算审计：当前 1.0134e12 到 0.803e12 需 T≤736,012（−20.8%）
+或 Q≤851.9（不可能）；`_inverse_phase` 省 80,920 T 会导致相位错。
+见 `v5/dqi/README.md`、`v5/dqi/results/readout_budget_audit.json`。
+
+## 到 ≥8.0 还差什么
+
+当前 7.62445，到 8.0 还需 **1.169× 乘积改善**（几何平均 1.053×）。固定另外
+两题时：DQI ≤0.803e12、或化学 ≤1.96e9、或 Invsqrt ≤132.6k。三条路里
+DQI 新读出投影最大（0.732–0.769e12 → 8.1–8.25）；但它卡在可逆模逆电路。
+**尚未完成**：DQI 新读出电路、M4 运行时替换（旧 `qcc.py`/旧算法仍保留，
+主线未动）、推送（`git push` 仍需用户明确同意）。
+
+## 复现/证据索引
+
+- `v5/tests`：17 项（含 import hygiene、成本、模型/电路样本、gate）。
+- `v5/results/{combined_v1,v2,v3}.json`、`gate_v1..3.json`。
+- 候选与回执：`v5/invsqrt/results/`、`v5/dfthcsos/results/`、`v5/dqi/results/`。
+- 方案：[v5-cleanroom-plan.md](v5-cleanroom-plan.md)。
