@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-20 · 新从零线追过 F0：137,031（−106 相对历史 F0）
+
+在 `--version v18` 基础上逐题合入 polished 构造与值图优化：ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2 → cascade，千题 **137,031**（1,000/1,000 Python+BigInt 一致，最长 295，SHA-256 `4bd4c2ce…b0621`）。这比历史从零父解 F0=137,137 低 106 步，但仍高于独立优化后 F=133,345；下一步按用户要求把 V17 F 线的续跑方案合入 `src`，并继续压目前最佳 CSV。证据 [from-scratch-chain](reports/v18-from-scratch/from-scratch-chain.json)、[V18 从零接入](v18-from-scratch.md)。
+
 ## 2026-12-20 · 合入 polished ladder44：从零 145,865 → 140,538
 
 在 `--version v18` 的 raw 组合上追加 research `ladder44`（ladder 44 tries / width 9 / polish 44 / mode 31，structured 758 题），逐题验证择短：千题 **140,538**（1,000/1,000，Python+BigInt 双回放一致），713 题缩短、287 题保留 v18；bands −755、compact −4,572。研究脚本 `research/v18-p1/choose_stages.py` 与证据在 [V18 从零接入](v18-from-scratch.md)、[ladder44 汇总](reports/v18-from-scratch/ladder44-summary.json)。这是从零路线的新最好裸分，仍未改默认版本/全局最佳，`product36` 等 polished 构造继续运行。

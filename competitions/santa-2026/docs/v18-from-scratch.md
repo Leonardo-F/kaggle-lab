@@ -28,6 +28,27 @@ v18 的结果等于 [V18 P1 千题报告](reports/v18-p1/full-report.md) 中 A+B
 
 这仍是显式研究步骤，不是默认版本；更强的 `product36`/`free96`/`rich96` 等 polished 构造仍在运行。脚本 [choose_stages.py](../research/v18-p1/choose_stages.py) 只做已验证候选的逐题择短，不会用历史答案。
 
+## 后续合入：polished 构造 + walk/split/cascade → **137,031**
+
+继续按“只读题面”路线合入 research 构造与图优化，全部逐题回放择短：
+
+| 步骤 | 千题分数 | 相对上一步 | 来源 / 配置 |
+| --- | ---: | ---: | --- |
+| v18 raw portfolio | 145,865 | — | 已入 `src`，`--version v18` |
+| + ladder44 | 140,538 | −5,327 | ladder `44 9 1 44 0.57 31`，structured 758 |
+| + product36 | 140,340 | −198 | latent `36 12 1 44 0.60`，structured 758 |
+| + free96 | 139,948 | −392 | cold `96 16 1 30 6 0.67`，independent 242 |
+| + bands88 | 139,534 | −414 | bands `88 12 1 38 0.65 31 38`，bands 211 |
+| + fwalk | 137,868 | −1,666 | walk `1260 1700 1 6 10 8500 129`，seed 334598 |
+| + fsplit | 137,528 | −340 | split `2 10 23 0`，seed 871730 |
+| + rich96 | 137,419 | −109 | refine `96 16 1 28 0.69 31 48`，independent 242 |
+| + split2 | 137,334 | −85 | split `2 14 31 48`，seed 973611 |
+| + cascade | **137,031** | −303 | cascade `720 155 8 3 1 10 8000 115`，seed 41118 |
+
+**137,031 已比历史从零父解 F0=137,137 低 106 步**，证明新的 from-scratch 路线已追过历史从零构造父解；仍比历史独立优化后 F=133,345 高 3,686 步。最终输出 SHA-256 `4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621`，Python+BigInt 双回放 1,000/1,000 一致，最长 295。证据：[from-scratch-chain.json](reports/v18-from-scratch/from-scratch-chain.json)、`validation/fromscratch-final.*.json`。
+
+这些阶段目前仍在 research；下一步按用户要求把 V17 F 线（F0→多轮 reconnect→133,345）的续跑方案合入 `src`，并在新 from-scratch 基线上继续，目标是独立线约 13 万、优化器对现有 CSV 更优。
+
 ## 合入内容
 
 - 复制 research 的 `refine.cpp`、`bands.cpp`、`ladder.cpp`、`ladder.hpp`、`latent.hpp` 到 `src/algorithms/native/`；`native/build.py` 的 KERNELS 由 15 增至 18，并加入对应的 smoke 输入（`refine`/`bands`/`ladder` 使用 `limit 1 1 0 3 9` 的零图协议）。
