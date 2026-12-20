@@ -5,7 +5,7 @@
 | 赛题 | 项目入口 | 官方页面 |
 | --- | --- | --- |
 | Squares in Squares · 正方形装箱 | [离线模拟器、最佳 CSV 与认证命令](competitions/squares-in-squares/README.md) | [Kaggle](https://www.kaggle.com/competitions/squares-in-squares) |
-| Google 量子电路编译 | [三个子题、提交格式与验证命令](competitions/google-quantum-circuit-compilation/README.md) | [Kaggle](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) |
+| Google 量子电路编译 | [V5 clean-room：三题、复现入口与验证命令](competitions/google-quantum-circuit-compilation/README.md) | [Kaggle](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) |
 | Santa 2026 · The Elf Calculator | [求解器和验证命令](competitions/santa-2026/README.md) | [Kaggle](https://www.kaggle.com/competitions/santa-2026/overview) |
 
 ## 网页与互动页面
@@ -47,7 +47,7 @@ python competitions/santa-2026/docs/build_report.py --check
 ## 目录
 
 - 各赛题的实验进展、版本结果和策略笔记放在 `competitions/<赛题>/docs/`。`web/` 集中存放浏览器入口、统一模拟器构建源码和测试。
-- `competitions/<赛题>/algorithms/` 存放求解器和验证入口。`experiments/` 存放实验脚本、结果和测试。
+- 求解器和验证入口按赛题放在 `competitions/<赛题>/algorithms/` 或 `v5/`（Google 量子电路赛题为 M4 后的 `v5/` clean-room 运行时，旧 `algorithms/` 已移除）。`experiments/` 存放实验脚本、结果和测试。
 - 装箱另含 `simulator/`、固定版本的官方评分器 `vendor/`，以及 `submissions/` 中的最佳 CSV 和逐题认证。量子电路和提交包在本地生成。
 
 项目协作约定见 [AGENTS.md](AGENTS.md)。
@@ -59,7 +59,7 @@ python competitions/santa-2026/docs/build_report.py --check
 ```bash
 python -m pip install -r competitions/squares-in-squares/requirements.txt -r competitions/google-quantum-circuit-compilation/requirements.txt -r competitions/santa-2026/docs/requirements-docs.txt
 python -m unittest discover -s competitions/squares-in-squares/experiments -v
-python -m unittest discover -s competitions/google-quantum-circuit-compilation/experiments -v
+python -m unittest discover -s competitions/google-quantum-circuit-compilation/v5/tests -t competitions/google-quantum-circuit-compilation -v
 python -m unittest discover -s competitions/santa-2026/tests -v
 node --test competitions/squares-in-squares/experiments/test_core.cjs
 node --test competitions/santa-2026/tests/test_replay.cjs

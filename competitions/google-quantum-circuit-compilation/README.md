@@ -1,60 +1,74 @@
-# Google Quantum AI — Verifiable Quantum Circuit Compilation
+# Google Quantum AI — Verifiable Quantum Circuit Compilation（V5 clean-room）
 
-V2.10 Pilot 是仓库的稳定参赛组合。参赛者报告的 Kaggle 实测总分为 **5.78100**，按三题本地成本计算的预测为 **5.810299**。Kaggle 子分未知。[官方赛题](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation) · [成本、验证范围和哈希](docs/pilot.json)
+本赛题目录的当前运行时是 **V5 clean-room** 重构：三题由本仓库的自主算法生成，
+用未修改的官方验证器、按默认测量预算在本地取得 PASS。按三题本地成本计算的
+组合分为 **7.64903**，超过 V3.7 主线 6.43211 与 V4 历史最佳 7.34171；
+≥8.0 的目标未达成。**不是 Kaggle 成绩。**
 
-| 子题 | Pilot 版本 | 职责 | 历史本地验证 |
-| --- | --- | --- | --- |
-| Invsqrt | V2.10 | 施加逆平方根相位，恢复输入并清理辅助位。 | 原版验证器覆盖全部 3,133,452 个合法输入，每个输入测量 1 次。 |
-| DQI | V2.7 | 解码 Reed–Solomon 综合征，用经典掩码施加符号相位。 | 原版运行函数分 400 批执行 102,400 次测量，值和相位均零错误。汇总成本使用官方函数独立重算。 |
-| DFTHCSOS | V2.8 | 为 FeMoCo 哈密顿量块编码加载 Givens 角。 | 原版验证器按完整预算通过，共 254,464 次测量。 |
+| 子题 | 成本 | 关键资源 | 默认预算回执 | 来源 |
+| --- | ---: | --- | --- | --- |
+| Invsqrt | 163,945.58 | Q=89，mean Toffoli 1594，35 rotations | 64-shot PASS（200,540,928 shots） | 新 V5 算法：`v5/invsqrt/` |
+| DQI | 1,013,400,295,213.04 | Q=957，mean T 928,860 | 102,400-shot PASS | **历史结构 baseline 移植**（控制项，非新读出） |
+| DFTHCSOS | 2,290,606,086.12 | Q=667，T=68,835，λeff=49.890 | 64-shot PASS（254,464 shots） | 新 V5 11-bit 角表 + XOR loader：`v5/dfthcsos/` |
 
-## 统一入口
+组合记录：[v5/results/combined_v4.json](v5/results/combined_v4.json) ·
+[v5/results/gate_v4.json](v5/results/gate_v4.json)。
 
-从本赛题目录运行，使用 Python 3.11+。使用本地的结果目录，完整 DQI 电路约 543 MB，构建还需要临时空间。
+**DQI 的保留**：全尺寸 DQI 目前是移植的历史 Schur 前端 + 旧读出 baseline（与
+旧 V3.7 电路逐字节相同）。新的 half-Euclid 预像读出已通过全尺寸数值验证与
+小域可逆 Bezout 原型，但还缺可逆 half-EEA、70-word 布局与 transposed K 电路；
+详见 [v5/dqi/README.md](v5/dqi/README.md)。`Invsqrt` 与 `DFTHCSOS` 是本轮新算法。
 
-```bash
-python -m pip install -r requirements.txt
-python qcc.py baseline
-python qcc.py build --chemistry-angles /path/to/angle_candidate.npz --output submissions/pilot
-python qcc.py check --submission submissions/pilot --pilot --sdk
-python qcc.py pack --submission submissions/pilot --pilot --output submissions/pilot.zip
-python qcc.py check --submission submissions/pilot.zip --pilot
-python -m unittest discover -s experiments -p 'test_*.py' -v
-```
+## 入口与复现
 
-源码构建默认生成三题，并按 Pilot 清单验哈希。单题构建用 `--task invsqrt`、`--task dqi` 或 `--task dfthcsos`，输出到新目录。Invsqrt 和 DQI 只需仓库源码与依赖。DFTHCSOS 需要从自己的 V2.8 研究检查点取出 `angle_candidate.npz`，其 SHA-256 见清单的 `build` 字段。该检查点从官方 Starter Kit 的分解出发，保留了拟合后的分解和量化角度。编译器复现 ANGLE 线路与提交 NPZ。原始张量拟合属于独立的前置步骤。[方法和历史验证细节](docs/progress.md)
-
-如持有原上传 Pilot，可从本地 ZIP 恢复，并运行上述 `check` 和 `pack`。恢复只读取提交格式内的文件，并按同一清单验哈希。
+从本赛题目录运行（Python 3.11+，`pip install -r requirements.txt`）；官方数据
+解压到本地后设置 `V5_OFFICIAL_ROOT`（指向含 `verifiers/` 的目录，不随仓库分发）。
 
 ```bash
-python qcc.py build --pilot-archive /path/to/your-pilot.zip --output submissions/pilot
+# 1) 复算三份已存默认预算回执的 gate（预期 7.649034990414156）
+python -B -m v5.cli gate
+
+# 2) 从源码重建官方提交布局到 /tmp/v5-submission
+python -B -m v5.cli build --task invsqrt --output /tmp/v5-submission
+python -B -m v5.cli build --task dfthcsos --output /tmp/v5-submission
+python -B -m v5.cli build --task dqi --output /tmp/v5-submission   # 约 543 MB，数分钟
+
+# 3) 原版验证器复验并写回执（默认预算；本机总计约数分钟）
+python -B -m v5.cli verify --task all --submission /tmp/v5-submission \
+  --data-root "$V5_OFFICIAL_ROOT" --report-dir /tmp/v5-reports --workers 8
 ```
 
-`check` 检查布局、NPZ 键及文件哈希。`--sdk` 另外读取 Kickmix 线路并报告宽度和指令数。`--pilot` 要求成员和哈希精确匹配。打包输出按成员名排序，ZIP 包装字节可能与原上传包不同。构建和打包拒绝覆盖已有输出。
+完整步骤、预期 SHA-256 与耗时见 [v5/REPRODUCE.md](v5/REPRODUCE.md)；方案与
+探索/负结果见 [docs/v5-results.md](docs/v5-results.md) 与
+[docs/v5-cleanroom-plan.md](docs/v5-cleanroom-plan.md)。
 
-## V3.7 研究构建
+`python -m v5.cli` 子命令：`build`（Invsqrt/DFTHCSOS/DQI 候选）、`verify`
+（官方验证器封装 + 回执）、`score`（校验回执并计算组合分）、`gate`（同
+`score`，但未过 7.34171 门槛时非零退出）。V5 不 import 旧的 `algorithms/`、
+`experiments/`、`benchmarking/`、`qcc.py` 模块（import 卫生测试强制）。
 
-用 `qcc.py build --profile v37` 显式选择自研化学候选。三题按默认测量预算取得的本地组合分为 **6.432109817661555**，DQI 采用经核验的精确分段执行。`check --resources` 可记录静态门数，`score --report` 根据三题本地验证回执计算几何平均。公开复现入口为 `qcc.py benchmark`。[研究路线、验证与复现](docs/v3.md) · [Q1 输入门禁与 Q2 工程补缺](docs/q1-input-audit.md)
-
-2026-12-20：Q1 输入门禁检查确认官方包 34/34 文件哈希通过，但本机没有 V3.7/V4.4 的自有检查点与回执，候选对照未运行；已按路线图完成 Q2 工程补缺并停止。随后用户要求忽略旧方案、输出全新三题方案，见 [V5 clean-room 方案](docs/v5-cleanroom-plan.md)（目标线 >7.34171，尚未写新线路）。
-
-## 官方验证与提交格式
-
-接受 Kaggle 赛题规则后，将有权使用的官方数据解压至本地 `official/`，其中应有 `verifiers/`。以下命令以原版规格运行本地验证并输出回执。DFTHCSOS 的目录接口使用每地址 64 次测量。可用 `--task` 指定单题，并在支持盐值的验证器上用 `--salt` 固定盐值。官方默认全量验证计算开销较大。[竞赛规则](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules)
+## 测试
 
 ```bash
-python qcc.py verify --data-root official --submission submissions/pilot --report submissions/pilot-verification.json
+PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
 ```
 
-现有 `python algorithms/verify_official.py` 接受相同参数。提交根目录必须有 `invsqrt.kmb`、`dqi.kmb` 和 `dfthcsos/`，从 0 连续编号的 `angle_k_*.kmb` 与 `submission.npz` 直接放在 `dfthcsos/` 下。每个电路可用 `.kmx` 代替 `.kmb`。NPZ 需包含 `U`、`W`、`H2_I`、`H1_I`、`Hsym_lower`、`tree_edges` 六个键。Pilot 实际为 18 个成员，线路均为 KMB。
+20 项：契约/成本、import 卫生、Invsqrt 数值模型与电路样本、DQI 小域/数值、
+DFTHCSOS 成本与 loader、gate、CLI。
 
-本地保管赛题数据、拟合检查点、完整电路、回执与 ZIP。仓库提供自研源码、合成测试、验证汇总和哈希。[Kickmix SDK](https://github.com/quantumlib/Qualtran/tree/main/kickmix) · [评分公式实现](algorithms/cost_model.py)
+## 目录
 
-## 生成和回放逆平方根电路
+- `v5/` — 当前运行时：`spec.py`（官方契约常量与 verifier 哈希）、`common/`
+  （成本、官方验证器封装）、`invsqrt/`、`dqi/`、`dfthcsos/`、`gate.py`、
+  `cli.py`、`tests/`、`results/`。
+- `docs/v5-results.md` — V5 结果、推进轨迹与未完成项；`docs/v5-cleanroom-plan.md`
+  — 原始方案与里程碑。
+- `requirements.txt` — numpy、scipy、kickmix（PyPI 1.0.0）。
+- 旧 V2.10 / V3.7 / V4 实现与旧文档入口已在 M4 从当前树移除，可在 Git 历史
+  `cda9fba` 及之前查看。
 
-这组命令保留历史 26 位定点联合拟合候选的复现入口。
+## 提交格式提醒
 
-```bash
-python algorithms/invsqrt_circuit.py --integer-fit --fraction-bits 26 --output submissions/invsqrt-26.kmb
-python experiments/audit_invsqrt.py submissions/invsqrt-26.kmb --integer-fit --fraction-bits 26 --all-inputs --repetitions 1 --output /tmp/invsqrt-26.json
-```
+官方提交根目录需有 `invsqrt.kmb`、`dqi.kmb` 和 `dfthcsos/`（从 0 连续编号的
+`angle_k_*.kmb` 与 `submission.npz`，NPZ 键 `U/W/H2_I/H1_I/Hsym_lower/tree_edges`）。
+`python -m v5.cli build` 生成此布局；`verify` 按官方规格调用本地验证器。

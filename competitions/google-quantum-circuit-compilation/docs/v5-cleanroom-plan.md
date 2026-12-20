@@ -1,5 +1,12 @@
 # Google VQCC V5：三题 clean-room 重构方案（2026-12-20）
 
+> **M4 收尾注记**：用户按“方案 1”接受本地组合 **7.64903**（>7.34171 门槛，
+> 未达 8.0 目标）为最终状态；Invsqrt 与 DFTHCSOS 为新算法，DQI 为历史结构
+> baseline（新 half-Euclid 读出只有数值与门数投影）。M4 已完成：`v5/cli.py`、
+> `v5/REPRODUCE.md`、新赛题 README；旧 `qcc.py`、`algorithms/`、`experiments/`、
+> `benchmarking/` 与旧文档入口已删除（Git 历史 `cda9fba` 及之前可查）。
+> 下文是原始方案，提到的旧路径仅作历史引用。
+
 **本轮决定**：搁置 V3.7/V4 的算法路线与私有检查点依赖，按官方契约重新设计 Invsqrt、DQI、DFTHCSOS 三题（以下称 V5）。允许删除旧实现；旧实现从 V5 运行时中退出，Git 历史（本轮起点 `cda9fba`）保留作回滚与证据。**总分必须超过现有分数**；本方案把验收门槛定为 **本地 `overall_score > 7.34171`**（历史自有最佳，V4 折算），**目标 ≥ 8.0**，并给出 ≥ 10 的预算路线。所有数字在没有原版验证器回执前都只算“预算/投影”，不是已取得成绩。
 
 | 口径 | Invsqrt | DQI | DFTHCSOS | 组合分 |

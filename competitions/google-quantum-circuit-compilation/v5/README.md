@@ -1,23 +1,26 @@
 # V5 clean-room
 
-Implementation of the three-task V5 design in [../docs/v5-cleanroom-plan.md](../docs/v5-cleanroom-plan.md).
-V5 never imports the legacy `algorithms/`, `experiments/`, or `qcc.py` modules; the
-import-hygiene test enforces that.  Stage results and the current gate are in
-[../docs/v5-results.md](../docs/v5-results.md).
+Final state (M4, 2026-12-20): the three-task V5 design in
+[../docs/v5-cleanroom-plan.md](../docs/v5-cleanroom-plan.md), accepted at local
+combined score **7.64903** (> 7.34171 gate; >=8.0 target not reached).  How to
+rebuild/verify is in [REPRODUCE.md](REPRODUCE.md); exploration and negative
+results are in [../docs/v5-results.md](../docs/v5-results.md).  V5 never imports
+the legacy `algorithms/`, `experiments/`, `benchmarking/` or `qcc.py` modules
+(import-hygiene test); that old runtime was removed from the current tree in M4.
 
 ```bash
 cd competitions/google-quantum-circuit-compilation
-PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B \
-  -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
-PYTHONDONTWRITEBYTECODE=1 /tmp/qcc-q1-venv/bin/python -B -m v5.gate \
-  --output v5/results/gate_v4.json
+PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s v5/tests -t . -p 'test_*.py' -v
+PYTHONDONTWRITEBYTECODE=1 python -B -m v5.cli gate
 ```
 
-Current slice (M1):
+Key modules:
 
 - `v5/spec.py` — frozen official contract constants and verifier SHA-256 checks.
 - `v5/common/cost.py` — official task cost formulas and `overall_score`.
-- `v5/common/official.py` — subprocess wrapper for the unmodified official verifier.
+- `v5/common/official.py` — subprocess wrappers for the unmodified official verifier.
+- `v5/cli.py` — `build | verify | score | gate` runtime entry.
+- `v5/gate.py` — validate the default-budget receipts and recompute the score.
 - `v5/invsqrt/model.py` — numerical model for the V5 Invsqrt phase oracle:
   256-entry quadratic table (7 mantissa bits + parity, 14 residual bits) with
   phase integer scale `2**40`. Full-domain (`x = 1..3,133,452`) max |error| /
@@ -43,8 +46,8 @@ official data directory (the directory containing `verifiers/`).
   (`0.76–0.86e12`). A ported historical-structure full-size baseline was also
   reproduced and passed the original 102,400-shot verifier with
   `score=1,013,400,295,213.04` (`Q=957`, static T=942,378; byte-identical to
-  the old V3.7 circuit, so it is a control, not a new V5 candidate). New
-  the half-Euclid Psi route (even/odd Bezout, `Psi*D' ≡ 1 mod D`) numerically
+  the old V3.7 circuit, so it is a control, not a new V5 candidate). The
+  half-Euclid Psi route (even/odd Bezout, `Psi*D' ≡ 1 mod D`) numerically
   removes the q_L problem (4/4 full-size samples) and projects 0.916e12 naive /
   0.71e12 with transposed K; the reversible half-EEA, 70-word layout and
   transposed K are still missing.
@@ -76,4 +79,7 @@ receipt and the full-size DQI historical-structure baseline receipt
 This is above both the mainline V3.7 record (6.43211) and the 7.34171 V4
 historical best / V5 gate. **Caveat:** the DQI entry is still the ported
 historical-structure baseline (a verified control), not a new V5 readout;
-the new DQI readout (`P1/q_L`) remains projection only. To reach the >=8.0 target another 1.144x product improvement is needed (e.g. DQI <=0.886e12, chemistry <=2.002e9, or Invsqrt <=143.3k with the other two fixed).
+the new DQI readout (half-Euclid Psi) is numerical-only (4/4 full-size) with a
+small reversible Bezout prototype; it is not a full-size circuit. Reaching >=8.0
+would need another 1.144x product improvement (DQI <=0.886e12, chemistry
+<=2.002e9, or Invsqrt <=143.3k with the other two fixed).

@@ -18,7 +18,7 @@ jobs:
           python -m unittest discover -s experiments -p 'test_*.py' -v
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Test quantum compilation
-        run: python -m unittest discover -s competitions/google-quantum-circuit-compilation/experiments -p 'test_*.py' -v
+        run: python -m unittest discover -s competitions/google-quantum-circuit-compilation/v5/tests -t competitions/google-quantum-circuit-compilation -p 'test_*.py' -v
       - name: Generate and certify an independent packing
         working-directory: competitions/squares-in-squares
         run: |

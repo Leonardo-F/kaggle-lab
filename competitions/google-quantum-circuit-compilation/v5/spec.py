@@ -1,8 +1,8 @@
 """Frozen official VQCC contract constants used by the V5 clean-room build.
 
-The verifier files are the authority.  Their hashes are the ones recorded in
-``docs/v3-validation.json`` so a V5 run can prove it read the same official
-code that produced the historical receipts.
+The verifier files are the authority.  Their hashes are the ones recorded in the historical
+docs/v3-validation.json (removed in M4; see Git history) so a V5 run can prove
+it read the same official code that produced the historical receipts.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ DFTHCSOS = {
     'angle_qubit_cap': 128,
 }
 
-# docs/pilot.json local.reference_costs (the official reference submissions).
+# Historical docs/pilot.json local.reference_costs (removed in M4; Git history).
 REFERENCE_COSTS = {
     'invsqrt': 2_076_774.233715282,
     'dqi': 24_439_463_583_672.93,

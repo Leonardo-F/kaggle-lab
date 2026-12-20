@@ -1,5 +1,11 @@
 # Google VQCC V5 clean-room 阶段结果（2026-12-20）
 
+> **2026-12-20 收尾**：用户按“方案 1”接受当前 **7.64903** 为最终状态（DQI 为
+> 历史结构 baseline；Invsqrt/DFTHCSOS 为新 V5 算法），随后完成 M4：新增
+> `v5/cli.py`（build/verify/score/gate）与 [`v5/REPRODUCE.md`](../v5/REPRODUCE.md)，重写赛题
+> `README.md`，删除旧 `qcc.py`/`algorithms/`/`experiments/`/`benchmarking/` 与旧
+> 文档入口（Git 历史 `cda9fba` 及之前可查）。
+
 本地原版验证器、默认测量预算的合法组合为 **7.64903**；高于 V3.7 主线
 `6.43211` 与 V4 历史最佳 `7.34171`。**不是 Kaggle 成绩**，也还没有替换
 主线运行时。最大保留：DQI 项仍是移植的历史结构 baseline，不是新读出。
@@ -68,13 +74,14 @@ Bezout 原型已验证。预算审计：当前 1.0134e12 到 0.803e12 需 T≤73
 
 当前 7.64903，到 8.0 还需 **1.144× 乘积改善**（几何平均 1.046×）。固定另外
 两题时：DQI ≤0.886e12、或化学 ≤2.002e9、或 Invsqrt ≤143.3k。三条路里
-DQI 新读出投影最大（0.732–0.769e12 → 8.1–8.25）；但它卡在可逆模逆电路。
-**尚未完成**：DQI 新读出电路、M4 运行时替换（旧 `qcc.py`/旧算法仍保留，
-主线未动）、推送（`git push` 仍需用户明确同意）。
+DQI half-Euclid 新读出：全尺寸数值 4/4 通过，naive 投影 0.916e12、transposed K
+0.71e12；但仍卡在可逆 half-EEA/70-word 布局。**已收尾**：用户按方案 1 接受
+7.64903；M4 已把旧 `qcc.py`/`algorithms/`/`experiments/`/`benchmarking/` 移除并
+整理复现入口（见 `../v5/REPRODUCE.md`）。未 `git push`。
 
 ## 复现/证据索引
 
-- `v5/tests`：17 项（含 import hygiene、成本、模型/电路样本、gate）。
+- `v5/tests`：20 项（含 import hygiene、成本、模型/电路样本、gate、CLI）。
 - `v5/results/{combined_v1,v2,v3,v4}.json`、`gate_v1..4.json`。
 - 候选与回执：`v5/invsqrt/results/`、`v5/dfthcsos/results/`、`v5/dqi/results/`。
 - 方案：[v5-cleanroom-plan.md](v5-cleanroom-plan.md)。
@@ -94,4 +101,5 @@ DQI 新读出投影最大（0.732–0.769e12 → 8.1–8.25）；但它卡在可
   仍缺可逆 half-EEA 的 pivot/degree 路由、70-word 布局、transposed K。
 
 要跨 8.0 必须结构性重写 DQI 前端/空间布局（或更低 workspace 的 12-bit 逆元）。
-旧运行时未替换；旧 `qcc.py`/`algorithms/` 仍保留在分支中。
+后续：用户按方案 1 接受 7.64903；M4 已移除旧运行时（Git 历史 `cda9fba` 及之前
+可查）并补齐 `v5/cli.py`、`v5/REPRODUCE.md`。
