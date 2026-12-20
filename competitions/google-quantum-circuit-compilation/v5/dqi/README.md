@@ -207,6 +207,52 @@ Measured on this machine (`results/fullsize_frontend_probe.json`):
   circuit** remains the required new component; no <=0.868e12 full-size
   change was achieved this round.
 
+## Half-degree Euclid probe (round 4, after public structure clue)
+
+`half_euclid_probe.py` validates a much cheaper formulation on the **unpeeled**
+front-end denominator D (so no q_L peeling, no error-weight L selection):
+
+    D(z) = E(z)^2 + z O(z)^2,  E_i = sqrt(D_{2i}),  O_i = sqrt(D_{2i+1})
+    D'(z) = O(z)^2
+    A E + B O = 1,  Psi = B^2 + z A^2  =>  Psi * D' == 1 (mod D)
+    K = N * Psi (mod D),   e_j = K(z_j) / (z_j * POLY(z_j)) at roots
+
+The fixed per-position factor 1/(z*POLY(z)) is a classical scalar (linear
+CNOT map), so the scan only needs D for the 11-CCX zero test and K for the
+classical-mask phase (the historical `dqi_chien` 11-CCX/position pattern is
+45,045 T for all 4,095 positions).
+
+Verified on 4 official full-size samples (weights 27,30,35,28),
+`results/half_euclid_probe.json`:
+
+* D=E^2+zO^2, gcd(E,O)=1, Psi*D'=1 mod D, K values == Forney values at all
+  roots, and mask readout phases == official phases: **4/4 pass**.
+* Measured field-operation counts (old 45-CCX multiply / 95-CCX inverse):
+  **half-degree extgcd 45,835 T-equivalent** per forward shot (mean; 1007 mul
+  + 19 inv, 952+18 for even L) — essentially the public 44,470 T scale.
+  Naive K = N*Psi mod D adds 105,412 T-equivalent (2,400 field mults).
+* Naive projection: 2*(245,964 + 45,835 + 105,412) + 45,045 = **839,468 T**,
+  Q=957 -> **0.916e12** (better than 1.0134e12, still above the 0.877e12
+  target).  If the K product is replaced by a transposed/evaluation product
+  (~12k T, public outer-prefix scale), total falls to **~652,600 T ->
+  ~0.71e12**, which would clear 8.0 (assuming comparable control overhead).
+
+### Remaining blockers (not implemented)
+
+1. No reversible half-degree EEA circuit yet.  The numeric extgcd is
+   45.8k T-equivalent, but the circuit needs data-dependent pivot/degree
+   routing (public half-Euclid uses 17 fixed two-elimination blocks,
+   barrel shifts and cswap routing); not synthesized here.
+2. Space: the old 876-qubit state is N(37 words)+D(36 words); after the
+   linear D -> (E,O) split there is no 35-word zeroed workspace to grow
+   the cofactor pair (A,B) in place.  The public Q=889 design starts from
+   a different 70-word state (first 35 = omega, last 35 zero for
+   cofactors).  Adopting half-Euclid likely requires a new front-end
+   layout, not just replacing the old scan.
+3. The transposed K = N*Psi mod D (avoiding the 2,400-mult naive product)
+   is also not implemented; without it the naive half-Euclid path only
+   reaches ~0.916e12.
+
 ### Full-size historical baseline reproduced (control, not the target)
 
 The ported front end plus the ported historical readout builds the complete
