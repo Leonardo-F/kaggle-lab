@@ -1,0 +1,32 @@
+{
+  "status": "aborted_cpu_violation",
+  "counts": {
+    "complete": 58,
+    "interrupted": 5,
+    "failed": 1,
+    "not_started": 36
+  },
+  "completed_arms": 121,
+  "dual_replayed_programs": 245,
+  "dual_replay_counts": {
+    "input": 63,
+    "A": 60,
+    "pure": 61,
+    "B": 61
+  },
+  "failed": {
+    "error": "ValueError('failed pair scored_0581 exit=1')",
+    "completed": 58,
+    "active": [
+      "scored_0482",
+      "scored_0837",
+      "scored_0682",
+      "scored_0815",
+      "scored_0581",
+      "scored_0820"
+    ]
+  },
+  "formal_gate": "not_evaluated",
+  "passed": false,
+  "note": "Partial forensic replay only. No aggregate efficacy assessment, retries, or completion of the cohort."
+}
