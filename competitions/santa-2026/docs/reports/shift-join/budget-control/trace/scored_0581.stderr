@@ -1,0 +1,8 @@
+BUDGET_TRACE compileCurrentScWithRegc begin=4.859342454 end=5.071344811 elapsed=0.212002357 deadline=60.020398098 crossed=0
+BUDGET_TRACE schedule begin=4.856861730 end=5.071344811 elapsed=0.214483081 deadline=60.020398098 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=11.998976736 end=12.210889000 elapsed=0.211912264 deadline=60.020398098 crossed=0
+BUDGET_TRACE schedule begin=11.994894009 end=12.210889000 elapsed=0.215994991 deadline=60.020398098 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=50.085332160 end=50.301293814 elapsed=0.215961654 deadline=60.020398098 crossed=0
+BUDGET_TRACE schedule begin=50.085332160 end=50.301293814 elapsed=0.215961654 deadline=60.020398098 crossed=0
+  scored_0581: 253 -> 253 (d=0) | prop/s=3798 swap=13540 rb=16892(g=118) mx=44(g=4) hc=75(g=13) beam=1139(g=115) bpDrop=133 regcWin=0 wFail=0/13 xov=0 gr=0(w=0) [rbT=42.6 bmT=14.3 scT=1.8 /60.0s]
+[V21_TRIWALK_PRO SUMMARY] n=1 start=253 best=253 delta=0 wins=0/1

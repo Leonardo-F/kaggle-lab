@@ -1,0 +1,23 @@
+{
+  "label": "alloc-0",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/budget_control.py",
+    "--allocator",
+    "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/budget-diagnosis/fixed2-build/libreg_compiler.so",
+    "4.750892308000002"
+  ],
+  "cpu_guard": 4.800754980000001,
+  "rlimit_cpu": 9,
+  "cpu": {
+    "parent": 0.010360389000000136,
+    "child_user": 1.5277920000000051,
+    "child_system": 0.22827799999999998
+  },
+  "child_cpu": 1.7560700000000051,
+  "returncode": 0,
+  "exit_reason": "normal",
+  "arm_cpu_at_return": 56.716216462000006,
+  "max_live_child_cpu": 1.751403408,
+  "supervisor_sent_sigprof": false
+}

@@ -1,0 +1,4 @@
+patching file experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget.cpp (read from /workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/v21/v21_triwalk_pro.cpp)
+patching file experiments/shift-join/budget-diagnosis/fixed2-build/reg_compiler_budget.cpp (read from /workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/v21/reg_compiler.cpp)
+bounded regc fbe8d9e37f4495af1c1b5ef662b87c70b84c926440c097b6b1e15d6ac2764b83
+bounded V21 0e2eca5e56edae354251000918ba310c4266cca93a3b0a8702a48311fceb3eed

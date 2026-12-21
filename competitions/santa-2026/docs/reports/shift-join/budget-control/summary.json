@@ -1,0 +1,116 @@
+{
+  "parent": "0fec123c27c735ea44d95ddf56881486d6e3d700",
+  "input_sha256": "3f91ff016476ebcc02f3d59f40c070f87ec2c27c496c81150eed3f9b8f4831e6",
+  "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "toolchain": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "target": 60,
+  "hard": 64,
+  "native_limit": 55,
+  "seed": 20261225,
+  "diagnostic_ids": [
+    "scored_0581",
+    "scored_0771",
+    "scored_0728"
+  ],
+  "fingerprints": {
+    "docs/reports/shift-join/sol-check/freeze.json": "51e39d524e3abe0f101e55896522452c847d3c0336d58afeecfc824c1a56ce8c",
+    "docs/reports/shift-join/sol-check/status.json": "712250c565acc34b59bb535ce3ad0c205a00788255423075c1fe09f0c4089c51",
+    "experiments/shift-join/join": "78dd3fe22c3758256fe0c8e7a702ff816e8bee1d38d49712a83fbd517d25d377",
+    "experiments/v21-tools/libreg_compiler.so": "becfa34d7260f94d0d98b3b8ebfc8f9a2ee9c94059e01a96b8f8a13b1968729b",
+    "experiments/v21-tools/v21_triwalk_pro": "f566376353095908c2c1ff4cbe4f0de861d72a059c7276636fd40f3e35043fe5",
+    "research/shift-join/budget_build.py": "b4b0bb9bd6209b81c20d58b1f35a616d56c8869b2774bc8d9c31b4871334cf69",
+    "research/shift-join/budget_control.py": "51c49dd85d7e7ea79003fbf3fb46cddf1dd95c849954694c01e19980ec1e608a",
+    "research/shift-join/budget_diagnose.py": "7775c68b6a70092ff9e90c7404484f983caf4fcea2facf514367e2369c746c97",
+    "research/shift-join/budget_trace.py": "aa88f8cbf4dba1a8afa5a5dcbf6bb6184489247d672fffe017d714e3e3dce328",
+    "research/shift-join/probe.py": "4940b0d03aeba3e824ba0efe4a5670750cad48d58f79e218257d486920165451",
+    "research/shift-join/protocol.json": "36fc6c1d834d730e47262a1c12466a653f54836c7a92afa72486f31ce735f3d5",
+    "research/shift-join/regc-budget.patch": "8dd6a79b59b4d4286062afe063e4d83d4eb079f585e8f91fdf0c26b4540709eb",
+    "research/shift-join/sol-check.json": "6538c573eab91795162c5ede278c65f98dc9d6445e5a17aaf2ff210a9efb4943",
+    "research/shift-join/test_budget_control.py": "4becdea102110071e1e0c2c10a8326b446f9123d29af2c8983795d602dbc1e3b",
+    "research/shift-join/v21-budget.patch": "144dbd37f7ba2a7e34c839276d25a0d7664ea7a58bd1a6e88257955ee32d654c",
+    "research/v21/reg_compiler.cpp": "f62c1b60e76697eea5de08e0a5151573781e323bd8921d236708d3d48b7b58da",
+    "research/v21/v21_triwalk_pro.cpp": "cc765ea673bb193a13d0a12ed2bc38d5f93d1b5b00e73aaacfcbc17cf51a0cdf",
+    "experiments/shift-join/budget-diagnosis/fixed-build/v21_budget": "c5a6c73ab3e41fe6eb2cfe05e2877c40112173c8c7bf02e89a2cef42b4391c4e",
+    "experiments/shift-join/budget-diagnosis/fixed2-build/libreg_compiler.so": "fbe8d9e37f4495af1c1b5ef662b87c70b84c926440c097b6b1e15d6ac2764b83",
+    "experiments/shift-join/budget-diagnosis/fixed2-build/reg_compiler_budget.cpp": "b55af2a73f9020f64d141068050205e9eed6b1920851c6e312cefa48e909f051",
+    "experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget": "0e2eca5e56edae354251000918ba310c4266cca93a3b0a8702a48311fceb3eed",
+    "experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget.cpp": "f949055279661014cea0c09b95ed0d40b9c0caef0e310b35f36f37c577e85917",
+    "experiments/shift-join/budget-diagnosis/trace-build/trace.cpp": "e1ac83323031e6ee51f8b30fc5aba262d51b422717129018cf73b5cdb5a81a3a",
+    "experiments/shift-join/budget-diagnosis/trace-build/v21_trace": "ccee9ec00c7d3b46e55f403b07fa1aec6b1cbc5883178d357b7aeb44f4caa1e7"
+  },
+  "results": [
+    {
+      "id": "scored_0581",
+      "original_status": "failed",
+      "old_cpu_A": null,
+      "old_cpu_B": null,
+      "same_old_program_hashes": null,
+      "result": {
+        "A": {
+          "cpu": 59.76013715,
+          "exit_reason": "cpu_guard",
+          "hash": "86fb69be0a4f01b88cff7a2a78a312491cf80087f88b1384f4d85bd987d1dc7d"
+        },
+        "B": {
+          "cpu": 59.729187188000004,
+          "exit_reason": "cooperative_deadline",
+          "hash": "86fb69be0a4f01b88cff7a2a78a312491cf80087f88b1384f4d85bd987d1dc7d"
+        }
+      },
+      "replay_count": 4,
+      "diagnostic_only": true
+    },
+    {
+      "id": "scored_0771",
+      "original_status": "complete",
+      "old_cpu_A": 63.868685267000004,
+      "old_cpu_B": 60.03136888000002,
+      "same_old_program_hashes": true,
+      "result": {
+        "A": {
+          "cpu": 59.765945601,
+          "exit_reason": "cpu_guard",
+          "hash": "1b9d82716fbeccdafcb7a019e0bb28d3d163c1277fc16b667888ae0abfae4f62"
+        },
+        "B": {
+          "cpu": 59.737532509,
+          "exit_reason": "cooperative_deadline",
+          "hash": "1b9d82716fbeccdafcb7a019e0bb28d3d163c1277fc16b667888ae0abfae4f62"
+        }
+      },
+      "replay_count": 4,
+      "diagnostic_only": true
+    },
+    {
+      "id": "scored_0728",
+      "original_status": "complete",
+      "old_cpu_A": 60.071146882,
+      "old_cpu_B": 60.02991343799999,
+      "same_old_program_hashes": true,
+      "result": {
+        "A": {
+          "cpu": 59.763875563,
+          "exit_reason": "cpu_guard",
+          "hash": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75"
+        },
+        "B": {
+          "cpu": 59.733129348,
+          "exit_reason": "cooperative_deadline",
+          "hash": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75"
+        }
+      },
+      "replay_count": 4,
+      "diagnostic_only": true
+    }
+  ],
+  "all_six_under_target": true,
+  "dual_replayed_programs": 12,
+  "formal_score_changed": false,
+  "official_100_run": false,
+  "splice_old_pairs": false
+}
