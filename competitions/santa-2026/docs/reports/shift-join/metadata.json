@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "bands/3": 1,
+    "bands/4": 26,
+    "bands/5": 68,
+    "bands/6": 57,
+    "bands/7": 50,
+    "bands/8": 9,
+    "compact/1": 12,
+    "compact/2": 62,
+    "compact/3": 155,
+    "compact/4": 247,
+    "compact/5": 62,
+    "compact/6": 8,
+    "compact/7": 1,
+    "independent/2": 2,
+    "independent/3": 10,
+    "independent/4": 39,
+    "independent/5": 79,
+    "independent/6": 58,
+    "independent/7": 49,
+    "independent/8": 5
+  },
+  "jobs": 4,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "sha256": {
+    "research/shift-join/protocol.json": "36fc6c1d834d730e47262a1c12466a653f54836c7a92afa72486f31ce735f3d5",
+    "research/shift-join/probe.py": "4940b0d03aeba3e824ba0efe4a5670750cad48d58f79e218257d486920165451",
+    "research/shift-join/join.cpp": "f091d6a93cc615a8b76245654429e3290a35a5ab2384911ced3caf464799811d",
+    "experiments/shift-join/join": "78dd3fe22c3758256fe0c8e7a702ff816e8bee1d38d49712a83fbd517d25d377",
+    "experiments/v21-tools/v21_triwalk_pro": "6becd3e121d14dc84b49aa8aed5b763c4057f8763355f56866614f04b6666287",
+    "experiments/v21-tools/libreg_compiler.so": "becfa34d7260f94d0d98b3b8ebfc8f9a2ee9c94059e01a96b8f8a13b1968729b",
+    "research/v21/v21_triwalk_pro.cpp": "cc765ea673bb193a13d0a12ed2bc38d5f93d1b5b00e73aaacfcbc17cf51a0cdf",
+    "research/v21/reg_compiler.cpp": "f62c1b60e76697eea5de08e0a5151573781e323bd8921d236708d3d48b7b58da",
+    "src/verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4",
+    "research/joint-search/replay.cjs": "5f20423a22d9c52768d706186cf4daee619e5e1439f2f3d53c3331f9840c838b",
+    "src/simulator.html": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+  }
+}

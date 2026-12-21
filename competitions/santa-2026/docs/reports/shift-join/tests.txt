@@ -1,0 +1,10 @@
+test_bad_dictionary (__main__.Tests.test_bad_dictionary) ... ok
+test_illegal_division_or_dependency (__main__.Tests.test_illegal_division_or_dependency) ... ok
+test_no_spill_fallback (__main__.Tests.test_no_spill_fallback) ... ok
+test_shared_operand_and_inner_goal_stay (__main__.Tests.test_shared_operand_and_inner_goal_stay) ... ok
+test_witnesses (__main__.Tests.test_witnesses) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
