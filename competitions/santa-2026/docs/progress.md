@@ -1,5 +1,12 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-22 · shift-join 百题复核门槛未过；v21 pass6 后合并候选 131,535
+
+- 用修复后的 CPU 预算控制在 macOS 完整重跑冻结的 shift-join 100 题：A=22,155、pure=22,162、B=22,155，Σ(A−B)=**0**（5 胜 5 负 90 平），pure 0 胜，去最大胜题后 −1；门槛失败，按协议不扩样。见 [重跑报告](reports/shift-join/sol-check-rerun/README.md)。
+- v21.6 默认关闭的寄存器压力开关 `--two-stage-frac 0.45 --relax-regs 96` 在 24 题冻结 dev 上只省 2 步（只有 `scored_0334` 207→205，另有 23 平），未过门槛，check 未运行。见 [报告](reports/v21-regpressure/report.md)。
+- 新 seed 20261227 的 v21 10 秒 pass（4 分片）从 131,590 到 **131,553**（−37，30 题，Python+BigInt 1000/1000），见 [pass6](reports/v21/pass6-summary.json)。把本轮两个失败门槛实验的合法单题结果与早先 8 题 shift-join 的四条已验证程序一起逐题取短，得研究候选 **131,535**（1000/1000 双回放，最长 290，SHA-256 `a220e2fd…e4e2`）；叠加 47 题、省 55 步。该候选混合多条来源，未改 `submissions/latest.json`。
+- 两个后台任务由本机完成：测试到的双回放和 CPU 预算规则见上述报告；未推送、未提交 Kaggle。
+
 ## 2026-12-21 00:35 · `--version v19` 千题认证完成：137,031，输出与研究链逐字节相同
 
 `--version v19` 从 checkpoint 137/1000 以 `--resume`、8 jobs 续跑完成 1,000/1,000：**137,031 步、最长 295**，`src/verify.py` 与 BigInt 双回放一致；输出 SHA-256 `4bd4c2ce…b0621` 与研究链 `fromscratch-...-split2-cascade.csv` **逐字节相同**，说明 `src` 的 v19 实现与 research 链完全等价。证据 [summary.json](reports/v19-from-scratch/summary.json)、[python](reports/v19-from-scratch/validation/v19.python.json)、[bigint](reports/v19-from-scratch/validation/v19.bigint.json)。

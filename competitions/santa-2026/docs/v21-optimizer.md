@@ -88,3 +88,13 @@ node research/joint-search/replay.cjs data/puzzles.csv experiments/v18-src/v17f/
 - 输入 131,642；`--time 10 --seed 20261225 --shards 8`；输出 **131,590**（−52，45 题；0 非法/缺失），Python+BigInt 一致，SHA-256 `1c1a7f3b…`。
 - 证据：[pass5-summary.json](reports/v21/pass5-summary.json)、[pass5-report.json](reports/v21/pass5-report.json)。
 - 当前混合候选 131,590；距离 130,000 还差 1,590。v21 单轮边际收益已从 142 → 113 → 80 → 44 → 52，趋于收敛。
+
+
+## 第六轮 pass（seed 20261227，4 分片本地）
+
+- 输入 131,590；`--time 10 --seed 20261227 --shards 4 --jobs 4`；输出 **131,553**（−37，30 题；0 非法/缺失）。
+- Python 与 BigInt 1,000/1,000 一致，最长 290，输出 SHA-256 `aae0a5fa1ad2dbc510e8d22302cd3dd29c3b91db38a99f3fca78a6a1de8b040f`。
+- 证据：[pass6-summary.json](reports/v21/pass6-summary.json)、[pass6-report.json](reports/v21/pass6-report.json)。
+- 本轮仍在 `--multi-temp` 默认路径、无 variants。用新 seed、4 分片在 macOS arm64 上运行；与之前 8 分片云端不是逐题轨迹比较，只把逐题严格更短的合法输出并入候选。
+- 同轮还测试了默认关闭的 `--two-stage-frac 0.45 --relax-regs 96`：冻结的 24 题 dev 只有 1 题 −2 步，未过门槛；没有扩样。见 [v21-regpressure 报告](reports/v21-regpressure/report.md)。
+- 全局候选在叠加本轮和两个已停机制产生的合法单题改善后为 **131,539**（仍为研究候选，未改 latest.json）。

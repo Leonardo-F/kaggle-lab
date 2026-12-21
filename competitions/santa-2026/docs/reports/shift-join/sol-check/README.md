@@ -1,5 +1,7 @@
 # Sol 百题复核：冻结协议、复现入口与回放
 
+> **2026-12-22 后续：** 已用修复的 CPU 预算控制在 macOS 完整重跑同一 100 题冻结集，**门槛未通过**（Σ(A−B)=0，纯改写 0 胜）。结果与工具链差异见 [sol-check-rerun](../sol-check-rerun/README.md)。本文保留的是原云端中止记录。
+
 本轮从 `327925a11ea1a26440273f31adfd3667a8bb70e1` 继续，仅验证既有移位乘积改写（shift-join）。协议为 [sol-check.json](../../../../research/shift-join/sol-check.json)。没有修改 `probe.pair`、原生搜索、调度器、优化器、默认配置或历史成绩归档。
 
 ## 开跑前
