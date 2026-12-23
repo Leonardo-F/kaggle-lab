@@ -122,6 +122,15 @@ def main():
         "proved_no_strict_improvement": sorted(
             set(r["id"] for r in rows if r.get("proved_no_strict_improvement"))
         ),
+        "proved_no_strict_improvement_core": sorted(
+            set(r["id"] for r in rows if r["stage"] == "core" and r.get("proved_no_strict_improvement"))
+        ),
+        "proved_no_strict_improvement_union": sorted(
+            set(r["id"] for r in rows if r["stage"] == "union" and r.get("proved_no_strict_improvement"))
+        ),
+        "timeouts": sorted(
+            set(f"{r['id']}:{r['source_file']}" for r in rows if r.get("status") == "time_limit")
+        ),
         "any_improved": sorted(
             set(r["id"] for r in rows if r.get("improved") is True)
         ),
