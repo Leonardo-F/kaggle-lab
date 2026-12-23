@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--time", type=float, default=10.0)
     ap.add_argument("--seed", type=int, default=20261229)
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--variants-jsonl", default=None)
     a = ap.parse_args()
     out = Path(a.outdir)
     out.mkdir(parents=True, exist_ok=True)
@@ -65,6 +66,8 @@ def main():
         cmd = [str(BINARY), "--puzzles", str(pz), "--in-csv", str(Path(a.input).resolve()),
                "--ids-file", str(idsf), "--out-csv", str(outf), "--time", str(a.time),
                "--seed", str(a.seed), "--threads", "1", "--cpu", "--multi-temp"]
+        if a.variants_jsonl:
+            cmd += ["--variants-jsonl", str(Path(a.variants_jsonl).resolve())]
         with logf.open("w") as log:
             r = subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT,
                                timeout=a.time * len(shard) * 3 + 300)
