@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-12-23T18:59:12Z",
+  "cohort": {
+    "ids_sha256": "2e65229f7fba5f99cd6880ed07f75a3f342cfaa9c9e2bcffc67d1db5e41f767e",
+    "subset_puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+    "selected_by_stratum": {
+      "independent": 24,
+      "bands": 21,
+      "compact": 55
+    }
+  },
+  "overall": {
+    "n": 100,
+    "A_zero": 13219,
+    "B_zero": 13214,
+    "A_after": 13104,
+    "B_after": 13093,
+    "sum_A_minus_B_zero": 5,
+    "sum_A_minus_B_after": 11,
+    "bare_wins_B": 10,
+    "bare_losses_B": 8,
+    "bare_ties": 82,
+    "after_wins_B": 24,
+    "after_losses_B": 28,
+    "after_ties": 48,
+    "A_saved": 115,
+    "B_saved": 121
+  },
+  "by_stratum": {
+    "independent": {
+      "n": 24,
+      "A_zero": 4427,
+      "B_zero": 4419,
+      "A_after": 4409,
+      "B_after": 4402,
+      "sum_A_minus_B_zero": 8,
+      "sum_A_minus_B_after": 7,
+      "bare_wins_B": 8,
+      "bare_losses_B": 4,
+      "bare_ties": 12,
+      "after_wins_B": 10,
+      "after_losses_B": 8,
+      "after_ties": 6,
+      "A_saved": 18,
+      "B_saved": 17
+    },
+    "bands": {
+      "n": 21,
+      "A_zero": 3682,
+      "B_zero": 3683,
+      "A_after": 3654,
+      "B_after": 3657,
+      "sum_A_minus_B_zero": -1,
+      "sum_A_minus_B_after": -3,
+      "bare_wins_B": 2,
+      "bare_losses_B": 2,
+      "bare_ties": 17,
+      "after_wins_B": 6,
+      "after_losses_B": 10,
+      "after_ties": 5,
+      "A_saved": 28,
+      "B_saved": 26
+    },
+    "compact": {
+      "n": 55,
+      "A_zero": 5110,
+      "B_zero": 5112,
+      "A_after": 5041,
+      "B_after": 5034,
+      "sum_A_minus_B_zero": -2,
+      "sum_A_minus_B_after": 7,
+      "bare_wins_B": 0,
+      "bare_losses_B": 2,
+      "bare_ties": 53,
+      "after_wins_B": 8,
+      "after_losses_B": 10,
+      "after_ties": 37,
+      "A_saved": 69,
+      "B_saved": 78
+    }
+  },
+  "largest_B_win_after": {
+    "value": 9,
+    "id": "scored_0893"
+  },
+  "sum_excluding_largest_B_win_after": 2,
+  "zero_summary": {
+    "A_zero": 13219,
+    "B_zero": 13214,
+    "sum_A_minus_B": 5,
+    "wins_B": 10,
+    "losses_B": 8,
+    "ties": 82
+  },
+  "after_summary": {
+    "A_after": 13104,
+    "B_after": 13093,
+    "sum_A_minus_B": 11,
+    "wins_B": 24,
+    "losses_B": 28,
+    "ties": 48
+  },
+  "cpu": {
+    "A": {
+      "measured_cpu_seconds": 300.821,
+      "reported_cpu_sum": 300.5,
+      "reported_cpu_max": 3.5,
+      "reported_cpu_min": 3.0,
+      "reported_vs_measured_rel_diff": 0.00107,
+      "puzzle_log_lines": 100,
+      "shard_logs": 8,
+      "shard_summary_count": 8,
+      "shard_summary_n_sum": 100,
+      "shard_seen": 100,
+      "manifest_seed": 20261232,
+      "manifest_budget": 3.0,
+      "manifest_jobs": 8,
+      "flags": [
+        "--cpu",
+        "--multi-temp",
+        "--threads",
+        "1",
+        "--time",
+        "3.0",
+        "--seed",
+        "20261232"
+      ],
+      "input_sha256": "eb938faf371339df39526b76aad2e6e68bffed51057b48a34a78dd661a974abe",
+      "output_sha256": "0992e9dcb00c880bab2e47d127cde3ce16457e408faf00c41ee568164a3217f4",
+      "passed": true
+    },
+    "B": {
+      "measured_cpu_seconds": 305.636,
+      "reported_cpu_sum": 305.4,
+      "reported_cpu_max": 8.3,
+      "reported_cpu_min": 3.0,
+      "reported_vs_measured_rel_diff": 0.00077,
+      "puzzle_log_lines": 100,
+      "shard_logs": 8,
+      "shard_summary_count": 8,
+      "shard_summary_n_sum": 100,
+      "shard_seen": 100,
+      "manifest_seed": 20261232,
+      "manifest_budget": 3.0,
+      "manifest_jobs": 8,
+      "flags": [
+        "--cpu",
+        "--multi-temp",
+        "--threads",
+        "1",
+        "--time",
+        "3.0",
+        "--seed",
+        "20261232"
+      ],
+      "input_sha256": "6c13134065b1582486ca1388f120ab81392e201ed02499f147e65a033a3a6982",
+      "output_sha256": "f38d81ed69df1c01d8bbc8ff1898883f0c8b281b5a32c82e0666d8c569778ed3",
+      "passed": false
+    }
+  },
+  "after_run": {
+    "seed": 20261232,
+    "budget": 3.0,
+    "jobs": 8,
+    "flags": [
+      "--cpu",
+      "--multi-temp",
+      "--threads",
+      "1",
+      "--time",
+      "3.0",
+      "--seed",
+      "20261232"
+    ],
+    "binary": "experiments/v21-tools/v21_triwalk_pro",
+    "binary_sha256": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1",
+    "run_utc": "2026-12-23T18:59:01Z"
+  },
+  "validation": {
+    "all_ok": true,
+    "summary_file": "validation.json"
+  },
+  "gate": {
+    "conditions": [
+      {
+        "id": "G1_sum_A_minus_B_after",
+        "description": "sum_i (A_after_i - B_after_i) >= 8",
+        "observed": 11,
+        "threshold": 8,
+        "passed": true
+      },
+      {
+        "id": "G2_B_strict_wins",
+        "description": "count(B_after_i < A_after_i) >= 5",
+        "observed": 24,
+        "threshold": 5,
+        "passed": true
+      },
+      {
+        "id": "G3_sum_excl_largest_win",
+        "description": "sum_i d_i minus the single largest positive d_i (d_i=A_after-B_after; tie-break smallest id) >= 4",
+        "observed": 2,
+        "threshold": 4,
+        "largest_win": 9,
+        "largest_win_id": "scored_0893",
+        "passed": false
+      },
+      {
+        "id": "G4_dual_replay",
+        "description": "A-zero, B-zero, A-after, B-after each 100/100 under src/verify.py and replay.cjs; shared fields equal; score equals CSV length sum",
+        "observed": true,
+        "threshold": true,
+        "passed": true
+      },
+      {
+        "id": "G5_cpu_budget",
+        "description": "both after arms: seed 20261232, budget 3.0 CPU s, 8 shards, 100 puzzle log lines, no shard/summary accounting gap, measured child CPU in [290,330] s, per-puzzle log <= 6.0 s, reported sum within 2% of measured, optimizer never longer than input",
+        "observed": {
+          "A": 300.821,
+          "B": 305.636
+        },
+        "threshold": {
+          "low": 290.0,
+          "high": 330.0,
+          "per_puzzle_max": 6.0,
+          "report_rel_tol": 0.02
+        },
+        "passed": false
+      }
+    ],
+    "decision": "NOT CONFIRMED",
+    "all_passed": false
+  },
+  "reference_v22": {
+    "dev": {
+      "n": 24,
+      "A_zero": 3487,
+      "B_zero": 3496,
+      "A_after": 3462,
+      "B_after": 3447,
+      "A_minus_B_zero": -9,
+      "A_minus_B_after": 15,
+      "wins": 12,
+      "losses": 6,
+      "ties": 6
+    },
+    "holdout": {
+      "n": 100,
+      "A_zero": 12475,
+      "B_zero": 12485,
+      "A_after": 12333,
+      "B_after": 12326,
+      "A_minus_B_zero": -10,
+      "A_minus_B_after": 7,
+      "wins": 29,
+      "losses": 22,
+      "ties": 49
+    },
+    "total": {
+      "n": 124,
+      "A_zero": 15962,
+      "B_zero": 15981,
+      "A_after": 15795,
+      "B_after": 15773,
+      "A_minus_B_zero": -19,
+      "A_minus_B_after": 22
+    },
+    "source": "docs/reports/v22-fromzero/report.md sections 3-5"
+  },
+  "notes": [
+    "single pre-registered seed 20261232; no seed scan and no rerun",
+    "primary gate is on after-optimizer sums; bare delta is secondary only"
+  ]
+}
