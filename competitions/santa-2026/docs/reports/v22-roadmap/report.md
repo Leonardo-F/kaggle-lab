@@ -136,3 +136,22 @@ diversity 排序，不切换配置），这样才是纯预算调度收益而非�
   `docs/reports/v22-scheduling/ledger.csv`、`docs/reports/v22-roadmap/sources.csv`
 - 本地（git-ignored）：`experiments/v22-roadmap/{fromzero,window,dev,holdout}/`、
   `experiments/v22-roadmap/merged-v22-best.csv`
+
+
+## 8. 追加：全实验归档扫描找回 24 题 −29 步 → **131,503**
+
+在三条线收尾之后，对仓库内 **782 个 CSV（499 个含 id,program）** 做了一次只读归档
+扫描（`research/v22-roadmap/archive_sweep.py` 重写为从上一步 131,532 出发）：发现
+两个早先 v17-f 的中间文件里有 **24 题**的程序严格短于 131,532，合计 **−29 步**：
+`experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv`（23 题）与
+`merged-best-plus-hreconn-r25.csv`（1 题附近，全部 24 条见
+`archive-sweep-sources.csv`）。这两份自身是合法 1,000 题文件（都通过 replay），
+只是旧融合链没有把它们逐题并入。它们是我们自己的历史自产结果，不含公开程序。
+
+逐题取短后得到 **131,503**（最长 290，SHA-256
+`4f26d15472938ba191d9becbc1358301de21dcf990c0e70e4dd0ae9c918e7a0a`），
+`src/verify.py` 与 BigInt 回放均 1,000/1,000（`archive-sweep.python.json` /
+`archive-sweep.bigint.json`）。仍是研究候选，不改 `submissions/latest.json`。
+
+**这一步的教训**：多次「逐题取短」链条会漏掉中间文件；以后每个新候选落盘后，
+应该把它和**全部归档 CSV** 做一次扫描取短（成本极低，收益可达 20+ 步）。

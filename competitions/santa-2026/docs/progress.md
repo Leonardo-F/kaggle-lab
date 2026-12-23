@@ -1,5 +1,11 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-23 · v22 归档全扫找回 24 题 −29 步：研究候选 131,503
+
+- 对仓库 782 个 CSV（499 个 id+program 文件）逐题比较，发现旧 v17-f 中间文件 `best-plus-r27-v21-10s-fused.csv`(23 题) 与 `merged-best-plus-hreconn-r25.csv`(1 题) 有 24 个自产合法程序短于 131,532，合计 −29 步。
+- 逐题取短后 **131,503**：`src/verify.py` + BigInt 1,000/1,000，最长 290，SHA-256 `4f26d154…7a0a`；逐题来源 `docs/reports/v22-roadmap/archive-sweep-sources.csv`。研究候选，不改 `submissions/latest.json`。
+- 教训：旧融合链会漏中间文件；新候选应自动与全部归档 CSV 再做一次逐题取短（只读扫描，几乎零成本）。
+
 ## 2026-12-23 · v22 roadmap 三线同预算 A/B 均未过门槛；融合研究候选 131,532
 
 - 基线用本地 **131,535** 研究候选 `experiments/merged-best-131535.csv`（SHA-256 `a220e2fd…e4e2`），没有与 131,590 混算；官方题面 `data/puzzles.csv`。冻结 dev 24 + holdout 100（`research/v22-roadmap/cohorts.json`，排除旧实验 ID）。未改 main、默认版本、`submissions/latest.json`，未提交 Kaggle。

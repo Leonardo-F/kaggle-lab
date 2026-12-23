@@ -1,0 +1,179 @@
+{
+  "files_scanned": 782,
+  "program_files": 499,
+  "improved_ids": 24,
+  "saved": 29,
+  "winners": [
+    {
+      "id": "scored_0013",
+      "old": 176,
+      "new": 175,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0055",
+      "old": 78,
+      "new": 77,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0098",
+      "old": 185,
+      "new": 184,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0197",
+      "old": 112,
+      "new": 110,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 2
+    },
+    {
+      "id": "scored_0210",
+      "old": 88,
+      "new": 87,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0315",
+      "old": 230,
+      "new": 229,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0482",
+      "old": 183,
+      "new": 182,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0500",
+      "old": 78,
+      "new": 77,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0561",
+      "old": 93,
+      "new": 91,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 2
+    },
+    {
+      "id": "scored_0743",
+      "old": 99,
+      "new": 98,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0783",
+      "old": 109,
+      "new": 108,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0807",
+      "old": 113,
+      "new": 112,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0811",
+      "old": 83,
+      "new": 82,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0881",
+      "old": 81,
+      "new": 80,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0891",
+      "old": 109,
+      "new": 106,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 3
+    },
+    {
+      "id": "scored_0943",
+      "old": 88,
+      "new": 86,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 2
+    },
+    {
+      "id": "scored_0975",
+      "old": 103,
+      "new": 102,
+      "source": "experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0662",
+      "old": 165,
+      "new": 164,
+      "source": "experiments/v18-src/v17f/h-fused-r09-reconn604753-dev.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0433",
+      "old": 131,
+      "new": 130,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0438",
+      "old": 180,
+      "new": 179,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0859",
+      "old": 224,
+      "new": 223,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0864",
+      "old": 173,
+      "new": 172,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0982",
+      "old": 275,
+      "new": 274,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    },
+    {
+      "id": "scored_0991",
+      "old": 167,
+      "new": 166,
+      "source": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+      "saved": 1
+    }
+  ],
+  "score": 131503,
+  "max_steps": 290,
+  "validation_equal": true
+}
