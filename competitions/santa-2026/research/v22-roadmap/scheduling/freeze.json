@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "study": "v22-roadmap thread 3: same-CPU-budget per-puzzle scheduling A/B",
+  "thread": 3,
+  "frozen_at_utc": "2026-12-22T16:39:22Z",
+  "pre_registration": "No v21.6 process was run on any dev or holdout puzzle id before this file was written. Only historical v21.6 logs and their summaries were read.",
+  "worktree_branch": "research/santa-roadmap",
+  "inputs": {
+    "puzzles": {
+      "path": "data/puzzles.csv",
+      "sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "count": 1000
+    },
+    "baseline": {
+      "path": "experiments/merged-best-131535.csv",
+      "sha256": "a220e2fd078045580e020459d42951a86d98fc9dd1ff1239d09e3c4ff782e4e2",
+      "score": 131535
+    },
+    "cohorts": {
+      "path": "research/v22-roadmap/cohorts.json",
+      "sha256": "a3adf487e86322376bb2de3e2d93c37d71aded44e320155a4635ec694cc29b42",
+      "dev_sha256_in_cohorts_json": "1e0b4456b68b7ffa81a81ffca01dfbe1b0510d72fee025e111f7d4a7d63d4d8d",
+      "holdout_sha256_in_cohorts_json": "502a1f8801d8964eba44ca08e8bfe90c9f52af71e9df61735492923c1f3ad574",
+      "dev_puzzles_csv_sha256": "d404fe3e9ce02be94613980325a14ee2b6de6341d0b17de1c231fbdb132c54a9",
+      "holdout_puzzles_csv_sha256": "9ab11f1787b674f205084c8f9f3ea31cd7b6eff3ff6cc53c1c52417e5c20cef9",
+      "dev_n": 24,
+      "holdout_n": 100,
+      "dev_strata": {"independent": 8, "bands": 8, "compact": 8},
+      "holdout_strata": {"independent": 24, "bands": 21, "compact": 55},
+      "cohorts_are_frozen": true,
+      "other_ids_must_not_be_used": true
+    }
+  },
+  "operator": {
+    "name": "v21.6 v21_triwalk_pro",
+    "binary": "experiments/v21-tools/v21_triwalk_pro",
+    "binary_sha256": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1",
+    "shared_library": "experiments/v21-tools/libreg_compiler.so",
+    "shared_library_sha256": "21e7019b169f623f245abde9fdad808e604f5d57b214e729fe914128fc3be17c",
+    "flags": ["--cpu", "--multi-temp", "--threads", "1"],
+    "other_flags": "none (v21.6 defaults for everything else)",
+    "seed": 20261228,
+    "seed_policy": "one fresh fixed seed for probe and top-up; no seed sweep",
+    "environment": {
+      "DYLD_LIBRARY_PATH": "experiments/v21-tools",
+      "LD_LIBRARY_PATH": "experiments/v21-tools",
+      "OMP_NUM_THREADS": "1"
+    },
+    "operator_switch": null,
+    "operator_switch_note": "The same existing operator and flags are used for the whole budget in both arms; the only treatment is how CPU seconds are allocated. No top_op or other probe-driven operator choice is made.",
+    "no_forbidden_options": true
+  },
+  "budget": {
+    "unit": "CPU seconds per puzzle requested by v21 --time; summed over all puzzles and runs",
+    "T_per_puzzle_s": 3.0,
+    "t_probe_s": 1.0,
+    "selection_fraction": 0.25,
+    "selection_is_fixed_K": true,
+    "dev": {
+      "N": 24,
+      "K": 6,
+      "uniform_requested_cpu_s": 72.0,
+      "adaptive_probe_requested_cpu_s": 24.0,
+      "adaptive_topup_requested_cpu_s": 48.0,
+      "adaptive_total_requested_cpu_s": 72.0,
+      "extra_s_per_selected": 8.0,
+      "selected_total_s": 9.0,
+      "unselected_total_s": 1.0
+    },
+    "holdout": {
+      "N": 100,
+      "K": 25,
+      "uniform_requested_cpu_s": 300.0,
+      "adaptive_probe_requested_cpu_s": 100.0,
+      "adaptive_topup_requested_cpu_s": 200.0,
+      "adaptive_total_requested_cpu_s": 300.0,
+      "extra_s_per_selected": 8.0,
+      "selected_total_s": 9.0,
+      "unselected_total_s": 1.0
+    },
+    "identity": "N*T = N*t_probe + K*extra = N*t_probe + (N*T - N*t_probe) exactly; dev 72 == 72 and holdout 300 == 300 requested CPU s per arm",
+    "measured_cpu_rule": "resource.getrusage(RUSAGE_CHILDREN) before/after each arm; require abs(measured_B/measured_A - 1) <= 0.02",
+    "max_concurrent_v21_processes": 8,
+    "holdout_uses_same_configuration": true
+  },
+  "rule": {
+    "source": "the probe log line written by this same v21.6 binary for each id",
+    "probe_fields": {
+      "d": "signed length delta printed as (d=...); negative d is a saving",
+      "probe_gain": "max(0, -d)",
+      "g_rb": "rb=...(g=...) integer",
+      "g_mx": "mx=...(g=...) integer",
+      "g_hc": "hc=...(g=...) integer",
+      "g_beam": "beam=...(g=...) integer",
+      "diversity": "count of the four families rb/mx/hc/beam whose g > 0",
+      "sum_g": "g_rb + g_mx + g_hc + g_beam",
+      "capped_sum_g": "min(sum_g, 500)"
+    },
+    "rank": "sort all N ids by (-probe_gain, -diversity, -capped_sum_g, sha256(id)) ascending; take the first K = N/4",
+    "tie_break": "sha256(id) hexadecimal ascending (a fixed per-id hash, independent of outcomes)",
+    "selection_fraction": 0.25,
+    "selected_ids_are_announced_in_ledger": true,
+    "same_rule_both_stages": true,
+    "same_seed_both_stages": true,
+    "capped_sum_g_cap": 500,
+    "rationale": "Historical 10 s v21.6 passes (used only as a probe proxy): a probe gain predicts a later-pass gain (16.0% vs 5.6% over the three default-operator transitions), gain magnitude is monotone, and diversity=4 among zero-gain puzzles predicts 6.1% vs 3.1%. sum_g >=1000 is not predictive (2.0%), so it is capped and used only as a tie-breaker.",
+    "history_evidence": {
+      "path": "research/v22-roadmap/scheduling/history_evidence.json",
+      "sha256": "934ebd5ac2744a1a8f07238259b3f62a83caa361f0da5c5331f29642a1ad3894",
+      "script": "research/v22-roadmap/scheduling/history_evidence.py",
+      "script_sha256": "4860232b4b2a9b2f92a1c8633ad8209bb8dc346a15b42df4b92d19dea055d18e",
+      "clean_transitions": [["p1", "p2"], ["p2", "p3"], ["p5", "p6"]],
+      "note": "historical logs are 10 s passes on all 1000 puzzles and predate the v22 cohorts; they are a stand-in for, not a measurement of, the 1 s probe; holdout outcomes were not used"
+    }
+  },
+  "arms": {
+    "A_uniform": "every cohort id starts from the baseline program and receives one v21.6 run with --time 3, same seed and flags",
+    "B_adaptive": "every cohort id first receives a 1 s probe from the baseline; the top K=N/4 ids by the frozen rule then receive an 8 s top-up run starting from the probe's accepted program (shortest valid of baseline/probe); non-selected ids keep the probe result",
+    "acceptance": "only strictly shorter, replay-valid programs replace the input program; ties keep the shorter-or-equal input",
+    "validation": "each arm CSV is verified with python src/verify.py <subset_puzzles.csv> <csv> --report <python.json> and node research/joint-search/replay.cjs <subset_puzzles.csv> <csv> > <bigint.json>; both JSON files are saved",
+    "source_fields_in_ledger": ["baseline", "v21_uniform_3s", "v21_probe_1s", "v21_adaptive_topup_8s"]
+  },
+  "gate": {
+    "dev": {
+      "sum_delta_min": 4,
+      "definition_sum_delta": "sum(saved_B - saved_A) = sum(H-A - (H-B)) = sum(A-B)",
+      "strict_B_wins_min": 2,
+      "definition_strict_B_win": "A-B > 0 (adaptive strictly shorter than uniform on that puzzle)",
+      "sum_delta_excluding_largest_B_gain_min": 1,
+      "definition_excluding_largest": "sum_delta - max(0, max_i(A_i-B_i))",
+      "measured_cpu_abs_relative_deviation_max": 0.02,
+      "requested_cpu_must_be_equal_exactly": true,
+      "both_arms_python_verify_validated": true,
+      "both_arms_node_replay_validated": true,
+      "validate_and_replay_json_agree": true,
+      "no_invalid_candidates": true,
+      "no_missing_shard_outputs": true,
+      "all_ids_and_only_ids_covered": true,
+      "probe_successfully_measured_for_all_ids": true,
+      "rule_tops_up_exactly_K_ids": true,
+      "no_retries": true,
+      "if_fail": "stop; do not run holdout"
+    },
+    "holdout": {
+      "same_checks_and_thresholds_as_dev": true,
+      "sum_delta_min": 4,
+      "strict_B_wins_min": 2,
+      "sum_delta_excluding_largest_B_gain_min": 1,
+      "measured_cpu_abs_relative_deviation_max": 0.02,
+      "run_only_if_dev_passes": true,
+      "no_retries": true
+    }
+  },
+  "validation": {
+    "verifier": {"path": "src/verify.py", "sha256": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4"},
+    "replay": {"path": "research/joint-search/replay.cjs", "sha256": "5f20423a22d9c52768d706186cf4daee619e5e1439f2f3d53c3331f9840c838b"},
+    "simulator": {"path": "src/simulator.html", "sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"},
+    "report_dir": "docs/reports/v22-scheduling/",
+    "scratch_dir": "experiments/v22-roadmap/scheduling/"
+  },
+  "claims": {
+    "holdout_is_hash_frozen": true,
+    "holdout_not_used_to_design_rule": true,
+    "historical_logs_cover_all_1000_puzzles": true,
+    "generalization_claim_limit": "hash-frozen holdout, not unseen puzzles: historical v21 logs cover all 1000 ids including the holdout ids; only the v22 A/B outcomes are new",
+    "scope": "budget scheduling only; same v21.6 operator and flags in both arms"
+  }
+}

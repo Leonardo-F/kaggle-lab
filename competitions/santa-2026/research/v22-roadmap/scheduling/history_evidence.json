@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "purpose": "historical-only calibration of the v22 scheduling rule",
+  "source": "per-puzzle v21.6 10 s logs (all 1000 puzzles); no v22 arm result used",
+  "probe_proxy": "a whole historical 10 s pass; actual experiment uses 1 s probe",
+  "rounds": [
+    {
+      "name": "p1",
+      "log_dir": "experiments/v18-src/v17f/merged-H-r14-v21-10s.v21",
+      "log_files": 8,
+      "rows": 1000,
+      "improved": 109,
+      "saved": 142,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261220,
+      "variants": false,
+      "sha256_logs": [
+        "0190e7626437f016c7b34b82402f698baf13a8be16d2cfe8b8095390cca22b19",
+        "28246e1f882957661bf2c0be32d0204d2afe6ed2c894ed227e7204f1dd8e55c6",
+        "43100a6d5d404b3185333ce429e7783dd57a8ab2f7b972d3caaffb65ca29ffc7",
+        "5cbdf32f654ccfac5a5cd5fa162c299e554dd247e894a18e5f4fb792a645ca5a",
+        "8012fb62180d1b2d91d04d9d725ff18e9595bd0b3a0f2b80101cc60956de5759",
+        "c6d244a5801fd4f37227f9baea94378c6037869a49b6dc94e51b11ee9c59c798",
+        "d193ba03a317581cd407e88c75aff89a3fc20d81148f5a8c242adf134b120b59",
+        "f698af6f5b6a2467c78443049091a42704dedcb7ef63103ec4656936781d137e"
+      ],
+      "sha256_summary_json": "579e577cf96efbc5735e9ea62d129b38f21b2705e1f29b01f3a30146dd77951d"
+    },
+    {
+      "name": "p2",
+      "log_dir": "experiments/v18-src/v17f/merged-H-r17-v21-10s-pass2.v21",
+      "log_files": 8,
+      "rows": 1000,
+      "improved": 90,
+      "saved": 113,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261221,
+      "variants": false,
+      "sha256_logs": [
+        "25b9ed8675a9196254b18758162e0135ce114f7cbbabdcf6dea07730db44fcaf",
+        "49e0b64a9f24ab60ec808a795e198b962b821010fc4126e5a422946b7633c15c",
+        "4aaed2756892592bd470bbebd1b2026d45e0deda322b2cf9dc8f58725acabbb7",
+        "5920f0e09b4e58ccbe95ab25842e75256cdd7d60da756050d698ca10b213d527",
+        "8304edbcbba580dee4f52ac11e645f0c45ef9220ce2241a28d7183f928212b2e",
+        "b1045e3d31ad57a56144a3a2fd00ed5d0f7001bfaa24085271777caa81d64c3f",
+        "d17ad86b9358298e6a3f8d675f5fe27a922a6890f0de6c12e64698ab07e69bb6",
+        "d78fed0956b20d8ac47adcecb440230efefba130f65b96185d59cf209c7eb6df"
+      ],
+      "sha256_summary_json": "4cbc9949ee9d5b6d1e1d1ecd8ae420a694de894793131cabe3e1ebc3de14ac4f"
+    },
+    {
+      "name": "p3",
+      "log_dir": "experiments/v18-src/v17f/merged-H-r27-v21-10s-pass3.v21",
+      "log_files": 8,
+      "rows": 1000,
+      "improved": 73,
+      "saved": 80,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261222,
+      "variants": false,
+      "sha256_logs": [
+        "29367cead9960b5fb963d2dbaec4adc4970356f8f647623826ca87c10c7aef2c",
+        "5b3f2cc7dc8d976a7609add22a3cbe2af5bb8db8d48832580084d8ae821680f2",
+        "6495b1b81a1569f42587597addaa4fb0411e6a23c0ed26cdec337fdcbf6253f1",
+        "704864c37984b57c53e036b1281ed0c5a9360263769b2c526fb372fb328346a3",
+        "757d0277c562d874ae7c45499b24b8e1b51f242df6fbb5bb622be8740cc08292",
+        "aae1b9668cee30b33983f8715cad53bf1c2f45edd4c04e7afe585fd781df3a18",
+        "d64a59d7fccea0a293f71b2c82038c5bbcad33a7b057d461a1f6e38f84631f7f",
+        "f9c305adb78cd58f80fd00073a37770bc4442ef30e37d740d869279b5c9ef13d"
+      ],
+      "sha256_summary_json": "9b78f051013ff583dc69b61f3cf1ec450c5caa2e31372671cc966f8ab4787bbf"
+    },
+    {
+      "name": "p4",
+      "log_dir": "experiments/v18-src/v17f/merged-H-r27-v21-pass4-var.v21",
+      "log_files": 8,
+      "rows": 1000,
+      "improved": 41,
+      "saved": 44,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261224,
+      "variants": true,
+      "sha256_logs": [
+        "0f2f3007b5f93444163840018f23bcfe216066e4bb65d479341c9bc45cb2a3dc",
+        "2e7c05ca6adab574e16a00f85dad4e33e9645df7e06352b4ae8bf6fcf9178622",
+        "5ecccf8f2b63a8a8e307310b23434e6183694e37d7bae44ef326455d72870110",
+        "be8dbb49d55dbf4c30ac4bbf42290fc987fe384642c38e8a242551835fa3f52a",
+        "c38c3193febca38dc085ffb865afd614ebef46ef772b4121cf723935233450e3",
+        "cd396aecc4b6efa86d3d74c8d0ea9037f8d918e840d4a351d2dbea6ec6b2d4b8",
+        "f65ae7a3e29ebe3d72f1fcb9f539bf5631c40904a678123b9b244f01160f40bc",
+        "ff43cbf8f62c60ba8019f8ceaf691ba1eae93533ecc448ffffb6cadabc746a74"
+      ],
+      "sha256_summary_json": "2bc7ef349a9564741f92be19859281edd70668ec44eeaf03efad8352b707bed2"
+    },
+    {
+      "name": "p5",
+      "log_dir": "experiments/v18-src/v17f/merged-H-r27-v21-pass5.v21",
+      "log_files": 8,
+      "rows": 1000,
+      "improved": 45,
+      "saved": 52,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261225,
+      "variants": false,
+      "sha256_logs": [
+        "05f3ae7574d2dfe09cf05663fdc0d80d51e5c13ebad5e94a3b6b3c07ab8ea30c",
+        "0ba318e0f41604c2b7f1dc65e2d629d3fe61ffead7e15816168cc0bf62340f5a",
+        "43d13eeb7d8e53666655b38c744a63583019bea73177632fbf65c5cb341f8be0",
+        "7e7a8d2ae7747e47144c03210b7da38202287910b65fa31ab25d779975a209bf",
+        "cc01c841384686515945976473d36da8055cf440cfdf438e0d410a848215620c",
+        "d1444911bfe35e10ff4f6e61e8a76665478a6f0cb75d06f632105c4ed4a2a735",
+        "d94328d65b9e847b4b79713a5763fab9e8b6181dc9df554e3cfc738e7fcfc409",
+        "eea355fc1a61ceb0d5ba95092c6b36f8175f47fab2309a48894ab207222bc4d9"
+      ],
+      "sha256_summary_json": "f9f64c9d5d44619e95ad2b5555a79d399fd8fc12cc8f96f7d1035a2cfdf829bc"
+    },
+    {
+      "name": "p6",
+      "log_dir": "experiments/v21-pass6/pass6.v21",
+      "log_files": 4,
+      "rows": 1000,
+      "improved": 30,
+      "saved": 37,
+      "time_per_puzzle_s": 10.0,
+      "seed": 20261227,
+      "variants": false,
+      "sha256_logs": [
+        "10bdda7e9d6381bf5dda9d5fd9283bac763b1115fced6dc1d0add072fd7e8758",
+        "1e45b31b51ea3687a55f00088548d233b951cc418fe6117479d846f158adad05",
+        "6193d82aac3ef4cc41c4a3cbe333b3ffb56287422be141555fe7d4a12a4a1c80",
+        "9b6b1da7e0fdc3f6ee03017fcc19c31f3ff4d5c5929b871fdafac9cbc6ca7af2"
+      ],
+      "sha256_summary_json": "8b594849bf261fd2dc33c81b78a811e665cf331656473b75735cf35113cb7908"
+    }
+  ],
+  "clean_transitions": [
+    [
+      "p1",
+      "p2"
+    ],
+    [
+      "p2",
+      "p3"
+    ],
+    [
+      "p5",
+      "p6"
+    ]
+  ],
+  "all_transitions": [
+    [
+      "p1",
+      "p2"
+    ],
+    [
+      "p2",
+      "p3"
+    ],
+    [
+      "p3",
+      "p4"
+    ],
+    [
+      "p4",
+      "p5"
+    ],
+    [
+      "p5",
+      "p6"
+    ]
+  ],
+  "clean_note": "default operator only: p1->p2, p2->p3, p5->p6; p4 used --variants-jsonl and is excluded",
+  "conditional_next_pass_gain": {
+    "clean": {
+      "probe_gain_0": {
+        "n": 2756,
+        "next_wins": 154,
+        "next_win_rate": 0.0559,
+        "next_saved": 176,
+        "next_saved_per_puzzle": 0.0639
+      },
+      "probe_gain_1": {
+        "n": 197,
+        "next_wins": 28,
+        "next_win_rate": 0.1421,
+        "next_saved": 39,
+        "next_saved_per_puzzle": 0.198
+      },
+      "probe_gain_2": {
+        "n": 35,
+        "next_wins": 8,
+        "next_win_rate": 0.2286,
+        "next_saved": 11,
+        "next_saved_per_puzzle": 0.3143
+      },
+      "probe_gain_3plus": {
+        "n": 12,
+        "next_wins": 3,
+        "next_win_rate": 0.25,
+        "next_saved": 4,
+        "next_saved_per_puzzle": 0.3333
+      }
+    },
+    "all": {
+      "probe_gain_0": {
+        "n": 4642,
+        "next_wins": 226,
+        "next_win_rate": 0.0487,
+        "next_saved": 255,
+        "next_saved_per_puzzle": 0.0549
+      },
+      "probe_gain_1": {
+        "n": 301,
+        "next_wins": 39,
+        "next_win_rate": 0.1296,
+        "next_saved": 53,
+        "next_saved_per_puzzle": 0.1761
+      },
+      "probe_gain_2": {
+        "n": 45,
+        "next_wins": 11,
+        "next_win_rate": 0.2444,
+        "next_saved": 14,
+        "next_saved_per_puzzle": 0.3111
+      },
+      "probe_gain_3plus": {
+        "n": 12,
+        "next_wins": 3,
+        "next_win_rate": 0.25,
+        "next_saved": 4,
+        "next_saved_per_puzzle": 0.3333
+      }
+    }
+  },
+  "diversity_given_zero_probe_gain": {
+    "clean": {
+      "div_4": {
+        "n": 2269,
+        "next_wins": 139,
+        "next_win_rate": 0.0613,
+        "next_saved": 159
+      },
+      "div_lt_4": {
+        "n": 487,
+        "next_wins": 15,
+        "next_win_rate": 0.0308,
+        "next_saved": 17
+      }
+    },
+    "all": {
+      "div_4": {
+        "n": 3836,
+        "next_wins": 204,
+        "next_win_rate": 0.0532,
+        "next_saved": 230
+      },
+      "div_lt_4": {
+        "n": 806,
+        "next_wins": 22,
+        "next_win_rate": 0.0273,
+        "next_saved": 25
+      }
+    }
+  },
+  "sum_g_given_zero_probe_gain_and_div4": {
+    "clean": [
+      {
+        "sum_g": "0-99",
+        "n": 363,
+        "next_wins": 22,
+        "next_win_rate": 0.0606,
+        "next_saved": 24
+      },
+      {
+        "sum_g": "100-199",
+        "n": 534,
+        "next_wins": 29,
+        "next_win_rate": 0.0543,
+        "next_saved": 36
+      },
+      {
+        "sum_g": "200-299",
+        "n": 442,
+        "next_wins": 26,
+        "next_win_rate": 0.0588,
+        "next_saved": 30
+      },
+      {
+        "sum_g": "300-399",
+        "n": 284,
+        "next_wins": 23,
+        "next_win_rate": 0.081,
+        "next_saved": 24
+      },
+      {
+        "sum_g": "400-499",
+        "n": 204,
+        "next_wins": 18,
+        "next_win_rate": 0.0882,
+        "next_saved": 21
+      },
+      {
+        "sum_g": "500-699",
+        "n": 184,
+        "next_wins": 12,
+        "next_win_rate": 0.0652,
+        "next_saved": 14
+      },
+      {
+        "sum_g": "700-999",
+        "n": 111,
+        "next_wins": 6,
+        "next_win_rate": 0.0541,
+        "next_saved": 7
+      },
+      {
+        "sum_g": "1000-inf",
+        "n": 147,
+        "next_wins": 3,
+        "next_win_rate": 0.0204,
+        "next_saved": 3
+      }
+    ],
+    "all": [
+      {
+        "sum_g": "0-99",
+        "n": 607,
+        "next_wins": 32,
+        "next_win_rate": 0.0527,
+        "next_saved": 34
+      },
+      {
+        "sum_g": "100-199",
+        "n": 876,
+        "next_wins": 45,
+        "next_win_rate": 0.0514,
+        "next_saved": 54
+      },
+      {
+        "sum_g": "200-299",
+        "n": 689,
+        "next_wins": 37,
+        "next_win_rate": 0.0537,
+        "next_saved": 43
+      },
+      {
+        "sum_g": "300-399",
+        "n": 490,
+        "next_wins": 31,
+        "next_win_rate": 0.0633,
+        "next_saved": 33
+      },
+      {
+        "sum_g": "400-499",
+        "n": 339,
+        "next_wins": 24,
+        "next_win_rate": 0.0708,
+        "next_saved": 27
+      },
+      {
+        "sum_g": "500-699",
+        "n": 351,
+        "next_wins": 22,
+        "next_win_rate": 0.0627,
+        "next_saved": 25
+      },
+      {
+        "sum_g": "700-999",
+        "n": 205,
+        "next_wins": 9,
+        "next_win_rate": 0.0439,
+        "next_saved": 10
+      },
+      {
+        "sum_g": "1000-inf",
+        "n": 279,
+        "next_wins": 4,
+        "next_win_rate": 0.0143,
+        "next_saved": 4
+      }
+    ]
+  },
+  "top_quartile_rule_backtest": {
+    "clean": [
+      {
+        "from": "p1",
+        "to": "p2",
+        "selected": 250,
+        "selected_next_wins": 32,
+        "selected_next_win_rate": 0.128,
+        "all_next_wins": 90,
+        "all_next_win_rate": 0.09,
+        "selected_next_saved": 44,
+        "all_next_saved": 113,
+        "per_puzzle_lift": 0.063,
+        "cohort24_lift": 1.512
+      },
+      {
+        "from": "p2",
+        "to": "p3",
+        "selected": 250,
+        "selected_next_wins": 16,
+        "selected_next_win_rate": 0.064,
+        "all_next_wins": 73,
+        "all_next_win_rate": 0.073,
+        "selected_next_saved": 18,
+        "all_next_saved": 80,
+        "per_puzzle_lift": -0.008,
+        "cohort24_lift": -0.192
+      },
+      {
+        "from": "p5",
+        "to": "p6",
+        "selected": 250,
+        "selected_next_wins": 18,
+        "selected_next_win_rate": 0.072,
+        "all_next_wins": 30,
+        "all_next_win_rate": 0.03,
+        "selected_next_saved": 23,
+        "all_next_saved": 37,
+        "per_puzzle_lift": 0.055,
+        "cohort24_lift": 1.32
+      }
+    ],
+    "all": [
+      {
+        "from": "p1",
+        "to": "p2",
+        "selected": 250,
+        "selected_next_wins": 32,
+        "selected_next_win_rate": 0.128,
+        "all_next_wins": 90,
+        "all_next_win_rate": 0.09,
+        "selected_next_saved": 44,
+        "all_next_saved": 113,
+        "per_puzzle_lift": 0.063,
+        "cohort24_lift": 1.512
+      },
+      {
+        "from": "p2",
+        "to": "p3",
+        "selected": 250,
+        "selected_next_wins": 16,
+        "selected_next_win_rate": 0.064,
+        "all_next_wins": 73,
+        "all_next_win_rate": 0.073,
+        "selected_next_saved": 18,
+        "all_next_saved": 80,
+        "per_puzzle_lift": -0.008,
+        "cohort24_lift": -0.192
+      },
+      {
+        "from": "p3",
+        "to": "p4",
+        "selected": 250,
+        "selected_next_wins": 12,
+        "selected_next_win_rate": 0.048,
+        "all_next_wins": 41,
+        "all_next_win_rate": 0.041,
+        "selected_next_saved": 13,
+        "all_next_saved": 44,
+        "per_puzzle_lift": 0.008,
+        "cohort24_lift": 0.192
+      },
+      {
+        "from": "p4",
+        "to": "p5",
+        "selected": 250,
+        "selected_next_wins": 16,
+        "selected_next_win_rate": 0.064,
+        "all_next_wins": 45,
+        "all_next_win_rate": 0.045,
+        "selected_next_saved": 19,
+        "all_next_saved": 52,
+        "per_puzzle_lift": 0.024,
+        "cohort24_lift": 0.576
+      },
+      {
+        "from": "p5",
+        "to": "p6",
+        "selected": 250,
+        "selected_next_wins": 18,
+        "selected_next_win_rate": 0.072,
+        "all_next_wins": 30,
+        "all_next_win_rate": 0.03,
+        "selected_next_saved": 23,
+        "all_next_saved": 37,
+        "per_puzzle_lift": 0.055,
+        "cohort24_lift": 1.32
+      }
+    ]
+  },
+  "decision": {
+    "probe_gain": "primary key, larger first (gain = -d)",
+    "diversity": "secondary key, number of rb/mx/hc/beam families with g>0, larger first",
+    "capped_sum_g": "tertiary key, min(sum of the four g, 500), larger first",
+    "tie_break": "sha256(id) ascending (constant, independent of outcomes)",
+    "selection": "top N/4 by that order; fixed K = 6 (dev) / 25 (holdout)",
+    "cap_rationale": "zero-gain, div=4 historical rate rises to ~7% at sum_g 300-699 then falls to 1.5% at >=1000; cap at 500 keeps candidate volume a tie-breaker only",
+    "historical_mean_cohort24_lift": 0.88,
+    "historical_mean_cohort24_lift_all": 0.682
+  }
+}

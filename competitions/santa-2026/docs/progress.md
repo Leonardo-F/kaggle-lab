@@ -1,5 +1,14 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-23 · v22 roadmap 三线同预算 A/B 均未过门槛；融合研究候选 131,532
+
+- 基线用本地 **131,535** 研究候选 `experiments/merged-best-131535.csv`（SHA-256 `a220e2fd…e4e2`），没有与 131,590 混算；官方题面 `data/puzzles.csv`。冻结 dev 24 + holdout 100（`research/v22-roadmap/cohorts.json`，排除旧实验 ID）。未改 main、默认版本、`submissions/latest.json`，未提交 Kaggle。
+- ① 从零（V19 对照）：在 dev raw 阶段 5,406 个 solve 调用里找到 222 个「旧 price 胜者的节点数更大、存在 price 不高于它的更小候选」的真实案例；实现按编译步数的两阶段选择影子原型。**裸分 dev 3,487→3,496（−9）、holdout 12,475→12,485（−10，合计 −19）**；接同一 v21 3 CPU s 后 dev +15、holdout +7（合计 **+22**，仅方向性信号，非预注册）。全部双回放通过。见 [① 报告](reports/v22-fromzero/report.md)。
+- ② 优化器：跨相邻目标的小窗口联合重写（值图连续切片、入口/出口边界、现有 refine/walk/split/cascade 有界重建、嵌回整题重调度并只收严格更短）。dev 与 holdout 的 A（v21 3s）对 B（窗口 3s）都是 0 改善（190 / 865 窗口，0 次接受）；设计前全窗口预扫描 7,584 次调用也 0。见 [② 报告](reports/v22-window/report.md)。
+- ③ 预算调度（同一 v21.6、同总 CPU，历史 10s 日志定规则 + 1s 探针）：dev H=A=B=3327；holdout H=11958、A=11957、B=11958（`Σ(A−B)=−1`，仅 uniform 在 `scored_0483` 省 1）；实测 CPU 比 1.0003。见 [③ 报告](reports/v22-scheduling/report.md)。
+- 融合：全部合法候选逐题取短得 **131,532**（−3，3 题：`scored_0275`←①B→v21、`scored_0483`←③uniform、`scored_0730`←①A→v21），千题 `src/verify.py` 与 BigInt 双回放一致、最长 290、SHA-256 `58bd83c5…f24ef`。研究候选，不改指针。总览与逐题来源：[v22 roadmap 总览](reports/v22-roadmap/report.md)。
+
+
 ## 2026-12-22 · shift-join 百题复核门槛未过；v21 pass6 后合并候选 131,535
 
 - 用修复后的 CPU 预算控制在 macOS 完整重跑冻结的 shift-join 100 题：A=22,155、pure=22,162、B=22,155，Σ(A−B)=**0**（5 胜 5 负 90 平），pure 0 胜，去最大胜题后 −1；门槛失败，按协议不扩样。见 [重跑报告](reports/shift-join/sol-check-rerun/README.md)。
