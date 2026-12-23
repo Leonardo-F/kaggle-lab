@@ -143,8 +143,9 @@ diversity 排序，不切换配置），这样才是纯预算调度收益而非�
 在三条线收尾之后，对仓库内 **782 个 CSV（499 个含 id,program）** 做了一次只读归档
 扫描（`research/v22-roadmap/archive_sweep.py` 重写为从上一步 131,532 出发）：发现
 两个早先 v17-f 的中间文件里有 **24 题**的程序严格短于 131,532，合计 **−29 步**：
-`experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv`（23 题）与
-`merged-best-plus-hreconn-r25.csv`（1 题附近，全部 24 条见
+`experiments/v18-src/v17f/best-plus-r27-v21-10s-fused.csv`（17 题）、
+`h-fused-r11-reconn604753.csv`（6 题）、`h-fused-r09-reconn604753-dev.csv`（1 题）
+（全部 24 条见
 `archive-sweep-sources.csv`）。这两份自身是合法 1,000 题文件（都通过 replay），
 只是旧融合链没有把它们逐题并入。它们是我们自己的历史自产结果，不含公开程序。
 

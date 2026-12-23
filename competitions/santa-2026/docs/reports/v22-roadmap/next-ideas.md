@@ -7,7 +7,7 @@ v21 126,756 差 4,747。下面按「便宜/证据强」到「贵/高风险」排
 ## 已做完的免费一步：全归档扫描 −29
 
 `archive_sweep.py` 扫 782 个 CSV（499 个 id,program），发现旧 v17-f 的两个中间文件
-（`best-plus-r27-v21-10s-fused.csv` 23 题、`merged-best-plus-hreconn-r25.csv` 1 题）
+（`best-plus-r27-v21-10s-fused.csv` 17 题、`h-fused-r11-reconn604753.csv` 6 题、`h-fused-r09-reconn604753-dev.csv` 1 题）
 有 24 题短于 131,532，合计 −29 → **131,503**。教训：每次新候选都应和全部归档
 做一次逐题取短（几乎零成本）。值得做成固定 QA。
 
