@@ -1,5 +1,14 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-24 · v27 归档收割：131,393 → 131,391
+
+- v26 dev 失败后先做零假设收割：扫 1,219 个 CSV / 877 个 `id,program` 文件，只找到
+  v26 dev 的 v21 对照两步（scored_0426 138→137、scored_0335 179→178），其余归档无更短项。
+- 新研究候选 `experiments/v27-harvest/merged-v27-best-131391.csv`：**131,391**，
+  最长 290，SHA-256 `80e41173…cd92f`，Python/BigInt 1,000/1,000 双回放一致。
+  未改 `submissions/latest.json`、main、默认版本；v26 check 继续封存。
+- 报告 [v27-harvest](reports/v27-harvest/report.md)。
+
 ## 2026-12-24 · v26 blocked-hub：一个新中间值未过 dev 门槛，停止
 
 - 接续 Zip testcut 的负结果，只检验“外部引用阻塞的多使用者共享一个新中间值”假设；
