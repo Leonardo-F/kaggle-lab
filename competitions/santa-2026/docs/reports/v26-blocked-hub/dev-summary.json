@@ -1,0 +1,111 @@
+{
+  "phase": "dev",
+  "ids": [
+    "scored_0042",
+    "scored_0313",
+    "scored_0478",
+    "scored_0953",
+    "scored_0350",
+    "scored_0702",
+    "scored_0150",
+    "scored_0689",
+    "scored_0838",
+    "scored_0508",
+    "scored_0747",
+    "scored_0353",
+    "scored_0964",
+    "scored_0426",
+    "scored_0885",
+    "scored_0335",
+    "scored_0985",
+    "scored_0259",
+    "scored_0657",
+    "scored_0981",
+    "scored_0220",
+    "scored_0464",
+    "scored_0602",
+    "scored_0095"
+  ],
+  "n": 24,
+  "baseline_score": 3098,
+  "arms": {
+    "v21": {
+      "score": 3096,
+      "saved_vs_baseline": 2,
+      "validated": 24,
+      "max_steps": 212,
+      "submission_sha256": "fb516bc5c6609ea7fbfc7ba64d7849483a12f9e025cc54643e2b3078a90dfd8e",
+      "cpu_total_seconds": 240.084,
+      "cpu_max_seconds": 10.006252
+    },
+    "joint": {
+      "score": 3098,
+      "saved_vs_baseline": 0,
+      "validated": 24,
+      "max_steps": 212,
+      "submission_sha256": "51a48b0633f655a7856405bcf5abe6412f592c8353a5ddaccc7c1f50b1be7728",
+      "cpu_total_seconds": 0.14,
+      "cpu_max_seconds": 0.011706
+    },
+    "disabled": {
+      "score": 3098,
+      "saved_vs_baseline": 0,
+      "validated": 24,
+      "max_steps": 212,
+      "submission_sha256": "51a48b0633f655a7856405bcf5abe6412f592c8353a5ddaccc7c1f50b1be7728",
+      "cpu_total_seconds": 1.509,
+      "cpu_max_seconds": 0.132315
+    },
+    "full": {
+      "score": 3098,
+      "saved_vs_baseline": 0,
+      "validated": 24,
+      "max_steps": 212,
+      "submission_sha256": "51a48b0633f655a7856405bcf5abe6412f592c8353a5ddaccc7c1f50b1be7728",
+      "cpu_total_seconds": 22.15,
+      "cpu_max_seconds": 2.236342
+    }
+  },
+  "gate": {
+    "controls": {
+      "v21": {
+        "net_saved_full_vs_control": -2,
+        "strict_wins": 0,
+        "after_removing_largest_win": -2,
+        "pass": false
+      },
+      "joint": {
+        "net_saved_full_vs_control": 0,
+        "strict_wins": 0,
+        "after_removing_largest_win": 0,
+        "pass": false
+      },
+      "disabled": {
+        "net_saved_full_vs_control": 0,
+        "strict_wins": 0,
+        "after_removing_largest_win": 0,
+        "pass": false
+      }
+    },
+    "ok": false,
+    "strict_wins_beating_all_three_controls": 0,
+    "full_vs_baseline_saved": 0,
+    "all_valid": true,
+    "budget_max_cpu": {
+      "v21": 10.006252,
+      "joint": 0.011706,
+      "disabled": 0.132315,
+      "full": 2.236342
+    },
+    "budget_ok": true
+  },
+  "passed": false,
+  "inputs": {
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "baseline_sha256": "2851f5b13be6791d4fb7d7e05db1b6205c87842e1177d7ce8abb60b01d790968",
+    "donor_sha256": "4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621",
+    "freeze_sha256": "b5618b673d18df5c4f9b9101258418a05ede9c63426f6535317b78fdcffca3a2",
+    "run_py_sha256": "079070afd3bcbb67c420006a5d310b2da500a70303297de7e1c6f340733ccf9b",
+    "hub_py_sha256": "12d8550fc2a7510e63180a8dcadd093984e939b88323231fb9008cd3fd6ce87e"
+  }
+}

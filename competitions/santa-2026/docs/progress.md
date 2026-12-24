@@ -1,5 +1,21 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-24 · v26 blocked-hub：一个新中间值未过 dev 门槛，停止
+
+- 接续 Zip testcut 的负结果，只检验“外部引用阻塞的多使用者共享一个新中间值”假设；
+  输入 H=131,393 研究候选（`merged-v23-best-131390.csv`，SHA `2851f5b1…`）与
+  V19 从零 137,031（`experiments/v19-full/v19.csv`，SHA `4bd4c2ce…`），都实际存在且已重放。
+- 从未被既有结构实验取过的 384 题余池冻结 dev/check 各 24 题（8/8/8，`research/v26-blocked-hub/freeze.json`）。
+  四臂同 10 CPU s/题上限：**v21 3096（−2）**、旧 joint-grafts 3098、禁新值原型 3098、
+  完整原型 **3098（−0；1,194,627 候选中 size_wins=0、accepted=0）**。dev gate 三项对照全失败；
+  check 未运行，不扩千题、不扫种子、不调最小割。未改 main/latest、未提交 Kaggle、未推送。
+- 先统计：dev H 的 3,098 值中 1,468 个有 ≥2 直接消费者（多余引用 3,129）；847 个 H∩V19
+  不同配方的 direct graft 中 65 个成环、0 个严格变短，23,381 个旧祖先 / 47,045 个外部
+  直接引用仍被占住。报告 [v26-blocked-hub](reports/v26-blocked-hub/report.md)。
+- 0921 已在当前 131,393 中为 163 步（v23 variants）；附包 131535 SHA 精确匹配时
+  `apply_0921.py` 实核为 131,534、双回放 1000/1000，仅作归档回执不覆盖当前候选。
+- 既有 9 个本地提交保留；`git ls-remote` 确认远端 `research/santa-roadmap` 仍为 `ca45d5a`。
+
 ## 2026-12-23 · v22 归档全扫找回 24 题 −29 步：研究候选 131,503
 
 - 对仓库 782 个 CSV（499 个 id+program 文件）逐题比较，发现旧 v17-f 中间文件 `best-plus-r27-v21-10s-fused.csv`(17 题)、`h-fused-r11-reconn604753.csv`(6 题)、`h-fused-r09-reconn604753-dev.csv`(1 题) 有 24 个自产合法程序短于 131,532，合计 −29 步。
