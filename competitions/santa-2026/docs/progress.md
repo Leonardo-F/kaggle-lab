@@ -1,5 +1,12 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-25 · v31 再一轮 v21 10 s pass（seed 20261241）：131,362 → 131,344
+
+- 同配置固定新 seed：40 分片 10 并发，wall 1,211 s，**16 题 −18 步**，最大
+  `scored_0077 104→101`；输出 Python/BigInt 1,000/1,000，SHA `35deec02…b3a4`。
+- 研究候选 **131,344**，距 <131,000 还差 344；未改 latest/main，未推送。
+- 报告 [v31-v21-pass](reports/v31-v21-pass/report.md)。
+
 ## 2026-12-25 · v30 union-topK：更宽多父 union-exact，dev no win（topK 12/12 超时）
 
 - 冻结剩余 304 题中 gap 前 12/后 12 为 dev/check；U 按 Jaccard 加 archive 值集直到 ≤300
