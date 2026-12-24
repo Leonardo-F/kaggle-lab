@@ -1,5 +1,12 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-25 · v48 v21 10 s + 刷新 variants（seed 20261258）：131,164 → 131,157
+
+- 用 1335 个 CSV 重建 value-set variants 池（6,979 条 / 990 题，SHA `c18d3de3…1ff7`），
+  跑一个 10 s v21 pass：**6 题 −7 步**（0797 71→69），输出 SHA `07ccc6fd…7e68`。
+  研究候选 **131,157**，距 131,000 还有 157（严格低于需 158）。
+- 未改 latest/main，未推送。报告 [v48-v21-variants](reports/v48-v21-variants/report.md)。
+
 ## 2026-12-25 · v47 v21 10 s pass（seed 20261257）：131,169 → 131,164
 
 - **5 题各 1 步 −5**，输出 SHA `f213500d…7cd9`，Python/BigInt 1,000/1,000。
