@@ -1,5 +1,13 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-24 · v29 two-new-value：等长 frontier 后再加新值，dev 失败
+
+- 从 131,362 baseline 冻结新 16 dev + 16 check（余池 336，4/4/8）。同 20 CPU s/题：
+  single-new 与 two-new 均为 **1,777**，16/16 双回放；gate 失败（净省 0<4、胜题 0<2）。
+- 第一段 686,803 候选→190 个无环等长 frontier；第二段 7,307,746 候选→0 个严格更短。
+  check 未运行，停止 new-value 局部改写方向；不再扩样、不换种子、不扫参。
+- 报告 [v29-two-value](reports/v29-two-value/report.md)。
+
 ## 2026-12-24 · v28 v21 10 s pass（seed 20261240）：131,391 → 131,362
 
 - 按计划跑一轮固定新 seed 的 v21.6：10 CPU s/题、`--cpu --threads 1 --multi-temp`、
