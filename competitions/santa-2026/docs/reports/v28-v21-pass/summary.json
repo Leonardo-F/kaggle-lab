@@ -1,0 +1,13 @@
+{
+  "input": "experiments/v27-harvest/merged-v27-best-131391.csv",
+  "seed": 20261240,
+  "time": 10.0,
+  "jobs": 10,
+  "input_score": 131391,
+  "score": 131362,
+  "improved": 28,
+  "saved": 29,
+  "seen": 1000,
+  "missing": [],
+  "wall_seconds": 1238.1
+}

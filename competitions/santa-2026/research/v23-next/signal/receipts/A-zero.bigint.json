@@ -1,0 +1,9 @@
+{
+  "puzzles": 100,
+  "validated": 100,
+  "score": 13219,
+  "max_steps": 273,
+  "submission_sha256": "eb938faf371339df39526b76aad2e6e68bffed51057b48a34a78dd661a974abe",
+  "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+  "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+}

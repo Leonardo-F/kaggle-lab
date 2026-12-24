@@ -1,0 +1,26 @@
+[
+  {
+    "id": "scored_0515",
+    "arm": "A",
+    "steps": 27,
+    "cpu_seconds": 3.389
+  },
+  {
+    "id": "scored_0515",
+    "arm": "B",
+    "steps": 27,
+    "cpu_seconds": 3.427
+  },
+  {
+    "id": "scored_0347",
+    "arm": "A",
+    "steps": 96,
+    "cpu_seconds": 8.053
+  },
+  {
+    "id": "scored_0347",
+    "arm": "B",
+    "steps": 96,
+    "cpu_seconds": 8.024
+  }
+]

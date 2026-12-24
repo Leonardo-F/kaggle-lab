@@ -27,10 +27,13 @@ def child_seed(identifier, seed):
     return (seed + int(hashlib.sha256(encoded).hexdigest()[:8], 16)) & 0xffffffff
 
 
-def reconnect_answers(row, seeds, config):
-    for program in seeds:
-        replay(row, program)
-    best = min(seeds, key=len)
+def _reconnect_once(row, best, *, seed, trials, profile, kernel="reconnect_multi"):
+    """Run one frozen reconnect profile on ``best``; never return a regression.
+
+    The caller owns the current incumbent and the aggregation of statistics.
+    The argument protocol matches research/joint-search/run.py: seed regs
+    trials width mode roots slack polish restart.
+    """
     stats = dict(pre_search=len(best), compiled=0, invalid_graphs=0,
                  schedule_failures=0, new_recipes=0, new_helpers=0, origin="input",
                  native_timeouts=0, native_failures=0, replay_failures=0,
@@ -43,15 +46,15 @@ def reconnect_answers(row, seeds, config):
 
     q = unpack(row)
     starts, targets, limit, regs = q
-    if not config.trials or set(targets) <= set(starts):
+    if not trials or set(targets) <= set(starts):
         stats["reconnect_skipped"] += 1
         return best, stats
     before, _ = graph(q, best)
     if not (1 <= len(starts) <= regs <= 1024 and 1 <= limit <= 10**18
             and len(before) <= 4096 and len(targets) <= 4096):
         return fallback("native_failures")
-    command = [str((BUILD_DIR / "reconnect_multi").resolve()),
-               *map(str, (child_seed(row["id"], config.seed), regs, config.trials, *PROFILE))]
+    command = [str((BUILD_DIR / kernel).resolve()),
+               *map(str, (child_seed(row["id"], seed), regs, trials, *profile))]
     try:
         result = subprocess.run(command, input=synthesis_data(row, before), text=True,
                                 capture_output=True, timeout=TIMEOUT)
@@ -90,3 +93,11 @@ def reconnect_answers(row, seeds, config):
         stats["origin"] = STRATEGY
         return program, stats
     return best, stats
+
+
+def reconnect_answers(row, seeds, config):
+    for program in seeds:
+        replay(row, program)
+    best = min(seeds, key=len)
+    return _reconnect_once(row, best, seed=config.seed, trials=config.trials,
+                           profile=PROFILE, kernel="reconnect_multi")

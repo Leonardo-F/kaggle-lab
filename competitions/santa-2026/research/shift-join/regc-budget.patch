@@ -1,0 +1,1210 @@
+--- reg_compiler.cpp
++++ reg_compiler_budget.cpp
+@@ -24,12 +24,34 @@
+ #include <unordered_set>
+ #include <utility>
+ #include <vector>
++#include <time.h>
+ 
+ #ifdef _OPENMP
+ #include <omp.h>
+ #endif
+ 
+ namespace regc {
++
++// Research-only, opt-in cooperative process-CPU deadline. No search-policy,
++// iteration limit, ranking or RNG changes. Internal exceptions are caught
++// by the C ABI before crossing into a caller.
++struct BudgetExpired {};
++static thread_local double budget_deadline = 1e18;
++static thread_local unsigned budget_polls = 0;
++static thread_local bool budget_expired = false;
++static inline void budget_check() {
++    if (budget_deadline >= 1e18) return;
++    timespec ts{};
++    clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &ts);
++    if (double(ts.tv_sec) + 1e-9 * double(ts.tv_nsec) >= budget_deadline) {
++        budget_expired = true;
++        throw BudgetExpired{};
++    }
++}
++static inline void budget_poll() {
++    if (budget_deadline < 1e18 && (++budget_polls & 255u) == 0) budget_check();
++}
++
+ 
+ using i128 = __int128;
+ using u128 = unsigned __int128;
+@@ -538,6 +560,7 @@
+ static std::vector<double> compute_su_numbers(const CompDAG& g, bool div_by_uses) {
+     std::vector<double> su(g.M, 1.0);
+     for (int u : g.topo_order) {
++        budget_poll();
+         int a = g.left[u], b = g.right[u];
+         double va = su[a];
+         double vb = su[b];
+@@ -581,6 +604,7 @@
+     std::vector<int> ready_q;
+     ready_q.reserve(N);
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         int u = g.num_roots + i;
+         if (rem_succ[u] == 0) {
+             ready_q.push_back(u);
+@@ -601,10 +625,12 @@
+ 
+     auto emit_from_work = [&]() {
+         while (!work.empty()) {
++            budget_poll();
+             // Pick best RP-reducing node from worklist
+             int best_idx = 0;
+             int best_gain = -100;
+             for (int idx = 0; idx < static_cast<int>(work.size()); ++idx) {
++                budget_poll();
+                 int u = work[idx];
+                 int a = g.left[u], b = g.right[u];
+                 int d = (live_ts[u] >= 0 ? 1 : 0) - (live_ts[a] < 0 ? 1 : 0) -
+@@ -629,6 +655,7 @@
+             int parents[2] = {a, b};
+             int np = (a == b) ? 1 : 2;
+             for (int pi = 0; pi < np; ++pi) {
++                budget_poll();
+                 int p = parents[pi];
+                 if (p < g.num_roots) continue;
+                 if (--rem_succ[p] == 0) {
+@@ -650,6 +677,7 @@
+     auto remove_from_q = [&](int target) {
+         in_q[target] = 0;
+         for (size_t i = 0; i < ready_q.size(); ++i) {
++            budget_poll();
+             if (ready_q[i] == target) {
+                 ready_q[i] = ready_q.back();
+                 ready_q.pop_back();
+@@ -663,6 +691,7 @@
+     cluster.reserve(64);
+ 
+     while (t >= 0) {
++        budget_poll();
+         // Clean stale entries in ready_q
+         ready_q.erase(
+             std::remove_if(ready_q.begin(), ready_q.end(),
+@@ -674,6 +703,7 @@
+         int rp_free = -1;
+         int best_d = -1;
+         for (int u : ready_q) {
++            budget_poll();
+             int a = g.left[u], b = g.right[u];
+             int d = (live_ts[u] >= 0 ? 1 : 0) - (live_ts[a] < 0 ? 1 : 0) -
+                     ((b != a && live_ts[b] < 0) ? 1 : 0);
+@@ -693,6 +723,7 @@
+         int top_u = ready_q[0];
+         double top_k = su_key(top_u);
+         for (size_t i = 1; i < ready_q.size(); ++i) {
++            budget_poll();
+             double k = su_key(ready_q[i]);
+             if (k < top_k) { top_k = k; top_u = ready_q[i]; }
+         }
+@@ -709,13 +740,16 @@
+         cluster.push_back(top_u);
+         in_cluster[top_u] = 1;
+         for (size_t ci = 0; ci < cluster.size() && cluster.size() < 24; ++ci) {
++            budget_poll();
+             int u = cluster[ci];
+             int srcs[2] = {g.left[u], g.right[u]};
+             int ns = (srcs[0] == srcs[1]) ? 1 : 2;
+             for (int si = 0; si < ns; ++si) {
++                budget_poll();
+                 int s = srcs[si];
+                 if (g.outdeg[s] > max_cluster_fanout) continue;
+                 for (int sib : g.users[s]) {
++                    budget_poll();
+                     if (!sched[sib] && !in_cluster[sib]) {
+                         in_cluster[sib] = 1;
+                         cluster.push_back(sib);
+@@ -727,6 +761,7 @@
+ 
+         int unready_node = -1;
+         for (int u : cluster) {
++            budget_poll();
+             if (!in_q[u]) {
+                 unready_node = u;
+                 break;
+@@ -735,6 +770,7 @@
+ 
+         if (unready_node < 0) {
+             for (int u : cluster) {
++                budget_poll();
+                 if (in_q[u]) remove_from_q(u);
+                 work.push_back(u);
+             }
+@@ -742,9 +778,11 @@
+             // Follow unscheduled successors of unready_node down to a ready node blocking it
+             int cur = unready_node;
+             while (!in_q[cur]) {
++                budget_poll();
+                 int next_u = -1;
+                 double best_k = 1e30;
+                 for (int succ : g.users[cur]) {
++                    budget_poll();
+                     if (!sched[succ]) {
+                         double k = su_key(succ);
+                         if (k < best_k) { best_k = k; next_u = succ; }
+@@ -807,6 +845,7 @@
+     st.sched_bits.set(u - g.num_roots);
+     st.order.push_back(u);
+     for (int c : g.users[u]) {
++        budget_poll();
+         int ci = c - g.num_roots;
+         if (--st.rem_in[ci] == 0) {
+             st.ready.push_back(c);
+@@ -819,9 +858,11 @@
+ // Fires delta_live = -2, then -1, then 0 to minimize average live pressure too.
+ static void td_free_slide_closure(const CompDAG& g, TDState& st) {
+     while (true) {
++        budget_poll();
+         int best_idx = -1;
+         int best_score = 100;
+         for (int idx = 0; idx < static_cast<int>(st.ready.size()); ++idx) {
++            budget_poll();
+             int u = st.ready[idx];
+             int a = g.left[u], b = g.right[u];
+             int freed = (st.rem_uses[a] == 1 ? 1 : 0) +
+@@ -854,6 +895,7 @@
+     for (int i = 0; i < N; ++i) r_in[i] = static_cast<int8_t>(st.rem_in[i]);
+     int n_rdy = 0;
+     for (int v : st.ready) {
++        budget_poll();
+         if (v != cand) ready[n_rdy++] = v;
+     }
+ 
+@@ -871,15 +913,18 @@
+         if (g.outdeg[u] > 0) ++live;
+         ++count;
+         for (int c : g.users[u]) {
++            budget_poll();
+             if (--r_in[c - g.num_roots] == 0) ready[n_rdy++] = c;
+         }
+     };
+ 
+     fire_one(cand);
+     while (true) {
++        budget_poll();
+         int best_idx = -1;
+         int best_delta = 100;
+         for (int idx = 0; idx < n_rdy; ++idx) {
++            budget_poll();
+             int u = ready[idx];
+             int a = g.left[u], b = g.right[u];
+             int freed = (r_uses[a] == 1 ? 1 : 0) + ((b != a && r_uses[b] == 1) ? 1 : 0);
+@@ -907,6 +952,7 @@
+     // Precompute depths & SU numbers if needed
+     std::vector<int> height(M, 0);
+     for (int k = N - 1; k >= 0; --k) {
++        budget_poll();
+         int u = g.topo_order[k];
+         int h = 0;
+         for (int c : g.users[u]) h = std::max(h, height[c] + 1);
+@@ -928,6 +974,7 @@
+     st.peak = st.live;
+     st.order.reserve(N);
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         if (st.rem_in[i] == 0) st.ready.push_back(g.num_roots + i);
+     }
+ 
+@@ -935,6 +982,7 @@
+ 
+     DynBitSet kset(N);
+     while (!st.ready.empty()) {
++        budget_poll();
+         int chosen_idx = 0;
+ 
+         if (policy == TDPolicy::KillClosure || policy == TDPolicy::RandomKillClosure) {
+@@ -943,9 +991,11 @@
+             double best_p_score = 1e30;
+             DynBitSet best_kset(N);
+             for (int p = 0; p < M; ++p) {
++                budget_poll();
+                 if (!st.done[p] || st.rem_uses[p] <= 0) continue;
+                 kset.clear();
+                 for (int c : g.users[p]) {
++                    budget_poll();
+                     if (!st.done[c]) kset.or_with(g.anc[c - g.num_roots]);
+                 }
+                 int sz = kset.popcount_and_not(st.sched_bits);
+@@ -963,6 +1013,7 @@
+             }
+             double best_u_sc = 1e30;
+             for (int idx = 0; idx < static_cast<int>(st.ready.size()); ++idx) {
++                budget_poll();
+                 int u = st.ready[idx];
+                 int ui = u - g.num_roots;
+                 bool in_kc = (best_p >= 0) && best_kset.test(ui);
+@@ -983,6 +1034,7 @@
+             // If too many ready nodes, pre-filter by min_rem + kill-closure hints
+             int n_ready = static_cast<int>(st.ready.size());
+             for (int idx = 0; idx < n_ready; ++idx) {
++                budget_poll();
+                 int u = st.ready[idx];
+                 auto [lpeak, lafter, neg_cnt] = td_lookahead_eval(g, st, u);
+                 int a = g.left[u], b = g.right[u];
+@@ -1001,6 +1053,7 @@
+         } else {
+             double best_sc = 1e30;
+             for (int idx = 0; idx < static_cast<int>(st.ready.size()); ++idx) {
++                budget_poll();
+                 int u = st.ready[idx];
+                 int ui = u - g.num_roots;
+                 int a = g.left[u], b = g.right[u];
+@@ -1051,6 +1104,7 @@
+ 
+ Stage1Result run_stage1(const CompDAG& g, int target_regs, bool minimize_peak,
+                         int num_random_restarts = 16) {
++    budget_check();
+     Stage1Result res;
+     if (g.N == 0) {
+         res.best_metrics = eval_schedule(g, {});
+@@ -1088,12 +1142,14 @@
+         TDPolicy::LowSUFirst,
+     };
+     for (TDPolicy p : det_policies) {
++        budget_poll();
+         if (consider(run_top_down(g, p, 0))) return res;
+     }
+ 
+     // 3. Intel 2303.06855 Alg. 2 & Alg. 3 (Bottom-up Clustering + RP-reduction)
+     const int fan_caps[] = {4, 8, 16, 10000};
+     for (int fc : fan_caps) {
++        budget_poll();
+         if (consider(run_intel_bottom_up(g, true, false, fc, false, 0))) return res;
+         if (consider(run_intel_bottom_up(g, true, false, fc, true, 0))) return res;
+     }
+@@ -1102,6 +1158,7 @@
+ 
+     // 4. Multi-start randomized restarts (KillClosure, Lookahead, Intel Clustering)
+     for (int r = 0; r < num_random_restarts; ++r) {
++        budget_poll();
+         uint64_t seed = 0x9e3779b97f4a7c15ULL * (static_cast<uint64_t>(r) + 1ULL) + g.N;
+         if (r % 3 == 0) {
+             if (consider(run_top_down(g, TDPolicy::RandomKillClosure, seed))) return res;
+@@ -1143,6 +1200,7 @@
+                                              bool minimize_peak,
+                                              const std::vector<int>& fallback_order,
+                                              ScheduleMetrics& out_metrics) {
++    budget_check();
+     const int N = g.N;
+     const int M = g.M;
+     if (N == 0) {
+@@ -1156,6 +1214,7 @@
+     BitSet<W> has_users_comp;
+     has_users_comp.clear();
+     for (int u = 0; u < M; ++u) {
++        budget_poll();
+         users_mask[u].clear();
+         for (int c : g.users[u]) users_mask[u].set(c - g.num_roots);
+         if (u >= g.num_roots && g.outdeg[u] > 0) has_users_comp.set(u - g.num_roots);
+@@ -1183,9 +1242,11 @@
+                              int16_t* r_uses, int8_t* r_in, int* rdy, int& n_rdy,
+                              std::vector<int>* trace_out) {
+         while (true) {
++            budget_poll();
+             int best_idx = -1;
+             int best_sc = 100;
+             for (int idx = 0; idx < n_rdy; ++idx) {
++                budget_poll();
+                 int u = rdy[idx];
+                 int a = g.left[u], b = g.right[u];
+                 int freed = (r_uses[a] == 1 ? 1 : 0) +
+@@ -1220,6 +1281,7 @@
+             ++k_done;
+             if (trace_out) trace_out->push_back(u);
+             for (int c : g.users[u]) {
++                budget_poll();
+                 int ci = c - g.num_roots;
+                 if (--r_in[ci] == 0) rdy[n_rdy++] = c;
+             }
+@@ -1239,6 +1301,7 @@
+         for (int u = 0; u < M; ++u) base_rem_uses[u] = static_cast<int16_t>(g.outdeg[u]);
+         int n_rdy = 0;
+         for (int i = 0; i < N; ++i) {
++            budget_poll();
+             base_rem_in[i] = static_cast<int8_t>(g.indeg_comp[i]);
+             if (base_rem_in[i] == 0) ready_buf[n_rdy++] = g.num_roots + i;
+         }
+@@ -1269,6 +1332,7 @@
+     const int max_branch = 16;
+ 
+     for (int k = 0; k < N; ++k) {
++        budget_poll();
+         auto& bkt = buckets[k];
+         if (bkt.empty()) continue;
+ 
+@@ -1281,11 +1345,13 @@
+         uniq.clear();
+         uniq.reserve(bkt.size());
+         for (const auto& st : bkt) {
++            budget_poll();
+             if (st.peak > cur_peak_cap) continue;
+             uint64_t h = st.sched.hash64();
+             size_t slot = static_cast<size_t>(h) & hmask;
+             int found = -1;
+             while (htab[slot].idx != -1) {
++                budget_poll();
+                 if (htab[slot].hash == h && uniq[htab[slot].idx].sched == st.sched) {
+                     found = htab[slot].idx;
+                     break;
+@@ -1310,6 +1376,7 @@
+ 
+         // 2. Rank & keep top `beam_width` states
+         for (auto& st : uniq) {
++            budget_poll();
+             st.score = st.peak * 100000.0 + st.live * 1200.0 +
+                        st.steps_at_peak * 40.0 +
+                        (static_cast<double>(st.sum_live) / std::max(1, k)) * 10.0 +
+@@ -1325,18 +1392,22 @@
+ 
+         // 3. Expand each surviving state in layer k
+         for (const auto& st : uniq) {
++            budget_poll();
+             if (st.peak > cur_peak_cap) continue;
+ 
+             // Reconstruct rem_uses (sparsely over scheduled nodes with users!), rem_in, and ready list!
+             for (int u = 0; u < M; ++u) base_rem_uses[u] = static_cast<int16_t>(g.outdeg[u]);
+             for (int r = 0; r < g.num_roots; ++r) {
++                budget_poll();
+                 if (g.outdeg[r] > 0) {
+                     base_rem_uses[r] = static_cast<int16_t>(users_mask[r].popcount_and_not(st.sched));
+                 }
+             }
+             for (int wi = 0; wi < n_words; ++wi) {
++                budget_poll();
+                 uint64_t bits = st.sched.w[wi] & has_users_comp.w[wi];
+                 while (bits) {
++                    budget_poll();
+                     int b = __builtin_ctzll(bits);
+                     bits &= bits - 1;
+                     int u = g.num_roots + (wi << 6) + b;
+@@ -1345,6 +1416,7 @@
+             }
+             int n_rdy = 0;
+             for (int wi = 0; wi < n_words; ++wi) {
++                budget_poll();
+                 uint64_t unsched = ~st.sched.w[wi];
+                 int base_i = wi << 6;
+                 if (base_i + 64 > N) {
+@@ -1352,6 +1424,7 @@
+                     if (rem_bits < 64) unsched &= ((1ULL << rem_bits) - 1ULL);
+                 }
+                 while (unsched) {
++                    budget_poll();
+                     int b = __builtin_ctzll(unsched);
+                     unsched &= unsched - 1;
+                     int i = base_i + b;
+@@ -1369,9 +1442,11 @@
+             cand_list.clear();
+             bool has_non_term = false;
+             for (int idx = 0; idx < n_rdy; ++idx) {
++                budget_poll();
+                 if (g.outdeg[ready_buf[idx]] > 0) { has_non_term = true; break; }
+             }
+             for (int idx = 0; idx < n_rdy; ++idx) {
++                budget_poll();
+                 int u = ready_buf[idx];
+                 // Skip pure-spike terminal nodes unless one of their parents has rem==2 or no non-term exists
+                 if (g.outdeg[u] == 0 && has_non_term) {
+@@ -1398,6 +1473,7 @@
+             }
+ 
+             for (int u : cand_list) {
++                budget_poll();
+                 // Quick lower-bound check before copying: since state is Free-Slide closed,
+                 // firing u requires live + 1 registers!
+                 int req0 = st.live + 1;
+@@ -1408,6 +1484,7 @@
+                 std::memcpy(work_rem_in, base_rem_in, N * sizeof(int8_t));
+                 int wn_rdy = 0;
+                 for (int idx = 0; idx < n_rdy; ++idx) {
++                    budget_poll();
+                     if (ready_buf[idx] != u) work_ready[wn_rdy++] = ready_buf[idx];
+                 }
+ 
+@@ -1426,6 +1503,7 @@
+                 ns.set(u - g.num_roots);
+                 ++nk;
+                 for (int c : g.users[u]) {
++                    budget_poll();
+                     int ci = c - g.num_roots;
+                     if (--work_rem_in[ci] == 0) work_ready[wn_rdy++] = c;
+                 }
+@@ -1459,6 +1537,7 @@
+     // Check if k == N was already reached at k = 0 (pure Free-Slide Closure!)
+     if (!buckets[N].empty()) {
+         for (const auto& st : buckets[N]) {
++            budget_poll();
+             ScheduleMetrics fm{st.peak, st.steps_at_peak, st.sum_live, true};
+             if (is_better_metrics(fm, best_final_m)) {
+                 best_final_m = fm;
+@@ -1475,6 +1554,7 @@
+     // Reconstruct full schedule by replaying chosen_node sequence + deterministic Free-Slide Closure!
+     std::vector<int> choices;
+     for (int cur = best_final_arena; cur > 0; cur = arena[cur].parent_id) {
++        budget_poll();
+         choices.push_back(arena[cur].chosen_node);
+     }
+     std::reverse(choices.begin(), choices.end());
+@@ -1486,6 +1566,7 @@
+     for (int u = 0; u < M; ++u) work_rem_uses[u] = static_cast<int16_t>(g.outdeg[u]);
+     int wn_rdy = 0;
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         work_rem_in[i] = static_cast<int8_t>(g.indeg_comp[i]);
+         if (work_rem_in[i] == 0) work_ready[wn_rdy++] = g.num_roots + i;
+     }
+@@ -1495,8 +1576,10 @@
+     apply_closure(s_rec, rk, rlive, rpeak, rsap, rsum, rod,
+                   work_rem_uses, work_rem_in, work_ready, wn_rdy, &full_order);
+     for (int u : choices) {
++        budget_poll();
+         // Remove u from work_ready
+         for (int idx = 0; idx < wn_rdy; ++idx) {
++            budget_poll();
+             if (work_ready[idx] == u) { work_ready[idx] = work_ready[--wn_rdy]; break; }
+         }
+         int a = g.left[u], b = g.right[u];
+@@ -1510,6 +1593,7 @@
+         ++rk;
+         full_order.push_back(u);
+         for (int c : g.users[u]) {
++            budget_poll();
+             int ci = c - g.num_roots;
+             if (--work_rem_in[ci] == 0) work_ready[wn_rdy++] = c;
+         }
+@@ -1557,6 +1641,7 @@
+     double max_ms,
+     ScheduleMetrics& out_metrics
+ ) {
++    budget_check();
+     out_metrics = eval_schedule(g, init_order);
+     if (!out_metrics.valid || g.N <= 2 || max_iters <= 0) return init_order;
+     if (!minimize_peak && out_metrics.peak <= max_regs) return init_order;
+@@ -1571,6 +1656,7 @@
+     int right_a[kMaxTotalNodes];
+     uint8_t has_u[kMaxTotalNodes];
+     for (int u = 0; u < M; ++u) {
++        budget_poll();
+         left_a[u] = g.left[u];
+         right_a[u] = g.right[u];
+         has_u[u] = (g.outdeg[u] > 0) ? 1 : 0;
+@@ -1581,6 +1667,7 @@
+     int best_ord[kMaxTotalNodes];
+     int last_use[kMaxTotalNodes];
+     for (int t = 0; t < N; ++t) {
++        budget_poll();
+         ord[t] = init_order[t];
+         best_ord[t] = init_order[t];
+         pos[ord[t]] = t;
+@@ -1588,6 +1675,7 @@
+ 
+     auto eval_energy = [&](int theta, int& pk_out) -> int64_t {
+         for (int t = 0; t < N; ++t) {
++            budget_poll();
+             int u = ord[t];
+             last_use[left_a[u]] = t;
+             last_use[right_a[u]] = t;
+@@ -1596,6 +1684,7 @@
+         int pk = live;
+         int64_t pen = 0;
+         for (int t = 0; t < N; ++t) {
++            budget_poll();
+             int u = ord[t];
+             int a = left_a[u], b = right_a[u];
+             int lb = live;
+@@ -1643,6 +1732,7 @@
+     auto refresh_hot_nodes = [&]() {
+         n_hot_nodes = 0;
+         for (int t = 0; t < N; ++t) {
++            budget_poll();
+             int u = ord[t];
+             last_use[left_a[u]] = t;
+             last_use[right_a[u]] = t;
+@@ -1651,6 +1741,7 @@
+         int first_h = N, last_h = -1;
+         int h_thr = std::max(1, (minimize_peak ? best_pk : max_regs) - 1);
+         for (int t = 0; t < N; ++t) {
++            budget_poll();
+             int u = ord[t];
+             int a = left_a[u], b = right_a[u];
+             int lb = live;
+@@ -1679,8 +1770,10 @@
+     const int pass_iters[3] = {p0, p1, max_iters - p0 - p1};
+ 
+     for (int pass = 0; pass < n_passes && !solved_early; ++pass) {
++        budget_poll();
+         if (pass > 0) {
+             for (int t = 0; t < N; ++t) {
++                budget_poll();
+                 ord[t] = best_ord[t];
+                 pos[ord[t]] = t;
+             }
+@@ -1694,6 +1787,7 @@
+         double log_ratio = std::log(t1_pass[pass] / t0_pass[pass]);
+ 
+         for (int it = 0; it < iters; ++it) {
++            budget_poll();
+             if ((it & 2047) == 0 && it > 0) {
+                 double el = std::chrono::duration<double, std::milli>(
+                     std::chrono::steady_clock::now() - t_start).count();
+@@ -1721,6 +1815,7 @@
+                 if (b >= R && pos[b] + 1 > lo) lo = pos[b] + 1;
+                 int hi = N - 1;
+                 for (int u : g.users[x]) {
++                    budget_poll();
+                     int pu = pos[u] - 1;
+                     if (pu < hi) hi = pu;
+                 }
+@@ -1736,6 +1831,7 @@
+ 
+                 if (j < i) {
+                     for (int k = i; k > j; --k) {
++                        budget_poll();
+                         ord[k] = ord[k - 1];
+                         pos[ord[k]] = k;
+                     }
+@@ -1743,6 +1839,7 @@
+                     pos[x] = j;
+                 } else {
+                     for (int k = i; k < j; ++k) {
++                        budget_poll();
+                         ord[k] = ord[k + 1];
+                         pos[ord[k]] = k;
+                     }
+@@ -1758,6 +1855,7 @@
+                 const auto& x_desc = g.desc[x - R];
+                 int n_in = 0, n_out = 0;
+                 for (int k = i; k <= j; ++k) {
++                    budget_poll();
+                     int u = ord[k];
+                     saved_slice[k] = u;
+                     if (u == x || x_desc.test(u - R)) blk_in[n_in++] = u;
+@@ -1778,6 +1876,7 @@
+                 const auto& x_anc = g.anc[x - R];
+                 int n_in = 0, n_out = 0;
+                 for (int k = j; k <= i; ++k) {
++                    budget_poll();
+                     int u = ord[k];
+                     saved_slice[k] = u;
+                     if (u == x || x_anc.test(u - R)) blk_in[n_in++] = u;
+@@ -1827,6 +1926,7 @@
+                 }
+             } else {
+                 for (int k = seg_lo; k <= seg_hi; ++k) {
++                    budget_poll();
+                     ord[k] = saved_slice[k];
+                     pos[ord[k]] = k;
+                 }
+@@ -1856,11 +1956,13 @@
+     std::unordered_set<i128, I128Hash> produced;
+     produced.reserve(prog.size() * 2 + 16);
+     for (int r = 0; r < g.num_roots; ++r) {
++        budget_poll();
+         regs[r] = g.val[r];
+         def[r] = 1;
+         produced.insert(g.val[r]);
+     }
+     for (const auto& ins : prog) {
++        budget_poll();
+         if (ins.i < 0 || ins.i >= max_regs || ins.j < 0 || ins.j >= max_regs ||
+             ins.d < 0 || ins.d >= max_regs || !def[ins.i] || !def[ins.j]) {
+             return false;
+@@ -1872,6 +1974,7 @@
+         produced.insert(v);
+     }
+     for (i128 t : g.targets) {
++        budget_poll();
+         if (!produced.count(t)) return false;
+     }
+     return true;
+@@ -1892,6 +1995,7 @@
+ 
+     std::vector<std::vector<int>> uses(g.M);
+     for (int t = 0; t < g.N; ++t) {
++        budget_poll();
+         int u = order[t];
+         uses[g.left[u]].push_back(t);
+         if (g.right[u] != g.left[u]) uses[g.right[u]].push_back(t);
+@@ -1907,6 +2011,7 @@
+ 
+     std::vector<int> static_cone(g.M, 1);
+     for (int i = 0; i < g.N; ++i) {
++        budget_poll();
+         int u = g.num_roots + i;
+         static_cone[u] = std::max(1, g.anc[i].popcount());
+     }
+@@ -1915,6 +2020,7 @@
+     std::vector<int> slot_node(max_regs, -1);
+     std::vector<i128> slot_val(max_regs, 0);
+     for (int r = 0; r < g.num_roots; ++r) {
++        budget_poll();
+         slot_val[r] = g.val[r];
+         if (!uses[r].empty()) {
+             reg_of[r] = r;
+@@ -1961,6 +2067,7 @@
+         int div_reg = -1;
+         if (g.val[v] == 1 && (reg_of[g.left[v]] < 0 || reg_of[g.right[v]] < 0)) {
+             for (int s = 0; s < max_regs; ++s) {
++                budget_poll();
+                 if (slot_node[s] >= 0 && slot_val[s] > 0) {
+                     use_div_self = true;
+                     div_reg = s;
+@@ -1997,12 +2104,14 @@
+         }
+         if (dst < 0) {
+             for (int s = 0; s < max_regs; ++s) {
++                budget_poll();
+                 if (!pinned[s] && slot_node[s] < 0) { dst = s; break; }
+             }
+         }
+         if (dst < 0) {
+             // First check if any unpinned register is already dead (`nu == kInf`)
+             for (int s = 0; s < max_regs; ++s) {
++                budget_poll();
+                 if (pinned[s]) continue;
+                 int sn = slot_node[s];
+                 if (sn >= 0 && sn < g.num_roots && !free_seeds) continue;
+@@ -2016,6 +2125,7 @@
+             int best_cost = 1000000;
+             int best_nu = -1;
+             for (int s = 0; s < max_regs; ++s) {
++                budget_poll();
+                 if (pinned[s]) continue;
+                 int sn = slot_node[s];
+                 // Never evict a starting value that is still needed later (`nu < kInf`)!
+@@ -2067,11 +2177,13 @@
+ 
+     out_prog.reserve(static_cast<size_t>(g.N + 32));
+     for (int now = 0; now < g.N; ++now) {
++        budget_poll();
+         int u = order[now];
+         if (reg_of[u] < 0) {
+             if (emit(emit, u, now, 0) < 0) return false;
+         }
+         for (int opnd : {g.left[u], g.right[u]}) {
++            budget_poll();
+             if (reg_of[opnd] >= 0 && next_use(opnd, now + 1) == kInf && (opnd >= g.num_roots || free_seeds)) {
+                 slot_node[reg_of[opnd]] = -1;
+                 reg_of[opnd] = -1;
+@@ -2097,6 +2209,7 @@
+         {1, false}, {2, false}, {3, false}, {0, false}, {1, true}, {2, true}
+     };
+     for (auto [pol, fs] : runs) {
++        budget_poll();
+         if (best_cap < g.N) break;
+         std::vector<Instruction> cand;
+         if (belady_on_demand_compile(g, order, max_regs, fs, pol, cand, best_cap)) {
+@@ -2161,8 +2274,10 @@
+         level[s] = 0;
+         q[qt++] = s;
+         while (qh < qt) {
++            budget_poll();
+             int u = q[qh++];
+             for (int ei = head[u]; ei != -1; ei = edges[ei].next) {
++                budget_poll();
+                 const auto& e = edges[ei];
+                 if (e.cap > 0 && level[e.to] < 0) {
+                     level[e.to] = level[u] + 1;
+@@ -2177,6 +2292,7 @@
+     int dfs(int u, int t, int pushed) {
+         if (pushed == 0 || u == t) return pushed;
+         for (int& ei = ptr[u]; ei != -1; ei = edges[ei].next) {
++            budget_poll();
+             auto& e = edges[ei];
+             if (e.cap > 0 && level[e.to] == level[u] + 1) {
+                 int tr = dfs(e.to, t, std::min(pushed, e.cap));
+@@ -2193,8 +2309,10 @@
+     int max_flow(int s, int t) {
+         int flow = 0;
+         while (bfs(s, t)) {
++            budget_poll();
+             std::copy(head.begin(), head.end(), ptr.begin());
+             while (int pushed = dfs(s, t, 1000000)) {
++                budget_poll();
+                 flow += pushed;
+             }
+         }
+@@ -2214,6 +2332,7 @@
+     int free_id[kMaxTotalNodes];
+     int n_free = 0;
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         if (in_B.test(i) && !in_A.test(i)) {
+             free_id[i] = 2 + n_free++;
+         } else {
+@@ -2226,6 +2345,7 @@
+     int n_gad = 0;
+     int gad_id[kMaxTotalNodes];
+     for (int u = 0; u < g.M; ++u) {
++        budget_poll();
+         gad_id[u] = -1;
+         if (g.outdeg[u] == 0) continue;
+         bool u_in_A = (u < R) ? true : in_A.test(u - R);
+@@ -2235,6 +2355,7 @@
+         bool has_outside_B = false;
+         bool has_free = false;
+         for (int w : g.users[u]) {
++            budget_poll();
+             if (w == skip_v) continue;
+             int wi = w - R;
+             if (!in_B.test(wi)) {
+@@ -2263,6 +2384,7 @@
+ 
+     // Precedence edges among free computed nodes: w in X => p in X (w -> p, cap INF)
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         int fw = free_id[i];
+         if (fw < 0) continue;
+         int w = R + i;
+@@ -2273,6 +2395,7 @@
+ 
+     // Live gadget edges
+     for (int u = 0; u < g.M; ++u) {
++        budget_poll();
+         int gid = gad_id[u];
+         if (gid == -1) continue;
+         bool u_in_A = (u < R) ? true : in_A.test(u - R);
+@@ -2283,6 +2406,7 @@
+         }
+         dinic.add_edge(src_v, gid, 1);
+         for (int w : g.users[u]) {
++            budget_poll();
+             if (w == skip_v) continue;
+             int fw = free_id[w - R];
+             if (fw >= 0) dinic.add_edge(gid, fw, INF);
+@@ -2308,6 +2432,7 @@
+ };
+ 
+ TrapResult compute_trap_bounds(const CompDAG& g) {
++    budget_check();
+     auto t0 = std::chrono::steady_clock::now();
+     TrapResult res;
+     const int N = g.N;
+@@ -2328,6 +2453,7 @@
+         frontier.reserve(N);
+         std::vector<int> cached_f(N, INT32_MAX);
+         for (int i = 0; i < N; ++i) {
++            budget_poll();
+             if (rem_in[i] == 0) frontier.push_back(R + i);
+         }
+ 
+@@ -2336,9 +2462,11 @@
+         int admitted = 0;
+ 
+         while (admitted < N) {
++            budget_poll();
+             // Fast path: admit any frontier node already certified <= cur_F!
+             int fast_idx = -1;
+             for (int idx = 0; idx < static_cast<int>(frontier.size()); ++idx) {
++                budget_poll();
+                 if (cached_f[frontier[idx] - R] <= cur_F) {
+                     fast_idx = idx;
+                     break;
+@@ -2351,6 +2479,7 @@
+                 ideal_R.set(v - R);
+                 ++admitted;
+                 for (int c : g.users[v]) {
++                    budget_poll();
+                     if (--rem_in[c - R] == 0) frontier.push_back(c);
+                 }
+                 continue;
+@@ -2360,6 +2489,7 @@
+             int best_idx = -1;
+             int best_val = INT32_MAX;
+             for (int idx = 0; idx < static_cast<int>(frontier.size()); ++idx) {
++                budget_poll();
+                 int v = frontier[idx];
+                 int vi = v - R;
+                 strict_anc = g.anc[vi];
+@@ -2380,6 +2510,7 @@
+             ideal_R.set(v - R);
+             ++admitted;
+             for (int c : g.users[v]) {
++                budget_poll();
+                 if (--rem_in[c - R] == 0) frontier.push_back(c);
+             }
+         }
+@@ -2395,6 +2526,7 @@
+         maximals.reserve(N);
+         std::vector<int> cached_q(N, INT32_MAX);
+         for (int i = 0; i < N; ++i) {
++            budget_poll();
+             rem_out[i] = g.outdeg[R + i];
+             if (rem_out[i] == 0) maximals.push_back(R + i);
+         }
+@@ -2405,8 +2537,10 @@
+         int removed = 0;
+ 
+         while (removed < N) {
++            budget_poll();
+             int fast_idx = -1;
+             for (int idx = 0; idx < static_cast<int>(maximals.size()); ++idx) {
++                budget_poll();
+                 if (cached_q[maximals[idx] - R] <= cur_R) {
+                     fast_idx = idx;
+                     break;
+@@ -2427,11 +2561,13 @@
+             int best_idx = -1;
+             int best_val = INT32_MAX;
+             for (int idx = 0; idx < static_cast<int>(maximals.size()); ++idx) {
++                budget_poll();
+                 int v = maximals[idx];
+                 int vi = v - R;
+                 t_minus_v = ideal_T;
+                 t_minus_v.reset(vi);
+                 for (int w = 0; w < v_minus_desc.nw; ++w) {
++                    budget_poll();
+                     v_minus_desc.w[w] = ~g.desc[vi].w[w];
+                 }
+                 int qv = eval_trap_cost(g, v, t_minus_v, v_minus_desc, dinic);
+@@ -2509,6 +2645,7 @@
+     // Anchor all existing computed nodes to their exact current schedule positions (* 10)!
+     out_dag.orig_pos.resize(g.N);
+     for (int i = 0; i < g.N; ++i) {
++        budget_poll();
+         out_dag.orig_pos[i] = pos_of[R + i] * 10;
+     }
+ 
+@@ -2519,6 +2656,7 @@
+         int first_late = g.N;
+         int rewired = 0;
+         for (int c : g.users[mv.target_v]) {
++            budget_poll();
+             if (pos_of[c] > mv.split_pos) {
+                 first_late = std::min(first_late, pos_of[c]);
+                 ++rewired;
+@@ -2535,6 +2673,7 @@
+         out_dag.orig_pos.push_back(first_late * 10 - 1);
+ 
+         for (int c : g.users[mv.target_v]) {
++            budget_poll();
+             if (pos_of[c] > mv.split_pos) {
+                 if (out_dag.left[c] == mv.target_v) out_dag.left[c] = new_id;
+                 if (out_dag.right[c] == mv.target_v) out_dag.right[c] = new_id;
+@@ -2555,7 +2694,9 @@
+     // Find earliest late consumer across all rewire_specs so cloned cone splices right BEFORE it!
+     int first_late = g.N;
+     for (const auto& [orig_u, sp] : mv.rewire_specs) {
++        budget_poll();
+         for (int c : g.users[orig_u]) {
++            budget_poll();
+             if (pos_of[c] > sp) first_late = std::min(first_late, pos_of[c]);
+         }
+     }
+@@ -2564,6 +2705,7 @@
+     const int n_cone = static_cast<int>(mv.cone_nodes.size());
+     int cone_idx = 0;
+     for (int orig_u : mv.cone_nodes) {
++        budget_poll();
+         if (orig_u < R) continue;
+         int new_id = out_dag.num_roots + out_dag.N;
+         clone_of[orig_u] = new_id;
+@@ -2593,10 +2735,12 @@
+ 
+     int total_rewired = 0;
+     for (const auto& [orig_u, sp] : mv.rewire_specs) {
++        budget_poll();
+         auto it = clone_of.find(orig_u);
+         if (it == clone_of.end()) continue;
+         int cid = it->second;
+         for (int c : g.users[orig_u]) {
++            budget_poll();
+             if (pos_of[c] > sp) {
+                 if (out_dag.left[c] == orig_u) out_dag.left[c] = cid;
+                 if (out_dag.right[c] == orig_u) out_dag.right[c] = cid;
+@@ -2627,6 +2771,7 @@
+ 
+     std::vector<int> last_use(M, -1);
+     for (int t = 0; t < N; ++t) {
++        budget_poll();
+         int u = order[t];
+         last_use[g.left[u]] = t;
+         last_use[g.right[u]] = t;
+@@ -2637,6 +2782,7 @@
+     int total_hot = 0;
+     std::vector<uint8_t> is_hot(N, 0);
+     for (int t = 0; t < N; ++t) {
++        budget_poll();
+         if (step_req[t] > max_regs) {
+             is_hot[t] = 1;
+             ++total_hot;
+@@ -2651,6 +2797,7 @@
+     std::vector<int> hot_pref(N + 1, 0);
+     std::vector<int> peak_pref(N + 1, 0);
+     for (int t = 0; t < N; ++t) {
++        budget_poll();
+         hot_pref[t + 1] = hot_pref[t] + is_hot[t];
+         peak_pref[t + 1] = peak_pref[t] + (step_req[t] == sm.peak ? 1 : 0);
+     }
+@@ -2664,6 +2811,7 @@
+     std::vector<int> best_gap_hot(M, 0);
+ 
+     for (int u = 0; u < M; ++u) {
++        budget_poll();
+         if (g.outdeg[u] == 0) continue;
+         int def_t = pos_of[u];  // -1 for roots
+         if (def_t < worst_t && last_use[u] > worst_t) {
+@@ -2696,6 +2844,7 @@
+         };
+         consider_gap(def_t, cpos[0]);
+         for (size_t i = 0; i + 1 < cpos.size(); ++i) {
++            budget_poll();
+             consider_gap(cpos[i], cpos[i + 1]);
+         }
+         if (best_hc > 0) {
+@@ -2711,11 +2860,13 @@
+     // `p2 = best_next_of[v]` (`pos_of[a] < p2 && pos_of[b] < p2`), unlocking zero-anchor-extension 1-op remats!
+     std::vector<int> live_anchors;
+     for (int u = 0; u < M; ++u) {
++        budget_poll();
+         if (live_at_worst[u]) live_anchors.push_back(u);
+     }
+     std::unordered_map<i128, std::vector<int>, I128Hash> all_by_val;
+     all_by_val.reserve(N * 2 + 16);
+     for (int i = 0; i < N; ++i) {
++        budget_poll();
+         int u = R + i;
+         all_by_val[g.val[u]].push_back(u);
+     }
+@@ -2724,19 +2875,23 @@
+     if (!live_anchors.empty()) {
+         int longest_x = live_anchors[0];
+         for (int x : live_anchors) {
++            budget_poll();
+             if (last_use[x] > last_use[longest_x]) longest_x = x;
+         }
+         auto it1 = all_by_val.find(1);
+         if (it1 != all_by_val.end()) {
+             for (int u : it1->second) {
++                budget_poll();
+                 if (u != longest_x) alt_1op[u].push_back({'/', longest_x, longest_x});
+             }
+         }
+         const int n_la = static_cast<int>(live_anchors.size());
+         for (int i = 0; i < n_la; ++i) {
++            budget_poll();
+             int x = live_anchors[i];
+             i128 vx = g.val[x];
+             for (int j = i; j < n_la; ++j) {
++                budget_poll();
+                 int y = live_anchors[j];
+                 i128 vy = g.val[y];
+                 int pair_end = std::min(last_use[x], last_use[y]);
+@@ -2744,6 +2899,7 @@
+                     auto it = all_by_val.find(res);
+                     if (it == all_by_val.end()) return;
+                     for (int u : it->second) {
++                        budget_poll();
+                         if (u == a || u == b) continue;
+                         auto& vec = alt_1op[u];
+                         if (vec.size() < 4) {
+@@ -2753,6 +2909,7 @@
+                             int w_idx = 0;
+                             int w_end = std::min(last_use[vec[0].a], last_use[vec[0].b]);
+                             for (int k = 1; k < 4; ++k) {
++                                budget_poll();
+                                 int ke = std::min(last_use[vec[k].a], last_use[vec[k].b]);
+                                 if (ke < w_end) { w_end = ke; w_idx = k; }
+                             }
+@@ -2780,6 +2937,7 @@
+         bool ok_r = false;
+         int best_end = -1;
+         for (const auto& cand : it->second) {
++            budget_poll();
+             if (pos_of[cand.a] < before_pos && pos_of[cand.b] < before_pos) {
+                 int end_t = std::min(last_use[cand.a], last_use[cand.b]);
+                 if (!ok_r || end_t > best_end) {
+@@ -2796,6 +2954,7 @@
+ 
+     // ---- Type A + Type C integrated: Minimal Closed Cones (size 1..4) rooted at free anchors OR alt_1op! ----
+     for (int v : hot_spanners) {
++        budget_poll();
+         int v_sp = best_split_of[v];
+         int v_nxt = best_next_of[v];
+         bool zero_early_uses = (v_sp == pos_of[v]);  // ALL uses of v are late -> DCE deletes orig v (net cost 0!)
+@@ -2861,6 +3020,7 @@
+             int evicted = 0;
+             int hot_cov = 0;
+             for (int cu : cone) {
++                budget_poll();
+                 if (best_split_of[cu] >= 0) {
+                     mv.rewire_specs.push_back({cu, best_split_of[cu]});
+                     ++evicted;
+@@ -2872,6 +3032,7 @@
+             mv.est_gain = evicted - extra_anchors;
+             int a_ext = 0;
+             for (int cu : cone) {
++                budget_poll();
+                 auto ait = mv.alt_recipes.find(cu);
+                 int pa = (ait != mv.alt_recipes.end()) ? ait->second.a : g.left[cu];
+                 int pb = (ait != mv.alt_recipes.end()) ? ait->second.b : g.right[cu];
+@@ -2889,6 +3050,7 @@
+     // ---- Type B: Fanout-Collapse Cones (keep 1 dead ancestor/root `a` alive to evict >= 2 hot spanners!) ----
+     std::unordered_map<int, std::vector<int>> dead_anchor_users;
+     for (int v : hot_spanners) {
++        budget_poll();
+         int a = g.left[v], b = g.right[v];
+         bool a_live = live_at_worst[a] != 0;
+         bool b_live = live_at_worst[b] != 0;
+@@ -2899,6 +3061,7 @@
+         }
+     }
+     for (const auto& [anchor, vs] : dead_anchor_users) {
++        budget_poll();
+         if (vs.size() < 2) continue;
+         std::vector<int> chosen = vs;
+         std::sort(chosen.begin(), chosen.end(),
+@@ -2911,6 +3074,7 @@
+         mv.cone_nodes = chosen;
+         int hc = 0;
+         for (int v : chosen) {
++            budget_poll();
+             mv.rewire_specs.push_back({v, best_split_of[v]});
+             hc = std::max(hc, best_gap_hot[v]);
+         }
+@@ -2923,6 +3087,7 @@
+     // ---- Fallback Type D: If no clean zero-penalty candidates exist, try depth-1/2 cones from ANY ancestor ----
+     if (cands.size() < 8) {
+         for (int v : hot_spanners) {
++            budget_poll();
+             // Try duplicating v + its 1 or 2 non-root parents (even if some anchors aren't live_at_worst)
+             std::vector<int> cone;
+             int a = g.left[v], b = g.right[v];
+@@ -2958,6 +3123,7 @@
+     std::vector<RematCandidate> dedup;
+     std::set<std::pair<int, std::vector<int>>> seen_moves;
+     for (auto& mv : cands) {
++        budget_poll();
+         std::vector<int> sig = (mv.mode == 1) ? std::vector<int>{mv.target_v, mv.split_pos} : mv.cone_nodes;
+         if (seen_moves.insert({mv.mode, sig}).second) {
+             dedup.push_back(std::move(mv));
+@@ -2977,6 +3143,7 @@
+ 
+ RematResult run_stage4_remat(const CompDAG& init_dag, const std::vector<int>& init_order,
+                              int max_regs, int max_remat_ops, int beam_width) {
++    budget_check();
+     RematResult best_res;
+     ScheduleMetrics m0 = eval_schedule(init_dag, init_order);
+     if (m0.valid && m0.peak <= max_regs) {
+@@ -3012,7 +3179,9 @@
+     layers[0].push_back({init_dag, init_order, m0, count_hot(init_dag, init_order), 0});
+ 
+     for (int extra = 0; extra <= max_remat_ops; ++extra) {
++        budget_poll();
+         for (int zpass = 0; zpass < 3; ++zpass) {
++            budget_poll();
+             auto& layer = layers[extra];
+             if (layer.empty()) break;
+             if (best_res.success && extra >= best_res.remat_ops) break;
+@@ -3032,6 +3201,7 @@
+             std::vector<RState> next_zero_cost;
+ 
+             for (const auto& st : cur_batch) {
++                budget_poll();
+                 if (best_res.success && extra >= best_res.remat_ops) break;
+ 
+                 std::vector<int> pos_of(st.dag.M, -1);
+@@ -3052,6 +3222,7 @@
+ 
+                 int tried = 0;
+                 for (const auto& mv : cands) {
++                    budget_poll();
+                     if (extra + mv.est_cost > max_remat_ops) continue;
+                     if (best_res.success && extra + mv.est_cost >= best_res.remat_ops) continue;
+ 
+@@ -3106,6 +3277,7 @@
+                     int beam_budget = 10;
+                     int pushed_fallback = 0;
+                     for (auto& sc : screened) {
++                        budget_poll();
+                         if (best_res.success && sc.actual_extra >= best_res.remat_ops) continue;
+                         if (beam_budget > 0 && beam_width > 0 && sc.metrics.peak <= st.metrics.peak + 2) {
+                             --beam_budget;
+@@ -3218,6 +3390,7 @@
+ };
+ 
+ CompileOutput compile_dag_cpp(const CompDAG& input_dag, const CompileConfig& cfg) {
++    budget_check();
+     auto t0 = std::chrono::steady_clock::now();
+     CompileOutput out;
+     out.dag_nodes = input_dag.N;
+@@ -3436,6 +3609,14 @@
+ // (Internally converted to __int128 for exact overflow-free arithmetic!)
+ // =============================================================================
+ extern "C" {
++
++void regc_set_cpu_deadline(double deadline) {
++    regc::budget_deadline = deadline;
++    regc::budget_polls = 0;
++    regc::budget_expired = false;
++}
++int regc_budget_expired() { return regc::budget_expired ? 1 : 0; }
++
+ 
+ struct CCompileOptions {
+     int max_regs;
+@@ -3492,7 +3673,8 @@
+     int* out_d,
+     int* out_order,
+     CCompileResult* res_out
+-) {
++) try {
++    regc::budget_check();
+     if (!opts || !res_out) return -1;
+     regc::CompDAG g;
+     g.num_roots = n_sv;
+@@ -3563,6 +3745,9 @@
+         for (int k = 0; k < lim; ++k) out_order[k] = out.best_order[k] - n_sv;
+     }
+     return 0;
++} catch (const regc::BudgetExpired&) {
++    if (res_out) std::memset(res_out, 0, sizeof(*res_out));
++    return -125;
+ }
+ 
+ int regc_trap_bounds(
+@@ -3575,7 +3760,8 @@
+     const int* node_left,
+     const int* node_right,
+     int* out_f, int* out_r, int* out_max, double* out_ms
+-) {
++) try {
++    regc::budget_check();
+     regc::CompDAG g;
+     g.num_roots = n_sv;
+     g.N = n_nodes;
+@@ -3600,6 +3786,8 @@
+     if (out_max) *out_max = tr.max_lb;
+     if (out_ms) *out_ms = tr.elapsed_ms;
+     return 0;
++} catch (const regc::BudgetExpired&) {
++    return -125;
+ }
+ 
+ // Fast O(N) (<0.1ms) Belady physical-length oracle (returns verified 48r instruction count, or -1)
+@@ -3619,7 +3807,8 @@
+     int* out_i,
+     int* out_j,
+     int* out_d
+-) {
++) try {
++    regc::budget_check();
+     regc::CompDAG g;
+     g.num_roots = n_sv;
+     g.N = n_nodes;
+@@ -3677,6 +3866,8 @@
+         }
+     }
+     return plen;
++} catch (const regc::BudgetExpired&) {
++    return -125;
+ }
+ 
+ }  // extern "C"

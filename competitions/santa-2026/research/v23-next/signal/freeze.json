@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "study": "v23 signal replication: compile-length from-zero constructor choice (B) vs V19 (A), bare and after the same v21.6 3 CPU s optimizer on a fresh 100-puzzle cohort",
+  "preregistered_utc": "2026-12-23T18:05:52Z",
+  "status": "PREREGISTERED BEFORE ANY v23 ARM WAS EVALUATED; not to be edited after runs",
+  "background": "v22 dev 24 and holdout 100 showed bare A=V19 better than B=compile-length choice (A-B = -9 and -10), but after the same v21.6 3 CPU s optimizer A-B = +15 and +7 (+22 over 124).  That after-optimizer sign was not a preregistered v22 gate conclusion.  This study is a one-shot replication on 100 puzzles that v22 did not use, with the gate fixed before any v23 arm result is observed.",
+  "cohort": {
+    "file": "research/v23-next/signal/cohort.json",
+    "sha256": "d5001264180362c1b7b684dabcc554e036f6f99724038e23e51379ebe9615ef0",
+    "subset_puzzles": "research/v23-next/signal/subset_puzzles.csv",
+    "subset_puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+    "ids_sha256": "2e65229f7fba5f99cd6880ed07f75a3f342cfaa9c9e2bcffc67d1db5e41f767e",
+    "n": 100,
+    "by_stratum": {
+      "independent": 24,
+      "bands": 21,
+      "compact": 55
+    },
+    "pool": {
+      "n": 561,
+      "available_by_stratum": {
+        "independent": 96,
+        "bands": 70,
+        "compact": 395
+      },
+      "ids_sha256": "c8dd1bba8e80914ece548ba357358c1f0ba1f32afc1ce8ca433c27648b1731c4"
+    },
+    "selection_rule": "within each V18 layer sort the unused pool by SHA-256(prefix + id) and take the first QUOTA[layer] ids; quotas fixed to the v22 holdout proportions (independent 24, bands 21, compact 55) before any v23 outcome was observed",
+    "prefix": "santa-v23-signal-v1|",
+    "exclusions": "all 1000 official puzzles minus v22 dev+holdout (124) minus the v22 exclusion set (345 reported ids; 315 are actual puzzle ids, 30 are quoted 4-digit ids that do not exist in puzzles.csv). Remaining pool = 561: independent 96, bands 70, compact 395. Quotas 24/21/55 all fit (shortfall 0)."
+  },
+  "arms": {
+    "A_zero": {
+      "definition": "V19 program for each cohort id, read verbatim from experiments/v19-full/v19.csv",
+      "source": "experiments/v19-full/v19.csv",
+      "source_sha256": "4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621",
+      "n": 100
+    },
+    "B_zero": {
+      "definition": "from-zero compile-length two-stage constructor choice: research/v22-roadmap/fromzero/chain.py::search_v19_compilechoice(row) with the same compilebuild constructors and native optimizers as v22, run unchanged via research/v23-next/signal/run_b.py (8 processes)",
+      "chain_sha256": "25b9aa35f1c30ce5649dd79dae5795762e95a806b5c6951612577466457a5d73",
+      "drivers": {
+        "run_b.py": "b32b3b3160f0b9409c278f6770dd21ebe6235f9f2c330869a787bd3b4ea022f4"
+      },
+      "n": 100
+    },
+    "A_after": {
+      "definition": "run_v21_arm(A_zero, subset_puzzles, budget=3.0 CPU s, seed=20261232, jobs=8) using the v21.6 binary with --cpu --multi-temp --threads 1",
+      "helper": "research/v22-roadmap/window_ab.py::run_v21_arm (unchanged, seed passed explicitly)",
+      "helper_sha256": "ba0e5ce1e1051e6901d239a07270d1158a5c70c0c5cc833a49e51e70ad0803f6",
+      "binary_sha256": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1"
+    },
+    "B_after": {
+      "definition": "run_v21_arm(B_zero, subset_puzzles, budget=3.0 CPU s, seed=20261232, jobs=8) using the same v21.6 binary and flags as A_after",
+      "helper": "research/v22-roadmap/window_ab.py::run_v21_arm (unchanged, seed passed explicitly)",
+      "helper_sha256": "ba0e5ce1e1051e6901d239a07270d1158a5c70c0c5cc833a49e51e70ad0803f6",
+      "binary_sha256": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1"
+    }
+  },
+  "after_optimizer": {
+    "binary": "experiments/v21-tools/v21_triwalk_pro",
+    "binary_sha256": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1",
+    "seed": 20261232,
+    "seed_note": "NEW fixed seed, distinct from v22's 20261228; no seed scan",
+    "budget_cpu_seconds": 3.0,
+    "jobs": 8,
+    "flags": [
+      "--cpu",
+      "--multi-temp",
+      "--threads",
+      "1",
+      "--time",
+      "3.0",
+      "--seed",
+      "20261232"
+    ],
+    "driver": "research/v23-next/signal/run_after.py",
+    "driver_sha256": "b4f715fc8273f2736b172ac331a4282d1d14afc9098e7057db451068f85266f1"
+  },
+  "gate": {
+    "primary": [
+      {
+        "id": "G1_sum_A_minus_B_after",
+        "statement": "sum over 100 ids of (A_after - B_after) >= 8",
+        "threshold": 8
+      },
+      {
+        "id": "G2_B_strict_wins",
+        "statement": "count of ids with B_after < A_after (strict B wins) >= 5",
+        "threshold": 5
+      },
+      {
+        "id": "G3_sum_excluding_largest_win",
+        "statement": "let d_i = A_after_i - B_after_i. Remove one puzzle attaining max_i d_i if max_i d_i > 0 (tie-break: lexicographically smallest id); the remaining sum must be >= 4. If max_i d_i <= 0, no win is removed and the sum is unchanged.",
+        "threshold": 4
+      }
+    ],
+    "validity": [
+      {
+        "id": "G4_dual_replay",
+        "statement": "A-zero, B-zero, A-after and B-after CSVs each pass python3 src/verify.py and node research/joint-search/replay.cjs on subset_puzzles.csv with 100/100 validated; both receipts agree on every shared field; Python score equals the CSV program-length sum."
+      },
+      {
+        "id": "G5_cpu_budget",
+        "statement": "both after arms ran with seed 20261232 / budget 3.0 CPU s / 8 shards / the exact flags above; 100 unique puzzle log lines; 8 shard summaries whose n sums to 100; after_run seen == 100; measured child CPU per arm in [290, 330] s; every logged per-puzzle CPU <= 6.0 s; logged sum within 2% of measured child CPU; optimizer output never longer than its input.",
+        "cpu_low": 290.0,
+        "cpu_high": 330.0,
+        "per_puzzle_max": 6.0,
+        "report_rel_tol": 0.02
+      }
+    ],
+    "decision_rule": "PASS iff G1, G2, G3, G4 and G5 are ALL true. Otherwise the preregistered replication is NOT CONFIRMED. No post-hoc threshold change, no extra seeds, no rerun of the same cohort.",
+    "secondary": "Bare (zero-optimizer) sum(A_zero - B_zero), bare wins/losses/ties, per-stratum breakdowns and largest-win details are reported descriptively only.  v22's bare difference was negative (-9 dev, -10 holdout), so a negative bare delta is the expected direction and does not by itself fail the gate."
+  },
+  "reference_v22": {
+    "source": "docs/reports/v22-fromzero/report.md sections 3-5",
+    "dev_24": {
+      "A_zero": 3487,
+      "B_zero": 3496,
+      "A_minus_B_zero": -9,
+      "A_after": 3462,
+      "B_after": 3447,
+      "A_minus_B_after": 15,
+      "wins": 12,
+      "losses": 6,
+      "ties": 6
+    },
+    "holdout_100": {
+      "A_zero": 12475,
+      "B_zero": 12485,
+      "A_minus_B_zero": -10,
+      "A_after": 12333,
+      "B_after": 12326,
+      "A_minus_B_after": 7,
+      "wins": 29,
+      "losses": 22,
+      "ties": 49
+    },
+    "total_124": {
+      "A_zero": 15962,
+      "B_zero": 15981,
+      "A_minus_B_zero": -19,
+      "A_after": 15795,
+      "B_after": 15773,
+      "A_minus_B_after": 22
+    }
+  },
+  "artifact_hashes": {
+    "data/puzzles.csv": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "experiments/v19-full/v19.csv": "4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621",
+    "research/v22-roadmap/cohorts.json": "a3adf487e86322376bb2de3e2d93c37d71aded44e320155a4635ec694cc29b42",
+    "research/v22-roadmap/cohorts.py": "529d97a4f715120f49c07069a004556072826464722cbe882ae9879185d7e2e4",
+    "research/v22-roadmap/fromzero/chain.py": "25b9aa35f1c30ce5649dd79dae5795762e95a806b5c6951612577466457a5d73",
+    "research/v22-roadmap/window_ab.py": "ba0e5ce1e1051e6901d239a07270d1158a5c70c0c5cc833a49e51e70ad0803f6",
+    "experiments/v22-roadmap/fromzero/compilebuild/bands": "d6b10cebb8ab482615b56c4fd15f3efa70cb5194c6edd45836471549cfa92da1",
+    "experiments/v22-roadmap/fromzero/compilebuild/cold": "7f0e7205675d9c2e168a98cbdf0aff606840f40170c4836e307de0ec1c558fd7",
+    "experiments/v22-roadmap/fromzero/compilebuild/ladder": "763050819ceec0bdf663dbcc9d450d49cbe4cb9ba68916ac94ee2d71c3a2dd7e",
+    "experiments/v22-roadmap/fromzero/compilebuild/latent": "6b44e838d4740fc2e2b3c19c8be60fa4d4464756480d5e8b5a05bc28187dc46e",
+    "experiments/v22-roadmap/fromzero/compilebuild/refine": "bc7ece6603898fb4c06eb7f06f7e309cd24614223e8f8706e47dc311a8696fc1",
+    "experiments/native-current/walk": "fc8b097908bb044fc1848b73f38c1ebc3aac479e05efdfd3bab5b798a5f37965",
+    "experiments/native-current/split": "e55705ab397758c3040eaf1e268bd64db7e8524b1aff2ec4c882d324f88500ea",
+    "experiments/native-current/cascade": "460c516a627ff1d4a2549162bcb83da328d3c0ec1be55ba97af5efb029e1c411",
+    "experiments/native-current/manifest.json": "dabc76259ed28743f6c8d8d83731516c6ec8bccd70a1e159040be5c3dfdd31c9",
+    "experiments/v21-tools/v21_triwalk_pro": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1",
+    "experiments/v21-tools/libreg_compiler.so": "21e7019b169f623f245abde9fdad808e604f5d57b214e729fe914128fc3be17c",
+    "src/verify.py": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4",
+    "src/algorithms/staged_v19.py": "55e52119910e990f112ef2d528c309244bad3f8c100dfc3cda1e83713859f00d",
+    "src/algorithms/raw_v18.py": "42691934c6353396ff1c8a9ec9665cbcddf394279b803b7266df051e2668fdcf",
+    "src/algorithms/cone_graph.py": "493b73fe70275d9a1a45635d1ca0d463a6287678d2fbb00e252aed2472e63c00",
+    "src/algorithms/common.py": "bc54261a460c2bfbfd412374cfff716f12b637f4f7bffd2bcfae15db214ee934",
+    "src/algorithms/construct.py": "d4663100a0db5d4710bb0aa081ca81e3abc5699026f17e19b2f040748c6301a6",
+    "research/joint-search/replay.cjs": "5f20423a22d9c52768d706186cf4daee619e5e1439f2f3d53c3331f9840c838b",
+    "docs/reports/v22-fromzero/report.md": "422be8786ddf1fd231dffa51a82f62681793e8b346aa4fe4a9a4fa0eeb5c010c"
+  },
+  "code_hashes": {
+    "research/v23-next/signal/build_cohort.py": "1e9ecf880e20e3ca174eb75967eecd8ecdb0d25fffdf93c30ccbdb18c85c3699",
+    "research/v23-next/signal/run_b.py": "b32b3b3160f0b9409c278f6770dd21ebe6235f9f2c330869a787bd3b4ea022f4",
+    "research/v23-next/signal/run_after.py": "b4f715fc8273f2736b172ac331a4282d1d14afc9098e7057db451068f85266f1",
+    "research/v23-next/signal/validate.py": "f910554e17dde7447f5e66cf1ae14df457a0a467ff8587035395175b792d753d",
+    "research/v23-next/signal/analyze.py": "898e987444b245f49964b5312ad733f0ffa954db4bb57f69dc1816b83b1a3f53",
+    "research/v23-next/signal/cohort.json": "d5001264180362c1b7b684dabcc554e036f6f99724038e23e51379ebe9615ef0",
+    "research/v23-next/signal/subset_puzzles.csv": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+    "research/v23-next/signal/subset_ids.txt": "2e65229f7fba5f99cd6880ed07f75a3f342cfaa9c9e2bcffc67d1db5e41f767e"
+  },
+  "repository": {
+    "worktree": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap",
+    "branch": "research/santa-roadmap",
+    "head": "e42e7307de737bb21891045aeef1b0cd612f7ad6",
+    "git_status_porcelain_at_freeze": "?? competitions/santa-2026/research/v23-next/\n",
+    "git_diff_stat_at_freeze": "",
+    "note": "no commit, no push; this study writes only research/v23-next/signal/, experiments/v23-next/signal/ and docs/reports/v23-next/signal.md"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "by_stratum": {
+    "bands": {
+      "n": 211,
+      "steps": 39476
+    },
+    "compact": {
+      "n": 547,
+      "steps": 55667
+    },
+    "independent": {
+      "n": 242,
+      "steps": 50722
+    }
+  },
+  "comparison": {
+    "improvement_vs_v14": 3509,
+    "p1_A": 146753,
+    "p1_A_B_choose_shortest": 145865,
+    "p1_B": 146664,
+    "v14_src_149374": 149374
+  },
+  "config": {
+    "module": "src/algorithms/raw_v18.py",
+    "raw_config": "frozen V18 P1: richraw/bands88raw/compactraw 8 attempts polish=0",
+    "shared_hub": "bloom 6 3 2 1909 candidate ranking; 2-3 target coverage; top1/top1+top2; A+B choose shortest"
+  },
+  "date": "2026-12-20",
+  "experiment": "V18 from-scratch raw portfolio in src",
+  "input": {
+    "puzzles": 1000,
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+  },
+  "note": "v18 result equals V18 P1 A+B per-puzzle shortest; 667 puzzles retain A and 333 use a shared-hub B candidate; no optimizer or history input.",
+  "result": {
+    "max_steps": 301,
+    "score": 145865,
+    "submission_sha256": "8c0fe1eeb4f9fe303481bd04cb294c86f8f85130cbd0b20b42b06d17038d9e6a",
+    "validated": 1000
+  },
+  "validation": {
+    "bigint": {
+      "max_steps": 301,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 145865,
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+      "submission_sha256": "8c0fe1eeb4f9fe303481bd04cb294c86f8f85130cbd0b20b42b06d17038d9e6a",
+      "validated": 1000
+    },
+    "python": {
+      "max_steps": 301,
+      "puzzles": 1000,
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "score": 145865,
+      "submission_sha256": "8c0fe1eeb4f9fe303481bd04cb294c86f8f85130cbd0b20b42b06d17038d9e6a",
+      "validated": 1000
+    }
+  },
+  "version": "v18"
+}

@@ -1,0 +1,212 @@
+{
+  "batch": "dev",
+  "source_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "subset_sha256": "3553d47dd2862857c6d151f8fd5831ca6d02bfb8c43b2b91b5dca0576a068377",
+  "implementation": {
+    "research": {
+      "run.py": "716d9b894f196615c5fb936245a38dd98b913db2e2def8f9ce5dbb1e6fc64088",
+      "instrument.py": "77d32efe30102d4f4e57cc624b4539dfdaf6c915f4350399f75b39203febd3f1",
+      "trace.hpp": "7993ddde777081a81786dffc051bd03963dbaf5bd9d3446016cc79738013b371"
+    },
+    "bins": {
+      "refine": "d0439d7ef44bd8929f845fddad68ef071b109df0dbf87fbf3501cefa46d65642",
+      "bands": "1e1e662039f02bd5fe8374b0467d05a871b53ee540f780063d4404815fd1b13a",
+      "ladder": "2a18cba749c8d1545d2996ac50a8ed31516a49d4595d9d2a737d81a5fa6f7977",
+      "bloom": "687adffdb77b341eb509e84e5fc191907b3670c2c18dadc5a41c96c05fcbc73b"
+    },
+    "build": "cfb1185797023dd28617099fadc7980d5bff3f66c671a261b078c4a4228e7032"
+  },
+  "commit": "c93873cbd32c7022da593da944b9dc7e8ce0f883",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "core": 0,
+  "threads": 1,
+  "cpu_cap": 300,
+  "puzzle_cap": 30,
+  "argv": [
+    "research/v18-equal-length/run.py",
+    "--puzzles",
+    "/workspace/scratch/09de0c9714b0/project_sources/02-puzzles.csv",
+    "--batch",
+    "dev",
+    "--build",
+    "experiments/v18-equal-length/build",
+    "--out",
+    "experiments/v18-equal-length/dev"
+  ],
+  "seed_config": {
+    "independent": {
+      "label": "richraw",
+      "tool": "refine",
+      "seed": 84974,
+      "params": [
+        "8",
+        "16",
+        "1",
+        "0",
+        "0.69",
+        "31",
+        "48"
+      ]
+    },
+    "bands": {
+      "label": "bands88raw",
+      "tool": "bands",
+      "seed": 524944,
+      "params": [
+        "8",
+        "12",
+        "1",
+        "0",
+        "0.65",
+        "31",
+        "38"
+      ]
+    },
+    "compact": {
+      "label": "compactraw",
+      "tool": "ladder",
+      "seed": 710549,
+      "params": [
+        "8",
+        "13",
+        "1",
+        "0",
+        "0.52",
+        "31"
+      ]
+    }
+  },
+  "bloom_args": [
+    "6",
+    "3",
+    "2",
+    "1909"
+  ],
+  "build": {
+    "compiler": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "flags": [
+      "-O3",
+      "-std=c++17"
+    ],
+    "commands": [
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/refine",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/native/refine.cpp"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/bands",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/native/bands.cpp"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/ladder",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/native/ladder.cpp"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-DINDEX_MODE=2",
+        "-DFRACTION_MODE=0",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/bloom",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-equal-length/build/native/fractional_graph.cpp"
+      ]
+    ],
+    "binaries": {
+      "refine": "d0439d7ef44bd8929f845fddad68ef071b109df0dbf87fbf3501cefa46d65642",
+      "bands": "1e1e662039f02bd5fe8374b0467d05a871b53ee540f780063d4404815fd1b13a",
+      "ladder": "2a18cba749c8d1545d2996ac50a8ed31516a49d4595d9d2a737d81a5fa6f7977",
+      "bloom": "687adffdb77b341eb509e84e5fc191907b3670c2c18dadc5a41c96c05fcbc73b"
+    },
+    "source_hashes": {
+      "hyper.cpp": "56cd2141b39d554642ddb445044ee684bfa72a5cfb6c1a4850f375c27d83f5db",
+      "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+      "cascade.hpp": "499f02c7aaebca4b071ededb949785cb9b0e187372518147a530c059ed889329",
+      "basis.cpp": "9e2f06a861b8f9a520b63482c19346b00baca607dd4cd1ac3f557d55400360bb",
+      "set_walk.cpp": "90cba783fd115c8aa78228b3ddf204c21444e8b835f4b2353ad14704aad76b89",
+      "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+      "refine.cpp": "82913bc6f47e91f44d22bbca1bc92233f7c8a39826b502cfee5cb0721dda3bda",
+      "build.py": "4545d586cfdbd48265ea09612f0e2c81fe95b14611e86ff5914cf80e61d484b1",
+      "residue.cpp": "d65a58c53f1fcd0daac6ba86aa5f367bf47631abc51a3bd0f0e5deabf7b77494",
+      "latent.cpp": "6b58865cd21e96442064ee4486febd634d5adbd7aaa1a2ab6f17b7ce12ec8e53",
+      "exchange.cpp": "3ffe8dc06d51d023d956dcd28319b19cfe6d4ccc5155662cbfc5eb9d00d380f9",
+      "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+      "order.cpp": "a8b3339099a65176e4efb97f85a0dbb1d676cd9b0b07fdeedf91cd7421f17d9c",
+      "snapshot_synthesis.cpp": "6b46dd9439005fce92743e1d5640e7ecf283dd07f54c0a029c32429723da7966",
+      "factor.cpp": "7587d875aca8a8947a744c51aa581b51c41ae3c1133eb9104ca76b72ba1cf657",
+      "bands.cpp": "4c782279303754d12c8915c0a4f4ad4fe543898c1339973983c8a93e578e6293",
+      "cascade.cpp": "eb688df09b2830ef6f2e2f2d8178e72c87e82f9bc27cc1c1fd93b3039204da94",
+      "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+      "reconnect_multi.hpp": "83673cd7960f283735a24b5d732c878ef6c1e7a3e4d25a0d9140767360c4786e",
+      "ladder.cpp": "7da0d2e223e5377e2fba6e81c908175c0b3ffee04602c7d08ec8bd097601f5da",
+      "synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
+      "synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
+      "congruence.cpp": "ee2cbc3b9122777fed7bab3194f6df8e7ae150f91abb83ff68a6950dc90163c1",
+      "walk.cpp": "dea40c66f7ea723ca0f566dea47ae59b54e063fa139531ac4424ac04260e759c",
+      "split.cpp": "c5c8a3c18722d10e7e43e401ea394ae22a7a7f23551a05fcc8cd9480eb3e5396",
+      "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6",
+      "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+      "fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
+      "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+      "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+      "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+      "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+      "bilayer.cpp": "97f1d209fafb056c5b9001db8ede61198ee726d3c995becdff0f78e2508ddaf2",
+      "cold.cpp": "3212702e4426bf77e56c92affeb6a4e98a152d56dcd0e0936115973713614e49",
+      "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+      "compat/bits/stdc++.h": "2d1f37ee90471a040c17d0a1dcef3c91cf1cd645731e3bc8f7958a978f7c652c"
+    },
+    "shadow_hashes": {
+      "hyper.cpp": "56cd2141b39d554642ddb445044ee684bfa72a5cfb6c1a4850f375c27d83f5db",
+      "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+      "cascade.hpp": "499f02c7aaebca4b071ededb949785cb9b0e187372518147a530c059ed889329",
+      "basis.cpp": "9e2f06a861b8f9a520b63482c19346b00baca607dd4cd1ac3f557d55400360bb",
+      "set_walk.cpp": "90cba783fd115c8aa78228b3ddf204c21444e8b835f4b2353ad14704aad76b89",
+      "beam.hpp": "13e620dbe0f191f51b9fd796377d0167202416bcdb1f7259d21bd431e7099115",
+      "refine.cpp": "4dd3ff22112a86a7b8fd2ada7df0d23a85a3eceb0a395d6388c845eb1dd27f3a",
+      "build.py": "4545d586cfdbd48265ea09612f0e2c81fe95b14611e86ff5914cf80e61d484b1",
+      "residue.cpp": "d65a58c53f1fcd0daac6ba86aa5f367bf47631abc51a3bd0f0e5deabf7b77494",
+      "latent.cpp": "6b58865cd21e96442064ee4486febd634d5adbd7aaa1a2ab6f17b7ce12ec8e53",
+      "exchange.cpp": "3ffe8dc06d51d023d956dcd28319b19cfe6d4ccc5155662cbfc5eb9d00d380f9",
+      "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+      "order.cpp": "a8b3339099a65176e4efb97f85a0dbb1d676cd9b0b07fdeedf91cd7421f17d9c",
+      "snapshot_synthesis.cpp": "6b46dd9439005fce92743e1d5640e7ecf283dd07f54c0a029c32429723da7966",
+      "factor.cpp": "7587d875aca8a8947a744c51aa581b51c41ae3c1133eb9104ca76b72ba1cf657",
+      "bands.cpp": "f70847ccb43a584664b9323f0c904f9b79bc53a853415073835a4bd0ef66b9a2",
+      "cascade.cpp": "eb688df09b2830ef6f2e2f2d8178e72c87e82f9bc27cc1c1fd93b3039204da94",
+      "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+      "reconnect_multi.hpp": "83673cd7960f283735a24b5d732c878ef6c1e7a3e4d25a0d9140767360c4786e",
+      "ladder.cpp": "7dec977d469fa2be395a0a1b894717542f1771bd26833ae5c6ee1a1004e6837b",
+      "trace.hpp": "7993ddde777081a81786dffc051bd03963dbaf5bd9d3446016cc79738013b371",
+      "synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
+      "synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
+      "congruence.cpp": "ee2cbc3b9122777fed7bab3194f6df8e7ae150f91abb83ff68a6950dc90163c1",
+      "walk.cpp": "dea40c66f7ea723ca0f566dea47ae59b54e063fa139531ac4424ac04260e759c",
+      "split.cpp": "c5c8a3c18722d10e7e43e401ea394ae22a7a7f23551a05fcc8cd9480eb3e5396",
+      "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6",
+      "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+      "fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
+      "refine.hpp": "d62d5d1a3b47154c12e0082dfc4d8a7bd71ab2d1387c6f1f12bf916450f1d643",
+      "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+      "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+      "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+      "bilayer.cpp": "97f1d209fafb056c5b9001db8ede61198ee726d3c995becdff0f78e2508ddaf2",
+      "cold.cpp": "3212702e4426bf77e56c92affeb6a4e98a152d56dcd0e0936115973713614e49",
+      "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+      "compat/bits/stdc++.h": "2d1f37ee90471a040c17d0a1dcef3c91cf1cd645731e3bc8f7958a978f7c652c"
+    }
+  }
+}

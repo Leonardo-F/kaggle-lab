@@ -1,0 +1,55 @@
+{
+  "phase": "dev",
+  "ids": [
+    "scored_0466",
+    "scored_0849",
+    "scored_0751",
+    "scored_0740",
+    "scored_0382",
+    "scored_0083",
+    "scored_0244",
+    "scored_0948",
+    "scored_0488",
+    "scored_0516",
+    "scored_0451",
+    "scored_0391"
+  ],
+  "n": 12,
+  "baseline_score": 1905,
+  "arms": {
+    "k1-union": {
+      "score": 1905,
+      "saved_vs_baseline": 0,
+      "validated": 12,
+      "submission_sha256": "9f82a1159c780b03702e07a2a1ffadb09af7ccc3bf0b8052b75268684fa96b9f"
+    },
+    "topk-union": {
+      "score": 1905,
+      "saved_vs_baseline": 0,
+      "validated": 12,
+      "submission_sha256": "9f82a1159c780b03702e07a2a1ffadb09af7ccc3bf0b8052b75268684fa96b9f"
+    }
+  },
+  "gate": {
+    "net_saved_topk_vs_k1": 0,
+    "strict_wins_topk_vs_k1": 0,
+    "after_removing_largest_win": 0,
+    "net_saved_vs_baseline": 0,
+    "all_valid": true,
+    "budget_ok": true,
+    "max_cpu_seconds": {
+      "k1-union": 29.8498,
+      "topk-union": 31.702
+    },
+    "pass": false
+  },
+  "passed": false,
+  "inputs": {
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "baseline_sha256": "b6087bf0672edf32c46d0480d9348dd8f6fd77bd09d316cb2a30efcdf8758221",
+    "freeze_sha256": "7757134cb6f6f65a7c2904c0d813a6494c6d1e113605115b4635180861380cb7",
+    "run_py_sha256": "4ed96ea343d4a4e3bf3f74904cea306e5c4d1d1480a49659b2c64a6fa0a4216a",
+    "union_topk_py_sha256": "c46e3543659f4b89800d674aebfc72275a1ab4d8234eef2a3dfbd9aca33f8674",
+    "union_exact_py_sha256": "213733976de22622704aa8e578e4dd0ca0c995f169e4129d7468e7a30c2e38b7"
+  }
+}

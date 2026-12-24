@@ -1,0 +1,194 @@
+{
+  "stable_cloud_baseline": true,
+  "old_P1_exact_on_right": false,
+  "old_P1_exact_on_left": true,
+  "ids": [
+    "scored_0312",
+    "scored_0681",
+    "scored_0027"
+  ],
+  "comparison": [
+    {
+      "id": "scored_0312",
+      "mode": "plain",
+      "historical_a": 269,
+      "historical_R": 267,
+      "actual_a": 265,
+      "actual_R": 264,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true
+      }
+    },
+    {
+      "id": "scored_0312",
+      "mode": "right_1",
+      "historical_a": 269,
+      "historical_R": 267,
+      "actual_a": 265,
+      "actual_R": 264,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true
+      }
+    },
+    {
+      "id": "scored_0312",
+      "mode": "right_2",
+      "historical_a": 269,
+      "historical_R": 267,
+      "actual_a": 265,
+      "actual_R": 264,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true
+      }
+    },
+    {
+      "id": "scored_0312",
+      "mode": "left_counterfactual",
+      "historical_a": 269,
+      "historical_R": 267,
+      "actual_a": 269,
+      "actual_R": 267,
+      "raw_hash_historical_match": true,
+      "R_hash_historical_match": true,
+      "previous_candidate_matches": {
+        "raw": false,
+        "hub1": false
+      }
+    },
+    {
+      "id": "scored_0681",
+      "mode": "plain",
+      "historical_a": 201,
+      "historical_R": 201,
+      "actual_a": 199,
+      "actual_R": 199,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0681",
+      "mode": "right_1",
+      "historical_a": 201,
+      "historical_R": 201,
+      "actual_a": 199,
+      "actual_R": 199,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0681",
+      "mode": "right_2",
+      "historical_a": 201,
+      "historical_R": 201,
+      "actual_a": 199,
+      "actual_R": 199,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0681",
+      "mode": "left_counterfactual",
+      "historical_a": 201,
+      "historical_R": 201,
+      "actual_a": 201,
+      "actual_R": 201,
+      "raw_hash_historical_match": true,
+      "R_hash_historical_match": true,
+      "previous_candidate_matches": {
+        "raw": false,
+        "hub1": false,
+        "hub12": false
+      }
+    },
+    {
+      "id": "scored_0027",
+      "mode": "plain",
+      "historical_a": 121,
+      "historical_R": 121,
+      "actual_a": 119,
+      "actual_R": 119,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0027",
+      "mode": "right_1",
+      "historical_a": 121,
+      "historical_R": 121,
+      "actual_a": 119,
+      "actual_R": 119,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0027",
+      "mode": "right_2",
+      "historical_a": 121,
+      "historical_R": 121,
+      "actual_a": 119,
+      "actual_R": 119,
+      "raw_hash_historical_match": false,
+      "R_hash_historical_match": false,
+      "previous_candidate_matches": {
+        "raw": true,
+        "hub1": true,
+        "hub12": true
+      }
+    },
+    {
+      "id": "scored_0027",
+      "mode": "left_counterfactual",
+      "historical_a": 121,
+      "historical_R": 121,
+      "actual_a": 121,
+      "actual_R": 121,
+      "raw_hash_historical_match": true,
+      "R_hash_historical_match": true,
+      "previous_candidate_matches": {
+        "raw": false,
+        "hub1": false,
+        "hub12": false
+      }
+    }
+  ],
+  "baseline_output_hashes": {
+    "right_1-R.csv": "8dd844930a2177d6e05cbbc7eec65ffe9f81cf0bbd9882a05ec75e5cb760622a",
+    "right_1-raw.csv": "7e85299c134172257ce3f610d0a0888b576d02e23c7ce55c51368fa3182fd7bd",
+    "right_2-R.csv": "8dd844930a2177d6e05cbbc7eec65ffe9f81cf0bbd9882a05ec75e5cb760622a",
+    "right_2-raw.csv": "7e85299c134172257ce3f610d0a0888b576d02e23c7ce55c51368fa3182fd7bd"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "research-candidate",
+  "report_date": "2026-12-22",
+  "puzzles": 1000,
+  "validated": 1000,
+  "score": 131535,
+  "max_steps": 290,
+  "submission_sha256": "a220e2fd078045580e020459d42951a86d98fc9dd1ff1239d09e3c4ff782e4e2",
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "candidate_file": "experiments/merged-best-131535.csv",
+  "method": "从 submissions/joint-best-per-puzzle-score-131590.csv 出发，对自产合法候选逐题严格取短：v21 pass6（seed 20261227）、v21-regpressure dev 中 scored_0334 的合法改善、本轮 shift-join 100 题 A/B 的合法输出、早先 8 题 shift-join 的 4 条已验证程序。",
+  "previous_score": 131590,
+  "improved": 47,
+  "tied": 953,
+  "regressed": 0,
+  "saved": 55,
+  "source_counts": {
+    "v21-pass6": 30,
+    "shift100-B": 5,
+    "v21-regpressure": 1,
+    "shift100-A": 7,
+    "shift8-B": 4
+  },
+  "validation": {
+    "python": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 131535,
+      "max_steps": 290,
+      "submission_sha256": "a220e2fd078045580e020459d42951a86d98fc9dd1ff1239d09e3c4ff782e4e2",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+    },
+    "bigint": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 131535,
+      "max_steps": 290,
+      "submission_sha256": "a220e2fd078045580e020459d42951a86d98fc9dd1ff1239d09e3c4ff782e4e2",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    },
+    "python_bigint_equal": true
+  },
+  "note": "研究候选，不改变 submissions/latest.json；各门槛实验（shift-join 100 题、v21 寄存器压力 A/B）均失败，不能据此宣称任一机制通过。"
+}

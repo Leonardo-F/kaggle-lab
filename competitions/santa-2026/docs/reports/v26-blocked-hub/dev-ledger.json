@@ -1,0 +1,1538 @@
+{
+  "scored_0042": {
+    "input_length": 166,
+    "donor_length": 175,
+    "input_program_sha256": "1f9b55dbb3dd47dbdec6ab81cd380a808a619e8b3ae89e60578f1639f73657cc",
+    "donor_program_sha256": "589ff3d99e3251afedefd40e511f2d0eb1ca9b8b6cda2e2882b9be17836e3cf9",
+    "arms": {
+      "v21": {
+        "length": 166,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.004904,
+        "wall_seconds": 10.015,
+        "output_from_v21": 166,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "1f9b55dbb3dd47dbdec6ab81cd380a808a619e8b3ae89e60578f1639f73657cc",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0042.log"
+      },
+      "joint": {
+        "length": 166,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.009087,
+        "modes": {
+          "single": {
+            "length": 166,
+            "evaluations": 49,
+            "saved": 0
+          },
+          "joint": {
+            "length": 166,
+            "evaluations": 137,
+            "saved": 0
+          }
+        },
+        "program_sha256": "1f9b55dbb3dd47dbdec6ab81cd380a808a619e8b3ae89e60578f1639f73657cc"
+      },
+      "disabled": {
+        "length": 166,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.091799,
+        "cpu_reported_inside": 0.091785,
+        "evaluated": 1109,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "1f9b55dbb3dd47dbdec6ab81cd380a808a619e8b3ae89e60578f1639f73657cc"
+      },
+      "full": {
+        "length": 166,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.426576,
+        "cpu_reported_inside": 1.426561,
+        "evaluated": 68735,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "1f9b55dbb3dd47dbdec6ab81cd380a808a619e8b3ae89e60578f1639f73657cc"
+      }
+    },
+    "validated": true
+  },
+  "scored_0313": {
+    "input_length": 171,
+    "donor_length": 177,
+    "input_program_sha256": "6c48c1306eff34b7d37b8a53eba3d1ecaa4ab8022a3cd6ae427154e0420652c8",
+    "donor_program_sha256": "5be1164a726af9a9bedc875d2ef03c0317d5413215b390680abe2d26fb0d3b63",
+    "arms": {
+      "v21": {
+        "length": 171,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003477,
+        "wall_seconds": 10.05,
+        "output_from_v21": 171,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "6c48c1306eff34b7d37b8a53eba3d1ecaa4ab8022a3cd6ae427154e0420652c8",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0313.log"
+      },
+      "joint": {
+        "length": 171,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.007357,
+        "modes": {
+          "single": {
+            "length": 171,
+            "evaluations": 37,
+            "saved": 0
+          },
+          "joint": {
+            "length": 171,
+            "evaluations": 106,
+            "saved": 0
+          }
+        },
+        "program_sha256": "6c48c1306eff34b7d37b8a53eba3d1ecaa4ab8022a3cd6ae427154e0420652c8"
+      },
+      "disabled": {
+        "length": 171,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.083575,
+        "cpu_reported_inside": 0.083559,
+        "evaluated": 1300,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "6c48c1306eff34b7d37b8a53eba3d1ecaa4ab8022a3cd6ae427154e0420652c8"
+      },
+      "full": {
+        "length": 171,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.117863,
+        "cpu_reported_inside": 1.11784,
+        "evaluated": 66682,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "6c48c1306eff34b7d37b8a53eba3d1ecaa4ab8022a3cd6ae427154e0420652c8"
+      }
+    },
+    "validated": true
+  },
+  "scored_0478": {
+    "input_length": 81,
+    "donor_length": 87,
+    "input_program_sha256": "b94d227d481bdd2d927977549d7a29c7f413d2465a3880403d4e3af85bbf1f21",
+    "donor_program_sha256": "4f65c8f8f917cbcb3b883964565eb034b1bc93ff29b00047752c3aae0d391b95",
+    "arms": {
+      "v21": {
+        "length": 81,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002678,
+        "wall_seconds": 10.032,
+        "output_from_v21": 81,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "b94d227d481bdd2d927977549d7a29c7f413d2465a3880403d4e3af85bbf1f21",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0478.log"
+      },
+      "joint": {
+        "length": 81,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.00238,
+        "modes": {
+          "single": {
+            "length": 81,
+            "evaluations": 24,
+            "saved": 0
+          },
+          "joint": {
+            "length": 81,
+            "evaluations": 65,
+            "saved": 0
+          }
+        },
+        "program_sha256": "b94d227d481bdd2d927977549d7a29c7f413d2465a3880403d4e3af85bbf1f21"
+      },
+      "disabled": {
+        "length": 81,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.023201,
+        "cpu_reported_inside": 0.023192,
+        "evaluated": 470,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "b94d227d481bdd2d927977549d7a29c7f413d2465a3880403d4e3af85bbf1f21"
+      },
+      "full": {
+        "length": 81,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.205133,
+        "cpu_reported_inside": 0.205121,
+        "evaluated": 17940,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "b94d227d481bdd2d927977549d7a29c7f413d2465a3880403d4e3af85bbf1f21"
+      }
+    },
+    "validated": true
+  },
+  "scored_0953": {
+    "input_length": 177,
+    "donor_length": 187,
+    "input_program_sha256": "65488475707bf8a0ffde8970cf02e108f061d21f6397580d28103a4a8c2708ea",
+    "donor_program_sha256": "5979a95ccae4d02631eb252bcea6b65daaa30761fe0f087bf6c020c5177ea982",
+    "arms": {
+      "v21": {
+        "length": 177,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003576,
+        "wall_seconds": 10.075,
+        "output_from_v21": 177,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "65488475707bf8a0ffde8970cf02e108f061d21f6397580d28103a4a8c2708ea",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0953.log"
+      },
+      "joint": {
+        "length": 177,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.007453,
+        "modes": {
+          "single": {
+            "length": 177,
+            "evaluations": 34,
+            "saved": 0
+          },
+          "joint": {
+            "length": 177,
+            "evaluations": 100,
+            "saved": 0
+          }
+        },
+        "program_sha256": "65488475707bf8a0ffde8970cf02e108f061d21f6397580d28103a4a8c2708ea"
+      },
+      "disabled": {
+        "length": 177,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.121071,
+        "cpu_reported_inside": 0.121052,
+        "evaluated": 1055,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "65488475707bf8a0ffde8970cf02e108f061d21f6397580d28103a4a8c2708ea"
+      },
+      "full": {
+        "length": 177,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.823621,
+        "cpu_reported_inside": 1.823602,
+        "evaluated": 79303,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "65488475707bf8a0ffde8970cf02e108f061d21f6397580d28103a4a8c2708ea"
+      }
+    },
+    "validated": true
+  },
+  "scored_0350": {
+    "input_length": 55,
+    "donor_length": 60,
+    "input_program_sha256": "7e9dc4041b4605abcad187bc28cafb549a89aab730b600d0be142e6ac6cda37e",
+    "donor_program_sha256": "8c41ba9ffc8efca8bb7b8f5dc30a356804dbeda75eb756d9f752af2ea1539dfa",
+    "arms": {
+      "v21": {
+        "length": 55,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002449,
+        "wall_seconds": 10.058,
+        "output_from_v21": 55,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "7e9dc4041b4605abcad187bc28cafb549a89aab730b600d0be142e6ac6cda37e",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0350.log"
+      },
+      "joint": {
+        "length": 55,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.001238,
+        "modes": {
+          "single": {
+            "length": 55,
+            "evaluations": 16,
+            "saved": 0
+          },
+          "joint": {
+            "length": 55,
+            "evaluations": 63,
+            "saved": 0
+          }
+        },
+        "program_sha256": "7e9dc4041b4605abcad187bc28cafb549a89aab730b600d0be142e6ac6cda37e"
+      },
+      "disabled": {
+        "length": 55,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.009823,
+        "cpu_reported_inside": 0.009816,
+        "evaluated": 314,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "7e9dc4041b4605abcad187bc28cafb549a89aab730b600d0be142e6ac6cda37e"
+      },
+      "full": {
+        "length": 55,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.059048,
+        "cpu_reported_inside": 0.059038,
+        "evaluated": 7337,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "7e9dc4041b4605abcad187bc28cafb549a89aab730b600d0be142e6ac6cda37e"
+      }
+    },
+    "validated": true
+  },
+  "scored_0702": {
+    "input_length": 212,
+    "donor_length": 217,
+    "input_program_sha256": "c605d5d6d7f2a6c5582704771bf7bc4f829d790c25c58a8719107d3a88b6ed89",
+    "donor_program_sha256": "4dcda9a062055296b6b59ca39499cde45490f64a408e47b83fccfe127b71fa8d",
+    "arms": {
+      "v21": {
+        "length": 212,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.004598,
+        "wall_seconds": 10.019,
+        "output_from_v21": 212,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "c605d5d6d7f2a6c5582704771bf7bc4f829d790c25c58a8719107d3a88b6ed89",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0702.log"
+      },
+      "joint": {
+        "length": 212,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.011706,
+        "modes": {
+          "single": {
+            "length": 212,
+            "evaluations": 60,
+            "saved": 0
+          },
+          "joint": {
+            "length": 212,
+            "evaluations": 158,
+            "saved": 0
+          }
+        },
+        "program_sha256": "c605d5d6d7f2a6c5582704771bf7bc4f829d790c25c58a8719107d3a88b6ed89"
+      },
+      "disabled": {
+        "length": 212,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.132315,
+        "cpu_reported_inside": 0.132296,
+        "evaluated": 1622,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c605d5d6d7f2a6c5582704771bf7bc4f829d790c25c58a8719107d3a88b6ed89"
+      },
+      "full": {
+        "length": 212,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 2.236342,
+        "cpu_reported_inside": 2.236324,
+        "evaluated": 108643,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c605d5d6d7f2a6c5582704771bf7bc4f829d790c25c58a8719107d3a88b6ed89"
+      }
+    },
+    "validated": true
+  },
+  "scored_0150": {
+    "input_length": 165,
+    "donor_length": 174,
+    "input_program_sha256": "acc3c9d17870f3a19ed7732ccbbaf81406b634b677ed9bce5cab5ee6ad45ab8c",
+    "donor_program_sha256": "96a748aa7d879c349347d7e2e55fc68ac7b60ffb67ab7223d4072fe66e59fe2a",
+    "arms": {
+      "v21": {
+        "length": 165,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.004622,
+        "wall_seconds": 10.013,
+        "output_from_v21": 165,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "acc3c9d17870f3a19ed7732ccbbaf81406b634b677ed9bce5cab5ee6ad45ab8c",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0150.log"
+      },
+      "joint": {
+        "length": 165,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.006643,
+        "modes": {
+          "single": {
+            "length": 165,
+            "evaluations": 32,
+            "saved": 0
+          },
+          "joint": {
+            "length": 165,
+            "evaluations": 97,
+            "saved": 0
+          }
+        },
+        "program_sha256": "acc3c9d17870f3a19ed7732ccbbaf81406b634b677ed9bce5cab5ee6ad45ab8c"
+      },
+      "disabled": {
+        "length": 165,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.080515,
+        "cpu_reported_inside": 0.080498,
+        "evaluated": 1183,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "acc3c9d17870f3a19ed7732ccbbaf81406b634b677ed9bce5cab5ee6ad45ab8c"
+      },
+      "full": {
+        "length": 165,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.076651,
+        "cpu_reported_inside": 1.076634,
+        "evaluated": 64744,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "acc3c9d17870f3a19ed7732ccbbaf81406b634b677ed9bce5cab5ee6ad45ab8c"
+      }
+    },
+    "validated": true
+  },
+  "scored_0689": {
+    "input_length": 178,
+    "donor_length": 187,
+    "input_program_sha256": "69155d923c285f75fce12332c529b30868a85a13eb70ce99c28ef9bac7bb9d0e",
+    "donor_program_sha256": "fe01bb3bd1521b86b77859f4c07ed1d365653cf2ef9c5e355a8d4f1b98bfb4b3",
+    "arms": {
+      "v21": {
+        "length": 178,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003042,
+        "wall_seconds": 10.037,
+        "output_from_v21": 178,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "69155d923c285f75fce12332c529b30868a85a13eb70ce99c28ef9bac7bb9d0e",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0689.log"
+      },
+      "joint": {
+        "length": 178,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.008173,
+        "modes": {
+          "single": {
+            "length": 178,
+            "evaluations": 34,
+            "saved": 0
+          },
+          "joint": {
+            "length": 178,
+            "evaluations": 99,
+            "saved": 0
+          }
+        },
+        "program_sha256": "69155d923c285f75fce12332c529b30868a85a13eb70ce99c28ef9bac7bb9d0e"
+      },
+      "disabled": {
+        "length": 178,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.092113,
+        "cpu_reported_inside": 0.092096,
+        "evaluated": 1270,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "69155d923c285f75fce12332c529b30868a85a13eb70ce99c28ef9bac7bb9d0e"
+      },
+      "full": {
+        "length": 178,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.288719,
+        "cpu_reported_inside": 1.288694,
+        "evaluated": 74921,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "69155d923c285f75fce12332c529b30868a85a13eb70ce99c28ef9bac7bb9d0e"
+      }
+    },
+    "validated": true
+  },
+  "scored_0838": {
+    "input_length": 135,
+    "donor_length": 144,
+    "input_program_sha256": "11182d9af35c44d13d76f5a3926624d76692fe4d260af1600947157c2675e919",
+    "donor_program_sha256": "763f6665e70797de928e2adb1b99e669fdaeac798f3f671da8da22b86ab2c963",
+    "arms": {
+      "v21": {
+        "length": 135,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003361,
+        "wall_seconds": 10.089,
+        "output_from_v21": 135,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "11182d9af35c44d13d76f5a3926624d76692fe4d260af1600947157c2675e919",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0838.log"
+      },
+      "joint": {
+        "length": 135,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.00627,
+        "modes": {
+          "single": {
+            "length": 135,
+            "evaluations": 49,
+            "saved": 0
+          },
+          "joint": {
+            "length": 135,
+            "evaluations": 139,
+            "saved": 0
+          }
+        },
+        "program_sha256": "11182d9af35c44d13d76f5a3926624d76692fe4d260af1600947157c2675e919"
+      },
+      "disabled": {
+        "length": 135,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.054783,
+        "cpu_reported_inside": 0.054763,
+        "evaluated": 1004,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "11182d9af35c44d13d76f5a3926624d76692fe4d260af1600947157c2675e919"
+      },
+      "full": {
+        "length": 135,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.616567,
+        "cpu_reported_inside": 0.616553,
+        "evaluated": 44202,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "11182d9af35c44d13d76f5a3926624d76692fe4d260af1600947157c2675e919"
+      }
+    },
+    "validated": true
+  },
+  "scored_0508": {
+    "input_length": 183,
+    "donor_length": 189,
+    "input_program_sha256": "c3180897b294c1f2641a08b424dc5dafd2fe97eb1494924c89733cb0f52ee6e2",
+    "donor_program_sha256": "3985033a22ee9942ff2d6eebdf7ae7d689e6604c32053c5120c90b5cb69d403b",
+    "arms": {
+      "v21": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.004907,
+        "wall_seconds": 10.016,
+        "output_from_v21": 183,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "c3180897b294c1f2641a08b424dc5dafd2fe97eb1494924c89733cb0f52ee6e2",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0508.log"
+      },
+      "joint": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.00983,
+        "modes": {
+          "single": {
+            "length": 183,
+            "evaluations": 55,
+            "saved": 0
+          },
+          "joint": {
+            "length": 183,
+            "evaluations": 150,
+            "saved": 0
+          }
+        },
+        "program_sha256": "c3180897b294c1f2641a08b424dc5dafd2fe97eb1494924c89733cb0f52ee6e2"
+      },
+      "disabled": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.102795,
+        "cpu_reported_inside": 0.102779,
+        "evaluated": 1377,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c3180897b294c1f2641a08b424dc5dafd2fe97eb1494924c89733cb0f52ee6e2"
+      },
+      "full": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.496481,
+        "cpu_reported_inside": 1.496462,
+        "evaluated": 83259,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c3180897b294c1f2641a08b424dc5dafd2fe97eb1494924c89733cb0f52ee6e2"
+      }
+    },
+    "validated": true
+  },
+  "scored_0747": {
+    "input_length": 144,
+    "donor_length": 157,
+    "input_program_sha256": "2bdbb4f4b86e8b3b71e376878b12e7e6f161491e97ce0e587aac3a3a0f81542a",
+    "donor_program_sha256": "e596508fb06c5328a7af4eead4d659b425588e1457d107f084330ca16ed71816",
+    "arms": {
+      "v21": {
+        "length": 144,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002883,
+        "wall_seconds": 10.022,
+        "output_from_v21": 144,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "2bdbb4f4b86e8b3b71e376878b12e7e6f161491e97ce0e587aac3a3a0f81542a",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0747.log"
+      },
+      "joint": {
+        "length": 144,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.006927,
+        "modes": {
+          "single": {
+            "length": 144,
+            "evaluations": 39,
+            "saved": 0
+          },
+          "joint": {
+            "length": 144,
+            "evaluations": 114,
+            "saved": 0
+          }
+        },
+        "program_sha256": "2bdbb4f4b86e8b3b71e376878b12e7e6f161491e97ce0e587aac3a3a0f81542a"
+      },
+      "disabled": {
+        "length": 144,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.073084,
+        "cpu_reported_inside": 0.07307,
+        "evaluated": 1034,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "2bdbb4f4b86e8b3b71e376878b12e7e6f161491e97ce0e587aac3a3a0f81542a"
+      },
+      "full": {
+        "length": 144,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.161819,
+        "cpu_reported_inside": 1.161804,
+        "evaluated": 57456,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "2bdbb4f4b86e8b3b71e376878b12e7e6f161491e97ce0e587aac3a3a0f81542a"
+      }
+    },
+    "validated": true
+  },
+  "scored_0353": {
+    "input_length": 147,
+    "donor_length": 153,
+    "input_program_sha256": "3f04562880409303ab6080b835da3bd77e6f02643be7c9d4a8cd4ff35d24e725",
+    "donor_program_sha256": "68582acb6cf0185cf5fdfed36ac7fa1c41cfd38f739b8e640171da357ff2cd6b",
+    "arms": {
+      "v21": {
+        "length": 147,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.006252,
+        "wall_seconds": 10.02,
+        "output_from_v21": 147,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "3f04562880409303ab6080b835da3bd77e6f02643be7c9d4a8cd4ff35d24e725",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0353.log"
+      },
+      "joint": {
+        "length": 147,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.005927,
+        "modes": {
+          "single": {
+            "length": 147,
+            "evaluations": 38,
+            "saved": 0
+          },
+          "joint": {
+            "length": 147,
+            "evaluations": 107,
+            "saved": 0
+          }
+        },
+        "program_sha256": "3f04562880409303ab6080b835da3bd77e6f02643be7c9d4a8cd4ff35d24e725"
+      },
+      "disabled": {
+        "length": 147,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.063183,
+        "cpu_reported_inside": 0.06317,
+        "evaluated": 1111,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "3f04562880409303ab6080b835da3bd77e6f02643be7c9d4a8cd4ff35d24e725"
+      },
+      "full": {
+        "length": 147,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.766134,
+        "cpu_reported_inside": 0.766119,
+        "evaluated": 51730,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "3f04562880409303ab6080b835da3bd77e6f02643be7c9d4a8cd4ff35d24e725"
+      }
+    },
+    "validated": true
+  },
+  "scored_0964": {
+    "input_length": 187,
+    "donor_length": 201,
+    "input_program_sha256": "8d08d06fdb11dbffc1d9ae579ebd6a963366b35f871a5fbf85f8242a8766f26d",
+    "donor_program_sha256": "b71c093ad2ac74f8d7539d35a97116140ef951048a62c2409f9d1e39271121ff",
+    "arms": {
+      "v21": {
+        "length": 187,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003456,
+        "wall_seconds": 10.008,
+        "output_from_v21": 187,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "8d08d06fdb11dbffc1d9ae579ebd6a963366b35f871a5fbf85f8242a8766f26d",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0964.log"
+      },
+      "joint": {
+        "length": 187,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.008969,
+        "modes": {
+          "single": {
+            "length": 187,
+            "evaluations": 44,
+            "saved": 0
+          },
+          "joint": {
+            "length": 187,
+            "evaluations": 129,
+            "saved": 0
+          }
+        },
+        "program_sha256": "8d08d06fdb11dbffc1d9ae579ebd6a963366b35f871a5fbf85f8242a8766f26d"
+      },
+      "disabled": {
+        "length": 187,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.117908,
+        "cpu_reported_inside": 0.117892,
+        "evaluated": 1230,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8d08d06fdb11dbffc1d9ae579ebd6a963366b35f871a5fbf85f8242a8766f26d"
+      },
+      "full": {
+        "length": 187,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 2.071392,
+        "cpu_reported_inside": 2.071374,
+        "evaluated": 92535,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8d08d06fdb11dbffc1d9ae579ebd6a963366b35f871a5fbf85f8242a8766f26d"
+      }
+    },
+    "validated": true
+  },
+  "scored_0426": {
+    "input_length": 138,
+    "donor_length": 147,
+    "input_program_sha256": "30fe023c058cf3c780fac9aa6aa12927059bcf81449100ea4a4b2a92e598787d",
+    "donor_program_sha256": "0c2f50e1c2079eccff7fc5c3d155e5406531e281b46c46348756ae9474b3fb69",
+    "arms": {
+      "v21": {
+        "length": 137,
+        "saved_vs_baseline": 1,
+        "cpu_seconds": 10.003019,
+        "wall_seconds": 10.059,
+        "output_from_v21": 137,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "cbbf6f67a5f5c415e26544e3e03849c3b1c137a863b1c7a8a3c0c51c9c5383a4",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0426.log"
+      },
+      "joint": {
+        "length": 138,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.006343,
+        "modes": {
+          "single": {
+            "length": 138,
+            "evaluations": 35,
+            "saved": 0
+          },
+          "joint": {
+            "length": 138,
+            "evaluations": 103,
+            "saved": 0
+          }
+        },
+        "program_sha256": "30fe023c058cf3c780fac9aa6aa12927059bcf81449100ea4a4b2a92e598787d"
+      },
+      "disabled": {
+        "length": 138,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.066588,
+        "cpu_reported_inside": 0.066575,
+        "evaluated": 915,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "30fe023c058cf3c780fac9aa6aa12927059bcf81449100ea4a4b2a92e598787d"
+      },
+      "full": {
+        "length": 138,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.065583,
+        "cpu_reported_inside": 1.065568,
+        "evaluated": 54526,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "30fe023c058cf3c780fac9aa6aa12927059bcf81449100ea4a4b2a92e598787d"
+      }
+    },
+    "validated": true
+  },
+  "scored_0885": {
+    "input_length": 154,
+    "donor_length": 163,
+    "input_program_sha256": "a8fbce91aebfc1cfabc66270a072f5a33c3126de1eb27ea7c590df05a86e708e",
+    "donor_program_sha256": "fde24eefde3520d659995fc3fe588a5da0b1c7f82c7eb2296c71f9e9625fb374",
+    "arms": {
+      "v21": {
+        "length": 154,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002906,
+        "wall_seconds": 10.079,
+        "output_from_v21": 154,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "a8fbce91aebfc1cfabc66270a072f5a33c3126de1eb27ea7c590df05a86e708e",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0885.log"
+      },
+      "joint": {
+        "length": 154,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.006657,
+        "modes": {
+          "single": {
+            "length": 154,
+            "evaluations": 39,
+            "saved": 0
+          },
+          "joint": {
+            "length": 154,
+            "evaluations": 116,
+            "saved": 0
+          }
+        },
+        "program_sha256": "a8fbce91aebfc1cfabc66270a072f5a33c3126de1eb27ea7c590df05a86e708e"
+      },
+      "disabled": {
+        "length": 154,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.080523,
+        "cpu_reported_inside": 0.080507,
+        "evaluated": 1057,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "a8fbce91aebfc1cfabc66270a072f5a33c3126de1eb27ea7c590df05a86e708e"
+      },
+      "full": {
+        "length": 154,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.370577,
+        "cpu_reported_inside": 1.370559,
+        "evaluated": 64513,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "a8fbce91aebfc1cfabc66270a072f5a33c3126de1eb27ea7c590df05a86e708e"
+      }
+    },
+    "validated": true
+  },
+  "scored_0335": {
+    "input_length": 179,
+    "donor_length": 185,
+    "input_program_sha256": "8916c174ed6150582db47e43c225448dc052861a4ca43bfda957a7bf8822d7fe",
+    "donor_program_sha256": "a5c0975351f36f7067cf79e1c6c5126a3d93bcd9a01ba1657115a8c8312ce9ca",
+    "arms": {
+      "v21": {
+        "length": 178,
+        "saved_vs_baseline": 1,
+        "cpu_seconds": 10.003005,
+        "wall_seconds": 10.08,
+        "output_from_v21": 178,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "821eedac3775f68e9900e5dcaa9bc6894e6dc088ee8585a1bc882a67d10b0017",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0335.log"
+      },
+      "joint": {
+        "length": 179,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.008656,
+        "modes": {
+          "single": {
+            "length": 179,
+            "evaluations": 46,
+            "saved": 0
+          },
+          "joint": {
+            "length": 179,
+            "evaluations": 131,
+            "saved": 0
+          }
+        },
+        "program_sha256": "8916c174ed6150582db47e43c225448dc052861a4ca43bfda957a7bf8822d7fe"
+      },
+      "disabled": {
+        "length": 179,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.108186,
+        "cpu_reported_inside": 0.108168,
+        "evaluated": 1208,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8916c174ed6150582db47e43c225448dc052861a4ca43bfda957a7bf8822d7fe"
+      },
+      "full": {
+        "length": 179,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 1.930418,
+        "cpu_reported_inside": 1.930396,
+        "evaluated": 85439,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8916c174ed6150582db47e43c225448dc052861a4ca43bfda957a7bf8822d7fe"
+      }
+    },
+    "validated": true
+  },
+  "scored_0985": {
+    "input_length": 107,
+    "donor_length": 117,
+    "input_program_sha256": "d3eb36294ee033876856d8d2030fe1fbd03486a5208d70b9fdb67b6f1da0c409",
+    "donor_program_sha256": "6313f71cf902eb5d6abf49dec7d70a2cade3eaf2bc1ec0b3b58a42fc8f67af0a",
+    "arms": {
+      "v21": {
+        "length": 107,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003711,
+        "wall_seconds": 10.23,
+        "output_from_v21": 107,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "d3eb36294ee033876856d8d2030fe1fbd03486a5208d70b9fdb67b6f1da0c409",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0985.log"
+      },
+      "joint": {
+        "length": 107,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.00485,
+        "modes": {
+          "single": {
+            "length": 107,
+            "evaluations": 44,
+            "saved": 0
+          },
+          "joint": {
+            "length": 107,
+            "evaluations": 109,
+            "saved": 0
+          }
+        },
+        "program_sha256": "d3eb36294ee033876856d8d2030fe1fbd03486a5208d70b9fdb67b6f1da0c409"
+      },
+      "disabled": {
+        "length": 107,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.043884,
+        "cpu_reported_inside": 0.043874,
+        "evaluated": 730,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "d3eb36294ee033876856d8d2030fe1fbd03486a5208d70b9fdb67b6f1da0c409"
+      },
+      "full": {
+        "length": 107,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.572274,
+        "cpu_reported_inside": 0.57226,
+        "evaluated": 35056,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "d3eb36294ee033876856d8d2030fe1fbd03486a5208d70b9fdb67b6f1da0c409"
+      }
+    },
+    "validated": true
+  },
+  "scored_0259": {
+    "input_length": 105,
+    "donor_length": 113,
+    "input_program_sha256": "e161ef339d90c1358be92431affdd97a50e7604fa5325654a0628181399327d9",
+    "donor_program_sha256": "8edc4ebf2ab9b989a4269e4760dd614ba7de1d672857f209112dad5eb09138c3",
+    "arms": {
+      "v21": {
+        "length": 105,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002728,
+        "wall_seconds": 10.12,
+        "output_from_v21": 105,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "e161ef339d90c1358be92431affdd97a50e7604fa5325654a0628181399327d9",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0259.log"
+      },
+      "joint": {
+        "length": 105,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.005323,
+        "modes": {
+          "single": {
+            "length": 105,
+            "evaluations": 34,
+            "saved": 0
+          },
+          "joint": {
+            "length": 105,
+            "evaluations": 100,
+            "saved": 0
+          }
+        },
+        "program_sha256": "e161ef339d90c1358be92431affdd97a50e7604fa5325654a0628181399327d9"
+      },
+      "disabled": {
+        "length": 105,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.03925,
+        "cpu_reported_inside": 0.039238,
+        "evaluated": 682,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "e161ef339d90c1358be92431affdd97a50e7604fa5325654a0628181399327d9"
+      },
+      "full": {
+        "length": 105,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.452868,
+        "cpu_reported_inside": 0.452854,
+        "evaluated": 33413,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "e161ef339d90c1358be92431affdd97a50e7604fa5325654a0628181399327d9"
+      }
+    },
+    "validated": true
+  },
+  "scored_0657": {
+    "input_length": 91,
+    "donor_length": 93,
+    "input_program_sha256": "9105f3b3778de3865dc438018af67bd08b599fc2542ccb62fb0d156f18bd0c59",
+    "donor_program_sha256": "48b6de6a1d5ec9d173dd55c5e237da86800cbb45256c3280c1e077ef9547d5ec",
+    "arms": {
+      "v21": {
+        "length": 91,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002692,
+        "wall_seconds": 10.147,
+        "output_from_v21": 91,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "9105f3b3778de3865dc438018af67bd08b599fc2542ccb62fb0d156f18bd0c59",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0657.log"
+      },
+      "joint": {
+        "length": 91,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.003517,
+        "modes": {
+          "single": {
+            "length": 91,
+            "evaluations": 30,
+            "saved": 0
+          },
+          "joint": {
+            "length": 91,
+            "evaluations": 74,
+            "saved": 0
+          }
+        },
+        "program_sha256": "9105f3b3778de3865dc438018af67bd08b599fc2542ccb62fb0d156f18bd0c59"
+      },
+      "disabled": {
+        "length": 91,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.027115,
+        "cpu_reported_inside": 0.027108,
+        "evaluated": 554,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "9105f3b3778de3865dc438018af67bd08b599fc2542ccb62fb0d156f18bd0c59"
+      },
+      "full": {
+        "length": 91,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.287368,
+        "cpu_reported_inside": 0.287355,
+        "evaluated": 22282,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "9105f3b3778de3865dc438018af67bd08b599fc2542ccb62fb0d156f18bd0c59"
+      }
+    },
+    "validated": true
+  },
+  "scored_0981": {
+    "input_length": 25,
+    "donor_length": 28,
+    "input_program_sha256": "c945edc3a2800ad6d258f12a7007fe7840f4b765cd277dc8c10e3139f2b6bdfd",
+    "donor_program_sha256": "19412e4fca081a5b506bc7877bc84beb0714a4b6e51900df3c57229e389e8b43",
+    "arms": {
+      "v21": {
+        "length": 25,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.00254,
+        "wall_seconds": 10.356,
+        "output_from_v21": 25,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "c945edc3a2800ad6d258f12a7007fe7840f4b765cd277dc8c10e3139f2b6bdfd",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0981.log"
+      },
+      "joint": {
+        "length": 25,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.000447,
+        "modes": {
+          "single": {
+            "length": 25,
+            "evaluations": 6,
+            "saved": 0
+          },
+          "joint": {
+            "length": 25,
+            "evaluations": 23,
+            "saved": 0
+          }
+        },
+        "program_sha256": "c945edc3a2800ad6d258f12a7007fe7840f4b765cd277dc8c10e3139f2b6bdfd"
+      },
+      "disabled": {
+        "length": 25,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.002374,
+        "cpu_reported_inside": 0.002369,
+        "evaluated": 136,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c945edc3a2800ad6d258f12a7007fe7840f4b765cd277dc8c10e3139f2b6bdfd"
+      },
+      "full": {
+        "length": 25,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.011573,
+        "cpu_reported_inside": 0.011567,
+        "evaluated": 1737,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "c945edc3a2800ad6d258f12a7007fe7840f4b765cd277dc8c10e3139f2b6bdfd"
+      }
+    },
+    "validated": true
+  },
+  "scored_0220": {
+    "input_length": 103,
+    "donor_length": 117,
+    "input_program_sha256": "007670376266563924b6152ef762fb073ad35a3c4933ecfffa3867e883128b8e",
+    "donor_program_sha256": "65907dcdc79ae013ed9a27735bfcb87c5d8043bd1002b7244d2dd593dd5d017d",
+    "arms": {
+      "v21": {
+        "length": 103,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.004865,
+        "wall_seconds": 10.078,
+        "output_from_v21": 103,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "007670376266563924b6152ef762fb073ad35a3c4933ecfffa3867e883128b8e",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0220.log"
+      },
+      "joint": {
+        "length": 103,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.005184,
+        "modes": {
+          "single": {
+            "length": 103,
+            "evaluations": 31,
+            "saved": 0
+          },
+          "joint": {
+            "length": 103,
+            "evaluations": 94,
+            "saved": 0
+          }
+        },
+        "program_sha256": "007670376266563924b6152ef762fb073ad35a3c4933ecfffa3867e883128b8e"
+      },
+      "disabled": {
+        "length": 103,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.038367,
+        "cpu_reported_inside": 0.038357,
+        "evaluated": 649,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "007670376266563924b6152ef762fb073ad35a3c4933ecfffa3867e883128b8e"
+      },
+      "full": {
+        "length": 103,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.506417,
+        "cpu_reported_inside": 0.506405,
+        "evaluated": 32961,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "007670376266563924b6152ef762fb073ad35a3c4933ecfffa3867e883128b8e"
+      }
+    },
+    "validated": true
+  },
+  "scored_0464": {
+    "input_length": 72,
+    "donor_length": 78,
+    "input_program_sha256": "32f23bc7f4b41cecea40903d33a1931082cbbfd04c9f8f3074674d64de0bf60a",
+    "donor_program_sha256": "a1631ded8538ebda53da862f4fe3129b730ca06a66080d89467851b491d09b2b",
+    "arms": {
+      "v21": {
+        "length": 72,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.003072,
+        "wall_seconds": 10.168,
+        "output_from_v21": 72,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "32f23bc7f4b41cecea40903d33a1931082cbbfd04c9f8f3074674d64de0bf60a",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0464.log"
+      },
+      "joint": {
+        "length": 72,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.003362,
+        "modes": {
+          "single": {
+            "length": 72,
+            "evaluations": 29,
+            "saved": 0
+          },
+          "joint": {
+            "length": 72,
+            "evaluations": 90,
+            "saved": 0
+          }
+        },
+        "program_sha256": "32f23bc7f4b41cecea40903d33a1931082cbbfd04c9f8f3074674d64de0bf60a"
+      },
+      "disabled": {
+        "length": 72,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.019834,
+        "cpu_reported_inside": 0.019826,
+        "evaluated": 446,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "32f23bc7f4b41cecea40903d33a1931082cbbfd04c9f8f3074674d64de0bf60a"
+      },
+      "full": {
+        "length": 72,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.198029,
+        "cpu_reported_inside": 0.198017,
+        "evaluated": 16968,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "32f23bc7f4b41cecea40903d33a1931082cbbfd04c9f8f3074674d64de0bf60a"
+      }
+    },
+    "validated": true
+  },
+  "scored_0602": {
+    "input_length": 92,
+    "donor_length": 94,
+    "input_program_sha256": "0470742d75d50d957fff0e2207ef2f26844a0b2badcfab79103ffa1c919fcc60",
+    "donor_program_sha256": "e6585705a49b2c37b5987e9a372a45ecd4b20eb3330a92bc99fe11054d6067c7",
+    "arms": {
+      "v21": {
+        "length": 92,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002713,
+        "wall_seconds": 10.074,
+        "output_from_v21": 92,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "0470742d75d50d957fff0e2207ef2f26844a0b2badcfab79103ffa1c919fcc60",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0602.log"
+      },
+      "joint": {
+        "length": 92,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.003372,
+        "modes": {
+          "single": {
+            "length": 92,
+            "evaluations": 32,
+            "saved": 0
+          },
+          "joint": {
+            "length": 92,
+            "evaluations": 95,
+            "saved": 0
+          }
+        },
+        "program_sha256": "0470742d75d50d957fff0e2207ef2f26844a0b2badcfab79103ffa1c919fcc60"
+      },
+      "disabled": {
+        "length": 92,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.03221,
+        "cpu_reported_inside": 0.032202,
+        "evaluated": 583,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "0470742d75d50d957fff0e2207ef2f26844a0b2badcfab79103ffa1c919fcc60"
+      },
+      "full": {
+        "length": 92,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.388642,
+        "cpu_reported_inside": 0.388629,
+        "evaluated": 27372,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "0470742d75d50d957fff0e2207ef2f26844a0b2badcfab79103ffa1c919fcc60"
+      }
+    },
+    "validated": true
+  },
+  "scored_0095": {
+    "input_length": 31,
+    "donor_length": 33,
+    "input_program_sha256": "8b668b00fb644c2d478906930bd633334f6a04d4d6319b65ac1ab74a91be8c31",
+    "donor_program_sha256": "34cca439d60220ceab9d6ff663e60d1486f3118814c27ffa7fd9e06583ca30e9",
+    "arms": {
+      "v21": {
+        "length": 31,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.002711,
+        "wall_seconds": 10.048,
+        "output_from_v21": 31,
+        "seed": 20261225,
+        "time_arg": 10.0,
+        "program_sha256": "8b668b00fb644c2d478906930bd633334f6a04d4d6319b65ac1ab74a91be8c31",
+        "log": "experiments/v26-blocked-hub/dev/v21-work/scored_0095.log"
+      },
+      "joint": {
+        "length": 31,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.000628,
+        "modes": {
+          "single": {
+            "length": 31,
+            "evaluations": 10,
+            "saved": 0
+          },
+          "joint": {
+            "length": 31,
+            "evaluations": 42,
+            "saved": 0
+          }
+        },
+        "program_sha256": "8b668b00fb644c2d478906930bd633334f6a04d4d6319b65ac1ab74a91be8c31"
+      },
+      "disabled": {
+        "length": 31,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.004315,
+        "cpu_reported_inside": 0.004308,
+        "evaluated": 165,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8b668b00fb644c2d478906930bd633334f6a04d4d6319b65ac1ab74a91be8c31"
+      },
+      "full": {
+        "length": 31,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 0.019789,
+        "cpu_reported_inside": 0.019783,
+        "evaluated": 2873,
+        "size_wins": 0,
+        "schedule_fails": 0,
+        "replay_fails": 0,
+        "accepted": 0,
+        "rewrites": [],
+        "program_sha256": "8b668b00fb644c2d478906930bd633334f6a04d4d6319b65ac1ab74a91be8c31"
+      }
+    },
+    "validated": true
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "id": "scored_0728",
+  "order": "AB",
+  "diagnostic_only": true,
+  "target": 60,
+  "hard": 64,
+  "seed": 20261225,
+  "binary_sha256": "0e2eca5e56edae354251000918ba310c4266cca93a3b0a8702a48311fceb3eed",
+  "library_sha256": "fbe8d9e37f4495af1c1b5ef662b87c70b84c926440c097b6b1e15d6ac2764b83",
+  "lengths": {
+    "input": 263,
+    "A": 263,
+    "B": 263,
+    "pure": 263
+  },
+  "hashes": {
+    "input": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+    "A": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+    "B": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+    "pure": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75"
+  },
+  "arms": {
+    "A": {
+      "cpu": 59.763875563,
+      "cpu_breakdown": {
+        "parent": 0.3342345629999999,
+        "child_user": 59.049197,
+        "child_system": 0.380444
+      },
+      "join_cpu": 0.0,
+      "v21_requested": 59.99838001,
+      "exit_reason": "cpu_guard",
+      "join": null,
+      "checkpoint_sha256": "e9435cc0ed6bca655731c77d0151d923a18ea447567598fc985428126e7670b7",
+      "program_sha256": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+      "pure_sha256": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+      "children": [
+        {
+          "label": "v21",
+          "command": [
+            "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget",
+            "--puzzles",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/A/p.csv",
+            "--in-csv",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/A/in.csv",
+            "--out-csv",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/A/out.csv",
+            "--time",
+            "59.99838001",
+            "--cpu",
+            "--multi-temp",
+            "--seed",
+            "20261225",
+            "--threads",
+            "1",
+            "--budget-checkpoint",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/A/incumbent.json",
+            "--budget-deadline",
+            "59.698041129"
+          ],
+          "cpu_guard": 59.748017084,
+          "rlimit_cpu": 63,
+          "cpu": {
+            "parent": 0.33048796700000005,
+            "child_user": 59.049197,
+            "child_system": 0.380444
+          },
+          "child_cpu": 59.429641,
+          "returncode": -27,
+          "exit_reason": "cpu_guard",
+          "arm_cpu_at_return": 59.762815838,
+          "max_live_child_cpu": 59.426824728,
+          "supervisor_sent_sigprof": true
+        }
+      ]
+    },
+    "B": {
+      "cpu": 59.733129348,
+      "cpu_breakdown": {
+        "parent": 0.4336913480000004,
+        "child_user": 58.277893999999996,
+        "child_system": 1.021544
+      },
+      "join_cpu": 54.926680968,
+      "v21_requested": 5.0726401249999995,
+      "exit_reason": "cooperative_deadline",
+      "join": {
+        "hits": 0,
+        "native_cpu": 54.523241999999996,
+        "last_phase": "cpu_guard",
+        "telemetry_complete": false,
+        "target": 436312612667775131,
+        "paid": 258,
+        "old": [
+          [
+            "*",
+            64,
+            8454,
+            541056
+          ],
+          [
+            "-",
+            541056,
+            971,
+            540085
+          ],
+          [
+            "*",
+            65534,
+            540085,
+            35393930390
+          ],
+          [
+            "-",
+            35393930390,
+            9575,
+            35393920815
+          ],
+          [
+            "*",
+            12327332,
+            35393920815,
+            436312612668215580
+          ],
+          [
+            "-",
+            436312612668215580,
+            390827,
+            436312612667824753
+          ],
+          [
+            "-",
+            436312612667824753,
+            49622,
+            436312612667775131
+          ]
+        ],
+        "candidates": [],
+        "native_requested": 54.85,
+        "native_exit": "cpu_guard"
+      },
+      "checkpoint_sha256": "e9435cc0ed6bca655731c77d0151d923a18ea447567598fc985428126e7670b7",
+      "program_sha256": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+      "pure_sha256": "b14faed062aea1a390d48e276e6e9be35f41f5617fcfc82a24e636b46d383c75",
+      "children": [
+        {
+          "label": "join",
+          "command": [
+            "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/join",
+            "54.85"
+          ],
+          "cpu_guard": 54.9,
+          "rlimit_cpu": 63,
+          "cpu": {
+            "parent": 0.40139486899999977,
+            "child_user": 53.544329,
+            "child_system": 0.9789129999999999
+          },
+          "child_cpu": 54.523241999999996,
+          "returncode": -27,
+          "exit_reason": "cpu_guard",
+          "arm_cpu_at_return": 54.926305082,
+          "max_live_child_cpu": 54.515213067,
+          "supervisor_sent_sigprof": true
+        },
+        {
+          "label": "v21",
+          "command": [
+            "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget",
+            "--puzzles",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/p.csv",
+            "--in-csv",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/in.csv",
+            "--out-csv",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/out.csv",
+            "--time",
+            "5.0726401249999995",
+            "--cpu",
+            "--multi-temp",
+            "--seed",
+            "20261225",
+            "--threads",
+            "1",
+            "--budget-checkpoint",
+            "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/incumbent.json",
+            "--budget-deadline",
+            "4.772593372"
+          ],
+          "cpu_guard": 4.822579058000002,
+          "rlimit_cpu": 9,
+          "cpu": {
+            "parent": 0.02602415200000019,
+            "child_user": 4.733564999999999,
+            "child_system": 0.042631000000000085
+          },
+          "child_cpu": 4.776195999999999,
+          "returncode": 0,
+          "exit_reason": "normal",
+          "arm_cpu_at_return": 59.730102106,
+          "max_live_child_cpu": 4.7696731240000005,
+          "supervisor_sent_sigprof": false
+        }
+      ]
+    }
+  },
+  "replay": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 263,
+        "max_steps": 263,
+        "submission_sha256": "1290758ede4b83e6ca0f38894bd05630c815b05dc1e61aecbd70ae1b819e9ce1",
+        "puzzles_sha256": "9ca943093f0764a22bf983ddef89ca69840661a8267e8a903d201ddb23f0c0ca",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  }
+}

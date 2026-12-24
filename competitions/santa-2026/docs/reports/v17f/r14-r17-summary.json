@@ -1,0 +1,65 @@
+{
+  "chain": "V17 independent F sequence R14/R17 on from-scratch base",
+  "steps": [
+    {
+      "after": 133807,
+      "before": 133987,
+      "bigint": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 133807,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "f08acb2b8136d5da3c28ac34d29bf5419b3e50139a8765c2c20eb8cc4bd11156",
+        "validated": 1000
+      },
+      "merge_with_H": {
+        "saved": 313,
+        "score": 132174,
+        "wins": 141
+      },
+      "python": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 133807,
+        "submission_sha256": "f08acb2b8136d5da3c28ac34d29bf5419b3e50139a8765c2c20eb8cc4bd11156",
+        "validated": 1000
+      },
+      "round": "R14",
+      "saved": 180,
+      "submission_sha256": "f08acb2b8136d5da3c28ac34d29bf5419b3e50139a8765c2c20eb8cc4bd11156",
+      "wins": 134
+    },
+    {
+      "after": 133573,
+      "before": 133807,
+      "bigint": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 133573,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "281f33b04bd814e7257e09cacb6a4f7430dad3e4a03b186e103efe61dd8a3090",
+        "validated": 1000
+      },
+      "merge_with_H": {
+        "saved": 376,
+        "score": 132111,
+        "wins": 161
+      },
+      "python": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 133573,
+        "submission_sha256": "281f33b04bd814e7257e09cacb6a4f7430dad3e4a03b186e103efe61dd8a3090",
+        "validated": 1000
+      },
+      "round": "R17",
+      "saved": 234,
+      "submission_sha256": "281f33b04bd814e7257e09cacb6a4f7430dad3e4a03b186e103efe61dd8a3090",
+      "wins": 171
+    }
+  ]
+}

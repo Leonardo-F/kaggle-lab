@@ -1,0 +1,142 @@
+{
+  "V18-P1-check": {
+    "csv_sha256": "d5d0f97c6732c8febe1bdc98e0921d21ad241f0b24a5f1700058f950a691f9b0",
+    "fields": [
+      "id",
+      "starting_values",
+      "targets",
+      "value_limit",
+      "registers"
+    ],
+    "ids": [
+      "scored_0992",
+      "scored_0165",
+      "scored_0447",
+      "scored_0526",
+      "scored_0572",
+      "scored_0331",
+      "scored_0338",
+      "scored_0057",
+      "scored_0238",
+      "scored_0530",
+      "scored_0621",
+      "scored_0878",
+      "scored_0106",
+      "scored_0934",
+      "scored_0386",
+      "scored_0049",
+      "scored_0462",
+      "scored_0591",
+      "scored_0811",
+      "scored_0103",
+      "scored_0487",
+      "scored_0650",
+      "scored_0340",
+      "scored_0225"
+    ],
+    "ids_sha256": "10d1b9b62b9df803c5c4ee52b5be5d7cd84b3778703cfc6f03130c44038d179a",
+    "n": 24,
+    "strata": {
+      "bands": [
+        "scored_0238",
+        "scored_0530",
+        "scored_0621",
+        "scored_0878",
+        "scored_0106",
+        "scored_0934",
+        "scored_0386",
+        "scored_0049"
+      ],
+      "compact": [
+        "scored_0462",
+        "scored_0591",
+        "scored_0811",
+        "scored_0103",
+        "scored_0487",
+        "scored_0650",
+        "scored_0340",
+        "scored_0225"
+      ],
+      "independent": [
+        "scored_0992",
+        "scored_0165",
+        "scored_0447",
+        "scored_0526",
+        "scored_0572",
+        "scored_0331",
+        "scored_0338",
+        "scored_0057"
+      ]
+    }
+  },
+  "V18-P1-dev": {
+    "csv_sha256": "7db119c0c054f5b6bb1e79989ace53043070077d6b272009f280088b31cdff3f",
+    "fields": [
+      "id",
+      "starting_values",
+      "targets",
+      "value_limit",
+      "registers"
+    ],
+    "ids": [
+      "scored_0389",
+      "scored_0687",
+      "scored_0446",
+      "scored_0514",
+      "scored_0745",
+      "scored_0986",
+      "scored_0765",
+      "scored_0763",
+      "scored_0003",
+      "scored_0480",
+      "scored_0843",
+      "scored_0795",
+      "scored_0587",
+      "scored_0140",
+      "scored_0397",
+      "scored_0861",
+      "scored_0250",
+      "scored_0984",
+      "scored_0736",
+      "scored_0189",
+      "scored_0297",
+      "scored_0519",
+      "scored_0435",
+      "scored_0509"
+    ],
+    "ids_sha256": "05bba5c645cfa63cf1ac49375bd1d67c4577ee661ca4de5d761995f3f893c787",
+    "n": 24,
+    "strata": {
+      "bands": [
+        "scored_0003",
+        "scored_0480",
+        "scored_0843",
+        "scored_0795",
+        "scored_0587",
+        "scored_0140",
+        "scored_0397",
+        "scored_0861"
+      ],
+      "compact": [
+        "scored_0250",
+        "scored_0984",
+        "scored_0736",
+        "scored_0189",
+        "scored_0297",
+        "scored_0519",
+        "scored_0435",
+        "scored_0509"
+      ],
+      "independent": [
+        "scored_0389",
+        "scored_0687",
+        "scored_0446",
+        "scored_0514",
+        "scored_0745",
+        "scored_0986",
+        "scored_0765",
+        "scored_0763"
+      ]
+    }
+  }
+}

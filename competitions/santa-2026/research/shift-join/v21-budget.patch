@@ -1,0 +1,370 @@
+--- v21_triwalk_pro.cpp
++++ v21_budget.cpp
+@@ -65,6 +65,8 @@
+ // -----------------------------------------------------------------------------
+ extern "C" {
+ 
++void regc_set_cpu_deadline(double deadline);
++
+ struct CCompileOptions {
+     int max_regs;
+     int stage_limit;      // 1=stage1, 2=stage2, 3=stage2.5/trap, 4=remat
+@@ -139,6 +141,11 @@
+ using u128 = unsigned __int128;
+ 
+ static bool CPU_CLOCK = false;
++// Opt-in, single-row research budget mode. The supervising process enforces
++// the CPU deadline even inside a non-cooperative library call.
++static std::string budgetCheckpoint;
++static double budgetDeadline = 1e18;
++struct BudgetStop {};
+ 
+ static inline double now_sec() {
+     timespec t;
+@@ -1543,6 +1550,7 @@
+         int max_len_cap,
+         int* out_peak = nullptr
+     ) {
++        budgetCheck();
+         const int n_sv = static_cast<int>(P.start.size());
+         const int n_nodes = static_cast<int>(sc.seq.size());
+         if (n_nodes <= 0) return false;
+@@ -1581,7 +1589,8 @@
+                          out_d(static_cast<size_t>(max_out)), out_ord(static_cast<size_t>(n_nodes), -1);
+ 
+         auto extract_and_verify = [&](int total_ins) -> bool {
+-            if (total_ins <= 0 || total_ins > max_out || total_ins > max_len_cap) return false;
++            if (total_ins == -125) throw BudgetStop{};
++        if (total_ins <= 0 || total_ins > max_out || total_ins > max_len_cap) return false;
+             std::vector<std::array<int, 4>> cand(static_cast<size_t>(total_ins));
+             for (int k = 0; k < total_ins; ++k) {
+                 cand[static_cast<size_t>(k)] = {
+@@ -1609,6 +1618,7 @@
+         opts.stage1_restarts = (beam_w >= 256) ? 24 : 8;
+ 
+         CCompileResult res{};
++        budgetRegc();
+         int rc = regc_compile_dag(
+             n_sv, sv64.data(), static_cast<int>(tgt64.size()), tgt64.data(),
+             static_cast<int64_t>(L),
+@@ -1616,6 +1626,7 @@
+             &opts, max_out,
+             out_op.data(), out_i.data(), out_j.data(), out_d.data(), out_ord.data(), &res
+         );
++        if (rc == -125) throw BudgetStop{};
+         if (out_peak && res.peak_live > 0) *out_peak = res.peak_live;
+         if (rc == 0 && res.valid && extract_and_verify(res.total_instructions)) {
+             ++stRegcWin;
+@@ -1652,6 +1663,7 @@
+                 for (int k = 0; k < n_nodes; ++k) npos2[static_cast<size_t>(out_ord[static_cast<size_t>(k)])] = k;
+             }
+             CCompileResult res4{};
++            budgetRegc();
+             rc = regc_compile_dag(
+                 n_sv, sv64.data(), static_cast<int>(tgt64.size()), tgt64.data(),
+                 static_cast<int64_t>(L),
+@@ -1659,6 +1671,7 @@
+                 &opts, max_out,
+                 out_op.data(), out_i.data(), out_j.data(), out_d.data(), out_ord.data(), &res4
+             );
++            if (rc == -125) throw BudgetStop{};
+             if (rc == 0 && res4.valid && extract_and_verify(res4.total_instructions)) {
+                 ++stRegcRematWin;
+                 return true;
+@@ -1684,6 +1697,7 @@
+ 
+     // Ultra-fast (0.2ms!) Belady spill/remat legalizer into strict P.regs (48r) for Stage-1 -> Stage-2 handoff!
+     bool compileCurrentScWithBelady(std::vector<std::array<int, 4>>& out, int max_len_cap) {
++        budgetCheck();
+         const int n_sv = static_cast<int>(P.start.size());
+         const int n_nodes = static_cast<int>(sc.seq.size());
+         if (n_nodes <= 0) return false;
+@@ -1716,6 +1730,7 @@
+         const int max_out = std::max(max_len_cap + 64, n_nodes + 128);
+         std::vector<char> out_op(static_cast<size_t>(max_out));
+         std::vector<int> out_i(static_cast<size_t>(max_out)), out_j(static_cast<size_t>(max_out)), out_d(static_cast<size_t>(max_out));
++        budgetRegc();
+         int total_ins = regc_belady_phys_len(
+             n_sv, sv64.data(), static_cast<int>(tgt64.size()), tgt64.data(),
+             static_cast<int64_t>(L), P.regs,
+@@ -1739,6 +1754,7 @@
+     }
+ 
+     bool schedule(std::vector<std::array<int, 4>>& out, int tries, int iters, bool heavy_regc, int max_len_cap) {
++        budgetCheck();
+         ++stSched;
+         lastSchedPeak = 999;
+         double t0 = now_sec();
+@@ -1746,6 +1762,7 @@
+ 
+         // 1. Ultra-fast path: triwalk initSchedule + #653 Fix-6 delta-greedy reorder (~20us!)
+         for (int i = 0; i < tries && !ok; ++i) {
++            budgetCheck();
+             if (!initSchedule(i > 0)) continue;
+             if ((overflow(P.regs) == 0 || reorderDeltaGreedy(i == 0 ? 4 : 2)) &&
+                 emitSchedule(out) && static_cast<int>(out.size()) <= max_len_cap && verifyProgExact(P, out)) {
+@@ -1766,6 +1783,7 @@
+             int regc_tries = heavy_regc ? 2 : 1;
+             int rm_cap = heavy_regc ? std::min(2, std::max(0, max_len_cap - cost())) : 0;
+             for (int r = 0; r < regc_tries && !ok; ++r) {
++                budgetCheck();
+                 if (!initSchedule(r > 0)) continue;
+                 int bw = heavy_regc ? (r == 0 ? std::min(cfg.regcBeam, 256) : cfg.regcBeam) : 64;
+                 int pk = 999;
+@@ -1827,6 +1845,36 @@
+     std::vector<u64> bestSet, feasSet;
+     std::vector<std::array<int, 4>> bestProg, endProg;
+     int best = 0;
++    size_t checkpointLength = std::numeric_limits<size_t>::max();
++    void budgetCheck() const {
++        if (!budgetCheckpoint.empty() && now_sec() >= std::min(runDeadline, budgetDeadline)) throw BudgetStop{};
++    }
++    void budgetRegc() const {
++        if (!budgetCheckpoint.empty()) {
++            budgetCheck();
++            regc_set_cpu_deadline(std::min(runDeadline,budgetDeadline));
++        }
++    }
++    void checkpointBest() {
++        if (budgetCheckpoint.empty() || bestProg.size() >= checkpointLength) return;
++        if (!verifyProgExact(P, bestProg)) throw std::runtime_error("invalid budget incumbent");
++        // Atomic publication; a CPU interruption during the temporary write
++        // leaves the previously committed, verified incumbent readable.
++        const auto tmp = budgetCheckpoint + ".tmp";
++        std::ofstream fh(tmp, std::ios::trunc);
++        fh << '[';
++        for (size_t i = 0; i < bestProg.size(); ++i) {
++            const auto& op = bestProg[i];
++            if (i) fh << ',';
++            fh << "[\"" << static_cast<char>(op[0]) << "\"," << op[1] << ',' << op[2] << ',' << op[3] << ']';
++        }
++        fh << "]\n";
++        fh.close();
++        if (!fh) throw std::runtime_error("budget checkpoint write failed");
++        fs::rename(tmp, budgetCheckpoint);
++        checkpointLength = bestProg.size();
++        std::fprintf(stderr, "BUDGET_INCUMBENT length=%zu cpu=%.9f\n", checkpointLength, now_sec());
++    }
+ 
+     void loadSet(const std::vector<u64>& S) {
+         while (nal) {
+@@ -2358,6 +2406,7 @@
+         std::vector<u64>& out_vals,
+         int beam_w = 24
+     ) {
++        budgetCheck();
+         if (lim < 3) return false;
+         ++stBeam;
+         double tb0 = now_sec();
+@@ -2445,8 +2494,10 @@
+         best_g_seen[X] = 0;
+ 
+         for (int depth = 0; depth < MAX_DEPTH && !cur_beam.empty(); ++depth) {
++            budgetCheck();
+             next_beam.clear();
+             for (size_t bpos = 0; bpos < cur_beam.size(); ++bpos) {
++                budgetCheck();
+                 int bi = cur_beam[bpos];
+                 const u64 cur = arena[static_cast<size_t>(bi)].cur;
+                 const int g = arena[static_cast<size_t>(bi)].g;
+@@ -2748,6 +2799,7 @@
+     //   and commits with exact fixed-point bit-parallel multi-drop verification!
+     // -------------------------------------------------------------------------
+     bool multiExitConeMove(const std::vector<int>* forced_exits = nullptr) {
++        budgetCheck();
+         ++stMulti;
+         std::vector<int> exits;
+         int seed_hub = -1;
+@@ -3155,6 +3207,7 @@
+     //   targets via closure() FOR FREE!
+     // -------------------------------------------------------------------------
+     bool sharedHubCascadeMove() {
++        budgetCheck();
+         ++stHubCasc;
+         if (nal <= nStart + 10) return false;
+ 
+@@ -3365,6 +3418,7 @@
+ 
+     // Core rebuildMove: dispatches to #653 Fix-7 sharedHubCascadeMove(), Astra multiExitConeMove(), or 1-root rebuild!
+     bool rebuildMove(int forced_x = -1) {
++        budgetCheck();
+         if (forced_x < 0 && cfg.pHubCascade > 0.0 && nal > nStart + 10 && rng.u() < cfg.pHubCascade) {
+             if (sharedHubCascadeMove()) return true;
+         }
+@@ -4310,6 +4364,7 @@
+         if (plen < best) {
+             best = plen;
+             bestProg = prog;
++            checkpointBest();
+             bestSet = rvals;
+             feasSet = bestSet;
+             ++stDown;
+@@ -4766,6 +4821,7 @@
+         int* best_ov_out = nullptr,
+         std::vector<u64>* best_V_out = nullptr
+     ) {
++        budgetCheck();
+         ++stRescueCall;
+         const double t0 = now_sec();
+         const int target_len = cost();
+@@ -5214,6 +5270,7 @@
+     }
+ 
+     void onState() {
++        budgetCheck();
+         int c = cost();
+         if (relaxMode) {
+             // Stage-1 relaxed-register logical descent (scT = 0.0s, 24x faster on 50b/60b fresh seeds!)
+@@ -5251,6 +5308,7 @@
+                         if (emitSchedule(out) && static_cast<int>(out.size()) < best && verifyProgExact(P, out)) {
+                             best = static_cast<int>(out.size());
+                             bestProg = std::move(out);
++                            checkpointBest();
+                             bestSet = orderedSet();
+                             ++stDown;
+                             ++stSoftRescue;
+@@ -5287,6 +5345,7 @@
+             if (schedule(out, 3, 60000, /*heavy_regc=*/true, best - 1)) {
+                 best = static_cast<int>(out.size());
+                 bestProg = std::move(out);
++                checkpointBest();
+                 bestSet = orderedSet();
+                 ++stDown;
+                 feasSet = bestSet;
+@@ -5330,6 +5389,7 @@
+                                     static_cast<int>(out.size()) < best) {
+                                     best = static_cast<int>(out.size());
+                                     bestProg = std::move(out);
++                                    checkpointBest();
+                                     bestSet = orderedSet();
+                                     ++stDown;
+                                     ++stSoftRescue;
+@@ -5359,6 +5419,7 @@
+                             static_cast<int>(out.size()) < best) {
+                             best = static_cast<int>(out.size());
+                             bestProg = std::move(out);
++                            checkpointBest();
+                             bestSet = orderedSet();
+                             ++stDown;
+                             feasSet = bestSet;
+@@ -5401,7 +5462,7 @@
+         for (i64 it = 0;; ++it) {
+             if ((it & 63) == 0) {
+                 double t = now_sec();
+-                if (t - t0 > secs) break;
++                if (t - t0 > secs || (!budgetCheckpoint.empty() && t >= runDeadline)) break;
+                 // #648: Cyclic Lagrangian Dual Ascent (Tunnel 60% alpha_lo -> Pushback 40% alpha_lo..alpha_hi!)
+                 if (softMode) {
+                     const double scyc = std::max(2.0, cfg.softCycleSec);
+@@ -5434,6 +5495,7 @@
+                                     if (schedule(out, 2, 30000, /*heavy_regc=*/true, best - 1)) {
+                                         best = static_cast<int>(out.size());
+                                         bestProg = std::move(out);
++                                        checkpointBest();
+                                         bestSet = orderedSet();
+                                         ++stDown;
+                                         ++stSoftRescue;
+@@ -5451,6 +5513,7 @@
+                                             if (compileCurrentScWithBelady(out, best - 1)) {
+                                                 best = static_cast<int>(out.size());
+                                                 bestProg = std::move(out);
++                                                checkpointBest();
+                                                 std::vector<u64> rset;
+                                                 bestSet = replayValueSet(P, bestProg, rset) ? std::move(rset) : orderedSet();
+                                                 ++stDown;
+@@ -5470,6 +5533,7 @@
+                                                 static_cast<int>(out.size()) < best) {
+                                                 best = static_cast<int>(out.size());
+                                                 bestProg = std::move(out);
++                                                checkpointBest();
+                                                 bestSet = orderedSet();
+                                                 ++stDown;
+                                                 ++stSoftRescue;
+@@ -5725,6 +5789,7 @@
+                                     if (static_cast<int>(o2.size()) < best) {
+                                         best = static_cast<int>(o2.size());
+                                         bestProg = std::move(o2);
++                                        checkpointBest();
+                                         bestSet = orderedSet();
+                                         ++stDown;
+                                         ++stSoftRescue;
+@@ -5822,6 +5887,7 @@
+         // Restore verified 48r incumbent before strict legalization
+         best = orig_best;
+         bestProg = orig_prog;
++        checkpointBest();
+         bestSet = orig_set;
+         feasSet = orig_set;
+         seenFailHash.clear();
+@@ -5841,6 +5907,7 @@
+             if (!verifyProgExact(P, cand_prog)) return false;
+             best = static_cast<int>(cand_prog.size());
+             bestProg = std::move(cand_prog);
++            checkpointBest();
+             std::vector<u64> rset;
+             if (replayValueSet(P, bestProg, rset)) bestSet = std::move(rset);
+             else bestSet = orderedSet();
+@@ -6551,6 +6618,8 @@
+         else if (a == "--reset") reset = std::stod(nxt());
+         else if (a == "--verbose") verbose = 1;
+         else if (a == "--cpu") CPU_CLOCK = true;
++        else if (a == "--budget-checkpoint") budgetCheckpoint = nxt();
++        else if (a == "--budget-deadline") budgetDeadline = std::stod(nxt());
+         else if (a == "--pu0") base_cfg.pu0 = std::stod(nxt());
+         else if (a == "--pu1") base_cfg.pu1 = std::stod(nxt());
+         else if (a == "--big") base_cfg.big = std::stod(nxt());
+@@ -6597,6 +6666,15 @@
+         }
+     }
+ 
++    if (!budgetCheckpoint.empty() || budgetDeadline != 1e18) {
++        if (budgetCheckpoint.empty() || !(budgetDeadline > 0 && budgetDeadline < 64) ||
++            !CPU_CLOCK || threads != 1 || self_test || puzzles_csv.empty() || in_csv.empty() ||
++            out_csv.empty() || !variants_jsonl.empty() || base_cfg.collectVariants ||
++            !reg_rescue_jsonl.empty() || base_cfg.twoStageFrac > 0) {
++            std::cerr << "invalid research budget mode\n";
++            return 2;
++        }
++    }
+     if (self_test) return runSelfTest();
+ 
+     std::ios::sync_with_stdio(false);
+@@ -6757,6 +6835,10 @@
+         } else {
+             for (const auto& kv : puzzles) if (progs.count(kv.first)) ids.push_back(kv.first);
+             std::sort(ids.begin(), ids.end());
++        }
++        if (!budgetCheckpoint.empty() && ids.size() != 1) {
++            std::cerr << "research budget mode requires one row\n";
++            return 2;
+         }
+         std::unordered_set<std::string> id_set(ids.begin(), ids.end());
+ 
+@@ -6825,14 +6907,21 @@
+             }
+             E->best = static_cast<int>(pz.prog.size());
+             E->bestProg = pz.prog;
++            E->checkpointBest();
++            if (!budgetCheckpoint.empty()) E->runDeadline = budgetDeadline;
+             E->bestSet = S;
+             if (E->cfg.collectVariants) E->initStartVariantTracking(S);
+-            E->loadSet(S);
+-            if (E->closureOK(-1)) {
+-                E->pruneBitParallel(-1);
+-                E->onState();
+-                E->run(tper, reset);
+-                if (E->cfg.collectVariants) E->finalizeDriftedVariants();
++            try {
++                E->loadSet(S);
++                if (E->closureOK(-1)) {
++                    E->pruneBitParallel(-1);
++                    E->onState();
++                    E->run(tper, reset);
++                    if (E->cfg.collectVariants) E->finalizeDriftedVariants();
++                }
++            } catch (const BudgetStop&) {
++                if (budgetCheckpoint.empty()) throw;
++                std::fprintf(stderr, "BUDGET_COOPERATIVE_STOP cpu=%.9f\n", now_sec());
+             }
+             double dt = now_sec() - t0;
+ 

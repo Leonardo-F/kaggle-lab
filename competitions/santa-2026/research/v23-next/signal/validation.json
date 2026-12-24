@@ -1,0 +1,110 @@
+{
+  "validated_utc": "2026-12-23T18:59:03Z",
+  "subset_puzzles": "research/v23-next/signal/subset_puzzles.csv",
+  "subset_puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+  "verify_py_sha256": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4",
+  "replay_cjs_sha256": "5f20423a22d9c52768d706186cf4daee619e5e1439f2f3d53c3331f9840c838b",
+  "results": [
+    {
+      "name": "A-zero",
+      "csv": "experiments/v23-next/signal/input-A.csv",
+      "csv_sha256": "eb938faf371339df39526b76aad2e6e68bffed51057b48a34a78dd661a974abe",
+      "python": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13219,
+        "max_steps": 273,
+        "submission_sha256": "eb938faf371339df39526b76aad2e6e68bffed51057b48a34a78dd661a974abe",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6"
+      },
+      "bigint": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13219,
+        "max_steps": 273,
+        "submission_sha256": "eb938faf371339df39526b76aad2e6e68bffed51057b48a34a78dd661a974abe",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      },
+      "shared_fields_equal": true,
+      "score_matches_csv_length_sum": true,
+      "ok": true
+    },
+    {
+      "name": "B-zero",
+      "csv": "experiments/v23-next/signal/B-zero.csv",
+      "csv_sha256": "6c13134065b1582486ca1388f120ab81392e201ed02499f147e65a033a3a6982",
+      "python": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13214,
+        "max_steps": 273,
+        "submission_sha256": "6c13134065b1582486ca1388f120ab81392e201ed02499f147e65a033a3a6982",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6"
+      },
+      "bigint": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13214,
+        "max_steps": 273,
+        "submission_sha256": "6c13134065b1582486ca1388f120ab81392e201ed02499f147e65a033a3a6982",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      },
+      "shared_fields_equal": true,
+      "score_matches_csv_length_sum": true,
+      "ok": true
+    },
+    {
+      "name": "A-after",
+      "csv": "experiments/v23-next/signal/after-A.csv",
+      "csv_sha256": "0992e9dcb00c880bab2e47d127cde3ce16457e408faf00c41ee568164a3217f4",
+      "python": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13104,
+        "max_steps": 273,
+        "submission_sha256": "0992e9dcb00c880bab2e47d127cde3ce16457e408faf00c41ee568164a3217f4",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6"
+      },
+      "bigint": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13104,
+        "max_steps": 273,
+        "submission_sha256": "0992e9dcb00c880bab2e47d127cde3ce16457e408faf00c41ee568164a3217f4",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      },
+      "shared_fields_equal": true,
+      "score_matches_csv_length_sum": true,
+      "ok": true
+    },
+    {
+      "name": "B-after",
+      "csv": "experiments/v23-next/signal/after-B.csv",
+      "csv_sha256": "f38d81ed69df1c01d8bbc8ff1898883f0c8b281b5a32c82e0666d8c569778ed3",
+      "python": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13093,
+        "max_steps": 273,
+        "submission_sha256": "f38d81ed69df1c01d8bbc8ff1898883f0c8b281b5a32c82e0666d8c569778ed3",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6"
+      },
+      "bigint": {
+        "puzzles": 100,
+        "validated": 100,
+        "score": 13093,
+        "max_steps": 273,
+        "submission_sha256": "f38d81ed69df1c01d8bbc8ff1898883f0c8b281b5a32c82e0666d8c569778ed3",
+        "puzzles_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      },
+      "shared_fields_equal": true,
+      "score_matches_csv_length_sum": true,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

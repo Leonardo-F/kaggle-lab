@@ -1,5 +1,186 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-25 · v36 v21 10 s + variants（seed 20261246）：131,274 → 131,265
+
+- 把 6,934 条历史 value sets 作为 v21 crossover variants，**9 题各 1 步 −9**；
+  输出 SHA `5fdefd8d…e03b`，Python/BigInt 1,000/1,000。研究候选 **131,265**。
+- 未改 latest/main，未推送。报告 [v36-v21-variants](reports/v36-v21-variants/report.md)。
+
+## 2026-12-25 · v35 再一轮 v21 10 s pass（seed 20261245）：131,282 → 131,274
+
+- 同配置固定新 seed：**8 题各 1 步 −8**；输出 SHA `b5ea0feb…c906`，
+  Python/BigInt 1,000/1,000。研究候选 **131,274**，距 <131,000 还差 274。
+- 未改 latest/main，未推送。报告 [v35-v21-pass](reports/v35-v21-pass/report.md)。
+
+## 2026-12-25 · v34 再一轮 v21 10 s pass（seed 20261244）：131,303 → 131,282
+
+- 同配置固定新 seed：**17 题 −21 步**；输出 SHA `507b1928…c3b0`，
+  Python/BigInt 1,000/1,000。研究候选 **131,282**，距 <131,000 还差 282。
+- 未改 latest/main，未推送。报告 [v34-v21-pass](reports/v34-v21-pass/report.md)。
+
+## 2026-12-25 · v33 再一轮 v21 10 s pass（seed 20261243）：131,324 → 131,303
+
+- 同配置固定新 seed：**17 题 −21 步**，最大 scored_0350 55→52；输出 SHA
+  `1f5f7d28…cc53`，Python/BigInt 1,000/1,000。研究候选 **131,303**，距 <131,000 还差 303。
+- 未改 latest/main，未推送。报告 [v33-v21-pass](reports/v33-v21-pass/report.md)。
+
+## 2026-12-25 · v32 再一轮 v21 10 s pass（seed 20261242）：131,344 → 131,324
+
+- 同配置固定新 seed：**17 题 −20 步**，最大 scored_0407 155→152；输出 SHA
+  `6aac8bc4…94fa0`，Python/BigInt 1,000/1,000。研究候选 **131,324**，距 <131,000 还差 324。
+- 未改 latest/main，未推送。报告 [v32-v21-pass](reports/v32-v21-pass/report.md)。
+
+## 2026-12-25 · v31 再一轮 v21 10 s pass（seed 20261241）：131,362 → 131,344
+
+- 同配置固定新 seed：40 分片 10 并发，wall 1,211 s，**16 题 −18 步**，最大
+  `scored_0077 104→101`；输出 Python/BigInt 1,000/1,000，SHA `35deec02…b3a4`。
+- 研究候选 **131,344**，距 <131,000 还差 344；未改 latest/main，未推送。
+- 报告 [v31-v21-pass](reports/v31-v21-pass/report.md)。
+
+## 2026-12-25 · v30 union-topK：更宽多父 union-exact，dev no win（topK 12/12 超时）
+
+- 冻结剩余 304 题中 gap 前 12/后 12 为 dev/check；U 按 Jaccard 加 archive 值集直到 ≤300
+  （K=3–6，|U| 231–295），v24 MILP 同配方，strict_bound=|S|−1，30 s wall/题/arm。
+- dev 12 题 baseline 1,905：k1 对照 11 题 proved infeasible（1 超时）；topk 12 题全部
+  time_limit/no feasible solution、无严格改善；gate false，check 未运行。
+  这是求解瓶颈不是反证；不再直接扩大该 MILP 时间。未改 main/latest、未推送。
+- 报告 [v30-union-topk](reports/v30-union-topk/report.md)。
+
+## 2026-12-24 · v29 two-new-value：等长 frontier 后再加新值，dev 失败
+
+- 从 131,362 baseline 冻结新 16 dev + 16 check（余池 336，4/4/8）。同 20 CPU s/题：
+  single-new 与 two-new 均为 **1,777**，16/16 双回放；gate 失败（净省 0<4、胜题 0<2）。
+- 第一段 686,803 候选→190 个无环等长 frontier；第二段 7,307,746 候选→0 个严格更短。
+  check 未运行，停止 new-value 局部改写方向；不再扩样、不换种子、不扫参。
+- 报告 [v29-two-value](reports/v29-two-value/report.md)。
+
+## 2026-12-24 · v28 v21 10 s pass（seed 20261240）：131,391 → 131,362
+
+- 按计划跑一轮固定新 seed 的 v21.6：10 CPU s/题、`--cpu --threads 1 --multi-temp`、
+  40 分片 10 并发，wall 1,238 s。**−29 步 / 28 题**，最多 2 步（0704 114→112）；
+  输出 `experiments/v28-v21-pass/out.csv`，Python/BigInt 1,000/1,000，
+  SHA-256 `b6087bf0…8221`。再扫 1,219 CSV / 877 程序文件没有更短项。
+- 新研究候选 **131,362**，距 <131,000 还差 362；正式归档/latest 仍 131,590，未推送。
+- 报告 [v28-v21-pass](reports/v28-v21-pass/report.md)。
+
+## 2026-12-24 · v27 归档收割：131,393 → 131,391
+
+- v26 dev 失败后先做零假设收割：扫 1,219 个 CSV / 877 个 `id,program` 文件，只找到
+  v26 dev 的 v21 对照两步（scored_0426 138→137、scored_0335 179→178），其余归档无更短项。
+- 新研究候选 `experiments/v27-harvest/merged-v27-best-131391.csv`：**131,391**，
+  最长 290，SHA-256 `80e41173…cd92f`，Python/BigInt 1,000/1,000 双回放一致。
+  未改 `submissions/latest.json`、main、默认版本；v26 check 继续封存。
+- 报告 [v27-harvest](reports/v27-harvest/report.md)。
+
+## 2026-12-24 · v26 blocked-hub：一个新中间值未过 dev 门槛，停止
+
+- 接续 Zip testcut 的负结果，只检验“外部引用阻塞的多使用者共享一个新中间值”假设；
+  输入 H=131,393 研究候选（`merged-v23-best-131390.csv`，SHA `2851f5b1…`）与
+  V19 从零 137,031（`experiments/v19-full/v19.csv`，SHA `4bd4c2ce…`），都实际存在且已重放。
+- 从未被既有结构实验取过的 384 题余池冻结 dev/check 各 24 题（8/8/8，`research/v26-blocked-hub/freeze.json`）。
+  四臂同 10 CPU s/题上限：**v21 3096（−2）**、旧 joint-grafts 3098、禁新值原型 3098、
+  完整原型 **3098（−0；1,194,627 候选中 size_wins=0、accepted=0）**。dev gate 三项对照全失败；
+  check 未运行，不扩千题、不扫种子、不调最小割。未改 main/latest、未提交 Kaggle、未推送。
+- 先统计：dev H 的 3,098 值中 1,468 个有 ≥2 直接消费者（多余引用 3,129）；847 个 H∩V19
+  不同配方的 direct graft 中 65 个成环、0 个严格变短，23,381 个旧祖先 / 47,045 个外部
+  直接引用仍被占住。报告 [v26-blocked-hub](reports/v26-blocked-hub/report.md)。
+- 0921 已在当前 131,393 中为 163 步（v23 variants）；附包 131535 SHA 精确匹配时
+  `apply_0921.py` 实核为 131,534、双回放 1000/1000，仅作归档回执不覆盖当前候选。
+- 既有 9 个本地提交保留；`git ls-remote` 确认远端 `research/santa-roadmap` 仍为 `ca45d5a`。
+
+## 2026-12-23 · v22 归档全扫找回 24 题 −29 步：研究候选 131,503
+
+- 对仓库 782 个 CSV（499 个 id+program 文件）逐题比较，发现旧 v17-f 中间文件 `best-plus-r27-v21-10s-fused.csv`(17 题)、`h-fused-r11-reconn604753.csv`(6 题)、`h-fused-r09-reconn604753-dev.csv`(1 题) 有 24 个自产合法程序短于 131,532，合计 −29 步。
+- 逐题取短后 **131,503**：`src/verify.py` + BigInt 1,000/1,000，最长 290，SHA-256 `4f26d154…7a0a`；逐题来源 `docs/reports/v22-roadmap/archive-sweep-sources.csv`。研究候选，不改 `submissions/latest.json`。
+- 教训：旧融合链会漏中间文件；新候选应自动与全部归档 CSV 再做一次逐题取短（只读扫描，几乎零成本）。
+
+## 2026-12-23 · v22 roadmap 三线同预算 A/B 均未过门槛；融合研究候选 131,532
+
+- 基线用本地 **131,535** 研究候选 `experiments/merged-best-131535.csv`（SHA-256 `a220e2fd…e4e2`），没有与 131,590 混算；官方题面 `data/puzzles.csv`。冻结 dev 24 + holdout 100（`research/v22-roadmap/cohorts.json`，排除旧实验 ID）。未改 main、默认版本、`submissions/latest.json`，未提交 Kaggle。
+- ① 从零（V19 对照）：在 dev raw 阶段 5,406 个 solve 调用里找到 222 个「旧 price 胜者的节点数更大、存在 price 不高于它的更小候选」的真实案例；实现按编译步数的两阶段选择影子原型。**裸分 dev 3,487→3,496（−9）、holdout 12,475→12,485（−10，合计 −19）**；接同一 v21 3 CPU s 后 dev +15、holdout +7（合计 **+22**，仅方向性信号，非预注册）。全部双回放通过。见 [① 报告](reports/v22-fromzero/report.md)。
+- ② 优化器：跨相邻目标的小窗口联合重写（值图连续切片、入口/出口边界、现有 refine/walk/split/cascade 有界重建、嵌回整题重调度并只收严格更短）。dev 与 holdout 的 A（v21 3s）对 B（窗口 3s）都是 0 改善（190 / 865 窗口，0 次接受）；设计前全窗口预扫描 7,584 次调用也 0。见 [② 报告](reports/v22-window/report.md)。
+- ③ 预算调度（同一 v21.6、同总 CPU，历史 10s 日志定规则 + 1s 探针）：dev H=A=B=3327；holdout H=11958、A=11957、B=11958（`Σ(A−B)=−1`，仅 uniform 在 `scored_0483` 省 1）；实测 CPU 比 1.0003。见 [③ 报告](reports/v22-scheduling/report.md)。
+- 融合：全部合法候选逐题取短得 **131,532**（−3，3 题：`scored_0275`←①B→v21、`scored_0483`←③uniform、`scored_0730`←①A→v21），千题 `src/verify.py` 与 BigInt 双回放一致、最长 290、SHA-256 `58bd83c5…f24ef`。研究候选，不改指针。总览与逐题来源：[v22 roadmap 总览](reports/v22-roadmap/report.md)。
+
+
+## 2026-12-22 · shift-join 百题复核门槛未过；v21 pass6 后合并候选 131,535
+
+- 用修复后的 CPU 预算控制在 macOS 完整重跑冻结的 shift-join 100 题：A=22,155、pure=22,162、B=22,155，Σ(A−B)=**0**（5 胜 5 负 90 平），pure 0 胜，去最大胜题后 −1；门槛失败，按协议不扩样。见 [重跑报告](reports/shift-join/sol-check-rerun/README.md)。
+- v21.6 默认关闭的寄存器压力开关 `--two-stage-frac 0.45 --relax-regs 96` 在 24 题冻结 dev 上只省 2 步（只有 `scored_0334` 207→205，另有 23 平），未过门槛，check 未运行。见 [报告](reports/v21-regpressure/report.md)。
+- 新 seed 20261227 的 v21 10 秒 pass（4 分片）从 131,590 到 **131,553**（−37，30 题，Python+BigInt 1000/1000），见 [pass6](reports/v21/pass6-summary.json)。把本轮两个失败门槛实验的合法单题结果与早先 8 题 shift-join 的四条已验证程序一起逐题取短，得研究候选 **131,535**（1000/1000 双回放，最长 290，SHA-256 `a220e2fd…e4e2`）；叠加 47 题、省 55 步。该候选混合多条来源，未改 `submissions/latest.json`。
+- 两个后台任务由本机完成：测试到的双回放和 CPU 预算规则见上述报告；未推送、未提交 Kaggle。
+
+## 2026-12-21 00:35 · `--version v19` 千题认证完成：137,031，输出与研究链逐字节相同
+
+`--version v19` 从 checkpoint 137/1000 以 `--resume`、8 jobs 续跑完成 1,000/1,000：**137,031 步、最长 295**，`src/verify.py` 与 BigInt 双回放一致；输出 SHA-256 `4bd4c2ce…b0621` 与研究链 `fromscratch-...-split2-cascade.csv` **逐字节相同**，说明 `src` 的 v19 实现与 research 链完全等价。证据 [summary.json](reports/v19-from-scratch/summary.json)、[python](reports/v19-from-scratch/validation/v19.python.json)、[bigint](reports/v19-from-scratch/validation/v19.bigint.json)。
+
+## 2026-12-20 晚 · 131,590 提升为当前最佳：V18 正式报告与 `latest.json`
+
+按用户指示把最终候选 `merged-H-r27-v21-pass5.csv` 复制为 [`submissions/joint-best-per-puzzle-score-131590.csv`](../submissions/joint-best-per-puzzle-score-131590.csv)（SHA-256 `1c1a7f3b…ad4c5`，1,000/1,000 Python+BigInt 一致，最长 290），新增 [V18 正式报告](reports/v18.json) 并把 [submissions/latest.json](../submissions/latest.json) 从 V17 改为指向 V18；正式成绩表新增 V18 行（相对 V17 改善 415 / 持平 585 / 0 退化，省 897 步）。V17 的 132,487 CSV 作为前一代归档保留。互动报告重建、报告/统一构建 `--check` 与报告测试通过。
+## 2026-12-20 · v21 第五轮 pass：当前候选 131,590
+
+在 131,642 上以 10 秒×8 分片（seed 20261225）得 **131,590**（−52，45 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 897；距 130,000 尚差 1,590。v21 各轮收益 142/113/80/44/52，趋于收敛。见 [v21 优化器](v21-optimizer.md)、[pass5-summary](reports/v21/pass5-summary.json)。
+
+## 2026-12-20 · 带自有历史 variants 的 v21 pass4：当前候选 131,642
+
+在 131,686 上以 `--variants-jsonl history-variants.jsonl` 跑 10 秒 pass（seed 20261224，8 分片）：**131,642**（−44，41 题；0 非法/缺失），Python+BigInt 一致。自原 H=132,487 低 845；目标 130,000 仍未达到。见 [v21 优化器](v21-optimizer.md)、[pass4-summary](reports/v21/pass4-summary.json)。
+
+## 2026-12-20 · top-200 缺口 30 秒 v21 pass：当前候选 131,686
+
+在 131,721 上取与公开 v21 126,756 长度差最大的 200 题，跑 30 秒/题、seed 20261223、8 分片：子集 42,151→42,116（23 题省 35），合并回全量得 **131,686**（Python+BigInt 双回放一致，最长 290）。自原 H=132,487 低 801；仍高于 130,000。见 [v21 优化器](v21-optimizer.md)、[top200-summary](reports/v21/top200-summary.json)。
+
+## 2026-12-20 · v21 第三轮 pass：131,801 → 131,721；当前候选 131,721
+
+在 H+R27+前两轮 v21 的最佳 131,801 上跑第三轮 10s×8 分片 pass（seed 20261222）：**131,721**（−80，73 题），Python+BigInt 双回放一致。三轮 v21 共省 335；相对原 H 低 766。仍高于 130,000 目标。见 [v21 优化器](v21-optimizer.md)、[pass3-summary](reports/v21/pass3-summary.json)。
+
+## 2026-12-20 · 新从零线完成 V17 F 续跑：133,287；低于历史独立 F 133,345
+
+从 137,031 新从零基线上跑 R04→R27（R23 跳过，R25 全量；R19/R23 生产版为全量）：R19 133,494、R21 133,406、R25 133,360、**R27 133,287**。该从零结果比历史 F0=137,137 低 3,850，并首次低于历史独立优化后 F=133,345（−58）。与当前最佳逐题取短为 **131,801**；随后 v21 pass3 已启动。证据 [full-chain-summary](reports/v17f/full-chain-summary.json)、[V18 从零接入](v18-from-scratch.md)。
+
+## 2026-12-20 · 续跑 R19/R21/R25 + H 重接新种子：当前最佳 131,808
+
+新从零 V17 F 序列续跑：R19 **133,494**（−79/64）、R21 **133,406**（−88/65）、R25 **133,360**（−46/44），R27 最后一段运行中。与 v21 10 秒两轮、H 逐题融合后的最佳路径：132,032 →（+R17）131,978 →（v21 pass2）131,865 →（+R19）131,852 →（+R21）131,829 →（+R25）131,819。另在 H+新从零融合态（132,210）上跑 reconnect-multi seed 604753（2600 trials，multibias）：**132,157**（43 题省 53，双回放一致）；把这一轮逐题并入 131,819 后到 **131,808**（11 题再省 11，最长 291，SHA-256 `16c88bc4…`）。证据：[h-reconn604753-r25-fused.json](reports/v17f/h-reconn604753-r25-fused.json)、[h-reconn604753-fused.json](reports/v17f/h-reconn604753-fused.json)。
+
+## 2026-12-20 · 第二轮 v21 pass：131,978 → 131,865；当前混合候选 131,865
+
+H + R14 + R17 逐题最佳 131,978，再用 v21 10 秒 pass（seed 20261221，8 分片）降至 **131,865**（−113，90 题）。两轮 v21 合计省 255；相对原 H=132,487 共低 622。Python+BigInt 双回放 1,000/1,000 一致。R19 正在继续；证据 [v21](v21-optimizer.md)、[pass2-summary](reports/v21/pass2-summary.json)。
+
+## 2026-12-20 · v21 值集合退火首轮千题 pass：132,174 → 132,032（−142）
+
+公开 Apache-2.0 v21.6 退火器接入 research 驱动后，首轮在 H+新从零 R14（132,174）上以 10 秒/题、8 分片跑完：**132,032**，109 题缩短、共省 142 步；Python+BigInt 双回放 1,000/1,000 一致，0 个非法候选。较原 H=132,487 低 455；纯从零 R14 为 133,807，R17 正在继续。证据 [v21 优化器](v21-optimizer.md)、[pass1-summary](reports/v21/pass1-summary.json)。
+
+## 2026-12-20 · V19 从零阶段链接入 `src`（`--version v19`）
+
+把 137,031 的研究从零链实现为生产 `--version v19`：新增 `staged_v19.py`（v18 raw → ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2/cascade 的冻结配置与题域筛选），把 `cold/split/cascade/walk/latent` 五个原生工具及其头文件合入 `src/algorithms/native/`（KERNELS 19→24），新增 v19 路由与源码/题域单测。六道覆盖三层的题与 research 链输出程序**逐字节相同**（239/255/197/110/136/178）；Santa 全量测试 152 项通过（1 skip），Web 源码指纹 `web/build/santa-review.json` 已按审核刷新，统一构建与报告 `--check` 通过。千题 v19 运行（`experiments/v19-full/v19.sqlite` 检查点）进行中，完成前不宣称 137,031 已由 v19 认证。见 [V19 从零接入](v19-from-scratch.md)。
+
+## 2026-12-20 · 新从零基线接 V17 R04/R06：134,821；与 H 逐题择短到 132,340
+
+在 137,031 新从零基线上按 V17 F 序列跑 R04（135,296，−1,735；历史同轮 135,330）与 R06（134,821，−475；历史 134,835）。R06 结果与当前 H 逐题严格取短为 **132,340**（74 题省 147）。R09 reconnect-long 正在跑。证据 [r04-r06-summary.json](reports/v17f/r04-r06-summary.json)、[V17-F 接入](v17f-src-continuation.md)。
+
+## 2026-12-20 · V17 F 线 11 轮续跑入口接入 `src`（`--strategy v17-f`）
+
+之前 `src` 只有单轮 `reconnect-multi`；本次新增 `v17-f` 冻结 11 轮（R04–R27）续跑策略与 `reconnect` 原生 kernel（KERNELS 18→19），`graph_solver.py --mode optimize --strategy v17-f --baseline ...` 可在显式基线上执行整条 V17 独立 F 序列。定向测试 7 项通过、4 题真实 CLI smoke 通过（11×4 次调用、0 失败、输出不变为合法基线）；R19/R23 生产入口按全量运行。千题收益验证正在新 from-scratch 137,031 基线上进行。详见 [V17-F 接入记录](v17f-src-continuation.md)。
+
+## 2026-12-20 · 新从零线追过 F0：137,031（−106 相对历史 F0）
+
+在 `--version v18` 基础上逐题合入 polished 构造与值图优化：ladder44 → product36 → free96 → bands88 → fwalk → fsplit → rich96 → split2 → cascade，千题 **137,031**（1,000/1,000 Python+BigInt 一致，最长 295，SHA-256 `4bd4c2ce…b0621`）。这比历史从零父解 F0=137,137 低 106 步，但仍高于独立优化后 F=133,345；下一步按用户要求把 V17 F 线的续跑方案合入 `src`，并继续压目前最佳 CSV。证据 [from-scratch-chain](reports/v18-from-scratch/from-scratch-chain.json)、[V18 从零接入](v18-from-scratch.md)。
+
+## 2026-12-20 · 合入 polished ladder44：从零 145,865 → 140,538
+
+在 `--version v18` 的 raw 组合上追加 research `ladder44`（ladder 44 tries / width 9 / polish 44 / mode 31，structured 758 题），逐题验证择短：千题 **140,538**（1,000/1,000，Python+BigInt 双回放一致），713 题缩短、287 题保留 v18；bands −755、compact −4,572。研究脚本 `research/v18-p1/choose_stages.py` 与证据在 [V18 从零接入](v18-from-scratch.md)、[ladder44 汇总](reports/v18-from-scratch/ladder44-summary.json)。这是从零路线的新最好裸分，仍未改默认版本/全局最佳，`product36` 等 polished 构造继续运行。
+
+## 2026-12-20 · V18 从零版本 `v18` 接入 src（145,865）
+
+把 V18 P1 的 raw 构造器与共享枢纽候选合入生产 CLI：新增 `--version v18`（默认 V12 不变），将 `refine`/`bands`/`ladder` 加入原生内核（15→18）。v18 只读官方题面，raw 8 次零 polish 构造 + Bloom 共享枢纽 top1/top1+top2 候选，再逐题择短；千题 **145,865**、1,000/1,000 合法、最长 301、Python+BigInt 双回放一致。较 src 原最好从零 V14（149,374）低 **3,509 步**；其中 333 题由共享枢纽候选严格缩短（合计 888 步），667 题保留 raw。当前全局最佳 H=132,487 未变，下一步用该新从零版本接 V17 优化器并继续合入更强研究构造。详见 [V18 从零接入](v18-from-scratch.md) 与 [机器可读汇总](reports/v18-from-scratch/summary.json)。
+
+## 2026-12-20 · V18 P1 千题扩样（+89，未改变 131,000 目标）
+
+按用户指示把 V18 P1 的冻结配置扩到官方 1,000 题：A=146,753 → B=146,664（`Σ(A−B)=+89`，333/337/330），两臂 1,000/1,000 合法、Python+BigInt 双回放一致，无超时/失败。B 只是 top1 或 top1+top2 共享枢纽候选逐题取短；top1 单构造 149,307（相对 A −2,554），候选 2 的 2,643 步收益中 2,272 来自 `scored_0218` 的异常救援（2,579→307）；剔除该题后候选池 +95、首候选 −276。B 成本 A 的 2.72×，收益仅 0.06%。千题 R 为 146,753/146,664，H 仍为 132,487，不能据此说接近 131,000。详见 [千题扩样报告](reports/v18-p1/full-report.md)、[汇总](reports/v18-p1/full-summary.json) 与 [逐题指标](reports/v18-p1/full-metrics.csv)。随后对 r22、新 reconnect seed、cone 辅助重写和配方并集的探索均未降低 H，见 [探针记录](reports/v18-p1/post-full-probes.md)。
+
+## 2026-12-20 · V18 P1 共享分解对照（dev/check 过门槛，未扩样）
+
+按 [V18 计划](roadmap/v18-plan.md) 只做 P1：冻结与 V17 R03 不重叠的 24+24 固定分层题单；A 为 E1 原始构造（richraw/bands88raw/compactraw，8 次、关闭 walk/polish），B 仅从 Bloom `global_basis` 的共同依赖成本排名中取覆盖 2–3 个目标的共享枢纽，最多两个候选配置，用相同原始构造器强制计算共享枢纽并逐题择短。dev `3,953→3,942`（+11，9/11/4 胜平负），check `4,085→4,078`（+7，12/1/11），两批各 24/24 合法并通过 Python+BigInt 回放，无超时/失败，单臂实际 CPU 低于 180 秒。B 仅 top1 单构造在 check 为 −3，compact 两批净负，B 成本约 2.5–2.8× A，因此只列为扩样候选：未跑千题，未做固定后处理，未启动 P2/P3，未改默认或 `latest.json`。逐题来源、成本、回退结构、冻结哈希与复现命令见 [V18 P1 报告](reports/v18-p1/report.md)、[逐题台账](reports/v18-p1/rows.csv) 和 [指标](reports/v18-p1/metrics.csv)。
+
 ## 2026-12-20 · V17 可选生产接入与 V18 计划
 
 `src/graph_solver.py --mode optimize --strategy reconnect-multi` 接入冻结多根重接。官方确定性 12 题 F0 样本 2,414→2,376，9 改善/3 持平/0 退化；千题 H 低预算接口冒烟 132,487→132,487，输出字节一致，均通过 Python + BigInt。默认 V12/r22、归档指针均未改。详见 [接入验收](v17-src-acceptance.md)，[V18 计划](roadmap/v18-plan.md) 尚未启动，先降低真实裸分 R，再做同预算优化器对照。
