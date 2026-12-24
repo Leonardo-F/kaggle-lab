@@ -1,5 +1,11 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-25 · v36 v21 10 s + variants（seed 20261246）：131,274 → 131,265
+
+- 把 6,934 条历史 value sets 作为 v21 crossover variants，**9 题各 1 步 −9**；
+  输出 SHA `5fdefd8d…e03b`，Python/BigInt 1,000/1,000。研究候选 **131,265**。
+- 未改 latest/main，未推送。报告 [v36-v21-variants](reports/v36-v21-variants/report.md)。
+
 ## 2026-12-25 · v35 再一轮 v21 10 s pass（seed 20261245）：131,282 → 131,274
 
 - 同配置固定新 seed：**8 题各 1 步 −8**；输出 SHA `b5ea0feb…c906`，
