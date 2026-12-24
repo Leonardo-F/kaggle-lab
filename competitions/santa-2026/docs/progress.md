@@ -1,5 +1,14 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-25 · v30 union-topK：更宽多父 union-exact，dev no win（topK 12/12 超时）
+
+- 冻结剩余 304 题中 gap 前 12/后 12 为 dev/check；U 按 Jaccard 加 archive 值集直到 ≤300
+  （K=3–6，|U| 231–295），v24 MILP 同配方，strict_bound=|S|−1，30 s wall/题/arm。
+- dev 12 题 baseline 1,905：k1 对照 11 题 proved infeasible（1 超时）；topk 12 题全部
+  time_limit/no feasible solution、无严格改善；gate false，check 未运行。
+  这是求解瓶颈不是反证；不再直接扩大该 MILP 时间。未改 main/latest、未推送。
+- 报告 [v30-union-topk](reports/v30-union-topk/report.md)。
+
 ## 2026-12-24 · v29 two-new-value：等长 frontier 后再加新值，dev 失败
 
 - 从 131,362 baseline 冻结新 16 dev + 16 check（余池 336，4/4/8）。同 20 CPU s/题：
