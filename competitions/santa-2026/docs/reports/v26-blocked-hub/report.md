@@ -73,7 +73,7 @@ dev = 前 8/8/8 = 24 题；check = 再 8/8/8 = 24 题；**check 没有解锁、�
 （所有 1,000 题都参加过更早的 v21 全量 pass；“未使用”只指未进入已记录的结构实验样本。）
 
 冻结：[freeze.json](../../../research/v26-blocked-hub/freeze.json)（SHA-256
-`b5618b67…a3a2`），dev ids 哈希 `59b42dcb…7ac8`。预注册门槛（每臂 10 CPU s/题，
+`4423c02f…bea0`），dev ids 哈希 `59b42dcb…7ac8`。预注册门槛（每臂 10 CPU s/题，
 硬 12）：对 v21、旧 joint-grafts、禁新值三对照**各自**要求 dev 净省 ≥4、严格胜题 ≥2、
 去最大胜题后净省 ≥1；另要求 ≥2 题同时严格打败三对照，且双回放 24/24。任一不过即停。
 四臂：
@@ -172,4 +172,4 @@ python -u research/v26-blocked-hub/run.py --phase dev
 - 双回放：`validation/{v21,joint,disabled,full}.{python,bigint}.json`（四臂各 24/24）
 - 输入哈希：题面 `b0c70d84…0428`，H `2851f5b1…0968`，V19 `4bd4c2ce…0621`；
   四臂输出 SHA-256：v21 `fb516bc5…dfd8e`，joint/disabled/full 同为 `51a48b06…7728`
-  （后三者全部等于 H）；freeze `b5618b67…a3a2`。
+  （后三者全部等于 H）；freeze `4423c02f…bea0`。

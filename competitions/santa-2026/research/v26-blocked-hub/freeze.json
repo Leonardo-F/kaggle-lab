@@ -108,8 +108,8 @@
   },
   "dev_sha256": "59b42dcbfd5cd9c9af8b52e8c72eedf74e9b5fb7004f2d89932d1d89243e7ac8",
   "check_sha256": "087e69a593d5b793ff64eb2d9f015f3ab22ee11d47fa12bda1b901f73745eb60",
-  "dev_puzzles_sha256": "c7665ea5e3931eff3ea56919d2e464fb9ade32b9590a3d78535b7d8570c84ccc",
-  "check_puzzles_sha256": "0ce495036383ed145adb26ea8d0a636045c275d684f7ba3aca7d0c51a2ddef6b",
+  "dev_puzzles_sha256": "cb25783e8d1966b9672f8c3bd0e7a6b727aa6223b9c84ca9535b2254cb2a677d",
+  "check_puzzles_sha256": "7ddf878a1e675042eff47495b725886a0195b94a686337726c091fb204b8fe98",
   "gate": {
     "per_control": [
       "v21",

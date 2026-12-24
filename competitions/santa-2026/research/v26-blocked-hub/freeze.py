@@ -128,7 +128,7 @@ def main() -> None:
     for name, ids in (("dev", dev), ("check", check)):
         path = HERE / f"{name}_puzzles.csv"
         with open(path, "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames)
+            w = csv.DictWriter(f, fieldnames, lineterminator="\n")
             w.writeheader()
             w.writerows(row_by_id[i] for i in ids)
 
