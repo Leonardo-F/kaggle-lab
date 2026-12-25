@@ -1,10 +1,10 @@
 # Santa 2026 · 解法与实验进展
 
-## 2026-12-25 · v50 value-set crossover probe（101 题，全部 infeasible）
+## 2026-12-25 · v50 value-set crossover probe（101 题，93 infeasible、8 time_limit）
 
 - 在 v49 131,155 上，对 22 份近期候选输出中 164 题的多份 unique value set 取并集最小的
   两两组合，筛 |U|≤150 的 101 题，做 v24 union exact（strict_bound=|S|−1，30 s/题）。
-  101/101 infeasible；0 个严格更短程序，总 wall 约 1,088 s。未改候选/latest/main。
+  93/101 infeasible、8/101 time_limit；0 个严格更短程序，总 wall 约 1,088 s。未改候选/latest/main。
 - 这是对新方向 path-relinking 的否定 probe，不是新机制的门槛。报告
   [v50-crossover-probe](reports/v50-crossover-probe/report.md)。
 
