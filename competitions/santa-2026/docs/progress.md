@@ -1,5 +1,13 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-26 · v51 T>3 大 target cone-surgery：全部命中成环，0 胜
+
+- 补上 v25 只测 |T|≤3 的缺口：全部 30,802 个 |T|>3 `desc` 组直接一步 screen 0 hit；
+  4≤|T|≤12 且 |C|≤60 的 16,599 个 T 用 v25 screen_T 得 95 个 strict 命中（92 唯一），
+  但 95/95 materialise 报 cyclic option dependency；acyclic option 搜索 92/92 noacyclic；
+  local shortcut MILP 92/92 infeasible。无新候选。
+- 证据 [v51-large-cone-surgery](reports/v51-large-cone-surgery/report.md)；未改 latest/main，未推送。
+
 ## 2026-12-25 · v50 value-set crossover probe（101 题，93 infeasible、8 time_limit）
 
 - 在 v49 131,155 上，对 22 份近期候选输出中 164 题的多份 unique value set 取并集最小的
