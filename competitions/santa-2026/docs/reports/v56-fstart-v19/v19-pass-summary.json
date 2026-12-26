@@ -1,0 +1,13 @@
+{
+  "input": "experiments/v19-full/v19.csv",
+  "seed": 20261266,
+  "time": 10.0,
+  "jobs": 10,
+  "input_score": 137031,
+  "score": 134117,
+  "improved": 800,
+  "saved": 2914,
+  "seen": 1000,
+  "missing": [],
+  "wall_seconds": 1091.5
+}
