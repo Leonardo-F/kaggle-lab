@@ -1,0 +1,22 @@
+{
+  "input_score": 131155,
+  "dev_score": 5000,
+  "saved": {
+    "A10": 0,
+    "A60": 0,
+    "A240a": 1,
+    "A240b": 4,
+    "A240best": 4
+  },
+  "per_puzzle": {
+    "A10": 0.0,
+    "A60": 0.0,
+    "A240a": 0.042,
+    "A240b": 0.167,
+    "A240best": 0.167
+  },
+  "gate_G1_pass": false,
+  "jobs": 96,
+  "job_failures": [],
+  "wall_seconds": 2221.3
+}
