@@ -1,5 +1,12 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-26 · v52 代数局部探针：分配律/因式分解 106 候选 0 胜
+
+- 接 v51 后开始 e-graph 方向的最便宜一层：7,796 个共享因子的 `+/-` 节点中，
+  106 个可改写为 `a*(p±q)`（nv 已有）；替换后 `reachable` 无 0 严格缩短。
+  这是局部 probe，不是完整 e-graph 否定。
+- 报告 [v52-algebraic-probe](reports/v52-algebraic-probe/report.md)。
+
 ## 2026-12-26 · 131,155 研究候选 CSV 入库并推送
 
 - 应要求把 v49 的 `experiments/v49-v21-variants/out.csv` 原字节入库为
