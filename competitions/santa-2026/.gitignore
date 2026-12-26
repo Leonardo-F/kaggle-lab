@@ -5,3 +5,10 @@ __pycache__/
 *.py[cod]
 .DS_Store
 ._*
+
+# v53 起：单题作业的原始 runs 目录只保留本地，证据以 summary/table/improved 为准
+research/*/runs/*
+!research/*/runs/scored_0530-A240a.csv
+!research/*/runs/scored_0530-A240b.csv
+!research/*/runs/scored_0698-A240b.csv
+!research/*/runs/scored_0742-A240b.csv
