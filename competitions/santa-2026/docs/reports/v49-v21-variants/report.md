@@ -12,6 +12,8 @@
   submission SHA-256 `9cdd97c6…cd53`。
 - 逐题 [improved.csv](improved.csv)，双回放 [python.json](python.json) /
   [bigint.json](bigint.json)，汇总 [summary.json](summary.json)。
+- 候选 CSV 已入库 `submissions/joint-best-per-puzzle-score-131155.csv`（SHA-256
+  `9cdd97c6…cd53`）；`submissions/latest.json` 仍指向 131,590 正式归档，未变。
 
 **判断**：v48 刷新 variants 的一轮只省 7 步，v49 同一池新 seed 只省 2 步，
 常规 v21 的边际已基本耗尽；结构假设（v29 两新值、v30 union-topK、top-12/24

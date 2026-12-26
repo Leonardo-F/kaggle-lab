@@ -1,5 +1,12 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-26 · 131,155 研究候选 CSV 入库并推送
+
+- 应要求把 v49 的 `experiments/v49-v21-variants/out.csv` 原字节入库为
+  `submissions/joint-best-per-puzzle-score-131155.csv`（1,000/1,000，
+  SHA-256 `9cdd97c6…cd53`）；`submissions/latest.json` 仍指 131,590 未变。
+- 同时推送 v51 large-cone-surgery 报告（无胜）与本次 CSV 提交。
+
 ## 2026-12-26 · v51 T>3 大 target cone-surgery：全部命中成环，0 胜
 
 - 补上 v25 只测 |T|≤3 的缺口：全部 30,802 个 |T|>3 `desc` 组直接一步 screen 0 hit；

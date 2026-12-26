@@ -1,5 +1,11 @@
 # Santa 2026 提交 CSV
 
+> **研究候选（不改变 `latest.json` 指针）**：[`joint-best-per-puzzle-score-131155.csv`](joint-best-per-puzzle-score-131155.csv)
+> 为 v49 的 131,155 步研究候选（1,000/1,000 Python+BigInt；SHA-256
+> `9cdd97c62fdeed534ca7b377c1d7a0f3c282bd693b1287b4053324443024cd53`），
+> 来源与逐题改善见 [`docs/reports/v49-v21-variants/report.md`](../docs/reports/v49-v21-variants/report.md)。
+> 它尚未替换最早的正式归档；[latest.json](latest.json) 继续指向 131,590 的 V18 报告。
+
 ## 当前最佳：131,590（V18 逐题最优归档）
 
 当前**唯一维护**的 Santa 2026 全题最优归档是 [`joint-best-per-puzzle-score-131590.csv`](joint-best-per-puzzle-score-131590.csv)：
