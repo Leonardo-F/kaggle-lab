@@ -95,11 +95,13 @@ struct Guide: Pivot {
         priority=x;
         return true;
     }
-    void swapMove(bool heat){
+    void swapMove(bool heat,u64 w=0){
         auto &m=*e;
-        auto &pool=m.pt.cand3.size()&&rng(7)==0?m.pt.cand3:m.pt.cand2;
-        if(pool.empty())return;
-        u64 w=pool[rng(pool.size())];
+        if(!w){
+            auto &pool=m.pt.cand3.size()&&rng(7)==0?m.pt.cand3:m.pt.cand2;
+            if(pool.empty())return;
+            w=pool[rng(pool.size())];
+        }
         if(!read(w))return;
         ++clock;candidates.clear();
         int chosen=-1,n=0;
