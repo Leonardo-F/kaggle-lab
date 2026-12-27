@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-27 · v71 固定分层 100 题，131,133 → 131,132
+
+- [报告与接续](reports/v71-standard/report.md)对照在 0157 省一步，全千题 Python、BigInt 一致。
+
 ## 2026-12-27 · v70 三臂各 100 题，混合 131,134 → 131,133
 
 - [报告与接续](reports/v70-hundred/report.md)对照、多轨迹、连续替换各省一步。新增 0812，[千题 CSV](../submissions/joint-best-per-puzzle-score-131133.csv) 双回放通过。
