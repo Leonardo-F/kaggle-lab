@@ -99,7 +99,7 @@ struct Search {
 
     Search(const Puzzle& p, u64 seed, double secs, string flags)
       :parent(p), start(now_sec()), deadline(start+secs), rng(seed),
-       e(make_unique<Engine>(p,seed)), best(p.prog), policy(move(flags)) {}
+       e(make_unique<Engine>(p,seed)), best(p.prog), policy(std::move(flags)) {}
     bool expired() const {return now_sec() >= deadline;}
     bool attempt(const vector<u64> &s, const char* tag, int root) {
         u64 stamp=0;
@@ -119,7 +119,7 @@ struct Search {
             throw runtime_error("illegal improvement");
         cerr<<"win "<<tag<<" root="<<root<<" old="<<best.size()<<" new="<<prog.size()
             <<" t="<<now_sec()-start<<"\n";
-        best=move(prog); ++wins;
+        best=std::move(prog); ++wins;
         return true;
     }
     bool attempt(const Graph& g, int root, const Mask& deleted, span<const u64> extras, const char* tag) {
