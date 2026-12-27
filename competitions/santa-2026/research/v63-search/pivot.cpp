@@ -179,4 +179,6 @@ struct Pivot: Search {
             <<" r4="<<rotations[4]<<" uphill="<<up<<" direct="<<repaired<<"\n";
     }
 };
+#ifndef SANTA_USE_PIVOT
 int main(int argc,char**argv){return cli<Pivot>(argc,argv);}
+#endif
