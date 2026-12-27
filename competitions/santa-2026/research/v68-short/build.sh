@@ -7,5 +7,7 @@ case "$(uname)" in
  *) rpath='$ORIGIN' ;;
 esac
 kernel=${1:-rolling}
-"$cxx" -O3 -std=c++20 -march=native "research/v68-short/$kernel.cpp" -L"$d" -lreg_compiler "-Wl,-rpath,$rpath" -o "$d/$kernel.new"
+source_name=$kernel
+if [ "$kernel" = guide74 ]; then source_name=guide; fi
+"$cxx" -O3 -std=c++20 -march=native "research/v68-short/$source_name.cpp" -L"$d" -lreg_compiler "-Wl,-rpath,$rpath" -o "$d/$kernel.new"
 mv "$d/$kernel.new" "$d/$kernel"

@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-27 · v78 中等题新对照，131,131 → 131,130
+
+- [报告与接续](reports/v78-fresh/report.md)100 题中 0886 省一步。[千题 CSV](../submissions/joint-best-per-puzzle-score-131130.csv) 双回放一致。
+
 ## 2026-12-27 · v76 私有树联合重建，保持 131,131
 
 - [报告与接续](reports/v76-skeleton/report.md)百题共 834,920 次可达组合，均未突破原成本。
