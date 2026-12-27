@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-27 · v83 操作数组合的共现频率，131,130 → 131,129
+
+- [报告与接续](reports/v83-coupling/report.md)100 题新胜 0789，118 → 117。[千题 CSV](../submissions/joint-best-per-puzzle-score-131129.csv) 双回放通过。
+
 ## 2026-12-27 · v82 连通块删除和恢复，百题 10,455 步
 
 - [报告与接续](reports/v82-isolate/report.md)4,094,486 次局部拆除，完整合法程序无严格改善。
