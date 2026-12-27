@@ -160,8 +160,8 @@ struct Guide: Pivot {
                     else m.rebuildMove();
                 }else if(!rng(25))change(heat&&!rng(18));
                 else swapMove(heat&&!rng(16));
-                if(m.cost()<m.best){
-                    m.onState();
+                if(m.cost()<m.best || m.best<(int)best.size()){
+                    if(m.cost()<m.best)m.onState();
                     if(m.best<(int)best.size()){
                         if(!verifyProgExact(parent,m.bestProg))throw runtime_error("invalid schedule");
                         best=m.bestProg;++wins;
@@ -179,6 +179,7 @@ struct Guide: Pivot {
             if(loops%203==0)check();
         }
         check();
+        captureEngineBest();
         cerr<<"ticks="<<tick<<" queries="<<accesses<<" hits="<<hit<<" swaps="<<moves
             <<" forced="<<forced<<" patched="<<repairWins<<" adds="<<adds<<"\n";
     }

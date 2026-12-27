@@ -101,6 +101,15 @@ struct Search {
       :parent(p), start(now_sec()), deadline(start+secs), rng(seed),
        e(make_unique<Engine>(p,seed)), best(p.prog), policy(std::move(flags)) {}
     bool expired() const {return now_sec() >= deadline;}
+    // Engine::rebuildMove can itself call onState(). Its best may already
+    // have dropped before the outer walk compares cost() with e->best.
+    bool captureEngineBest() {
+        if(e->bestProg.empty() || e->bestProg.size()>=best.size())return false;
+        if(!verifyProgExact(parent,e->bestProg))throw runtime_error("invalid engine incumbent");
+        best=e->bestProg;
+        ++wins;
+        return true;
+    }
     bool attempt(const vector<u64> &s, const char* tag, int root) {
         u64 stamp=0;
         for (u64 x:s) stamp ^= mix(x);
@@ -156,6 +165,8 @@ int cli(int argc,char**argv) {
         p.prog=progs.at(k);
         Solver solver(p,seed ^ (stoull(k.substr(k.rfind('_')+1))*0x9e3779b97f4a7c15ULL),seconds,arg["--policy"]);
         solver.run();
+        if(solver.captureEngineBest())
+            cerr<<"captured engine incumbent steps="<<solver.best.size()<<"\n";
         if (solver.best.size()>p.prog.size() || !verifyProgExact(p,solver.best)) throw runtime_error(k);
         cerr<<k<<" before="<<p.prog.size()<<" after="<<solver.best.size()
             <<" attempts="<<solver.closures<<" logical="<<solver.logical
