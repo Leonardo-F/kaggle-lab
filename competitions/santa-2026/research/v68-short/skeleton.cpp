@@ -131,6 +131,7 @@ struct Skeleton: Search {
             Engine::inv(target,v.w,L,[&](u64 w){hit(w,v.a,v.b,v.a,v.w,0);});
         }
     }
+    virtual void alternate(const Graph &,const vector<u64>&,int){}
     void choose(const Graph &g,int forbid,int bonus){
         ++visits;
         Mask have=initial;
@@ -184,6 +185,7 @@ struct Skeleton: Search {
             unordered_set<u64> seen;
             z.erase(remove_if(z.begin(),z.end(),[&](u64 w){return !seen.insert(w).second;}),z.end());
         }
+        if(z.size()<=best.size()+2)alternate(g,z,forbid);
         if(z.size()>=best.size())return;
         ++sized;
         attempt(z,"private-trees",forbid);
@@ -227,4 +229,6 @@ struct Skeleton: Search {
             <<" feasible="<<complete<<" distinct="<<diverse<<" shorter="<<sized<<" walk="<<originalWins<<"\n";
     }
 };
+#ifndef SANTA_USE_SKELETON
 int main(int argc,char**argv){return cli<Skeleton>(argc,argv);}
+#endif

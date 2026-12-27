@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-27 · v77 并行试验完成，换树后局部搜索无新增
+
+- [报告与接续](reports/v77-migrate/report.md)100 题没有缩短。已归档的 v78 千题 131,130 保持不变。
+
 ## 2026-12-27 · v78 中等题新对照，131,131 → 131,130
 
 - [报告与接续](reports/v78-fresh/report.md)100 题中 0886 省一步。[千题 CSV](../submissions/joint-best-per-puzzle-score-131130.csv) 双回放一致。
