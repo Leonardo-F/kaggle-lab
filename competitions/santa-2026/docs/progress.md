@@ -1,5 +1,9 @@
 # Santa 2026 · 解法与实验进展
 
+## 2026-12-27 · v70 三臂各 100 题，混合 131,134 → 131,133
+
+- [报告与接续](reports/v70-hundred/report.md)对照、多轨迹、连续替换各省一步。新增 0812，[千题 CSV](../submissions/joint-best-per-puzzle-score-131133.csv) 双回放通过。
+
 ## 2026-12-27 · v69 多轨迹交换 131,135 → 131,134
 
 - [报告与接续](reports/v69-rolling/report.md)在 0142 省一步，和 v68 对照获胜题目不同。
