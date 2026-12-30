@@ -1,0 +1,66 @@
+{
+  "id": "scored_0771",
+  "arm": "A",
+  "diagnostic": true,
+  "target": 60,
+  "hard": 64,
+  "seed": 20261225,
+  "binary_sha256": "f566376353095908c2c1ff4cbe4f0de861d72a059c7276636fd40f3e35043fe5",
+  "total_cpu": {
+    "parent": 0.012748744000000034,
+    "child_user": 62.138813,
+    "child_system": 2.429969
+  },
+  "total_seconds": 64.581530744,
+  "exit_reason": "ValueError('CPU cap exceeded')",
+  "trial": null,
+  "children": [
+    {
+      "command": [
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v21-tools/v21_triwalk_pro",
+        "--puzzles",
+        "experiments/shift-join/budget-diagnosis/orig-scored_0771/p.csv",
+        "--in-csv",
+        "experiments/shift-join/budget-diagnosis/orig-scored_0771/in.csv",
+        "--out-csv",
+        "experiments/shift-join/budget-diagnosis/orig-scored_0771/out.csv",
+        "--time",
+        "59.999610716",
+        "--cpu",
+        "--multi-temp",
+        "--seed",
+        "20261225",
+        "--threads",
+        "1"
+      ],
+      "remaining": 63.999594404,
+      "rlimit": 64,
+      "returncode": 0,
+      "cpu": {
+        "parent": 0.009793662000000092,
+        "child_user": 62.138813,
+        "child_system": 2.429969
+      }
+    }
+  ],
+  "replay": {
+    "python": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7"
+    },
+    "bigint": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "output_program_sha256": "1b9d82716fbeccdafcb7a019e0bb28d3d163c1277fc16b667888ae0abfae4f62"
+}

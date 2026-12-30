@@ -1,0 +1,89 @@
+{
+  "phase": "dev",
+  "freeze": {
+    "base_commit": "534dda7850e255da42880d3a46b3228597c7b294",
+    "base_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+    "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "old_sha256": "2b276c525df24f996375e3c2a8260ac0366bd3cb54634a9806ff7523e2426fc9",
+    "profile_sha256": "6111de3079ccda8d97a3b1cbf7bbdac85507898af00ee9a911b377819113f0a9",
+    "eligible": 617,
+    "selection": "unique output graph, >=8% exits with >=2 individually private non-target ancestors, >=1 pair of distinct target exits with disjoint private branches, neither an ancestor nor sharing a non-seed direct operand; each V18 stratum, historical strict improvement yes/no, hash order first two dev next two check",
+    "samples": {
+      "dev": [
+        "scored_0400",
+        "scored_0526",
+        "scored_0593",
+        "scored_0754",
+        "scored_0045",
+        "scored_0632",
+        "scored_0468",
+        "scored_0117",
+        "scored_0716",
+        "scored_0823",
+        "scored_0189",
+        "scored_0429"
+      ],
+      "check": [
+        "scored_0902",
+        "scored_0258",
+        "scored_0953",
+        "scored_0165",
+        "scored_0587",
+        "scored_0059",
+        "scored_0375",
+        "scored_0592",
+        "scored_0824",
+        "scored_0100",
+        "scored_0929",
+        "scored_0053"
+      ]
+    },
+    "seed": 20261225,
+    "bridge_cpu_seconds": 3.0,
+    "arm_search_cpu_seconds": 10.0,
+    "arm_hard_cpu_seconds": 12.0,
+    "batch_hard_cpu_seconds": 144.0,
+    "workers": 4,
+    "thresholds": {
+      "B_saved": 12,
+      "A_minus_B": 6,
+      "win_vs_A": 3,
+      "leave_largest": 1,
+      "bridge_saved": 6,
+      "bridge_wins": 3,
+      "B_A_cpu_ratio": 1.1
+    },
+    "reason": "617 related cases need 591 savings, indicative average 0.958; 12-step B floor on 12 dev cases is an efficacy target not a statistical extrapolation; only expand after both phases pass",
+    "protocol": "A existing v21 --cpu --multi-temp, --threads 1, one fixed seed; B deterministic exact two-new-value common bridge on disjoint private branches up to 3 CPU s, then same v21 on legal best with remaining same total 10 CPU s target; both hard 12 CPU s per puzzle; alternate AB/BA; no variants/other input, no extra runs; strict legal improvements only. Retain prepass separate attribution. Both batches same gates. No blind full batch."
+  },
+  "implementation": {
+    "freeze.py": "cc950ee0e358eb4709544386f67e04781535555ee9ca7f8ad1a0b41df4428901",
+    "profile.py": "23404a73be7419345682949bf4a92bfe9681653d0c5faaaddfd2f5f7fdc0996b",
+    "run.py": "ee9b5aecdff35cbffd8f9406ebcc69b5640ab17fdcb9015a99f2413560610468",
+    "freeze.json": "6e3040d868c4642b2e80e8a55ae1434c5f7e0bf376c07b89d028282874e08913",
+    "bridge.cpp": "2ef0756dcaa4ddfacda0f106403371595a7a2e7a5e17b303cd80251b48873b5f"
+  },
+  "binaries": {
+    "bridge": "30687de136135e27882ec247cd133241d21437545a5faa01dd5fe323b15f4caf",
+    "v21": "9666e1d49bf8635e45f6da50e396992e35ecc32db6e71a7e4b550e25f5850ddf",
+    "libreg_compiler.so": "becfa34d7260f94d0d98b3b8ebfc8f9a2ee9c94059e01a96b8f8a13b1968729b"
+  },
+  "puzzle_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "base_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+  "subset_sha256": "15d886f70ed6247630423ff26427c55eb9ca639e42a2d526f04b32043b46af6a",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "node": "v24.24.0",
+  "v21_source_sha256": "cc765ea673bb193a13d0a12ed2bc38d5f93d1b5b00e73aaacfcbc17cf51a0cdf",
+  "reg_compiler_sha256": "f62c1b60e76697eea5de08e0a5151573781e323bd8921d236708d3d48b7b58da",
+  "scheduler_sha256": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+  "verifier_sha256": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4",
+  "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+  "flags": [
+    "-O3",
+    "C++17 bridge/reg compiler",
+    "C++20 V21",
+    "-Wl,-rpath,$ORIGIN"
+  ]
+}

@@ -1,0 +1,10 @@
+[PASS] Test 1: Stratified PairTable (cand2 / cand3 exact invariants)
+[PASS] Test 2: 64-bit bit-parallel removableAll() == brute-force closureOK (2 redundant dropped)
+[PASS] Test 3: Backward Beam B(X, K) recovered 4-op chain (3 new vals) + libreg_compiler.so verified 48r emit
+[PASS] Test 4: Astra 3-Exit Shared-Parent Cone Exchange (10 -> 5 ops via 2-hop shared hub {1073, 13949}, verified exact)
+[PASS] Test 5: Pressure-Reducing Repair Walk rescued 6r->5r (len=7, verified exact)
+[PASS] Test 6: Two-Stage Polish (9 -> 7 ops, strictly verified <= 5 regs)
+[PASS] Test 7: Drifted Variant Capture (emitted=1, bestJ=0.83, verified exact)
+[PASS] Test 8: Incremental S1Cache == Brute-Force (65 vals) + #650 Overshoot Div-Lift (333333 via 999999/3 in 2 new vals)
+[PASS] Test 9: Target-Cone Graft (10 -> 7 ops) + Soft-Reg Tunneling (9 -> 7 ops, <=5r verified exact)
+ALL 9/9 v21_triwalk_pro SELF-TESTS PASSED!

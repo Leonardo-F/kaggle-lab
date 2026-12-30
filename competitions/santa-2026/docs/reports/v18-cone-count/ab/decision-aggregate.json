@@ -1,0 +1,20 @@
+{
+  "A": {
+    "decisions": 2999,
+    "evaluated": 44983,
+    "strict_opportunities": 197,
+    "switches": 0,
+    "length_changed_switches": 0,
+    "longer_switches": 0,
+    "local_savings": 0
+  },
+  "B": {
+    "decisions": 3014,
+    "evaluated": 51647,
+    "strict_opportunities": 278,
+    "switches": 278,
+    "length_changed_switches": 151,
+    "longer_switches": 11,
+    "local_savings": 341
+  }
+}

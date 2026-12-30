@@ -1,0 +1,92 @@
+{
+  "comparison": {
+    "beats_F0": true,
+    "delta_vs_F0": -106,
+    "historical_F0_137137": 137137,
+    "historical_F_133345": 133345,
+    "historical_S_139435": 139435
+  },
+  "date": "2026-12-20",
+  "final": {
+    "max_steps": 295,
+    "puzzles": 1000,
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "score": 137031,
+    "submission_sha256": "4bd4c2cec21b7a03b276fe757d383d88cd73efa8925c663eb0fc4c87d52b0621",
+    "validated": 1000
+  },
+  "note": "Each step is a verified per-puzzle merge; source provenance in experiments/v18-src and docs/v18-from-scratch.md. No historical answer is used in this chain.",
+  "run": "V18 from-scratch research chain (no history answers)",
+  "steps": [
+    {
+      "delta_from_previous": null,
+      "description": "v18 source",
+      "score": 145865,
+      "step": "v18 raw portfolio",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk-fsplit-rich96-split2-cascade.verify.json"
+    },
+    {
+      "delta_from_previous": -5327,
+      "description": "ladder44 44 tries/44 polish, structured",
+      "score": 140538,
+      "step": "+ ladder44",
+      "validation_file": "ladder44-summary.json"
+    },
+    {
+      "delta_from_previous": -198,
+      "description": "product36 36 tries/44 polish, structured",
+      "score": 140340,
+      "step": "+ product36",
+      "validation_file": "fromscratch-v18-ladder44-product36.verify.json"
+    },
+    {
+      "delta_from_previous": -392,
+      "description": "free96 96 tries/30 polish, independent",
+      "score": 139948,
+      "step": "+ free96",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96.verify.json"
+    },
+    {
+      "delta_from_previous": -414,
+      "description": "bands88 88 tries/38 polish, bands",
+      "score": 139534,
+      "step": "+ bands88",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88.verify.json"
+    },
+    {
+      "delta_from_previous": -1666,
+      "description": "walk 1260 1700 1 6 10 8500 129 seed334598",
+      "score": 137868,
+      "step": "+ fwalk",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk.verify.json"
+    },
+    {
+      "delta_from_previous": -340,
+      "description": "split 2 10 23 0 seed871730",
+      "score": 137528,
+      "step": "+ fsplit",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk-fsplit.verify.json"
+    },
+    {
+      "delta_from_previous": -109,
+      "description": "rich96 96 tries/28 polish, independent",
+      "score": 137419,
+      "step": "+ rich96",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk-fsplit-rich96.verify.json"
+    },
+    {
+      "delta_from_previous": -85,
+      "description": "split 2 14 31 48 seed973611",
+      "score": 137334,
+      "step": "+ split2",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk-fsplit-rich96-split2.verify.json"
+    },
+    {
+      "delta_from_previous": -303,
+      "description": "cascade 720 155 8 3 1 10 8000 115 seed41118",
+      "score": 137031,
+      "step": "+ cascade",
+      "validation_file": "fromscratch-v18-ladder44-product36-free96-bands88-walk-fsplit-rich96-split2-cascade.verify.json"
+    }
+  ]
+}

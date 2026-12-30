@@ -1,0 +1,16 @@
+{
+  "freeze_sha256": "51e39d524e3abe0f101e55896522452c847d3c0336d58afeecfc824c1a56ce8c",
+  "jobs": 8,
+  "cores": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "memory_budget": 7987862405,
+  "started_utc": "2026-12-21T11:58:37Z"
+}

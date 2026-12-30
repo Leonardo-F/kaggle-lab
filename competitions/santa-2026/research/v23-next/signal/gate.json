@@ -1,0 +1,59 @@
+{
+  "decision": "NOT CONFIRMED",
+  "all_passed": false,
+  "evaluated_utc": "2026-12-23T18:59:12Z",
+  "thresholds": {
+    "sum_A_minus_B_after": 8,
+    "B_strict_wins": 5,
+    "sum_excluding_largest_win": 4,
+    "cpu_low": 290.0,
+    "cpu_high": 330.0
+  },
+  "conditions": [
+    {
+      "id": "G1_sum_A_minus_B_after",
+      "description": "sum_i (A_after_i - B_after_i) >= 8",
+      "observed": 11,
+      "threshold": 8,
+      "passed": true
+    },
+    {
+      "id": "G2_B_strict_wins",
+      "description": "count(B_after_i < A_after_i) >= 5",
+      "observed": 24,
+      "threshold": 5,
+      "passed": true
+    },
+    {
+      "id": "G3_sum_excl_largest_win",
+      "description": "sum_i d_i minus the single largest positive d_i (d_i=A_after-B_after; tie-break smallest id) >= 4",
+      "observed": 2,
+      "threshold": 4,
+      "largest_win": 9,
+      "largest_win_id": "scored_0893",
+      "passed": false
+    },
+    {
+      "id": "G4_dual_replay",
+      "description": "A-zero, B-zero, A-after, B-after each 100/100 under src/verify.py and replay.cjs; shared fields equal; score equals CSV length sum",
+      "observed": true,
+      "threshold": true,
+      "passed": true
+    },
+    {
+      "id": "G5_cpu_budget",
+      "description": "both after arms: seed 20261232, budget 3.0 CPU s, 8 shards, 100 puzzle log lines, no shard/summary accounting gap, measured child CPU in [290,330] s, per-puzzle log <= 6.0 s, reported sum within 2% of measured, optimizer never longer than input",
+      "observed": {
+        "A": 300.821,
+        "B": 305.636
+      },
+      "threshold": {
+        "low": 290.0,
+        "high": 330.0,
+        "per_puzzle_max": 6.0,
+        "report_rel_tol": 0.02
+      },
+      "passed": false
+    }
+  ]
+}

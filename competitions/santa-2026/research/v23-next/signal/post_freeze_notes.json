@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-23T18:59:54Z",
+  "freeze_json_sha256": "48e199d68857c7a9b44284ab9138324734902e3a766611a3b25900618887e53e",
+  "purpose": "Transparent record of post-freeze execution deviations and one analysis-code bugfix; freeze.json itself was not modified.",
+  "freeze_unchanged": true,
+  "deviations": [
+    {
+      "id": "D1_B_zero_worker_count_and_pause",
+      "frozen_text": "arms.B_zero.definition: \"... run unchanged via research/v23-next/signal/run_b.py (8 processes)\"",
+      "what_happened": "B-zero started 2026-12-23T18:06:01Z with --jobs 8. At the lead request (loadavg ~268 on 10 cores) the job was killed after 20/100 puzzles (18:16Z), keeping B-zero.json.partial.jsonl. It was resumed at 2026-12-23T18:39:34Z with --jobs 4 (lead coordination: 4-6 workers) and finished 2026-12-23T18:55:54Z; 100/100, 0 errors, B_zero=13214.",
+      "why": "machine-wide CPU starvation; lead asked all non-lead-pass1 CPU work to pause, then resume with 4-6 workers",
+      "impact": "The number of concurrent chain workers only changes wall time, not any per-puzzle result: chain.search_v19_compilechoice is deterministic per puzzle and there is no cross-puzzle state. Only completed partial records were reused; the first 20 equal a subset of the final 100.",
+      "evidence": {
+        "log": "experiments/v23-next/signal/B-zero.log (START/RESUME/END lines)",
+        "checkpoint": "experiments/v23-next/signal/B-zero.json.partial.jsonl",
+        "records_before_pause": 20,
+        "completed_ids_steps_before_pause": 3601,
+        "resumed_jobs": 4,
+        "resumed_wall_seconds": 979.5,
+        "worker_seconds_sum_all_100": 7965.1,
+        "errors": 0
+      }
+    },
+    {
+      "id": "D2_analyze_py_assert_bugfix",
+      "what_happened": "First analyze.py run failed on an analysis-only assertion: line 81 had \"assert list(v19) >= ids\" (lexicographic list comparison) and was fixed to \"assert set(ids) <= set(v19)\". No output file was written by the failed run.",
+      "why": "typo in the analysis script; the intended check is membership of cohort ids in the v19 table",
+      "impact": "No change to cohort, arms, thresholds, data, gate definitions or any observed number",
+      "frozen_sha256": "898e987444b245f49964b5312ad733f0ffa954db4bb57f69dc1816b83b1a3f53",
+      "current_sha256": "248cfe125d50495055cbe71fdb61db4a1055ef65eefea344e878c4e812b86d86"
+    }
+  ],
+  "code_hashes_unchanged_other_than_D2": [
+    {
+      "path": "research/v23-next/signal/build_cohort.py",
+      "frozen_sha256": "1e9ecf880e20e3ca174eb75967eecd8ecdb0d25fffdf93c30ccbdb18c85c3699",
+      "current_sha256": "1e9ecf880e20e3ca174eb75967eecd8ecdb0d25fffdf93c30ccbdb18c85c3699"
+    },
+    {
+      "path": "research/v23-next/signal/run_b.py",
+      "frozen_sha256": "b32b3b3160f0b9409c278f6770dd21ebe6235f9f2c330869a787bd3b4ea022f4",
+      "current_sha256": "b32b3b3160f0b9409c278f6770dd21ebe6235f9f2c330869a787bd3b4ea022f4"
+    },
+    {
+      "path": "research/v23-next/signal/run_after.py",
+      "frozen_sha256": "b4f715fc8273f2736b172ac331a4282d1d14afc9098e7057db451068f85266f1",
+      "current_sha256": "b4f715fc8273f2736b172ac331a4282d1d14afc9098e7057db451068f85266f1"
+    },
+    {
+      "path": "research/v23-next/signal/validate.py",
+      "frozen_sha256": "f910554e17dde7447f5e66cf1ae14df457a0a467ff8587035395175b792d753d",
+      "current_sha256": "f910554e17dde7447f5e66cf1ae14df457a0a467ff8587035395175b792d753d"
+    },
+    {
+      "path": "research/v23-next/signal/cohort.json",
+      "frozen_sha256": "d5001264180362c1b7b684dabcc554e036f6f99724038e23e51379ebe9615ef0",
+      "current_sha256": "d5001264180362c1b7b684dabcc554e036f6f99724038e23e51379ebe9615ef0"
+    },
+    {
+      "path": "research/v23-next/signal/subset_puzzles.csv",
+      "frozen_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6",
+      "current_sha256": "4c8f1a4aed27791a3b68663115fd41a08cfeb79622bf902f6b4099c090e0b6f6"
+    },
+    {
+      "path": "research/v23-next/signal/subset_ids.txt",
+      "frozen_sha256": "2e65229f7fba5f99cd6880ed07f75a3f342cfaa9c9e2bcffc67d1db5e41f767e",
+      "current_sha256": "2e65229f7fba5f99cd6880ed07f75a3f342cfaa9c9e2bcffc67d1db5e41f767e"
+    }
+  ],
+  "code_hashes_changed": [
+    {
+      "path": "research/v23-next/signal/analyze.py",
+      "frozen_sha256": "898e987444b245f49964b5312ad733f0ffa954db4bb57f69dc1816b83b1a3f53",
+      "current_sha256": "248cfe125d50495055cbe71fdb61db4a1055ef65eefea344e878c4e812b86d86"
+    }
+  ],
+  "post_freeze_observations_not_in_design": [
+    "The preregistered decision was NOT CONFIRMED: G3 (sum excluding largest win 2 < 4) and G5 (B per-puzzle CPU 8.3 s for scored_0104 > 6.0 s) failed; G1 (+11>=8), G2 (24>=5) and G4 (dual replay) passed.",
+    "The bare delta (secondary) was +5 (B slightly shorter), not negative as in v22 (-9 dev, -10 holdout).",
+    "The cohort has 15/100 ids overlapping the concurrent v23 gap200 top200 list (selected from earlier candidate gaps, independent of this study); variants uses the full 1000. Neither was used in the selection or the gate."
+  ]
+}

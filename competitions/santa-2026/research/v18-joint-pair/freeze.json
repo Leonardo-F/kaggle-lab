@@ -1,0 +1,90 @@
+{
+  "base": "cef35dd2d8768b3bb8cf4933d5ec591423ba3e68",
+  "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "selection": "exclude V18 P1 dev/check, previous cone dev and diagnostics; stratum minimum bit sums 1400/1400/800; SHA256(santa-joint-pair-v1|id) first 2 dev, next 2 check per stratum",
+  "samples": {
+    "dev": {
+      "rows": [
+        {
+          "id": "scored_0728",
+          "stratum": "independent",
+          "bit_sum": 1723
+        },
+        {
+          "id": "scored_0352",
+          "stratum": "independent",
+          "bit_sum": 1522
+        },
+        {
+          "id": "scored_0594",
+          "stratum": "bands",
+          "bit_sum": 1554
+        },
+        {
+          "id": "scored_0170",
+          "stratum": "bands",
+          "bit_sum": 1660
+        },
+        {
+          "id": "scored_0553",
+          "stratum": "compact",
+          "bit_sum": 1361
+        },
+        {
+          "id": "scored_0617",
+          "stratum": "compact",
+          "bit_sum": 865
+        }
+      ],
+      "subset_sha256": "435d1a8876779c119501c48c42ce0ad93e33bcf152a8e855f3ba314bf96bb325"
+    },
+    "check": {
+      "rows": [
+        {
+          "id": "scored_0941",
+          "stratum": "independent",
+          "bit_sum": 1584
+        },
+        {
+          "id": "scored_0511",
+          "stratum": "independent",
+          "bit_sum": 1656
+        },
+        {
+          "id": "scored_0939",
+          "stratum": "bands",
+          "bit_sum": 1701
+        },
+        {
+          "id": "scored_0820",
+          "stratum": "bands",
+          "bit_sum": 1563
+        },
+        {
+          "id": "scored_0499",
+          "stratum": "compact",
+          "bit_sum": 1314
+        },
+        {
+          "id": "scored_0164",
+          "stratum": "compact",
+          "bit_sum": 889
+        }
+      ],
+      "subset_sha256": "6a3e0555298fa668c5817372cf626a9f4c7b73c6b77dd65c6650aa4f5a9c1f49"
+    }
+  },
+  "arm_cpu_seconds": 150,
+  "puzzle_arm_cpu_seconds": 40,
+  "thresholds": {
+    "net_steps": 6,
+    "wins": 3,
+    "excluding_best": 1,
+    "main_net": 1,
+    "compact_min": -2,
+    "max_B_A_cpu_ratio": 1.1,
+    "winning_puzzles_with_retained_pair_share": 2
+  },
+  "protocol": "fixed right-first V18 raw+hub1+hub12 8 attempts polish 0 same Bloom and scheduler; pair first two ranked missing original targets in one active todo stage; one beam/refine per goal against same prefix; 4 shortest distinct already-scored value sets + original winner, strict minimum union with newly shared nonoriginal value, stable ties, otherwise original winner union; no parameter sweep; stop on any dev gate failure; identical gate for untouched check; alternate AB/BA",
+  "note": "Both arms use identical limits, not equalized elapsed work. No wasted delay or extra attempts to spend slack. All output CSVs must pass both independent replays. Pair retention is measured from final selected graph, not merely proposed."
+}

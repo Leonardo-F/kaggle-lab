@@ -1,0 +1,16 @@
+{
+  "improved": 41,
+  "input": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass3-top200.csv",
+  "input_score": 131686,
+  "invalid_candidates": [],
+  "log_dir": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass4-var.v21",
+  "missing_from_shards": [],
+  "output": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v18-src/v17f/merged-H-r27-v21-pass4-var.csv",
+  "puzzles": 1000,
+  "saved": 44,
+  "score": 131642,
+  "seed": 20261224,
+  "shards": 8,
+  "temp_mode": "multi",
+  "time": 10.0
+}

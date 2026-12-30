@@ -1,0 +1,706 @@
+{
+  "scored_0466": {
+    "input_length": 183,
+    "input_program_sha256": "55b98cc500356f7c5dd90a21c3066cce99a844d55f56a27a58514e79957bdcbf",
+    "plan": {
+      "topk": {
+        "U": 274,
+        "chosen": [
+          5,
+          2,
+          3,
+          4
+        ],
+        "jaccard": [
+          0.7815533980582524,
+          0.6299559471365639,
+          0.6283185840707964,
+          0.611353711790393
+        ]
+      },
+      "k1": {
+        "U": 208,
+        "chosen": 5
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 20.3402,
+        "wall_seconds": 20.398,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 20.384,
+        "nodes": null,
+        "n_x": 206,
+        "n_z": 653,
+        "universe_size": 208,
+        "program_sha256": "55b98cc500356f7c5dd90a21c3066cce99a844d55f56a27a58514e79957bdcbf"
+      },
+      "topk-union": {
+        "length": 183,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.0807,
+        "wall_seconds": 30.024,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.006,
+        "nodes": null,
+        "n_x": 272,
+        "n_z": 1088,
+        "universe_size": 274,
+        "program_sha256": "55b98cc500356f7c5dd90a21c3066cce99a844d55f56a27a58514e79957bdcbf"
+      }
+    }
+  },
+  "scored_0849": {
+    "input_length": 189,
+    "input_program_sha256": "d7ab318022c82ad1e98dc7b745b9c465b052abe21a50bf1938dbc810cbb79f30",
+    "plan": {
+      "topk": {
+        "U": 282,
+        "chosen": [
+          5,
+          6,
+          4
+        ],
+        "jaccard": [
+          0.8047619047619048,
+          0.7397260273972602,
+          0.5726141078838174
+        ]
+      },
+      "k1": {
+        "U": 212,
+        "chosen": 5
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 189,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 12.0191,
+        "wall_seconds": 12.11,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 12.098,
+        "nodes": null,
+        "n_x": 210,
+        "n_z": 689,
+        "universe_size": 212,
+        "program_sha256": "d7ab318022c82ad1e98dc7b745b9c465b052abe21a50bf1938dbc810cbb79f30"
+      },
+      "topk-union": {
+        "length": 189,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.755,
+        "wall_seconds": 30.027,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.008,
+        "nodes": null,
+        "n_x": 280,
+        "n_z": 1038,
+        "universe_size": 282,
+        "program_sha256": "d7ab318022c82ad1e98dc7b745b9c465b052abe21a50bf1938dbc810cbb79f30"
+      }
+    }
+  },
+  "scored_0751": {
+    "input_length": 200,
+    "input_program_sha256": "7e54f29c8b0366ea69f439ab14176e753560ad13533c7a5e4afb433ad3ee8732",
+    "plan": {
+      "topk": {
+        "U": 292,
+        "chosen": [
+          5,
+          6,
+          1,
+          0
+        ],
+        "jaccard": [
+          0.7510917030567685,
+          0.6584362139917695,
+          0.6463414634146342,
+          0.6290322580645161
+        ]
+      },
+      "k1": {
+        "U": 234,
+        "chosen": 5
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 200,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 13.3695,
+        "wall_seconds": 13.294,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 13.283,
+        "nodes": null,
+        "n_x": 229,
+        "n_z": 709,
+        "universe_size": 234,
+        "program_sha256": "7e54f29c8b0366ea69f439ab14176e753560ad13533c7a5e4afb433ad3ee8732"
+      },
+      "topk-union": {
+        "length": 200,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.8555,
+        "wall_seconds": 30.026,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.006,
+        "nodes": null,
+        "n_x": 287,
+        "n_z": 1006,
+        "universe_size": 292,
+        "program_sha256": "7e54f29c8b0366ea69f439ab14176e753560ad13533c7a5e4afb433ad3ee8732"
+      }
+    }
+  },
+  "scored_0740": {
+    "input_length": 129,
+    "input_program_sha256": "727ac54b3f20d532dcb18948db8f8042e3af3678d53e52a94d49b4b1de2ec19b",
+    "plan": {
+      "topk": {
+        "U": 233,
+        "chosen": [
+          7,
+          9,
+          11,
+          13
+        ],
+        "jaccard": [
+          0.5595238095238095,
+          0.4858757062146893,
+          0.42473118279569894,
+          0.4148936170212766
+        ]
+      },
+      "k1": {
+        "U": 171,
+        "chosen": 7
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 129,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 19.2016,
+        "wall_seconds": 19.307,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 19.3,
+        "nodes": null,
+        "n_x": 168,
+        "n_z": 567,
+        "universe_size": 171,
+        "program_sha256": "727ac54b3f20d532dcb18948db8f8042e3af3678d53e52a94d49b4b1de2ec19b"
+      },
+      "topk-union": {
+        "length": 129,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 31.6865,
+        "wall_seconds": 30.019,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.006,
+        "nodes": null,
+        "n_x": 230,
+        "n_z": 911,
+        "universe_size": 233,
+        "program_sha256": "727ac54b3f20d532dcb18948db8f8042e3af3678d53e52a94d49b4b1de2ec19b"
+      }
+    }
+  },
+  "scored_0382": {
+    "input_length": 142,
+    "input_program_sha256": "ab01a8545e6760b618cb7c087177e25d805600294eafeabfe76676828f0d7329",
+    "plan": {
+      "topk": {
+        "U": 231,
+        "chosen": [
+          4,
+          5,
+          6
+        ],
+        "jaccard": [
+          0.5977653631284916,
+          0.5513513513513514,
+          0.49230769230769234
+        ]
+      },
+      "k1": {
+        "U": 184,
+        "chosen": 4
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 142,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 20.9596,
+        "wall_seconds": 21.021,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 21.013,
+        "nodes": null,
+        "n_x": 179,
+        "n_z": 552,
+        "universe_size": 184,
+        "program_sha256": "ab01a8545e6760b618cb7c087177e25d805600294eafeabfe76676828f0d7329"
+      },
+      "topk-union": {
+        "length": 142,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 31.702,
+        "wall_seconds": 30.016,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.004,
+        "nodes": null,
+        "n_x": 226,
+        "n_z": 779,
+        "universe_size": 231,
+        "program_sha256": "ab01a8545e6760b618cb7c087177e25d805600294eafeabfe76676828f0d7329"
+      }
+    }
+  },
+  "scored_0083": {
+    "input_length": 175,
+    "input_program_sha256": "06e55b279a7571cfcecf28e70816257055598a8abaeee4a106ee149061a0f3bf",
+    "plan": {
+      "topk": {
+        "U": 273,
+        "chosen": [
+          7,
+          8,
+          9
+        ],
+        "jaccard": [
+          0.6525821596244131,
+          0.5972850678733032,
+          0.5803571428571429
+        ]
+      },
+      "k1": {
+        "U": 215,
+        "chosen": 7
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 175,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 29.8498,
+        "wall_seconds": 30.017,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.007,
+        "nodes": null,
+        "n_x": 213,
+        "n_z": 707,
+        "universe_size": 215,
+        "program_sha256": "06e55b279a7571cfcecf28e70816257055598a8abaeee4a106ee149061a0f3bf"
+      },
+      "topk-union": {
+        "length": 175,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.996,
+        "wall_seconds": 30.02,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.004,
+        "nodes": null,
+        "n_x": 271,
+        "n_z": 1027,
+        "universe_size": 273,
+        "program_sha256": "06e55b279a7571cfcecf28e70816257055598a8abaeee4a106ee149061a0f3bf"
+      }
+    }
+  },
+  "scored_0244": {
+    "input_length": 179,
+    "input_program_sha256": "eb8f07e9e218ce949be3cd8b98b1b70aabd5f8e99b3467a5f14ec481288ac148",
+    "plan": {
+      "topk": {
+        "U": 295,
+        "chosen": [
+          7,
+          8,
+          9,
+          2
+        ],
+        "jaccard": [
+          0.8131313131313131,
+          0.7307692307692307,
+          0.6790697674418604,
+          0.5
+        ]
+      },
+      "k1": {
+        "U": 201,
+        "chosen": 7
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 179,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 4.7038,
+        "wall_seconds": 4.505,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 4.495,
+        "nodes": null,
+        "n_x": 198,
+        "n_z": 616,
+        "universe_size": 201,
+        "program_sha256": "eb8f07e9e218ce949be3cd8b98b1b70aabd5f8e99b3467a5f14ec481288ac148"
+      },
+      "topk-union": {
+        "length": 179,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 31.1025,
+        "wall_seconds": 30.037,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.017,
+        "nodes": null,
+        "n_x": 292,
+        "n_z": 1063,
+        "universe_size": 295,
+        "program_sha256": "eb8f07e9e218ce949be3cd8b98b1b70aabd5f8e99b3467a5f14ec481288ac148"
+      }
+    }
+  },
+  "scored_0948": {
+    "input_length": 124,
+    "input_program_sha256": "c12661375a66e1a2b5b0a9409a789973c3c93641aba653b86e4edec8ae5d775b",
+    "plan": {
+      "topk": {
+        "U": 292,
+        "chosen": [
+          4,
+          5,
+          6,
+          3,
+          2
+        ],
+        "jaccard": [
+          0.6824324324324325,
+          0.5493827160493827,
+          0.5426829268292683,
+          0.16666666666666666,
+          0.16589861751152074
+        ]
+      },
+      "k1": {
+        "U": 152,
+        "chosen": 4
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 124,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 13.1092,
+        "wall_seconds": 12.966,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 12.96,
+        "nodes": null,
+        "n_x": 148,
+        "n_z": 439,
+        "universe_size": 152,
+        "program_sha256": "c12661375a66e1a2b5b0a9409a789973c3c93641aba653b86e4edec8ae5d775b"
+      },
+      "topk-union": {
+        "length": 124,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.114,
+        "wall_seconds": 30.036,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.014,
+        "nodes": null,
+        "n_x": 288,
+        "n_z": 1087,
+        "universe_size": 292,
+        "program_sha256": "c12661375a66e1a2b5b0a9409a789973c3c93641aba653b86e4edec8ae5d775b"
+      }
+    }
+  },
+  "scored_0488": {
+    "input_length": 132,
+    "input_program_sha256": "9d7ed0ed2cbbce5c58eac56c95543cc4d74f0a01509ca4393754fd8c0e43a4e2",
+    "plan": {
+      "topk": {
+        "U": 250,
+        "chosen": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "jaccard": [
+          0.815068493150685,
+          0.66875,
+          0.36180904522613067,
+          0.35
+        ]
+      },
+      "k1": {
+        "U": 148,
+        "chosen": 0
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 132,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 7.1443,
+        "wall_seconds": 7.006,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 7.0,
+        "nodes": null,
+        "n_x": 146,
+        "n_z": 475,
+        "universe_size": 148,
+        "program_sha256": "9d7ed0ed2cbbce5c58eac56c95543cc4d74f0a01509ca4393754fd8c0e43a4e2"
+      },
+      "topk-union": {
+        "length": 132,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.3019,
+        "wall_seconds": 30.025,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.007,
+        "nodes": null,
+        "n_x": 248,
+        "n_z": 1123,
+        "universe_size": 250,
+        "program_sha256": "9d7ed0ed2cbbce5c58eac56c95543cc4d74f0a01509ca4393754fd8c0e43a4e2"
+      }
+    }
+  },
+  "scored_0516": {
+    "input_length": 148,
+    "input_program_sha256": "8218ffb76520559977f2ef79c9ed7adf2d454ad94949b1646207c0b8803f9a62",
+    "plan": {
+      "topk": {
+        "U": 247,
+        "chosen": [
+          4,
+          5,
+          11
+        ],
+        "jaccard": [
+          0.7678571428571429,
+          0.6464088397790055,
+          0.45454545454545453
+        ]
+      },
+      "k1": {
+        "U": 173,
+        "chosen": 4
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 148,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 9.3383,
+        "wall_seconds": 9.106,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 9.099,
+        "nodes": null,
+        "n_x": 168,
+        "n_z": 513,
+        "universe_size": 173,
+        "program_sha256": "8218ffb76520559977f2ef79c9ed7adf2d454ad94949b1646207c0b8803f9a62"
+      },
+      "topk-union": {
+        "length": 148,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 30.5569,
+        "wall_seconds": 30.022,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.008,
+        "nodes": null,
+        "n_x": 242,
+        "n_z": 878,
+        "universe_size": 247,
+        "program_sha256": "8218ffb76520559977f2ef79c9ed7adf2d454ad94949b1646207c0b8803f9a62"
+      }
+    }
+  },
+  "scored_0451": {
+    "input_length": 114,
+    "input_program_sha256": "e24defc94faf630fb30b664d477f0dac04f0aa94df627bb93af8b410ddb9cdeb",
+    "plan": {
+      "topk": {
+        "U": 232,
+        "chosen": [
+          0,
+          7,
+          8,
+          6,
+          9,
+          10
+        ],
+        "jaccard": [
+          0.6962962962962963,
+          0.6911764705882353,
+          0.6153846153846154,
+          0.6083916083916084,
+          0.5821917808219178,
+          0.4716981132075472
+        ]
+      },
+      "k1": {
+        "U": 140,
+        "chosen": 0
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 114,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 10.2949,
+        "wall_seconds": 10.137,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 10.131,
+        "nodes": null,
+        "n_x": 135,
+        "n_z": 401,
+        "universe_size": 140,
+        "program_sha256": "e24defc94faf630fb30b664d477f0dac04f0aa94df627bb93af8b410ddb9cdeb"
+      },
+      "topk-union": {
+        "length": 114,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 31.4065,
+        "wall_seconds": 30.029,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.016,
+        "nodes": null,
+        "n_x": 227,
+        "n_z": 897,
+        "universe_size": 232,
+        "program_sha256": "e24defc94faf630fb30b664d477f0dac04f0aa94df627bb93af8b410ddb9cdeb"
+      }
+    }
+  },
+  "scored_0391": {
+    "input_length": 190,
+    "input_program_sha256": "cdde65b865c63034e1ccfaa52cc1567e549466d09d35c541b6814da1d707bbd5",
+    "plan": {
+      "topk": {
+        "U": 275,
+        "chosen": [
+          3,
+          4,
+          5
+        ],
+        "jaccard": [
+          0.8405797101449275,
+          0.7363636363636363,
+          0.6
+        ]
+      },
+      "k1": {
+        "U": 210,
+        "chosen": 3
+      }
+    },
+    "arms": {
+      "k1-union": {
+        "length": 190,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 11.3428,
+        "wall_seconds": 11.203,
+        "status": "infeasible",
+        "result": "infeasible",
+        "objective": null,
+        "bound": null,
+        "solve_s": 11.193,
+        "nodes": null,
+        "n_x": 207,
+        "n_z": 642,
+        "universe_size": 210,
+        "program_sha256": "cdde65b865c63034e1ccfaa52cc1567e549466d09d35c541b6814da1d707bbd5"
+      },
+      "topk-union": {
+        "length": 190,
+        "saved_vs_baseline": 0,
+        "cpu_seconds": 31.0059,
+        "wall_seconds": 30.025,
+        "status": "time_limit",
+        "result": "no_feasible_solution",
+        "objective": null,
+        "bound": null,
+        "solve_s": 30.006,
+        "nodes": null,
+        "n_x": 272,
+        "n_z": 965,
+        "universe_size": 275,
+        "program_sha256": "cdde65b865c63034e1ccfaa52cc1567e549466d09d35c541b6814da1d707bbd5"
+      }
+    }
+  }
+}

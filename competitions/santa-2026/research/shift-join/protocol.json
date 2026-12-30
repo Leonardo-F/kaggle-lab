@@ -1,0 +1,14 @@
+{
+  "parent": "0e7ae4106ecdc648f21fd6860fe8094bf71c4e71",
+  "puzzles": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "input": "3f91ff016476ebcc02f3d59f40c070f87ec2c27c496c81150eed3f9b8f4831e6",
+  "rule": "Unique outputs. Terminal original target of greatest private cost (including target), breaking ties by smaller value. Cost 8: all 5 independent, 3 bands with smallest selected target. Fixed 8-case mechanism probe, not a random validation panel.",
+  "ids": ["scored_0058","scored_0993","scored_0405","scored_0264","scored_0610","scored_0681","scored_0774","scored_0780"],
+  "seed": 20261225,
+  "target_cpu_s": 60,
+  "hard_cpu_s": 64,
+  "join_cpu_s": 55,
+  "control": "v21.6 --cpu --multi-temp --threads 1, one process per row. Alternate AB and BA. No variants.",
+  "treatment": "One fixed private cone. Use already paid values outside it. Match shifted products by exact divisibility with composite offsets and bounded quotient synthesis. Keep strictly shorter schedulable program only. Give unused budget to same v21. Record the intermediate result separately.",
+  "evidence": "At least one pure rewrite strictly shorter than both input and A, verified by both engines with recorded programs and arithmetic witness. Also report paired sum, losses, actual CPU and leave-best-out. No parameter or seed retries, no search on more IDs."
+}

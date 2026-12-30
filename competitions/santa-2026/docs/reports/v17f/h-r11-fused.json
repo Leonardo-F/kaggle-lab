@@ -1,0 +1,36 @@
+{
+  "kind": "santa-fusion-candidate",
+  "description": "Current fused best 132,271 strict-shortest fused with new from-scratch R11 133,987.",
+  "base": "experiments/v18-src/v17f/h-plus-r09-fused.csv",
+  "candidate": "experiments/v18-src/v17f/r11.csv",
+  "score": 132210,
+  "max_steps": 292,
+  "wins": 50,
+  "saved": 61,
+  "origin_counts": {
+    "base": 950,
+    "r11": 50
+  },
+  "submission_sha256": "eb2e388da5e348937b92abf3a70d2e563c367bcfe3c5044a8ae48574942818a1",
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "validation": {
+    "python": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 132210,
+      "max_steps": 292,
+      "submission_sha256": "eb2e388da5e348937b92abf3a70d2e563c367bcfe3c5044a8ae48574942818a1",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+    },
+    "bigint": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 132210,
+      "max_steps": 292,
+      "submission_sha256": "eb2e388da5e348937b92abf3a70d2e563c367bcfe3c5044a8ae48574942818a1",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "note": "研究候选，未改 submissions/latest.json；全量 Python+BigInt 一致。"
+}

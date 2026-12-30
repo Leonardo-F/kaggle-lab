@@ -1,0 +1,320 @@
+[
+  {
+    "id": "scored_0312",
+    "same_plain_NN_RR_right": true,
+    "native_vs_right": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 456,
+      "rescue_arg_draws_B": 456
+    },
+    "constructor_only": {
+      "event": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@draw constructor.noise 400149779502442665 9457262917755107636 0.80423438159989613"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@draw constructor.pressure 400149779502442665 9457262917755107636 0.80423438159989613"
+        }
+      },
+      "parameters": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@params 0.76638671859504737 0.66666766040793457 0.18473246568275936 13535930581661140109"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@params 0.87892955097353542 0.55249377248772913 0.18473246568275936 13535930581661140109"
+        }
+      },
+      "append": {
+        "index": 29,
+        "a": {
+          "attempt": 0,
+          "event": "@append 6143 + 4095 2048"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@append 6145 + 4097 2048"
+        }
+      },
+      "rescue": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@rescue 265 8613381929305106405"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@rescue 271 6671633666966923238"
+        }
+      },
+      "rescue_arg_draws_A": 456,
+      "rescue_arg_draws_B": 238
+    },
+    "rescue_only_right": {
+      "event": {
+        "index": 269,
+        "a": {
+          "attempt": 0,
+          "event": "@draw rescue.mode 6781861447858138911 9393700476878655262 2"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@draw rescue.block 6781861447858138911 9393700476878655262 7"
+        }
+      },
+      "parameters": {
+        "index": 1,
+        "a": {
+          "attempt": 1,
+          "event": "@params 0.99600251246562244 0.23194215433760004 0.1619058960337327 6745096998526544019"
+        },
+        "b": {
+          "attempt": 1,
+          "event": "@params 0.72566404596453438 0.21691519190963776 0.17603989084741881 11194400753330549313"
+        }
+      },
+      "append": {
+        "index": 268,
+        "a": {
+          "attempt": 1,
+          "event": "@append 9 * 3 3"
+        },
+        "b": {
+          "attempt": 1,
+          "event": "@append 6 + 3 3"
+        }
+      },
+      "rescue": {
+        "index": 1,
+        "a": {
+          "attempt": 1,
+          "event": "@rescue 273 2903604336657594144"
+        },
+        "b": {
+          "attempt": 1,
+          "event": "@rescue 270 11458052744149693968"
+        }
+      },
+      "rescue_arg_draws_A": 456,
+      "rescue_arg_draws_B": 428
+    },
+    "rescue_only_left": {
+      "event": {
+        "index": 1102,
+        "a": {
+          "attempt": 3,
+          "event": "@draw rescue.mode 12303270259090562886 3433303049569716653 2"
+        },
+        "b": {
+          "attempt": 3,
+          "event": "@draw rescue.block 12303270259090562886 3433303049569716653 7"
+        }
+      },
+      "parameters": {
+        "index": 4,
+        "a": {
+          "attempt": 4,
+          "event": "@params 0.69114893342180217 0.17991049179389262 0.17982876468894685 15108765267372930817"
+        },
+        "b": {
+          "attempt": 4,
+          "event": "@params 0.98340259635193128 0.69412190023962361 0.18791596830423218 10842053613614462846"
+        }
+      },
+      "append": {
+        "index": 1088,
+        "a": {
+          "attempt": 4,
+          "event": "@append 4 + 2 2"
+        },
+        "b": {
+          "attempt": 4,
+          "event": "@append 3 + 2 1"
+        }
+      },
+      "rescue": {
+        "index": 4,
+        "a": {
+          "attempt": 4,
+          "event": "@rescue 268 11745280489059709207"
+        },
+        "b": {
+          "attempt": 4,
+          "event": "@rescue 270 18126361781132860491"
+        }
+      },
+      "rescue_arg_draws_A": 238,
+      "rescue_arg_draws_B": 408
+    }
+  },
+  {
+    "id": "scored_0681",
+    "same_plain_NN_RR_right": true,
+    "native_vs_right": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 2,
+      "rescue_arg_draws_B": 2
+    },
+    "constructor_only": {
+      "event": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@draw constructor.noise 11400714820500134575 181059145762686746 0.91820600257455876"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@draw constructor.pressure 11400714820500134575 181059145762686746 0.91820600257455876"
+        }
+      },
+      "parameters": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@params 0.70762689256786171 0.70928772159622644 0.14622702061204529 1601207040873707114"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@params 0.90073891872366718 0.5304535823630685 0.14622702061204529 1601207040873707114"
+        }
+      },
+      "append": {
+        "index": 19,
+        "a": {
+          "attempt": 0,
+          "event": "@append 1611 + 1517 94"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@append 713 - 754 41"
+        }
+      },
+      "rescue": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@rescue 205 10354732588499194185"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@rescue 201 17349703920857000861"
+        }
+      },
+      "rescue_arg_draws_A": 2,
+      "rescue_arg_draws_B": 0
+    },
+    "rescue_only_right": {
+      "event": {
+        "index": 1684,
+        "a": {
+          "attempt": 7,
+          "event": "@draw rescue.mode 12787304572320940563 9300256423922172045 4"
+        },
+        "b": {
+          "attempt": 7,
+          "event": "@draw rescue.block 12787304572320940563 9300256423922172045 15"
+        }
+      },
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 2,
+      "rescue_arg_draws_B": 2
+    },
+    "rescue_only_left": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 0,
+      "rescue_arg_draws_B": 0
+    }
+  },
+  {
+    "id": "scored_0027",
+    "same_plain_NN_RR_right": true,
+    "native_vs_right": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 0,
+      "rescue_arg_draws_B": 0
+    },
+    "constructor_only": {
+      "event": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@draw constructor.noise 11400714821187269779 204189117764243377 0.9176479630955543"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@draw constructor.pressure 11400714821187269779 204189117764243377 0.9176479630955543"
+        }
+      },
+      "parameters": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@params 0.50902856332763669 0.76729469638115466 0.17755330124576346 2663769961317651948"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@params 0.71117694080968819 0.51849669332632198 0.17755330124576346 2663769961317651948"
+        }
+      },
+      "append": {
+        "index": 7,
+        "a": {
+          "attempt": 0,
+          "event": "@append 57 + 34 23"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@append 14 / 42 3"
+        }
+      },
+      "rescue": {
+        "index": 0,
+        "a": {
+          "attempt": 0,
+          "event": "@rescue 119 7335074148452271652"
+        },
+        "b": {
+          "attempt": 0,
+          "event": "@rescue 123 10599472585558175852"
+        }
+      },
+      "rescue_arg_draws_A": 0,
+      "rescue_arg_draws_B": 0
+    },
+    "rescue_only_right": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 0,
+      "rescue_arg_draws_B": 0
+    },
+    "rescue_only_left": {
+      "event": null,
+      "parameters": null,
+      "append": null,
+      "rescue": null,
+      "rescue_arg_draws_A": 0,
+      "rescue_arg_draws_B": 0
+    }
+  }
+]

@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "scored_0729",
+    "before": 290,
+    "after": 290,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 290
+  },
+  {
+    "id": "scored_0771",
+    "before": 269,
+    "after": 269,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 269
+  },
+  {
+    "id": "scored_0067",
+    "before": 270,
+    "after": 270,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 270
+  },
+  {
+    "id": "scored_0774",
+    "before": 285,
+    "after": 285,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 285
+  },
+  {
+    "id": "scored_0321",
+    "before": 281,
+    "after": 281,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 281
+  },
+  {
+    "id": "scored_0257",
+    "before": 197,
+    "after": 197,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 197
+  },
+  {
+    "id": "scored_0802",
+    "before": 178,
+    "after": 178,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 178
+  },
+  {
+    "id": "scored_0719",
+    "before": 257,
+    "after": 257,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 257
+  },
+  {
+    "id": "scored_0682",
+    "before": 269,
+    "after": 269,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 269
+  },
+  {
+    "id": "scored_0386",
+    "before": 190,
+    "after": 190,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 190
+  },
+  {
+    "id": "scored_0612",
+    "before": 265,
+    "after": 265,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 265
+  },
+  {
+    "id": "scored_0484",
+    "before": 133,
+    "after": 133,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 133
+  },
+  {
+    "id": "scored_0450",
+    "before": 280,
+    "after": 280,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 280
+  },
+  {
+    "id": "scored_0405",
+    "before": 280,
+    "after": 280,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 280
+  },
+  {
+    "id": "scored_0375",
+    "before": 208,
+    "after": 208,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 208
+  },
+  {
+    "id": "scored_0306",
+    "before": 270,
+    "after": 270,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 270
+  },
+  {
+    "id": "scored_0269",
+    "before": 285,
+    "after": 285,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 285
+  },
+  {
+    "id": "scored_0255",
+    "before": 277,
+    "after": 277,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 277
+  },
+  {
+    "id": "scored_0218",
+    "before": 290,
+    "after": 290,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 290
+  },
+  {
+    "id": "scored_0183",
+    "before": 287,
+    "after": 287,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 287
+  },
+  {
+    "id": "scored_0992",
+    "before": 263,
+    "after": 263,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 263
+  },
+  {
+    "id": "scored_0728",
+    "before": 263,
+    "after": 263,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 263
+  },
+  {
+    "id": "scored_0628",
+    "before": 213,
+    "after": 213,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 213
+  },
+  {
+    "id": "scored_0610",
+    "before": 278,
+    "after": 278,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 278
+  },
+  {
+    "id": "scored_0979",
+    "before": 179,
+    "after": 179,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 179
+  },
+  {
+    "id": "scored_0781",
+    "before": 252,
+    "after": 252,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 252
+  },
+  {
+    "id": "scored_0690",
+    "before": 271,
+    "after": 271,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 271
+  },
+  {
+    "id": "scored_0658",
+    "before": 175,
+    "after": 174,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-03",
+    "shard": 3,
+    "candidate_len": 174
+  },
+  {
+    "id": "scored_0655",
+    "before": 266,
+    "after": 266,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 266
+  },
+  {
+    "id": "scored_0636",
+    "before": 256,
+    "after": 256,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 256
+  },
+  {
+    "id": "scored_0470",
+    "before": 263,
+    "after": 263,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 263
+  },
+  {
+    "id": "scored_0294",
+    "before": 157,
+    "after": 156,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-07",
+    "shard": 7,
+    "candidate_len": 156
+  },
+  {
+    "id": "scored_0145",
+    "before": 225,
+    "after": 225,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 225
+  },
+  {
+    "id": "scored_0058",
+    "before": 271,
+    "after": 271,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 271
+  },
+  {
+    "id": "scored_0959",
+    "before": 236,
+    "after": 236,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 236
+  },
+  {
+    "id": "scored_0936",
+    "before": 151,
+    "after": 151,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 151
+  },
+  {
+    "id": "scored_0780",
+    "before": 267,
+    "after": 267,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 267
+  },
+  {
+    "id": "scored_0572",
+    "before": 230,
+    "after": 230,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 230
+  },
+  {
+    "id": "scored_0514",
+    "before": 215,
+    "after": 215,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 215
+  },
+  {
+    "id": "scored_0370",
+    "before": 270,
+    "after": 270,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 270
+  },
+  {
+    "id": "scored_0279",
+    "before": 266,
+    "after": 266,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 266
+  },
+  {
+    "id": "scored_0249",
+    "before": 260,
+    "after": 260,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 260
+  },
+  {
+    "id": "scored_0230",
+    "before": 214,
+    "after": 214,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 214
+  },
+  {
+    "id": "scored_0165",
+    "before": 246,
+    "after": 246,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 246
+  },
+  {
+    "id": "scored_0163",
+    "before": 256,
+    "after": 256,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 256
+  },
+  {
+    "id": "scored_0069",
+    "before": 283,
+    "after": 283,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 283
+  },
+  {
+    "id": "scored_0900",
+    "before": 167,
+    "after": 167,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 167
+  },
+  {
+    "id": "scored_0859",
+    "before": 223,
+    "after": 223,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 223
+  },
+  {
+    "id": "scored_0834",
+    "before": 217,
+    "after": 217,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 217
+  },
+  {
+    "id": "scored_0832",
+    "before": 184,
+    "after": 184,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 184
+  },
+  {
+    "id": "scored_0776",
+    "before": 222,
+    "after": 222,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 222
+  },
+  {
+    "id": "scored_0565",
+    "before": 219,
+    "after": 219,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 219
+  },
+  {
+    "id": "scored_0447",
+    "before": 229,
+    "after": 229,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 229
+  },
+  {
+    "id": "scored_0433",
+    "before": 130,
+    "after": 130,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 130
+  },
+  {
+    "id": "scored_0261",
+    "before": 173,
+    "after": 173,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 173
+  },
+  {
+    "id": "scored_0031",
+    "before": 249,
+    "after": 249,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 249
+  },
+  {
+    "id": "scored_0001",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0990",
+    "before": 182,
+    "after": 180,
+    "delta": 2,
+    "source": "v21.6:gap200-seed20261230-shard-01",
+    "shard": 1,
+    "candidate_len": 180
+  },
+  {
+    "id": "scored_0970",
+    "before": 232,
+    "after": 232,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 232
+  },
+  {
+    "id": "scored_0960",
+    "before": 118,
+    "after": 118,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 118
+  },
+  {
+    "id": "scored_0854",
+    "before": 164,
+    "after": 162,
+    "delta": 2,
+    "source": "v21.6:gap200-seed20261230-shard-04",
+    "shard": 4,
+    "candidate_len": 162
+  },
+  {
+    "id": "scored_0813",
+    "before": 224,
+    "after": 224,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 224
+  },
+  {
+    "id": "scored_0762",
+    "before": 275,
+    "after": 275,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 275
+  },
+  {
+    "id": "scored_0692",
+    "before": 198,
+    "after": 198,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 198
+  },
+  {
+    "id": "scored_0678",
+    "before": 165,
+    "after": 165,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 165
+  },
+  {
+    "id": "scored_0671",
+    "before": 184,
+    "after": 184,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 184
+  },
+  {
+    "id": "scored_0552",
+    "before": 223,
+    "after": 223,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 223
+  },
+  {
+    "id": "scored_0551",
+    "before": 177,
+    "after": 177,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 177
+  },
+  {
+    "id": "scored_0481",
+    "before": 185,
+    "after": 183,
+    "delta": 2,
+    "source": "v21.6:gap200-seed20261230-shard-04",
+    "shard": 4,
+    "candidate_len": 183
+  },
+  {
+    "id": "scored_0314",
+    "before": 185,
+    "after": 185,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 185
+  },
+  {
+    "id": "scored_0258",
+    "before": 278,
+    "after": 278,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 278
+  },
+  {
+    "id": "scored_0242",
+    "before": 165,
+    "after": 164,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-07",
+    "shard": 7,
+    "candidate_len": 164
+  },
+  {
+    "id": "scored_0231",
+    "before": 182,
+    "after": 181,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-00",
+    "shard": 0,
+    "candidate_len": 181
+  },
+  {
+    "id": "scored_0207",
+    "before": 224,
+    "after": 224,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 224
+  },
+  {
+    "id": "scored_0122",
+    "before": 163,
+    "after": 163,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 163
+  },
+  {
+    "id": "scored_0114",
+    "before": 173,
+    "after": 173,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 173
+  },
+  {
+    "id": "scored_0087",
+    "before": 247,
+    "after": 247,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 247
+  },
+  {
+    "id": "scored_0040",
+    "before": 179,
+    "after": 179,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 179
+  },
+  {
+    "id": "scored_0004",
+    "before": 217,
+    "after": 217,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 217
+  },
+  {
+    "id": "scored_0002",
+    "before": 250,
+    "after": 250,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 250
+  },
+  {
+    "id": "scored_0974",
+    "before": 235,
+    "after": 235,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 235
+  },
+  {
+    "id": "scored_0916",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0848",
+    "before": 255,
+    "after": 255,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 255
+  },
+  {
+    "id": "scored_0845",
+    "before": 214,
+    "after": 214,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 214
+  },
+  {
+    "id": "scored_0844",
+    "before": 254,
+    "after": 254,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 254
+  },
+  {
+    "id": "scored_0786",
+    "before": 247,
+    "after": 247,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 247
+  },
+  {
+    "id": "scored_0764",
+    "before": 197,
+    "after": 196,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-06",
+    "shard": 6,
+    "candidate_len": 196
+  },
+  {
+    "id": "scored_0661",
+    "before": 228,
+    "after": 228,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 228
+  },
+  {
+    "id": "scored_0581",
+    "before": 253,
+    "after": 253,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 253
+  },
+  {
+    "id": "scored_0544",
+    "before": 175,
+    "after": 175,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 175
+  },
+  {
+    "id": "scored_0482",
+    "before": 182,
+    "after": 182,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 182
+  },
+  {
+    "id": "scored_0448",
+    "before": 207,
+    "after": 207,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 207
+  },
+  {
+    "id": "scored_0411",
+    "before": 185,
+    "after": 184,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-04",
+    "shard": 4,
+    "candidate_len": 184
+  },
+  {
+    "id": "scored_0357",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0318",
+    "before": 186,
+    "after": 186,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 186
+  },
+  {
+    "id": "scored_0312",
+    "before": 253,
+    "after": 253,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 253
+  },
+  {
+    "id": "scored_0168",
+    "before": 276,
+    "after": 276,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 276
+  },
+  {
+    "id": "scored_0167",
+    "before": 253,
+    "after": 253,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 253
+  },
+  {
+    "id": "scored_0146",
+    "before": 264,
+    "after": 264,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 264
+  },
+  {
+    "id": "scored_0139",
+    "before": 182,
+    "after": 182,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 182
+  },
+  {
+    "id": "scored_0129",
+    "before": 275,
+    "after": 275,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 275
+  },
+  {
+    "id": "scored_0043",
+    "before": 215,
+    "after": 215,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 215
+  },
+  {
+    "id": "scored_0023",
+    "before": 165,
+    "after": 165,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 165
+  },
+  {
+    "id": "scored_0010",
+    "before": 183,
+    "after": 182,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-07",
+    "shard": 7,
+    "candidate_len": 182
+  },
+  {
+    "id": "scored_0977",
+    "before": 166,
+    "after": 166,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 166
+  },
+  {
+    "id": "scored_0956",
+    "before": 225,
+    "after": 225,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 225
+  },
+  {
+    "id": "scored_0946",
+    "before": 213,
+    "after": 213,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 213
+  },
+  {
+    "id": "scored_0921",
+    "before": 164,
+    "after": 164,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 164
+  },
+  {
+    "id": "scored_0918",
+    "before": 215,
+    "after": 215,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 215
+  },
+  {
+    "id": "scored_0856",
+    "before": 216,
+    "after": 214,
+    "delta": 2,
+    "source": "v21.6:gap200-seed20261230-shard-05",
+    "shard": 5,
+    "candidate_len": 214
+  },
+  {
+    "id": "scored_0787",
+    "before": 98,
+    "after": 98,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 98
+  },
+  {
+    "id": "scored_0677",
+    "before": 229,
+    "after": 229,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 229
+  },
+  {
+    "id": "scored_0638",
+    "before": 273,
+    "after": 273,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 273
+  },
+  {
+    "id": "scored_0585",
+    "before": 181,
+    "after": 179,
+    "delta": 2,
+    "source": "v21.6:gap200-seed20261230-shard-01",
+    "shard": 1,
+    "candidate_len": 179
+  },
+  {
+    "id": "scored_0538",
+    "before": 175,
+    "after": 175,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 175
+  },
+  {
+    "id": "scored_0518",
+    "before": 194,
+    "after": 194,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 194
+  },
+  {
+    "id": "scored_0511",
+    "before": 245,
+    "after": 245,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 245
+  },
+  {
+    "id": "scored_0452",
+    "before": 207,
+    "after": 207,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 207
+  },
+  {
+    "id": "scored_0446",
+    "before": 248,
+    "after": 248,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 248
+  },
+  {
+    "id": "scored_0444",
+    "before": 244,
+    "after": 244,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 244
+  },
+  {
+    "id": "scored_0410",
+    "before": 185,
+    "after": 185,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 185
+  },
+  {
+    "id": "scored_0398",
+    "before": 208,
+    "after": 208,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 208
+  },
+  {
+    "id": "scored_0352",
+    "before": 229,
+    "after": 229,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 229
+  },
+  {
+    "id": "scored_0343",
+    "before": 110,
+    "after": 110,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 110
+  },
+  {
+    "id": "scored_0317",
+    "before": 178,
+    "after": 178,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 178
+  },
+  {
+    "id": "scored_0285",
+    "before": 211,
+    "after": 211,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 211
+  },
+  {
+    "id": "scored_0115",
+    "before": 208,
+    "after": 208,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 208
+  },
+  {
+    "id": "scored_0075",
+    "before": 259,
+    "after": 259,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 259
+  },
+  {
+    "id": "scored_0054",
+    "before": 191,
+    "after": 191,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 191
+  },
+  {
+    "id": "scored_0020",
+    "before": 247,
+    "after": 247,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 247
+  },
+  {
+    "id": "scored_0941",
+    "before": 237,
+    "after": 237,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 237
+  },
+  {
+    "id": "scored_0837",
+    "before": 229,
+    "after": 229,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 229
+  },
+  {
+    "id": "scored_0799",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0795",
+    "before": 180,
+    "after": 180,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 180
+  },
+  {
+    "id": "scored_0748",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0745",
+    "before": 180,
+    "after": 180,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 180
+  },
+  {
+    "id": "scored_0744",
+    "before": 279,
+    "after": 279,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 279
+  },
+  {
+    "id": "scored_0710",
+    "before": 112,
+    "after": 112,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 112
+  },
+  {
+    "id": "scored_0694",
+    "before": 156,
+    "after": 155,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-02",
+    "shard": 2,
+    "candidate_len": 155
+  },
+  {
+    "id": "scored_0687",
+    "before": 230,
+    "after": 230,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 230
+  },
+  {
+    "id": "scored_0685",
+    "before": 178,
+    "after": 178,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 178
+  },
+  {
+    "id": "scored_0662",
+    "before": 164,
+    "after": 164,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 164
+  },
+  {
+    "id": "scored_0649",
+    "before": 117,
+    "after": 117,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 117
+  },
+  {
+    "id": "scored_0633",
+    "before": 166,
+    "after": 166,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 166
+  },
+  {
+    "id": "scored_0615",
+    "before": 112,
+    "after": 112,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 112
+  },
+  {
+    "id": "scored_0576",
+    "before": 163,
+    "after": 163,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 163
+  },
+  {
+    "id": "scored_0536",
+    "before": 249,
+    "after": 249,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 249
+  },
+  {
+    "id": "scored_0507",
+    "before": 167,
+    "after": 167,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 167
+  },
+  {
+    "id": "scored_0400",
+    "before": 222,
+    "after": 222,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 222
+  },
+  {
+    "id": "scored_0389",
+    "before": 175,
+    "after": 175,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 175
+  },
+  {
+    "id": "scored_0351",
+    "before": 155,
+    "after": 155,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 155
+  },
+  {
+    "id": "scored_0332",
+    "before": 140,
+    "after": 140,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 140
+  },
+  {
+    "id": "scored_0331",
+    "before": 250,
+    "after": 250,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 250
+  },
+  {
+    "id": "scored_0322",
+    "before": 180,
+    "after": 180,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 180
+  },
+  {
+    "id": "scored_0315",
+    "before": 229,
+    "after": 229,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 229
+  },
+  {
+    "id": "scored_0303",
+    "before": 203,
+    "after": 203,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 203
+  },
+  {
+    "id": "scored_0297",
+    "before": 120,
+    "after": 120,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 120
+  },
+  {
+    "id": "scored_0270",
+    "before": 115,
+    "after": 115,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 115
+  },
+  {
+    "id": "scored_0226",
+    "before": 118,
+    "after": 118,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 118
+  },
+  {
+    "id": "scored_0193",
+    "before": 123,
+    "after": 123,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 123
+  },
+  {
+    "id": "scored_0179",
+    "before": 212,
+    "after": 212,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 212
+  },
+  {
+    "id": "scored_0107",
+    "before": 246,
+    "after": 246,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 246
+  },
+  {
+    "id": "scored_0074",
+    "before": 211,
+    "after": 211,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 211
+  },
+  {
+    "id": "scored_0057",
+    "before": 216,
+    "after": 216,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 216
+  },
+  {
+    "id": "scored_0051",
+    "before": 284,
+    "after": 284,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 284
+  },
+  {
+    "id": "scored_0036",
+    "before": 234,
+    "after": 234,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 234
+  },
+  {
+    "id": "scored_0015",
+    "before": 223,
+    "after": 223,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 223
+  },
+  {
+    "id": "scored_0963",
+    "before": 116,
+    "after": 116,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 116
+  },
+  {
+    "id": "scored_0912",
+    "before": 212,
+    "after": 212,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 212
+  },
+  {
+    "id": "scored_0906",
+    "before": 207,
+    "after": 207,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 207
+  },
+  {
+    "id": "scored_0876",
+    "before": 201,
+    "after": 201,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 201
+  },
+  {
+    "id": "scored_0872",
+    "before": 105,
+    "after": 105,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 105
+  },
+  {
+    "id": "scored_0865",
+    "before": 233,
+    "after": 233,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 233
+  },
+  {
+    "id": "scored_0840",
+    "before": 230,
+    "after": 230,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 230
+  },
+  {
+    "id": "scored_0839",
+    "before": 175,
+    "after": 175,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 175
+  },
+  {
+    "id": "scored_0836",
+    "before": 185,
+    "after": 185,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 185
+  },
+  {
+    "id": "scored_0765",
+    "before": 186,
+    "after": 186,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 186
+  },
+  {
+    "id": "scored_0698",
+    "before": 216,
+    "after": 216,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 216
+  },
+  {
+    "id": "scored_0679",
+    "before": 112,
+    "after": 112,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 112
+  },
+  {
+    "id": "scored_0593",
+    "before": 229,
+    "after": 228,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-03",
+    "shard": 3,
+    "candidate_len": 228
+  },
+  {
+    "id": "scored_0463",
+    "before": 99,
+    "after": 99,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 99
+  },
+  {
+    "id": "scored_0460",
+    "before": 166,
+    "after": 166,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 166
+  },
+  {
+    "id": "scored_0458",
+    "before": 147,
+    "after": 147,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 147
+  },
+  {
+    "id": "scored_0428",
+    "before": 199,
+    "after": 199,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 199
+  },
+  {
+    "id": "scored_0415",
+    "before": 157,
+    "after": 156,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-00",
+    "shard": 0,
+    "candidate_len": 156
+  },
+  {
+    "id": "scored_0381",
+    "before": 200,
+    "after": 200,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 200
+  },
+  {
+    "id": "scored_0360",
+    "before": 124,
+    "after": 124,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 124
+  },
+  {
+    "id": "scored_0342",
+    "before": 203,
+    "after": 203,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 203
+  },
+  {
+    "id": "scored_0341",
+    "before": 119,
+    "after": 119,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 119
+  },
+  {
+    "id": "scored_0283",
+    "before": 214,
+    "after": 214,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 214
+  },
+  {
+    "id": "scored_0281",
+    "before": 183,
+    "after": 183,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 183
+  },
+  {
+    "id": "scored_0248",
+    "before": 176,
+    "after": 176,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 176
+  },
+  {
+    "id": "scored_0209",
+    "before": 220,
+    "after": 220,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 220
+  },
+  {
+    "id": "scored_0201",
+    "before": 148,
+    "after": 148,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 148
+  },
+  {
+    "id": "scored_0188",
+    "before": 95,
+    "after": 94,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-02",
+    "shard": 2,
+    "candidate_len": 94
+  },
+  {
+    "id": "scored_0155",
+    "before": 226,
+    "after": 226,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 226
+  },
+  {
+    "id": "scored_0144",
+    "before": 110,
+    "after": 109,
+    "delta": 1,
+    "source": "v21.6:gap200-seed20261230-shard-04",
+    "shard": 4,
+    "candidate_len": 109
+  },
+  {
+    "id": "scored_0108",
+    "before": 183,
+    "after": 183,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 183
+  },
+  {
+    "id": "scored_0104",
+    "before": 231,
+    "after": 231,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 231
+  },
+  {
+    "id": "scored_0096",
+    "before": 176,
+    "after": 176,
+    "delta": 0,
+    "source": "input:baseline-131503",
+    "shard": null,
+    "candidate_len": 176
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "status": "proposed preregistration for Sol, no draw or search in this Work",
+  "input_sha256": "3f91ff016476ebcc02f3d59f40c070f87ec2c27c496c81150eed3f9b8f4831e6",
+  "exclude_all_cost8": true,
+  "exclude_id_suffixes": [1,2,20,27,45,53,58,59,70,100,106,111,117,124,165,183,189,193,203,251,258,262,264,279,312,321,375,400,403,405,426,429,433,450,468,470,488,526,587,592,593,610,632,636,655,681,716,744,754,774,780,818,823,824,902,922,929,953,993],
+  "selection": "Use original stratum(row) and len(select(row, baseline_program)[1]). Sort by ascending SHA256 of UTF-8 string 'santa-shift-v1|' + full id within each stratum. Take first n, no substitutions. Interleave strata in listed order, skip exhausted strata. Alternate AB/BA after interleaving. Freeze IDs, inputs and hashes before search.",
+  "strata": [
+    {"stratum":"independent","cost":7,"n":35},
+    {"stratum":"bands","cost":7,"n":35},
+    {"stratum":"bands","cost":6,"n":15},
+    {"stratum":"independent","cost":6,"n":15}
+  ],
+  "run": "Same pair() and frozen native code, one target per ID, budget len(cut)-1. 60 CPU s each arm, hard 64, single-thread v21 seed 20261225, B uses up to 55 native s then same v21 on remaining CPU. One run per arm. No public program, no cross-arm fusion.",
+  "pass_all": {
+    "sum_A_minus_B_min": 8,
+    "sum_A_minus_pure_min": 5,
+    "count_pure_strictly_shorter_than_A_min": 6,
+    "sum_A_minus_B_excluding_largest_paired_win_min": 4,
+    "aggregate_B_over_A_cpu_max": 1.02,
+    "max_cpu_each_arm_per_id": 64,
+    "dual_replay": "all 4 x 100, exact lengths and hashes"
+  },
+  "stop": "Stop on invalid/mismatched input, CPU violation, missing output or failed replay. Otherwise score once after all 100. Failure of any gate ends this mechanism. No tuning, replacement, retries, extrapolation or automatic thousand-row search."
+}

@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-25T05:30:35+0800",
+  "base_csv": "/Users/fangaoming/Desktop/clawbot/kaggle-lab/.worktrees/santa-roadmap/competitions/santa-2026/experiments/v47-v21-pass/out.csv",
+  "base_sha256": "f213500d514875a973a88912b55b38358de0dfdebd7cc76ab7f3042348887cd9",
+  "base_score": 131164,
+  "base_value_set_total": 131164,
+  "scan": {
+    "roots": [
+      "experiments",
+      "docs",
+      "research"
+    ],
+    "exclude_prefixes": [
+      "experiments/v23-next",
+      "research/v23-next",
+      "docs/reports/v23-next"
+    ],
+    "files": 1335,
+    "bytes": 245508495,
+    "rows": 114477,
+    "parsed": 114443,
+    "replayed": 114443,
+    "ops": 15367182,
+    "parse_errors": 0,
+    "replay_errors": 0,
+    "unknown_ids": 34,
+    "scan_seconds": 11.3,
+    "csv_only_unique_sets": 9270
+  },
+  "legacy": {
+    "paths": [
+      "experiments/v23-next/variants/variants.jsonl"
+    ],
+    "records": 6934,
+    "new_sets": 2292,
+    "replay_errors": 0,
+    "sources": [
+      {
+        "path": "experiments/v23-next/variants/variants.jsonl",
+        "bytes": 9812288,
+        "sha256": "f38d354eeb0e56c5d0623531a6c38a0faae6e5c640bea8a92af2ab9edca361c0",
+        "records": 6934,
+        "parsed": 6934,
+        "replay_errors": 0,
+        "unknown_ids": 0,
+        "new_sets": 2292,
+        "dup_sets": 4642
+      }
+    ]
+  },
+  "filter": {
+    "rule": "|values| <= base_value_set_cost + margin, set != base value set; then diversity-aware per-puzzle cap",
+    "margin": 8,
+    "cap": 24,
+    "close_slots": 12,
+    "close_margin": 4
+  },
+  "raw": {
+    "csv_only_unique_sets": 9270,
+    "legacy_added_sets": 2292,
+    "records_total": 11562,
+    "puzzles_with_sets": 1000,
+    "per_puzzle_min": 1,
+    "per_puzzle_median": 12,
+    "per_puzzle_mean": 11.56,
+    "per_puzzle_p90": 16,
+    "per_puzzle_max": 23,
+    "size_relative_to_base": {
+      "eq_base": 1204,
+      ">+8": 3583,
+      "+1..4": 3900,
+      "+5..8": 2875
+    },
+    "diff_histogram": {
+      "0": 1204,
+      "1": 1075,
+      "10": 435,
+      "11": 325,
+      "12": 330,
+      "13": 296,
+      "14": 261,
+      "15": 227,
+      "16": 221,
+      "2": 994,
+      "3": 942,
+      "4": 889,
+      "5": 771,
+      "6": 744,
+      "7": 715,
+      "8": 645,
+      "9": 488,
+      ">16": 1000
+    },
+    "equal_size_nonbase": 204,
+    "puzzles_with_equal_size_nonbase": 175,
+    "jaccard_to_base": {
+      "base_set": 1000,
+      "<0.25": 4228,
+      "0.25-0.70": 5668,
+      "0.70-0.90": 649,
+      "0.90-0.98": 17
+    }
+  },
+  "selection": {
+    "drop_equal_base": 1000,
+    "drop_too_large": 3583,
+    "candidates_after_filter": 6979,
+    "kept": 6979
+  },
+  "pool": {
+    "records": 6979,
+    "puzzles": 990,
+    "bytes": 9810044,
+    "sha256": "c18d3de31d32144ace0a6ea5c2ae6981d0ce6b439a558a76c8fde072cd241ff7"
+  },
+  "wall_seconds": 12.5
+}

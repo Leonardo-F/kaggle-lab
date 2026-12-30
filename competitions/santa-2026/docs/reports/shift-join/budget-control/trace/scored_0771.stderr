@@ -1,0 +1,28 @@
+BUDGET_TRACE compileCurrentScWithRegc begin=0.392881816 end=1.887361381 elapsed=1.494479565 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=1.887361381 end=5.965355597 elapsed=4.077994216 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=0.392881816 end=6.077359257 elapsed=5.684477441 deadline=60.008264663 crossed=0
+BUDGET_TRACE onState begin=0.392881816 end=6.077359257 elapsed=5.684477441 deadline=60.008264663 crossed=0
+BUDGET_TRACE rebuildMove begin=0.388879905 end=6.077359257 elapsed=5.688479352 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=9.854054245 end=10.136857994 elapsed=0.282803749 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=9.850065238 end=10.136857994 elapsed=0.286792756 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=22.709692780 end=23.285600774 elapsed=0.575907994 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=22.709692780 end=23.345600204 elapsed=0.635907424 deadline=60.008264663 crossed=0
+BUDGET_TRACE onState begin=22.709692780 end=23.345600204 elapsed=0.635907424 deadline=60.008264663 crossed=0
+BUDGET_TRACE rebuildMove begin=22.673691897 end=23.345600204 elapsed=0.671908307 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=23.357598591 end=24.513778869 elapsed=1.156180278 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=24.513778869 end=28.580017933 elapsed=4.066239064 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=23.357598591 end=28.639825313 elapsed=5.282226722 deadline=60.008264663 crossed=0
+BUDGET_TRACE onState begin=23.357598591 end=28.639825313 elapsed=5.282226722 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=33.992939590 end=36.907854403 elapsed=2.914914813 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=36.907854403 end=40.019997253 elapsed=3.112142850 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=33.992939590 end=40.083984356 elapsed=6.091044766 deadline=60.008264663 crossed=0
+BUDGET_TRACE onState begin=33.992939590 end=40.083984356 elapsed=6.091044766 deadline=60.008264663 crossed=0
+BUDGET_TRACE rebuildMove begin=33.980930009 end=40.083984356 elapsed=6.103054347 deadline=60.008264663 crossed=0
+BUDGET_TRACE compileCurrentScWithRegc begin=54.480859538 end=60.581720555 elapsed=6.100861017 deadline=60.008264663 crossed=1
+BUDGET_TRACE compileCurrentScWithRegc begin=60.581720555 end=62.192617370 elapsed=1.610896815 deadline=60.008264663 crossed=0
+BUDGET_TRACE schedule begin=54.480859538 end=62.252614855 elapsed=7.771755317 deadline=60.008264663 crossed=1
+BUDGET_TRACE onState begin=54.480859538 end=62.252614855 elapsed=7.771755317 deadline=60.008264663 crossed=1
+BUDGET_TRACE rebuildMove begin=54.476861025 end=62.252614855 elapsed=7.775753830 deadline=60.008264663 crossed=1
+BUDGET_TRACE after_rebuild_stop now=62.252614855 deadline=60.008264663
+  scored_0771: 269 -> 269 (d=0) | prop/s=2501 swap=6525 rb=7485(g=129) mx=28(g=1) hc=21(g=5) beam=554(g=117) bpDrop=153 regcWin=0 wFail=5/10 xov=0 gr=0(w=0) [rbT=47.8 bmT=8.0 scT=26.2 /62.2s]
+[V21_TRIWALK_PRO SUMMARY] n=1 start=269 best=269 delta=0 wins=0/1

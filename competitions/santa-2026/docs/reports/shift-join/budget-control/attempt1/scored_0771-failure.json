@@ -1,0 +1,32 @@
+{
+  "id": "scored_0771",
+  "arm": "A",
+  "diagnostic_only": true,
+  "target": 60,
+  "hard": 64,
+  "exit_reason": "hard CPU cap exceeded during v21",
+  "v21_internal_report_seconds": 72.3,
+  "arm_cpu_exact": null,
+  "why_exact_missing": "attempt1 raised before persisted CPU event; raw output and error retained",
+  "binary_sha256": "c5a6c73ab3e41fe6eb2cfe05e2877c40112173c8c7bf02e89a2cef42b4391c4e",
+  "program_sha256": "1b9d82716fbeccdafcb7a019e0bb28d3d163c1277fc16b667888ae0abfae4f62",
+  "replay": {
+    "python": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7"
+    },
+    "bigint": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  }
+}

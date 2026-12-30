@@ -12,6 +12,7 @@ from unittest.mock import patch
 SANTA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SANTA / "src"))
 from algorithms import reconnect
+from algorithms import v17f
 from algorithms.answer_optimizer import SearchConfig, search_answers
 from algorithms.native import build
 from algorithms.optimizer_inputs import optimize_group
@@ -66,8 +67,21 @@ class ReconnectTests(unittest.TestCase):
                 self.assertEqual(stats["reconnect_fallbacks"], 1)
 
     def test_header_fingerprints(self):
-        for name in ("reconnect_multi", "refine", "beam", "shelf", "network", "walk", "arrange"):
+        for name in ("reconnect_multi", "reconnect", "refine", "beam", "shelf", "network", "walk", "arrange"):
             self.assertIn(name + ".hpp", build.source_files())
+
+    def test_v17f_frozen_schedule(self):
+        config = SearchConfig(strategy=v17f.STRATEGY)
+        self.assertEqual(len(v17f.ROUNDS), 11)
+        self.assertEqual(v17f.ROUNDS[0][2:], (604717, 1620, (12, 7, 4, 2, 7, 310)))
+        self.assertEqual(v17f.ROUNDS[-1][2:], (604727, 2600, (17, 15, 5, 2, 9, 520)))
+        with patch("algorithms.reconnect.subprocess.run", return_value=subprocess.CompletedProcess(
+                [], 0, DAG, COUNTS)) as run:
+            program, stats = search_answers(ROW, [LONG], config)
+        self.assertEqual(len(program), 2)
+        self.assertEqual(run.call_count, 11)
+        self.assertEqual(stats["origin"], "v17-f:R04")
+        self.assertEqual(stats["rounds"][0]["round"], "R04")
 
     def test_real_cli_checkpoint_and_mode(self):
         with tempfile.TemporaryDirectory() as d:

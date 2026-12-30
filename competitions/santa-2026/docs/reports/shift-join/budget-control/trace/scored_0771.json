@@ -1,0 +1,76 @@
+{
+  "id": "scored_0771",
+  "arm": "A",
+  "diagnostic": true,
+  "target": 60,
+  "hard": 64,
+  "seed": 20261225,
+  "binary_sha256": "ccee9ec00c7d3b46e55f403b07fa1aec6b1cbc5883178d357b7aeb44f4caa1e7",
+  "total_cpu": {
+    "parent": 0.021580324000000095,
+    "child_user": 60.564784,
+    "child_system": 1.695138
+  },
+  "total_seconds": 62.281502324,
+  "exit_reason": "normal",
+  "trial": {
+    "cpu": 62.28131001400001,
+    "join_cpu": 0,
+    "v21_cpu": 62.280641818000014,
+    "v21_requested": 59.999338602,
+    "v21_log": [
+      "scored_0771: 269 -> 269 (d=0) | prop/s=2501 swap=6525 rb=7485(g=129) mx=28(g=1) hc=21(g=5) beam=554(g=117) bpDrop=153 regcWin=0 wFail=5/10 xov=0 gr=0(w=0) [rbT=47.8 bmT=8.0 scT=26.2 /62.2s]",
+      "[V21_TRIWALK_PRO SUMMARY] n=1 start=269 best=269 delta=0 wins=0/1"
+    ],
+    "join": null
+  },
+  "children": [
+    {
+      "command": [
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/budget-diagnosis/trace-build/v21_trace",
+        "--puzzles",
+        "experiments/shift-join/budget-diagnosis/trace-scored_0771/p.csv",
+        "--in-csv",
+        "experiments/shift-join/budget-diagnosis/trace-scored_0771/in.csv",
+        "--out-csv",
+        "experiments/shift-join/budget-diagnosis/trace-scored_0771/out.csv",
+        "--time",
+        "59.999338602",
+        "--cpu",
+        "--multi-temp",
+        "--seed",
+        "20261225",
+        "--threads",
+        "1"
+      ],
+      "remaining": 63.999311016,
+      "rlimit": 64,
+      "returncode": 0,
+      "cpu": {
+        "parent": 0.01810510700000001,
+        "child_user": 60.564784,
+        "child_system": 1.695138
+      }
+    }
+  ],
+  "replay": {
+    "python": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7"
+    },
+    "bigint": {
+      "puzzles": 1,
+      "validated": 1,
+      "score": 269,
+      "max_steps": 269,
+      "submission_sha256": "21cbcd91a47b748abd4abb4015936e3ed3720676fac417d96ec72200e00e7689",
+      "puzzles_sha256": "8e6dd3d97b42a11d13e632a4243b31d76109f626d273b2e763d7d9a3eec6b3f7",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "output_program_sha256": "1b9d82716fbeccdafcb7a019e0bb28d3d163c1277fc16b667888ae0abfae4f62"
+}

@@ -1,0 +1,37 @@
+{
+  "label": "v21",
+  "command": [
+    "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/budget-diagnosis/fixed2-build/v21_budget",
+    "--puzzles",
+    "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/p.csv",
+    "--in-csv",
+    "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/in.csv",
+    "--out-csv",
+    "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/out.csv",
+    "--time",
+    "5.0726401249999995",
+    "--cpu",
+    "--multi-temp",
+    "--seed",
+    "20261225",
+    "--threads",
+    "1",
+    "--budget-checkpoint",
+    "experiments/shift-join/budget-diagnosis/fixed2-scored_0728/B/incumbent.json",
+    "--budget-deadline",
+    "4.772593372"
+  ],
+  "cpu_guard": 4.822579058000002,
+  "rlimit_cpu": 9,
+  "cpu": {
+    "parent": 0.02602415200000019,
+    "child_user": 4.733564999999999,
+    "child_system": 0.042631000000000085
+  },
+  "child_cpu": 4.776195999999999,
+  "returncode": 0,
+  "exit_reason": "normal",
+  "arm_cpu_at_return": 59.730102106,
+  "max_live_child_cpu": 4.7696731240000005,
+  "supervisor_sent_sigprof": false
+}

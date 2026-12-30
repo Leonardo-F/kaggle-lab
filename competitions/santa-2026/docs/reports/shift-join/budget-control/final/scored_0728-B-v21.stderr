@@ -1,0 +1,4 @@
+BUDGET_INCUMBENT length=263 cpu=0.006002067
+BUDGET_COOPERATIVE_STOP cpu=4.773661536
+  scored_0728: 263 -> 263 (d=0) | prop/s=3391 swap=910 rb=1165(g=31) mx=4(g=3) hc=3(g=2) beam=65(g=28) bpDrop=48 regcWin=0 wFail=0/1 xov=0 gr=0(w=0) [rbT=3.4 bmT=1.0 scT=0.1 /4.8s]
+[V21_TRIWALK_PRO SUMMARY] n=1 start=263 best=263 delta=0 wins=0/1

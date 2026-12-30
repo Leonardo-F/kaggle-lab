@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/budget_control.py", line 208, in <module>
+    z=a.parse_args();diagnose(z.puzzles,z.source,z.out,z.binary.resolve(),z.id)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/budget_control.py", line 187, in diagnose
+    pure,prog,record=trial(row,base,arm,folder,binary)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/budget_control.py", line 152, in trial
+    result,rec=budget.run(cmd,cutoff,folder,"v21")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/budget_control.py", line 74, in run
+    p.require(self.hard_left()>0,"hard CPU cap exceeded during "+label)
+  File "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/research/shift-join/probe.py", line 37, in require
+    raise ValueError(message)
+ValueError: hard CPU cap exceeded during v21

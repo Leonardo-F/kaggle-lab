@@ -1,0 +1,23 @@
+{
+  "python": {
+    "puzzles": 100,
+    "validated": 100,
+    "score": 13013,
+    "max_steps": 290,
+    "submission_sha256": "383221658f9d968813335698e16bf4fc461e504c9afcf8b1d3977d1567cf30fa",
+    "puzzles_sha256": "9f78cfa35ee2f1ee9c10a9645c02cc5096617a25265a78863c2e81d872b7447b"
+  },
+  "bigint": {
+    "puzzles": 100,
+    "validated": 100,
+    "score": 13013,
+    "max_steps": 290,
+    "submission_sha256": "383221658f9d968813335698e16bf4fc461e504c9afcf8b1d3977d1567cf30fa",
+    "puzzles_sha256": "9f78cfa35ee2f1ee9c10a9645c02cc5096617a25265a78863c2e81d872b7447b",
+    "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+  },
+  "baseline": 13013,
+  "wins": 0,
+  "saved": 0,
+  "cpu": 1503.8105
+}

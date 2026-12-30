@@ -1,0 +1,6 @@
+4
+49 * 7 7
+54 + 5 49
+57 + 3 54
+108 * 2 54
+synthetic strict compression 8 -> 4

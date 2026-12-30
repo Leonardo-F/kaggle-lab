@@ -22,7 +22,7 @@ class PortfolioTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.puzzles = self.root / "puzzles.csv"
         self.labels = self.root / "labels.csv"
         self.out = self.root / "submission.csv"

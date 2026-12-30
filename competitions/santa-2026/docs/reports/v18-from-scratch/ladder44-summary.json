@@ -1,0 +1,62 @@
+{
+  "base": "v18 raw portfolio: 145,865 (commit 5ce15be)",
+  "by_stratum": {
+    "bands": {
+      "merged": 38721,
+      "n": 211,
+      "v18": 39476
+    },
+    "compact": {
+      "merged": 51095,
+      "n": 547,
+      "v18": 55667
+    },
+    "independent": {
+      "merged": 50722,
+      "n": 242,
+      "v18": 50722
+    }
+  },
+  "candidate": {
+    "domain": "structured (starts<=40, 758 puzzles)",
+    "params": [
+      44,
+      9,
+      1,
+      44,
+      0.57,
+      31
+    ],
+    "programs": "research/joint-search/run.py via experiments/v18-p1/tools/ladder",
+    "seed": 878758,
+    "stage": "ladder44",
+    "tool": "ladder"
+  },
+  "comparison": {
+    "improvement": 5327,
+    "merged": 140538,
+    "v14": 149374,
+    "v18": 145865
+  },
+  "date": "2026-12-20",
+  "merge": "research/v18-p1/choose_stages.py: per-puzzle shortest, candidate must replay; ties keep base",
+  "origin_counts": {
+    "base": 287,
+    "ladder44": 713
+  },
+  "result": {
+    "max_steps": 301,
+    "puzzles": 1000,
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "score": 140538,
+    "submission_sha256": "d16be1f9caa185ac0fef743fad8aa42284f322fe3824666f254b5573193d2d83",
+    "validated": 1000
+  },
+  "step": "V18 from-scratch + polished ladder44",
+  "wins": {
+    "ladder44": {
+      "saved": 5327,
+      "wins": 713
+    }
+  }
+}

@@ -13,6 +13,7 @@ from algorithms.answer_optimizer import SearchConfig
 from algorithms.exchange import EXCHANGE, RESIDUE
 from algorithms.optimizer_inputs import OptimizerPlan
 from algorithms.reconnect import STRATEGY as RECONNECT
+from algorithms.v17f import STRATEGY as V17_F
 from algorithms.postprocess import FAMILIES
 from algorithms.solver import POSTPROCESS_VERSION, SOLVER_VERSION, VERSIONS
 from algorithms.native import build as native_build
@@ -52,7 +53,8 @@ def main():
     parser.add_argument("--baseline", type=Path, help="required id,program CSV for optimize and hybrid")
     parser.add_argument("--candidate", type=Path, action="append", default=[],
                         help="optional additional legal program CSV, repeatable")
-    parser.add_argument("--strategy", choices=("r22", "rewrite", "joint", *RESIDUE, *EXCHANGE, RECONNECT))
+    parser.add_argument("--strategy", choices=("r22", "rewrite", "joint", *RESIDUE, *EXCHANGE,
+                                               RECONNECT, V17_F))
     parser.add_argument("--seed", type=int)
     parser.add_argument("--trials", type=int, help="exchange epochs, residue cuts or reconnect trials")
     parser.add_argument("--pair-budget", type=int,
@@ -74,6 +76,11 @@ def main():
             parser.error("reconnect-multi requires --mode optimize")
         if args.pair_budget is not None:
             parser.error("reconnect-multi has a fixed width; --pair-budget does not apply")
+    if args.strategy == V17_F:
+        if args.mode != "optimize":
+            parser.error("v17-f requires --mode optimize")
+        if any(name != "strategy" for name in knobs):
+            parser.error("v17-f has a frozen schedule; seed/trials/pair-budget do not apply")
     if args.mode == "optimize" and args.version != DEFAULT_VERSION:
         parser.error("--version selects the independent or hybrid solver only")
     seed_paths = [args.baseline, *args.candidate] if args.baseline else []
@@ -111,7 +118,7 @@ def main():
         families = read_families(args.families, rows) if args.families is not None else None
         optimizer = (OptimizerPlan.load(args.mode, SearchConfig(**knobs), seed_paths, full_rows, rows)
                      if seed_paths else None)
-        needs_native = args.mode != "optimize" or args.strategy in {*EXCHANGE, *RESIDUE, RECONNECT}
+        needs_native = args.mode != "optimize" or args.strategy in {*EXCHANGE, *RESIDUE, RECONNECT, V17_F}
         manifest = native_build.ensure_built() if needs_native else None
         report = run(args.puzzles, rows, args.output, manifest, checkpoint=args.checkpoint,
                      resume=args.resume, jobs=args.jobs, split=args.split, limit=args.stop_after,

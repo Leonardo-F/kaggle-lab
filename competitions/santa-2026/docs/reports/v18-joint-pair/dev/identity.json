@@ -1,0 +1,68 @@
+[
+  {
+    "id": "scored_0312",
+    "checks": {
+      "seed": true,
+      "input_sha256": true,
+      "native_sha256": true,
+      "metric": true,
+      "native_summary": true
+    },
+    "seed": 3269184887,
+    "native_sha256": "9e3915d6364056acfa5ceccde196e84e02a69b239e525ef5c89c173cbde1d6cd",
+    "metric": {
+      "steps": 265,
+      "N": 265,
+      "intermediates": 237,
+      "excess": 0,
+      "program_sha256": "861ae2289beaf7780ac3623eaead3acb949309f33272f694c3eed8d1b09618c4",
+      "output_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca",
+      "cone_values_sha256": "00c40538b2f87a7078e4a4915378a4c70203682ee89a50426d92879d40f617ca"
+    },
+    "cpu": 6.486852971999999
+  },
+  {
+    "id": "scored_0681",
+    "checks": {
+      "seed": true,
+      "input_sha256": true,
+      "native_sha256": true,
+      "metric": true,
+      "native_summary": true
+    },
+    "seed": 1176936090,
+    "native_sha256": "0a6c31a8f265f806b00e4d42e3e5077bb23058fb1ea0c401362e154481cc054b",
+    "metric": {
+      "steps": 199,
+      "N": 199,
+      "intermediates": 171,
+      "excess": 0,
+      "program_sha256": "51192f294732e46ea3fc260f976470e98c24503cf1c2c9771ac39c9403902110",
+      "output_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8",
+      "cone_values_sha256": "4ca9360c04c43602f4cd6b52527f6c43b21b27582581fbd95720812ef1c7f1a8"
+    },
+    "cpu": 2.776052245999999
+  },
+  {
+    "id": "scored_0027",
+    "checks": {
+      "seed": true,
+      "input_sha256": true,
+      "native_sha256": true,
+      "metric": true,
+      "native_summary": true
+    },
+    "seed": 1864071294,
+    "native_sha256": "b7a5a07bdcc1ad43b4dc9d39bb71b8c01ad6fb013a7bf7fee97b12805fa871dc",
+    "metric": {
+      "steps": 119,
+      "N": 119,
+      "intermediates": 87,
+      "excess": 0,
+      "program_sha256": "6d5d9a1d9084bfd92c1b01a0fecd6e5b7b09364ce3c58f56802cd531b90c0acd",
+      "output_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4",
+      "cone_values_sha256": "59bcc14b596e83cc635da10bb828f08beae7ddc9ae1fe28fe64ad17deba32bb4"
+    },
+    "cpu": 0.27314052400000044
+  }
+]

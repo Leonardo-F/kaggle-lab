@@ -1,0 +1,20 @@
+{
+  "label": "join",
+  "command": [
+    "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/shift-join/join",
+    "54.85"
+  ],
+  "cpu_guard": 54.9,
+  "rlimit_cpu": 63,
+  "cpu": {
+    "parent": 0.3577097600000001,
+    "child_user": 53.63755,
+    "child_system": 0.934158
+  },
+  "child_cpu": 54.571708,
+  "returncode": -27,
+  "exit_reason": "cpu_guard",
+  "arm_cpu_at_return": 54.931351268,
+  "max_live_child_cpu": 54.568287802,
+  "supervisor_sent_sigprof": true
+}

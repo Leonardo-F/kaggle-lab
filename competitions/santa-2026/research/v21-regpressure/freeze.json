@@ -1,0 +1,492 @@
+{
+  "name": "v21.6 two-stage register-relaxed polish",
+  "created_local": "2026-12-22",
+  "hypothesis": "Same 10 CPU s/puzzle, --two-stage-frac 0.45 --relax-regs 96 beats the default v21.6 run on register-tight long H programs.",
+  "source_score": 131590,
+  "source_sha256": "1c1a7f3b0670e26ebb062f2a664d2a9ee6a56ea6d75d944d4d8b82ff5afad4c5",
+  "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "selection": {
+    "candidate_pool": "independent or bands; len(H program)>=200; peak_live==registers==48",
+    "candidate_count": 153,
+    "pool_counts": {
+      "independent": 122,
+      "bands": 31
+    },
+    "rank": "sha256('santa-v21-regpressure-v1|'+id), ascending within layer",
+    "dev": "first 16 independent + first 8 bands",
+    "check": "next 16 independent + next 8 bands",
+    "note": "All 1,000 puzzles have participated in earlier full v21 passes; this is a frozen mechanism A/B, not an unseen-puzzle holdout."
+  },
+  "dev": [
+    {
+      "id": "scored_0400",
+      "layer": "independent",
+      "h_steps": 222,
+      "peak_live": 48,
+      "rank_sha256": "003d259bc41e5f7d64f51b39d9b400d1196d2ceca8824ce673f590fa4fd28cef",
+      "program_sha256": "d359661e971fda2352d5f56d0f362be33b8bf9a001ae0921e16ee30afe25da87",
+      "puzzle_row_sha256": "551b35c4f3cbb655435b82c1dbac6bd79f4c41dd0793b5f3ad197629d2d91b9f"
+    },
+    {
+      "id": "scored_0447",
+      "layer": "independent",
+      "h_steps": 229,
+      "peak_live": 48,
+      "rank_sha256": "0043b38751a2befc8bf31a7714ed5eddbec74b299025bca4860b9cdfb0bddf42",
+      "program_sha256": "b3c23c41863bc8b2cd6af40f270fc6eda76dc494cc90a57b25b17dfa721f34e2",
+      "puzzle_row_sha256": "68780cb517aaf58f91b8a259294661f621594249a0c6f11a5e8472d2a916590c"
+    },
+    {
+      "id": "scored_0315",
+      "layer": "independent",
+      "h_steps": 230,
+      "peak_live": 48,
+      "rank_sha256": "00d7a4b7a81ec9dda2755e0c2154091f2c0d6e32cd002c38432219e8ed8e51a1",
+      "program_sha256": "7f98243f9473881011fe5ccb4a992b95691f35cea6cf9d55772b43a7d675f42a",
+      "puzzle_row_sha256": "ca8240d1c6da9cbc1f48782ee2b5f6e9f13aa40a554d3d5e65306627868d6871"
+    },
+    {
+      "id": "scored_0661",
+      "layer": "independent",
+      "h_steps": 228,
+      "peak_live": 48,
+      "rank_sha256": "031346ec934e7e61a4a913a7876f97ed90da37745c4198df380dfec15d8d4534",
+      "program_sha256": "17fea8430c692a3ce6c0988ce96b44948fb5ff3ef30b423b8116ddcb3d3b27d5",
+      "puzzle_row_sha256": "9701a57d491d5d7ac272bcf5ecaa657e7ac00714704be203ee85e6eb381ee32b"
+    },
+    {
+      "id": "scored_0844",
+      "layer": "independent",
+      "h_steps": 254,
+      "peak_live": 48,
+      "rank_sha256": "04de3f755af1eea266178ed733122642e1b82d31aff5550374be97b0b00a3df0",
+      "program_sha256": "87f4687bf176411937ef94b6f238630c3a0a9138dfa616407333214578b62906",
+      "puzzle_row_sha256": "e9919cf4afd294433e253fc88cb66a0d371918a4e7d38158a232df31ec48cdf5"
+    },
+    {
+      "id": "scored_1000",
+      "layer": "independent",
+      "h_steps": 233,
+      "peak_live": 48,
+      "rank_sha256": "07071af32030f50c7e34b0c2406f5a2793345dcf9b6ff89b3ba0630b90632309",
+      "program_sha256": "ec550f254e092dbbc79e83bfe65dccae0c26fe77dc178902b667b503c2aef820",
+      "puzzle_row_sha256": "fb9a58fba18a15da6143c3977878e2028dc717a43f103f98cc17b8f177f689f0"
+    },
+    {
+      "id": "scored_0581",
+      "layer": "independent",
+      "h_steps": 253,
+      "peak_live": 48,
+      "rank_sha256": "071e6b7cf21acb04defbb3b91fcdabf7f82db6e1c3aa2407ccb35a774d34ed0e",
+      "program_sha256": "86fb69be0a4f01b88cff7a2a78a312491cf80087f88b1384f4d85bd987d1dc7d",
+      "puzzle_row_sha256": "fb6be2fa9a21cd5b4ddff4e933430dc14b30770ca29a20e977545ad18a53278a"
+    },
+    {
+      "id": "scored_0155",
+      "layer": "independent",
+      "h_steps": 226,
+      "peak_live": 48,
+      "rank_sha256": "076eeb2b0d154bb1b015297ab3c33d63264d0ab131ddd03a3e6cadd8c2f15fcc",
+      "program_sha256": "95907a479166e5e644bb0124ca920628fb409fb448b648d652351c5f50dda7da",
+      "puzzle_row_sha256": "a9f119cd62e3214c0ff01f6bdb2ad173a65f71e23dbd0fb8a89951555395f6ed"
+    },
+    {
+      "id": "scored_0405",
+      "layer": "independent",
+      "h_steps": 281,
+      "peak_live": 48,
+      "rank_sha256": "0af2be5a75f9826505fd69bbd3f288f92420eff5d35afc07811328f361aa3a48",
+      "program_sha256": "afb052518f6499cd3819c108b49521adece9cecbfe31d84c1a6c3888de56e9a2",
+      "puzzle_row_sha256": "1356088d17f8e28d367e512b4170dcde640d67505bfbf062fc5ca339f539f3e3"
+    },
+    {
+      "id": "scored_0970",
+      "layer": "independent",
+      "h_steps": 232,
+      "peak_live": 48,
+      "rank_sha256": "0caa96221e6b5c420bb0f7e4dd1545ecef156197c3175cb5dc4c3654f0a623c0",
+      "program_sha256": "dd1f88e179620de1afbd5abda031735d4268e7983fa224ad377a0aafbe2e7609",
+      "puzzle_row_sha256": "5be8b644187f9ec8dd0c1cf20900373837ebee36b3e73f87155fe8f5be1f7f22"
+    },
+    {
+      "id": "scored_0333",
+      "layer": "independent",
+      "h_steps": 211,
+      "peak_live": 48,
+      "rank_sha256": "0d6cde7de7f1d90fa80a1d12a03574e6b50ca4b00893327a7bf11aea94d4cff3",
+      "program_sha256": "571186a948974daca4089b568e587d5b417673479fd34c2a1aa2ccfd2f496cd6",
+      "puzzle_row_sha256": "6fce1627ab4e15137e418f7cbfae6719d622cc991bf71dd44896d9d3f8fcc2e8"
+    },
+    {
+      "id": "scored_0015",
+      "layer": "independent",
+      "h_steps": 223,
+      "peak_live": 48,
+      "rank_sha256": "0f0c50924e65b8f0f3ecb44e22983be5f71c6e9125a5a86c5af367683d84873e",
+      "program_sha256": "ca9fec7898c8ea0350d5860947d084c64c8267caba5cf2f6680a7eddbcaababb",
+      "puzzle_row_sha256": "75f6387db2e5fe863089ad8f5e89d71349ee26b220fed10cacf472341b1d273a"
+    },
+    {
+      "id": "scored_0848",
+      "layer": "independent",
+      "h_steps": 255,
+      "peak_live": 48,
+      "rank_sha256": "112d4e621ae453b7e0826328d8b580e632135af972e2b21d884b51c19f78ac73",
+      "program_sha256": "87024816061f8c95593ba05f32c43c2a8ef66bf2fed68eb14689dfd822224049",
+      "puzzle_row_sha256": "785b6cf714a8aec5196ec42340ebf6717bf36f00cf116e72bcbc79805a360539"
+    },
+    {
+      "id": "scored_0511",
+      "layer": "independent",
+      "h_steps": 245,
+      "peak_live": 48,
+      "rank_sha256": "1137dee50e80ea98888fb5816db4ef52ed0fee7e038dfcd55c5c27109465f485",
+      "program_sha256": "c8af9cfd01191beeff8c9c0fd4b74a8f21a752edd4a2e3e1cfbd85e328acea53",
+      "puzzle_row_sha256": "4b71264cdbcdb678e562c3b6ba4c5c96f1ed2c41028cd280f9978ad6fc4c11d0"
+    },
+    {
+      "id": "scored_0638",
+      "layer": "independent",
+      "h_steps": 273,
+      "peak_live": 48,
+      "rank_sha256": "129124efdab5d0b85af25700398afaeeeeda524f81c72180e9f2906a1be136b2",
+      "program_sha256": "7863a708448b966fd6a6c0e7744377ca3a5873634b282cdc4c53146c85f79a1d",
+      "puzzle_row_sha256": "30de3fb4848aa25abf54847d03f160a11feb72015b86163d2d32846731ad73af"
+    },
+    {
+      "id": "scored_0230",
+      "layer": "independent",
+      "h_steps": 214,
+      "peak_live": 48,
+      "rank_sha256": "164c8caf92ab24f6afe678dc87de36bcc1a31b596720b9f40801fef1ee951ddc",
+      "program_sha256": "23af270e94b571792ec58a1441c01090aeb10c95ae65d0dbb893259d6b508f14",
+      "puzzle_row_sha256": "11478adf38a4be79b611d427c0b5fda38c760de0b4ff764123687b754ba06622"
+    },
+    {
+      "id": "scored_0932",
+      "layer": "bands",
+      "h_steps": 209,
+      "peak_live": 48,
+      "rank_sha256": "0dfbea0b4f43955fefd7332a5e692a33f840b2e936faaf5c521c97ec66d9eada",
+      "program_sha256": "990f2b13005c480d61cb6563c83a4ed2297adcd3a4be843c676a0bbc4b32d73e",
+      "puzzle_row_sha256": "a362a07fe875309253e6cb450d7ed85e5f864b6bcdeb2b24d789a6326cded1ac"
+    },
+    {
+      "id": "scored_0527",
+      "layer": "bands",
+      "h_steps": 202,
+      "peak_live": 48,
+      "rank_sha256": "0f228f7659cfd30c70b78a28bb7a6b5e6d10f1a7364b9f8c7b2f538111207a07",
+      "program_sha256": "c056218f5daa2263c09aa91817c45e2490711c2dd408bebd987be1b302bb3527",
+      "puzzle_row_sha256": "ee6540f17e3e0a69503817fa5730ae1c44cba96822d61b966be90bb431e53fb4"
+    },
+    {
+      "id": "scored_0334",
+      "layer": "bands",
+      "h_steps": 207,
+      "peak_live": 48,
+      "rank_sha256": "18e9d45511bfdc17ee0645fdecabf693a7362bdeadadbf4b8b3e6b2b7c056c54",
+      "program_sha256": "33d3c98bd0829d01b7e25a7397816d3406134b02d54708bead1415f9ad9bdedd",
+      "puzzle_row_sha256": "c043efed9fb696924e5f0f8f4e91b6e41ed9346241764209c4774a5d5fe9413d"
+    },
+    {
+      "id": "scored_0373",
+      "layer": "bands",
+      "h_steps": 202,
+      "peak_live": 48,
+      "rank_sha256": "1b533f7f9915ebc8d60e5c5d11a7364af6dd0a2d5b90930b52b881279fe66dc4",
+      "program_sha256": "26d0fc4651b257dd46921cef1500e4eac8bed3c5b70b17ff696ec9affd194b11",
+      "puzzle_row_sha256": "e6fee0ae19eb3fd90fc4175ac8d092a135660795103ef1697d9ffa2bc414e348"
+    },
+    {
+      "id": "scored_0424",
+      "layer": "bands",
+      "h_steps": 201,
+      "peak_live": 48,
+      "rank_sha256": "1dba71432d2b8e8ede7744a032443904f0816634a4206c792c15bc913d179c4c",
+      "program_sha256": "df71577e6fc86f7db7b06437a745506a0206a0e7968d83d1ff3a0ea5367a0817",
+      "puzzle_row_sha256": "ffd323e2cf83ae107a5495cd5d830f758d930c864047c15611b7e3df0b9aeafb"
+    },
+    {
+      "id": "scored_0375",
+      "layer": "bands",
+      "h_steps": 208,
+      "peak_live": 48,
+      "rank_sha256": "1e731c6d6a47bd42a53f4948e9199be7e484fa84a1d1cb2028e36fb4eacc1ccc",
+      "program_sha256": "d6d8a186987893770bbd8e16ed6e0c60e0d7e25ed8bb94ffac9c9c15fe2a71d7",
+      "puzzle_row_sha256": "10e243a0b83776dcaa336671a25e3fc051e0e08713d1e5fdb8a97fe6b3bfe739"
+    },
+    {
+      "id": "scored_0345",
+      "layer": "bands",
+      "h_steps": 200,
+      "peak_live": 48,
+      "rank_sha256": "1f3e6f8e9f5d99613d1b616a3655cd86c32ee6589b5694ab6e8022e6aefe440c",
+      "program_sha256": "3856dead6587ccb1908cf3ca286475cfd1a6b8b9df4a43f25eacc99908a2a275",
+      "puzzle_row_sha256": "aebd97424bb4e723c0d2718284742fe6caf3fbeb0254a34503a32337826cc822"
+    },
+    {
+      "id": "scored_0790",
+      "layer": "bands",
+      "h_steps": 201,
+      "peak_live": 48,
+      "rank_sha256": "205e31098f5c83ba9fd0e639c8394d0068e825a02b513151912fbdb0463c8fed",
+      "program_sha256": "4f917a548540e3b12f845c32e93659888ac165a7f948bda77f5530f85070f880",
+      "puzzle_row_sha256": "5c758b654ad8d8852c5dfedb7b42bb47e3b3b6d8010961b104c742352104ae5e"
+    }
+  ],
+  "check": [
+    {
+      "id": "scored_0398",
+      "layer": "independent",
+      "h_steps": 208,
+      "peak_live": 48,
+      "rank_sha256": "16b0370a1a22be9cd3a94bf65d58a517fcbaeab573c7657db24939275022a980",
+      "program_sha256": "1e6a2ab5ab958214350271adba84eda2b9b461d6f206ad9cedf88d4ab62af292",
+      "puzzle_row_sha256": "ba7a7b9000069733a03a595c2e96486259a844fa175e2204aa12e253055ccb28"
+    },
+    {
+      "id": "scored_0075",
+      "layer": "independent",
+      "h_steps": 259,
+      "peak_live": 48,
+      "rank_sha256": "17d91ccd41defccd15e3e004a6334b1f4343569f4cd531680722e8ca472d0002",
+      "program_sha256": "d55f15c2698389f9e9d92f38531007e268cd05b047db28579f9263dcebbc0e08",
+      "puzzle_row_sha256": "3cdfd4a0403aeff30a5e326abfc1cd25b9f28f38522fb46495b57f23dee4282d"
+    },
+    {
+      "id": "scored_0837",
+      "layer": "independent",
+      "h_steps": 229,
+      "peak_live": 48,
+      "rank_sha256": "1b30df1d9b0ce55bcd4e15290c4fdff0cc41968ab9a637ed307780810f2fb46a",
+      "program_sha256": "d115c07e48bd97af0f1a409785479c5a32a53686ea433f0d014ac32388ad522e",
+      "puzzle_row_sha256": "25d14eb0a69598d70866301fe5162aee3eb5fca929ab355358e6ac93b8453750"
+    },
+    {
+      "id": "scored_0796",
+      "layer": "independent",
+      "h_steps": 223,
+      "peak_live": 48,
+      "rank_sha256": "20e828bdc68be4202c9867b6178e70f8c6a1b02da6c0366b99fafcf0e3e868ec",
+      "program_sha256": "ad2de00dc195520defab862b9391359e0ed1afe4587afbf70847e19dd65e3e2f",
+      "puzzle_row_sha256": "c4f0a60c87930f89148c756fe53e8fe6952ecea2f3b7208dd87a903410cf873f"
+    },
+    {
+      "id": "scored_0104",
+      "layer": "independent",
+      "h_steps": 231,
+      "peak_live": 48,
+      "rank_sha256": "241f46d3cf254d85f8296ffbab43bfe68155c31c8aa665fbe9b6d4e81f536e6a",
+      "program_sha256": "4ab63196db187002094f2e189c04d313a797c9950cac09d34377d63ba8971508",
+      "puzzle_row_sha256": "a1a5624c38fdff4bde4287aaf8576bd577a6aaf9f4414d9d0f33d1335fb9d92a"
+    },
+    {
+      "id": "scored_0636",
+      "layer": "independent",
+      "h_steps": 256,
+      "peak_live": 48,
+      "rank_sha256": "2ab7284f771e64b558b69633f4cc9cec2297660d974caf6adc01ceb79942e889",
+      "program_sha256": "aeabc28fe319543b51870983e801caa79d161db0d2d0698155f6bfffb5af03fe",
+      "puzzle_row_sha256": "5ef6dae5b6171f64ef9bc99c46539c911724c2b0e182711d9f3320315518e43a"
+    },
+    {
+      "id": "scored_0865",
+      "layer": "independent",
+      "h_steps": 233,
+      "peak_live": 48,
+      "rank_sha256": "2f8fae08f46882ab7866a143ee1cc29a69637c39f6db84e2547f0205c122b2ea",
+      "program_sha256": "040e86a5ba0178df90892c43950e496a9602f2cf23f58c6c069b6ec0df45c4ab",
+      "puzzle_row_sha256": "cc36212b21fb172a8769c016f2f9d38db23a6b920164d16863ad8c3b493d53d9"
+    },
+    {
+      "id": "scored_0992",
+      "layer": "independent",
+      "h_steps": 263,
+      "peak_live": 48,
+      "rank_sha256": "301367781b7952a748bc4ff75fa87e9d0cf7d68106a35c3969dd2ea54efab2a4",
+      "program_sha256": "6bb059d62909e82f3c629b867d99556d02134787d9e0e3a83f58a022bf2fb6a1",
+      "puzzle_row_sha256": "02b94dd5a446b4b756e58704b0855487070a2dc242de0df4b4d249f474da35e8"
+    },
+    {
+      "id": "scored_0444",
+      "layer": "independent",
+      "h_steps": 244,
+      "peak_live": 48,
+      "rank_sha256": "3049f658a195255f2410d1d903eb17ba78b8453bddd58ff96a90abcb70f6fa39",
+      "program_sha256": "7d1fea388413123377b42fd412f1f9e405c8fe4ae1e8bfe0e7ecf53e11b6de29",
+      "puzzle_row_sha256": "887ea6a792fe4e290b8cc4ec3963cf0f6bf10e2b63d1b5301310ee7cfa3aecef"
+    },
+    {
+      "id": "scored_0001",
+      "layer": "independent",
+      "h_steps": 231,
+      "peak_live": 48,
+      "rank_sha256": "3186b8473e395c9742268d88a089256a2fe407362cf8382c01a90ce39c9daba7",
+      "program_sha256": "d48b1b09a7823d49c430f6265e8aabb434f18914bcb81c35d86aa53cc7ef5b86",
+      "puzzle_row_sha256": "f40a21cf6587ec328583f4c2611f7f8c785261d03e864c12998cd9c23df30a82"
+    },
+    {
+      "id": "scored_0445",
+      "layer": "independent",
+      "h_steps": 234,
+      "peak_live": 48,
+      "rank_sha256": "33f1f0c4a4bca434f52d4da143707aa070c758ce811ae22ca9a356b2115d4d6e",
+      "program_sha256": "ebbc1466427fb610da2985d78e17e175354b0739aebbb55ee5bcefadace1124f",
+      "puzzle_row_sha256": "5a14cb0f5fcf256d7deca62e0816bcce878aa6b5a2c705002fee12e54147a0cb"
+    },
+    {
+      "id": "scored_0255",
+      "layer": "independent",
+      "h_steps": 277,
+      "peak_live": 48,
+      "rank_sha256": "34687ac234103e1d2fcbaa039d693d4a6a47804b24b18edbc1f3d7c6a9a75999",
+      "program_sha256": "8a73dbb1fc64d69ae7c2b23e7bb6cbbab2858f35fa5e25773bd199ddeca9e26e",
+      "puzzle_row_sha256": "88a2067f2a4e104b105c73fc58a03becba3d6431dfe2279e46b213e2a8ca6dde"
+    },
+    {
+      "id": "scored_0183",
+      "layer": "independent",
+      "h_steps": 287,
+      "peak_live": 48,
+      "rank_sha256": "363e86fd488b7c4abe91545a628b8847722132dc91c3099c7388608a36237d2f",
+      "program_sha256": "61a2157d663a64744b9a5498d37df102fe48eab68ee47202f54fa2359b20ff3b",
+      "puzzle_row_sha256": "9b2a3423e269849edc42d0c3ed9871b4399a754e79c15f5415ea409fec129e49"
+    },
+    {
+      "id": "scored_0946",
+      "layer": "independent",
+      "h_steps": 213,
+      "peak_live": 48,
+      "rank_sha256": "36494f25dfc3c0a52286614182cb52570c388b9c3f1b1767ac15170746569387",
+      "program_sha256": "bc5fd562b5d2fb816dd63e5dfbc06d3e75dc644cc0d4fb80be07e021e86dfcfa",
+      "puzzle_row_sha256": "94457a3f9eac97743ab166ef0cc9cc907a042b7cecfd19f210ec0dc308907937"
+    },
+    {
+      "id": "scored_0664",
+      "layer": "independent",
+      "h_steps": 210,
+      "peak_live": 48,
+      "rank_sha256": "3725922edd13a3d507c881104f9ed4bf1eb6f7c1fb2e6e17b76a5e486fba2e81",
+      "program_sha256": "df3424673217cbba2e76f5bd81da55ede1b4199b03f5a5fbf5e50269abdfbbf7",
+      "puzzle_row_sha256": "f1975eb9cbde7b37e1a282396b4c4e56559237359f1d938df2b954769f216d1c"
+    },
+    {
+      "id": "scored_0087",
+      "layer": "independent",
+      "h_steps": 247,
+      "peak_live": 48,
+      "rank_sha256": "38c9efb0a79fd3fa3a49119c4274827543169e278789449c9717c62d1cdf1de0",
+      "program_sha256": "9648f2b1e8d10b70e51bce7dacdf7496486194cc51c9e0a06cf011158e8dfa2d",
+      "puzzle_row_sha256": "8c6d42ad57350e4da3eb386b7df7b1560b4b50dbbf256756d842244909ae8f05"
+    },
+    {
+      "id": "scored_0254",
+      "layer": "bands",
+      "h_steps": 205,
+      "peak_live": 48,
+      "rank_sha256": "34d723ba5f9d02fa16a2d961101c8f45b860a52c40fae1ed4404a338639a925c",
+      "program_sha256": "3a422dbaf902c99b2e0231402a6196bfeb513636121b22294c6f2492c0e59ebb",
+      "puzzle_row_sha256": "a2f190422a42772bbf9690542b070cdf3b9d373c70312e00019b442da60b234f"
+    },
+    {
+      "id": "scored_0939",
+      "layer": "bands",
+      "h_steps": 209,
+      "peak_live": 48,
+      "rank_sha256": "3609ba9857fafaf082354860b27842ae2522dbb54b2a6634cb61c0b4f2b01057",
+      "program_sha256": "c4534b5e203aea39e625b7768ebd6745a7347aa4ee059898a021d3946dc04525",
+      "puzzle_row_sha256": "63f65c14d0f6fbdfa2de9f5e193c0e3e8ae6d7825fbfb7f93858cdf2c103de95"
+    },
+    {
+      "id": "scored_0159",
+      "layer": "bands",
+      "h_steps": 212,
+      "peak_live": 48,
+      "rank_sha256": "3839955b564c60dab0b03202c092769afeb7216f1652a2f1b674d7172bdf9b33",
+      "program_sha256": "d8fbc95488545ca148128605eae944a1db23deb18c66edc856c069717af4ba2f",
+      "puzzle_row_sha256": "09dd8d341609064374ceacc3ffce99b4ff4453b60a119d1772eb1dfb0781ec4e"
+    },
+    {
+      "id": "scored_0580",
+      "layer": "bands",
+      "h_steps": 213,
+      "peak_live": 48,
+      "rank_sha256": "4ab7a120fc9c871ce1b2cb096d672de1ac4695e8e41afc3e673c28145473986a",
+      "program_sha256": "006a169fffda52b906aee5e20501faca6da598eaf4d4fdd806e25012779d9c71",
+      "puzzle_row_sha256": "b3571052ef9fec9d9a322c4d43d5cd53b824ed0faf1d4fc6c640a876d2990304"
+    },
+    {
+      "id": "scored_0857",
+      "layer": "bands",
+      "h_steps": 205,
+      "peak_live": 48,
+      "rank_sha256": "61d5c5331cbb4e3072c0335d48f976003bfbc411876255cc7135b493e4d99f2b",
+      "program_sha256": "abb03328730d33b3fc8846d52473109914cf4f84f79e6f54dad69a03ad245f05",
+      "puzzle_row_sha256": "0a4b81f932e78735692d8b78d91753775363533975f8fce79f7629bce6366ddc"
+    },
+    {
+      "id": "scored_0217",
+      "layer": "bands",
+      "h_steps": 218,
+      "peak_live": 48,
+      "rank_sha256": "64ae54ea7c28454865a62495c9cb7aa01081e57f3b8484e3afbf0d97cb4548a5",
+      "program_sha256": "94bebe8b9e9731cea576e6da262322beb4f2cf7341084005ae8381ece60dc201",
+      "puzzle_row_sha256": "4022e4064112ba2a19e2ef214b347071f810824703e72594736eb89bed9bb206"
+    },
+    {
+      "id": "scored_0751",
+      "layer": "bands",
+      "h_steps": 200,
+      "peak_live": 48,
+      "rank_sha256": "657fc223e4f78d6e0d5ed2cb3a597903ceb19d5085aac557225e052d150bdda7",
+      "program_sha256": "7e54f29c8b0366ea69f439ab14176e753560ad13533c7a5e4afb433ad3ee8732",
+      "puzzle_row_sha256": "bc6a3141806715f8365b1ba0b7e122adf7a71ca3d6eaed85fbcdb17b88fad902"
+    },
+    {
+      "id": "scored_0328",
+      "layer": "bands",
+      "h_steps": 207,
+      "peak_live": 48,
+      "rank_sha256": "6caeca088481007e6b7593a88cc9c5c40a69f8f539f2f3d0cf25c2403e337a21",
+      "program_sha256": "f2e368b88875dde70748f7dc697cdb69f59180fe1d16d7f9b1724b14b227cc67",
+      "puzzle_row_sha256": "448453af594722d693dc4fba5bbe8ec5e23ea0d3b6afdb09d2040c134acf49b9"
+    }
+  ],
+  "arms": {
+    "A": "v21.6 defaults: --time 10 --cpu --multi-temp --threads 1 --seed 20261226",
+    "B": "same + --two-stage-frac 0.45 --relax-regs 96"
+  },
+  "budget": {
+    "per_puzzle_cpu_s": 10,
+    "seed": 20261226,
+    "threads": 1,
+    "shards": 8,
+    "arms": "same subset, same input and seed; separate runs"
+  },
+  "gate": {
+    "dev": {
+      "sum_A_minus_B_min": 6,
+      "strict_B_wins_min": 3,
+      "sum_excluding_largest_win_min": 1,
+      "cpu_ratio_max": 1.1,
+      "all_legal_and_dual_replayed": true
+    },
+    "check": {
+      "same_as_dev": true,
+      "only_run_if_dev_pass": true
+    }
+  },
+  "fingerprints": {
+    "v21_source": "cc765ea673bb193a13d0a12ed2bc38d5f93d1b5b00e73aaacfcbc17cf51a0cdf",
+    "reg_compiler": "f62c1b60e76697eea5de08e0a5151573781e323bd8921d236708d3d48b7b58da",
+    "v21_binary": "46c0cb147670064f62f0c7601d37cb3aa34d12fbcc54f2517e6922c558828aa1",
+    "v21_library": "21e7019b169f623f245abde9fdad808e604f5d57b214e729fe914128fc3be17c",
+    "freeze_py": "e2d69174f435d5bbd08a5bfcb52872edb490c0a598dcfe0aa7b9bd2d671c7a62"
+  },
+  "toolchain": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2",
+    "node": "v20.17.0"
+  }
+}

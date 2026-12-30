@@ -1,0 +1,35 @@
+{
+  "kind": "santa-fusion-candidate",
+  "description": "Fused best 131,819 (H+R19+R21+R25+v21 pass2) strict-shortest fused with H reconnect seed 604753 round (132,157).",
+  "base": "experiments/v18-src/v17f/merged-H-r25-v21-10s-pass2.csv",
+  "candidate": "experiments/v18-src/v17f/h-fused-r11-reconn604753.csv",
+  "score": 131808,
+  "max_steps": 291,
+  "wins": 11,
+  "saved": 11,
+  "origin_counts": {
+    "base": 989,
+    "h-fused-r11-reconn604753": 11
+  },
+  "submission_sha256": "16c88bc4b2762347df6faeb93d3b153f6009116341dccbae850b841a08026713",
+  "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "validation": {
+    "python": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 131808,
+      "max_steps": 291,
+      "submission_sha256": "16c88bc4b2762347df6faeb93d3b153f6009116341dccbae850b841a08026713",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+    },
+    "bigint": {
+      "puzzles": 1000,
+      "validated": 1000,
+      "score": 131808,
+      "max_steps": 291,
+      "submission_sha256": "16c88bc4b2762347df6faeb93d3b153f6009116341dccbae850b841a08026713",
+      "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  }
+}

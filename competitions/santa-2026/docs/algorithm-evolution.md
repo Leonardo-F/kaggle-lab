@@ -1004,7 +1004,7 @@ V11 的研究记录把两组拆开测过。下表都是**同一批官方题、�
 
 ![V1–V11 本地独立验证总指令数](diagrams/version-scores.png)
 
-> **图表口径：** 这张 PNG 由 `diagrams/version-scores.mmd`（xychart）经 mermaid.ink 渲染，覆盖 V1–V11。互动报告顶部的动态成绩条和本节表格直接来自 `docs/reports/v1.json`–`v11.json` 与 `v17.json`（V17 不在图中），与表中数字一致；V1–V10 曾有可下载的正式提交 CSV（2026-12-20 清理后保留在 Git 历史），V11 只有研究报告与独立验证记录（**未附 CSV**）。图中都是本地独立验证的指令总数，不是 Kaggle 榜单成绩。
+> **图表口径：** 这张 PNG 由 `diagrams/version-scores.mmd`（xychart）经 mermaid.ink 渲染，覆盖 V1–V11。互动报告顶部的动态成绩条和本节表格直接来自 `docs/reports/v1.json`–`v11.json` 与 `v17.json`、`v18.json`（V17/V18 不在图中），与表中数字一致；V1–V10 曾有可下载的正式提交 CSV（2026-12-20 清理后保留在 Git 历史），V11 只有研究报告与独立验证记录（**未附 CSV**）。图中都是本地独立验证的指令总数，不是 Kaggle 榜单成绩。
 
 | 版本 | 核心贡献 | 指令数 | 较前代少 | 改善 / 持平 / 退化 | 独立验证记录 |
 |---|---|---:|---:|---|---|
@@ -1020,8 +1020,11 @@ V11 的研究记录把两组拆开测过。下表都是**同一批官方题、�
 | V10 Full | 七个构造器、全路线联合调度、精确修复、目标顺序 | **164,306** | 11,298 | 857/143/0 | [1,000/1,000](reports/v10.json) |
 | V11 | 两组候选（多图组合 + 自由基底）、超图联合 MILP、局部合成、调度局部搜索 | **158,955** | 5,351 | 848/70/82 | [报告，未附 CSV](reports/v11.json) |
 | V17 | 联合构造交接 + reconnect 优化 + 逐题最优整理 | **132,487** | 26,468 | — | [1,000/1,000](reports/v17.json) |
+| V18 | 新从零 V19 链 + V17 F 续跑 + H 重接 + v21 退火 + 逐题最优融合 | **131,590** | 897 | 415/585/0 | [1,000/1,000](reports/v18.json) |
 
-**V17 最终归档（2026-12-19；2026-12-20 逐题整理为唯一维护 CSV）：** 从联合构造交接的 F0 137,137 / H0 136,460 出发，经 53 轮 reconnect / multibias / slack8 / 逐题融合，独立线 F 到 133,345、历史融合线 H 到 132,487（1,000/1,000 Python+BigInt 双回放，最长 293）。把所有自产 Santa 提交 CSV 逐题取最短后，H 在全部 1,000 题都不劣于旧文件（391 题唯一最短，609 题等长），故 V17 的逐题最优归档就是 H 本身；现保存为 [`submissions/joint-best-per-puzzle-score-132487.csv`](../submissions/joint-best-per-puzzle-score-132487.csv)，并作为 `submissions/latest.json` 的当前最佳。它属于联合构造/归档后处理路线，不是新的独立求解器代际；V12 默认求解器未改。完整尝试见 [V17 总结](v17-2026-12-19.md)，逐题比较见 [submissions 整理记录](submissions-best-2026-12-20.md)。
+**V17 最终归档（2026-12-19；2026-12-20 逐题整理为唯一维护 CSV）：** 从联合构造交接的 F0 137,137 / H0 136,460 出发，经 53 轮 reconnect / multibias / slack8 / 逐题融合，独立线 F 到 133,345、历史融合线 H 到 132,487（1,000/1,000 Python+BigInt 双回放，最长 293）。把所有自产 Santa 提交 CSV 逐题取最短后，H 在全部 1,000 题都不劣于旧文件（391 题唯一最短，609 题等长），故 V17 的逐题最优归档就是 H 本身；现保存为 [`submissions/joint-best-per-puzzle-score-132487.csv`](../submissions/joint-best-per-puzzle-score-132487.csv)，并曾作为 `submissions/latest.json` 的当前最佳（V18 归档后作为前一代保留）。它属于联合构造/归档后处理路线，不是新的独立求解器代际；V12 默认求解器未改。完整尝试见 [V17 总结](v17-2026-12-19.md)，逐题比较见 [submissions 整理记录](submissions-best-2026-12-20.md)。
+
+**V18 归档（2026-12-20；当前维护最佳）：** 在 V17 H 132,487 上逐题严格取短：新从零 137,031 的 V17 F 续跑 R04–R27 达 133,287（低于历史独立 F=133,345 58 步），加上 H reconnect seed 604753 轮与 Apache-2.0 v21.6 值集合退火器的五轮 10s pass / top-200 30s / variants 轮后，最终 **131,590**（最长 290；相对 V17 改善 415 题、持平 585 题、0 退化，共省 897 步；Python+BigInt 双回放 1,000/1,000 一致）。归档为 [`submissions/joint-best-per-puzzle-score-131590.csv`](../submissions/joint-best-per-puzzle-score-131590.csv)，`submissions/latest.json` 指向 [V18 报告](reports/v18.json)。它是“历史 H + 新从零 + 优化器”的混合候选，不是新的独立从零求解器代际；目标 130,000 仍未达到。
 
 **V10 阶段对照（同一批 1,000 题）：** V9 **175,604** → V10 Stage 3 **165,110** → V10 Full **164,306**。Stage 3 已包含联合调度、pressure 构造器、两轮精确修复与 joint/cf 两条联合路线；Full 再加 order_fast 与 order_cf，相对 Stage 3 再省 **804** 步（order_fast 胜 102 题、order_cf 胜 131 题、Stage 3 胜 767 题）。V10 相对 V9 改善 857 题、持平 143 题、0 退化，最长程序 349 步。V10 的 "Stage 1"（留出集 17,023）是 pressure+修复之后、joint/cf 之前的成绩，口径与 V9 Stage 1 不同，不要横向相加。
 

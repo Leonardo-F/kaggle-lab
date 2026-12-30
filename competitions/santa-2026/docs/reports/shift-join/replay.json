@@ -1,0 +1,702 @@
+{
+  "input": {
+    "python": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1966,
+      "max_steps": 285,
+      "submission_sha256": "fa4a312e8bf58f2f352ff7fbd691bcc0df816676997235a377f6f2420e9f0482",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3"
+    },
+    "bigint": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1966,
+      "max_steps": 285,
+      "submission_sha256": "fa4a312e8bf58f2f352ff7fbd691bcc0df816676997235a377f6f2420e9f0482",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "A": {
+    "python": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1966,
+      "max_steps": 285,
+      "submission_sha256": "fa4a312e8bf58f2f352ff7fbd691bcc0df816676997235a377f6f2420e9f0482",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3"
+    },
+    "bigint": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1966,
+      "max_steps": 285,
+      "submission_sha256": "fa4a312e8bf58f2f352ff7fbd691bcc0df816676997235a377f6f2420e9f0482",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "pure": {
+    "python": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1962,
+      "max_steps": 285,
+      "submission_sha256": "533c5ef80f15ec72ecd4b563af151c8241e592df4a0017d69ea5316e9798f05e",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3"
+    },
+    "bigint": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1962,
+      "max_steps": 285,
+      "submission_sha256": "533c5ef80f15ec72ecd4b563af151c8241e592df4a0017d69ea5316e9798f05e",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "B": {
+    "python": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1962,
+      "max_steps": 285,
+      "submission_sha256": "533c5ef80f15ec72ecd4b563af151c8241e592df4a0017d69ea5316e9798f05e",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3"
+    },
+    "bigint": {
+      "puzzles": 8,
+      "validated": 8,
+      "score": 1962,
+      "max_steps": 285,
+      "submission_sha256": "533c5ef80f15ec72ecd4b563af151c8241e592df4a0017d69ea5316e9798f05e",
+      "puzzles_sha256": "8385aa41a5c9e298f05581307d9b62133861f3bd20d37c50979269d900123ea3",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "scored_0058": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 271,
+        "max_steps": 271,
+        "submission_sha256": "70d323d9718e2e5bcecc2c1a990c0f9273af9196f08b8e8c16574ba44880b3e8",
+        "puzzles_sha256": "b2dbe42b5215a3274f4342cd0c316e17f288c39e56c4c4b8f32221c053200a74",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0993": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 201,
+        "max_steps": 201,
+        "submission_sha256": "949ab6cde1c3c872c86460394ebc396a04800ae4b250cf2181985afd31e87a7e",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 201,
+        "max_steps": 201,
+        "submission_sha256": "949ab6cde1c3c872c86460394ebc396a04800ae4b250cf2181985afd31e87a7e",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 201,
+        "max_steps": 201,
+        "submission_sha256": "949ab6cde1c3c872c86460394ebc396a04800ae4b250cf2181985afd31e87a7e",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 201,
+        "max_steps": 201,
+        "submission_sha256": "949ab6cde1c3c872c86460394ebc396a04800ae4b250cf2181985afd31e87a7e",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 200,
+        "max_steps": 200,
+        "submission_sha256": "b3265670fd28660c9e602c5c6d39c85d14d1db0a7be3217cbd2ff6eb044c4aa2",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 200,
+        "max_steps": 200,
+        "submission_sha256": "b3265670fd28660c9e602c5c6d39c85d14d1db0a7be3217cbd2ff6eb044c4aa2",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 200,
+        "max_steps": 200,
+        "submission_sha256": "b3265670fd28660c9e602c5c6d39c85d14d1db0a7be3217cbd2ff6eb044c4aa2",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 200,
+        "max_steps": 200,
+        "submission_sha256": "b3265670fd28660c9e602c5c6d39c85d14d1db0a7be3217cbd2ff6eb044c4aa2",
+        "puzzles_sha256": "ee1817b4a06ddb039bf331d71294bd474a4dbe32bb13d487f2e78947fcfc91f2",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0405": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 281,
+        "max_steps": 281,
+        "submission_sha256": "4316503d0e299d5d22b49efc5f0249a51e98ff9918cdd60b636e3d049b988473",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 281,
+        "max_steps": 281,
+        "submission_sha256": "4316503d0e299d5d22b49efc5f0249a51e98ff9918cdd60b636e3d049b988473",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 281,
+        "max_steps": 281,
+        "submission_sha256": "4316503d0e299d5d22b49efc5f0249a51e98ff9918cdd60b636e3d049b988473",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 281,
+        "max_steps": 281,
+        "submission_sha256": "4316503d0e299d5d22b49efc5f0249a51e98ff9918cdd60b636e3d049b988473",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 280,
+        "max_steps": 280,
+        "submission_sha256": "3b76e9c80f7867006313049281c777dd9c11c763bc1b6a3434d569f97f96ce04",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 280,
+        "max_steps": 280,
+        "submission_sha256": "3b76e9c80f7867006313049281c777dd9c11c763bc1b6a3434d569f97f96ce04",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 280,
+        "max_steps": 280,
+        "submission_sha256": "3b76e9c80f7867006313049281c777dd9c11c763bc1b6a3434d569f97f96ce04",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 280,
+        "max_steps": 280,
+        "submission_sha256": "3b76e9c80f7867006313049281c777dd9c11c763bc1b6a3434d569f97f96ce04",
+        "puzzles_sha256": "1937631b0ded1d84821eccf672357ae579c6fc4b491b2c00d7d67a461d86ca3c",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0264": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 196,
+        "max_steps": 196,
+        "submission_sha256": "e505299c5e97a1796d452fe3e6dc0a5d4f1bb304e1b2436a33325649b11eeb25",
+        "puzzles_sha256": "b38d482d089a395c03fd842e0d028c3f212272fd98d5e916032073f2644323fe",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0610": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 279,
+        "max_steps": 279,
+        "submission_sha256": "d5fa5043468efc6884fc3139acfc46ac94110f87acbb868d0e4215211d35000e",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 279,
+        "max_steps": 279,
+        "submission_sha256": "d5fa5043468efc6884fc3139acfc46ac94110f87acbb868d0e4215211d35000e",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 279,
+        "max_steps": 279,
+        "submission_sha256": "d5fa5043468efc6884fc3139acfc46ac94110f87acbb868d0e4215211d35000e",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 279,
+        "max_steps": 279,
+        "submission_sha256": "d5fa5043468efc6884fc3139acfc46ac94110f87acbb868d0e4215211d35000e",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 278,
+        "max_steps": 278,
+        "submission_sha256": "3e2f7359ac26386cc48c8b17da17e2a0817793fefb12411fcb178e1afff4a467",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 278,
+        "max_steps": 278,
+        "submission_sha256": "3e2f7359ac26386cc48c8b17da17e2a0817793fefb12411fcb178e1afff4a467",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 278,
+        "max_steps": 278,
+        "submission_sha256": "3e2f7359ac26386cc48c8b17da17e2a0817793fefb12411fcb178e1afff4a467",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 278,
+        "max_steps": 278,
+        "submission_sha256": "3e2f7359ac26386cc48c8b17da17e2a0817793fefb12411fcb178e1afff4a467",
+        "puzzles_sha256": "37854b525399616bf915d5d8b2f35064c67ceae3ac74f8716bce6ad52ea2e479",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0681": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 185,
+        "max_steps": 185,
+        "submission_sha256": "6fbcabae50e46ee531a3ea48de62214bacfb6510124a2cecb30042288972e8b0",
+        "puzzles_sha256": "96e5f45de282e237bce3126684210f6b0c8cbd557e7490bb40dabd27e1401750",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0774": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 285,
+        "max_steps": 285,
+        "submission_sha256": "96a70cc3ca0cc2a46b34f4bc3205ce54b390ae9e9b877a594193c52c05055b84",
+        "puzzles_sha256": "77dc30ae71ed6fbe6a604747a1b967cb5f6846b27d3a5bbfcbad9a50a8017709",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  },
+  "scored_0780": {
+    "input": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 268,
+        "max_steps": 268,
+        "submission_sha256": "aa73188ed3c89af83288b9da721d984d20fa52d98f40d445867af9381188bd37",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 268,
+        "max_steps": 268,
+        "submission_sha256": "aa73188ed3c89af83288b9da721d984d20fa52d98f40d445867af9381188bd37",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "A": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 268,
+        "max_steps": 268,
+        "submission_sha256": "aa73188ed3c89af83288b9da721d984d20fa52d98f40d445867af9381188bd37",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 268,
+        "max_steps": 268,
+        "submission_sha256": "aa73188ed3c89af83288b9da721d984d20fa52d98f40d445867af9381188bd37",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "pure": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 267,
+        "max_steps": 267,
+        "submission_sha256": "f5761043248f44f925a095066b1dfb8b882fe3ec8d94f1b12750caf45add6c18",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 267,
+        "max_steps": 267,
+        "submission_sha256": "f5761043248f44f925a095066b1dfb8b882fe3ec8d94f1b12750caf45add6c18",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    },
+    "B": {
+      "python": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 267,
+        "max_steps": 267,
+        "submission_sha256": "f5761043248f44f925a095066b1dfb8b882fe3ec8d94f1b12750caf45add6c18",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9"
+      },
+      "bigint": {
+        "puzzles": 1,
+        "validated": 1,
+        "score": 267,
+        "max_steps": 267,
+        "submission_sha256": "f5761043248f44f925a095066b1dfb8b882fe3ec8d94f1b12750caf45add6c18",
+        "puzzles_sha256": "ce7bad5008ee0f766560f1c71666d5547f6464ed01d08c67a33105138eb31ca9",
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+      }
+    }
+  }
+}

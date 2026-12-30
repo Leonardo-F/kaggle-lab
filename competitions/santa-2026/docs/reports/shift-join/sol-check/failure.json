@@ -1,0 +1,12 @@
+{
+  "error": "ValueError('failed pair scored_0581 exit=1')",
+  "completed": 58,
+  "active": [
+    "scored_0482",
+    "scored_0837",
+    "scored_0682",
+    "scored_0815",
+    "scored_0581",
+    "scored_0820"
+  ]
+}

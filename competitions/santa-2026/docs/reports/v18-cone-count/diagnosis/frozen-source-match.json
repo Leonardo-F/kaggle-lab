@@ -1,0 +1,32 @@
+{
+  "bands": {
+    "arrange.hpp": true,
+    "bands.cpp": true,
+    "beam.hpp": true,
+    "ladder.hpp": true,
+    "latent.hpp": true,
+    "network.hpp": true,
+    "refine.hpp": true,
+    "shelf.hpp": true,
+    "walk.hpp": true
+  },
+  "ladder": {
+    "arrange.hpp": true,
+    "beam.hpp": true,
+    "ladder.cpp": true,
+    "ladder.hpp": true,
+    "latent.hpp": true,
+    "network.hpp": true,
+    "shelf.hpp": true,
+    "walk.hpp": true
+  },
+  "refine": {
+    "arrange.hpp": true,
+    "beam.hpp": true,
+    "network.hpp": true,
+    "refine.cpp": true,
+    "refine.hpp": true,
+    "shelf.hpp": true,
+    "walk.hpp": true
+  }
+}

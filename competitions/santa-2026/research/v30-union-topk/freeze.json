@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "purpose": "v30 wider multi-parent union-exact (top-K archived value sets)",
+  "created_utc": "2026-12-24T15:48:40Z",
+  "puzzles": {
+    "path": "data/puzzles.csv",
+    "sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428"
+  },
+  "baseline": {
+    "path": "experiments/v28-v21-pass/out.csv",
+    "sha256": "b6087bf0672edf32c46d0480d9348dd8f6fd77bd09d316cb2a30efcdf8758221",
+    "score": 131362
+  },
+  "pool": {
+    "n": 304,
+    "ids_sha256": "ab44d2045705a56322aaf498612b0bca10000b957dc23426b33603a31c6fcc43"
+  },
+  "selection_rule": "pool ordered by (current len - public frontier steps) desc, tie SHA-256(prefix+id); top 12 dev, next 12 check",
+  "prefix": "santa-v30-union-topk-v1|",
+  "dev": [
+    "scored_0466",
+    "scored_0849",
+    "scored_0751",
+    "scored_0740",
+    "scored_0382",
+    "scored_0083",
+    "scored_0244",
+    "scored_0948",
+    "scored_0488",
+    "scored_0516",
+    "scored_0451",
+    "scored_0391"
+  ],
+  "check": [
+    "scored_0972",
+    "scored_0384",
+    "scored_0379",
+    "scored_0141",
+    "scored_0708",
+    "scored_0609",
+    "scored_0071",
+    "scored_0691",
+    "scored_0833",
+    "scored_0757",
+    "scored_0663",
+    "scored_0486"
+  ],
+  "dev_gaps": {
+    "scored_0466": 15,
+    "scored_0849": 15,
+    "scored_0751": 13,
+    "scored_0740": 12,
+    "scored_0382": 12,
+    "scored_0083": 12,
+    "scored_0244": 11,
+    "scored_0948": 11,
+    "scored_0488": 11,
+    "scored_0516": 10,
+    "scored_0451": 10,
+    "scored_0391": 10
+  },
+  "check_gaps": {
+    "scored_0972": 10,
+    "scored_0384": 10,
+    "scored_0379": 10,
+    "scored_0141": 10,
+    "scored_0708": 10,
+    "scored_0609": 9,
+    "scored_0071": 9,
+    "scored_0691": 9,
+    "scored_0833": 9,
+    "scored_0757": 9,
+    "scored_0663": 9,
+    "scored_0486": 9
+  },
+  "dev_sha256": "dea9e4fed0cc0b1bcb9038cb1c561a812531abdc6b22bfc4fa181046ea63d9ee",
+  "check_sha256": "7e348f5468debb241171e3ba687b3d1aa034530105faa0827e59daec0e0c1342",
+  "dev_puzzles_sha256": "49acfcc428727a7b7dc146362f70bca57912dd26a17ad6b7c2aaf85c683180ae",
+  "check_puzzles_sha256": "fe34e14185a56cfcfe34bb64bf17722389666eb43c4f468c75456552e493f876",
+  "gate": {
+    "budget_wall_seconds_per_puzzle_per_arm": 30.0,
+    "hard_cpu_seconds_per_puzzle_per_arm": 36.0,
+    "controls": [
+      "k1-union"
+    ],
+    "min_net_saved_vs_control": 4,
+    "min_strict_win_puzzles_vs_control": 2,
+    "after_removing_largest_win_min": 1,
+    "dual_replay_all_valid": true
+  },
+  "notes": {
+    "frontier_use": "public frontier steps only order the pool; no public program is read or used as input",
+    "unused_definition": "not in any recorded structural cohort: v22 exclusions/dev/holdout, v23 signal/gap200, testcut, v26 and v29 dev/check; all 1000 participated in earlier v21 passes"
+  }
+}

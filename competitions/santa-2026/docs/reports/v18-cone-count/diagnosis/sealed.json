@@ -1,0 +1,11 @@
+{
+  "left_counterfactual-R.csv": "c15d9c00da072b23326b9f7b9721a7ba2dac01079245cc3899824a63756644a5",
+  "left_counterfactual-raw.csv": "41746bdd46bbf9c7b586a615ac7690b33dfa4fc636c57e8c8d1890d657fa932a",
+  "plain-R.csv": "8dd844930a2177d6e05cbbc7eec65ffe9f81cf0bbd9882a05ec75e5cb760622a",
+  "plain-raw.csv": "7e85299c134172257ce3f610d0a0888b576d02e23c7ce55c51368fa3182fd7bd",
+  "puzzles.csv": "d4b99383d1d0900d68f895d65f6a82ca0c9145850e52aeb5f0493243c8d49e07",
+  "right_1-R.csv": "8dd844930a2177d6e05cbbc7eec65ffe9f81cf0bbd9882a05ec75e5cb760622a",
+  "right_1-raw.csv": "7e85299c134172257ce3f610d0a0888b576d02e23c7ce55c51368fa3182fd7bd",
+  "right_2-R.csv": "8dd844930a2177d6e05cbbc7eec65ffe9f81cf0bbd9882a05ec75e5cb760622a",
+  "right_2-raw.csv": "7e85299c134172257ce3f610d0a0888b576d02e23c7ce55c51368fa3182fd7bd"
+}

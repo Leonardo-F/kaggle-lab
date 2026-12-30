@@ -1,0 +1,13 @@
+{
+  "input": "experiments/v35-v21-pass/out.csv",
+  "seed": 20261246,
+  "time": 10.0,
+  "jobs": 10,
+  "input_score": 131274,
+  "score": 131265,
+  "improved": 9,
+  "saved": 9,
+  "seen": 1000,
+  "missing": [],
+  "wall_seconds": 1169.8
+}

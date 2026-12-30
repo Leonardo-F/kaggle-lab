@@ -1,0 +1,70 @@
+{
+  "current_round": "R09 running",
+  "schedule": "V17 independent F sequence R04/R06 on new from-scratch 137,031 base",
+  "steps": [
+    {
+      "after": 135296,
+      "before": 137031,
+      "bigint": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 135296,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "6f0682d1f496ac6154090b797045b0b54e1615aad9b2d2603dce20678c6687b3",
+        "validated": 1000
+      },
+      "max_steps": 295,
+      "merged_with_H": {
+        "saved": 98,
+        "score": 132389,
+        "wins": 51
+      },
+      "python": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 135296,
+        "submission_sha256": "6f0682d1f496ac6154090b797045b0b54e1615aad9b2d2603dce20678c6687b3",
+        "validated": 1000
+      },
+      "round": "R04",
+      "saved": 1735,
+      "score": 135296,
+      "submission_sha256": "6f0682d1f496ac6154090b797045b0b54e1615aad9b2d2603dce20678c6687b3",
+      "wins": 1000
+    },
+    {
+      "after": 134821,
+      "before": 135296,
+      "bigint": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 134821,
+        "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+        "submission_sha256": "b26ecdc22f15ee4b6a79453c32cf977000936acc44d53164d3aff1223ba1cebe",
+        "validated": 1000
+      },
+      "max_steps": 295,
+      "merged_with_H": {
+        "saved": 147,
+        "score": 132340,
+        "wins": 74
+      },
+      "python": {
+        "max_steps": 295,
+        "puzzles": 1000,
+        "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+        "score": 134821,
+        "submission_sha256": "b26ecdc22f15ee4b6a79453c32cf977000936acc44d53164d3aff1223ba1cebe",
+        "validated": 1000
+      },
+      "round": "R06",
+      "saved": 475,
+      "score": 134821,
+      "submission_sha256": "b26ecdc22f15ee4b6a79453c32cf977000936acc44d53164d3aff1223ba1cebe",
+      "wins": 1000
+    }
+  ]
+}

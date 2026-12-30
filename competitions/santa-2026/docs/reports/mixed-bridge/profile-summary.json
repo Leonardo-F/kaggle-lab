@@ -1,0 +1,42 @@
+{
+  "profile_sha256": "6111de3079ccda8d97a3b1cbf7bbdac85507898af00ee9a911b377819113f0a9",
+  "eligible": {
+    "count": 617,
+    "strata": {
+      "independent": 230,
+      "bands": 209,
+      "compact": 178
+    },
+    "H_steps": 102331,
+    "prior_saved": 598,
+    "prior_wins": 250,
+    "pairs": 78816,
+    "recomputed": 0
+  },
+  "other": {
+    "count": 383,
+    "strata": {
+      "independent": 12,
+      "compact": 369,
+      "bands": 2
+    },
+    "H_steps": 29259,
+    "prior_saved": 299,
+    "prior_wins": 165,
+    "pairs": 2605,
+    "recomputed": 0
+  },
+  "all": {
+    "count": 1000,
+    "strata": {
+      "independent": 242,
+      "bands": 211,
+      "compact": 547
+    },
+    "H_steps": 131590,
+    "prior_saved": 897,
+    "prior_wins": 415,
+    "pairs": 81421,
+    "recomputed": 0
+  }
+}

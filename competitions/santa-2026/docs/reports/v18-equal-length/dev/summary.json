@@ -1,0 +1,88 @@
+{
+  "passed": false,
+  "checks": {
+    "baseline_no_drift": false,
+    "cpu_cap": true,
+    "B_cpu_ratio": true,
+    "net_16": false,
+    "wins_6": true,
+    "excluding_best_8": false,
+    "main_12": false,
+    "independent_positive": false,
+    "bands_positive": true,
+    "compact_at_least_minus2": true,
+    "raw_nonnegative": true,
+    "main_D_positive": true,
+    "main_X_positive": true,
+    "main_N_positive": false,
+    "main_4_mechanism": false
+  },
+  "net": 3,
+  "by_stratum": {
+    "independent": -3,
+    "bands": 2,
+    "compact": 4
+  },
+  "wins": 8,
+  "ties": 10,
+  "losses": 6,
+  "excluding_best": -1,
+  "raw_net": 7,
+  "main_D_delta": 13,
+  "main_X": 11,
+  "main_N_delta": 0,
+  "mechanisms": 2,
+  "main_G": {
+    "A": 2,
+    "B": 3
+  },
+  "scheduling_unresolved": {
+    "A": false,
+    "B": false
+  },
+  "cpu": {
+    "A": 264.69898319599974,
+    "B": 262.4172970680001
+  },
+  "cpu_ratio": 0.9913800721844476,
+  "net_per_100_B_cpu": 1.1432173235221652,
+  "receipts": {
+    "A-raw": {
+      "puzzles": 24,
+      "validated": 24,
+      "score": 4850,
+      "max_steps": 283,
+      "submission_sha256": "1586287f09ef9b12916f161e18162b010e89739361d1c4f89e7af0c3c11900d1",
+      "puzzles_sha256": "3553d47dd2862857c6d151f8fd5831ca6d02bfb8c43b2b91b5dca0576a068377",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    },
+    "A-R": {
+      "puzzles": 24,
+      "validated": 24,
+      "score": 4824,
+      "max_steps": 275,
+      "submission_sha256": "6ede48f6b859efa1dd34bd5010714ca04584d272f2e1fdbedb7671cd7c9987cf",
+      "puzzles_sha256": "3553d47dd2862857c6d151f8fd5831ca6d02bfb8c43b2b91b5dca0576a068377",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    },
+    "B-raw": {
+      "puzzles": 24,
+      "validated": 24,
+      "score": 4843,
+      "max_steps": 281,
+      "submission_sha256": "cafc827d75da9b36d57f28b5362ff568fefbbf99120710a4f16611b213abe2f4",
+      "puzzles_sha256": "3553d47dd2862857c6d151f8fd5831ca6d02bfb8c43b2b91b5dca0576a068377",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    },
+    "B-R": {
+      "puzzles": 24,
+      "validated": 24,
+      "score": 4821,
+      "max_steps": 279,
+      "submission_sha256": "7df048dab5f6313c24ce232cb66e5e4b3e8ed4c59379fbc54bc1287f2654fa98",
+      "puzzles_sha256": "3553d47dd2862857c6d151f8fd5831ca6d02bfb8c43b2b91b5dca0576a068377",
+      "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08"
+    }
+  },
+  "baseline_drift_count": 21
+}

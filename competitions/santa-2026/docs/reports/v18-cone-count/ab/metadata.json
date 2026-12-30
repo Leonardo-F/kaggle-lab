@@ -1,0 +1,225 @@
+{
+  "commit": "0532296a56b72d75523334999a8ea039c937d591",
+  "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+  "core": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "threads": 1,
+  "node": "v24.24.0",
+  "config": {
+    "independent": {
+      "label": "richraw",
+      "tool": "refine",
+      "seed": 84974,
+      "params": [
+        "8",
+        "16",
+        "1",
+        "0",
+        "0.69",
+        "31",
+        "48"
+      ]
+    },
+    "bands": {
+      "label": "bands88raw",
+      "tool": "bands",
+      "seed": 524944,
+      "params": [
+        "8",
+        "12",
+        "1",
+        "0",
+        "0.65",
+        "31",
+        "38"
+      ]
+    },
+    "compact": {
+      "label": "compactraw",
+      "tool": "ladder",
+      "seed": 710549,
+      "params": [
+        "8",
+        "13",
+        "1",
+        "0",
+        "0.52",
+        "31"
+      ]
+    }
+  },
+  "build": {
+    "variant": "prototype",
+    "compiler": "/usr/bin/x86_64-linux-gnu-g++-14",
+    "version": "x86_64-linux-gnu-g++-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "flags": [
+      "-O3",
+      "-std=c++17"
+    ],
+    "source_hashes": {
+      "arrange.hpp": "ac55113f6392a83c394ff2a3ec968b9487c3f9a5591f50d0c5b7c8cdb26784a1",
+      "bands.cpp": "4c782279303754d12c8915c0a4f4ad4fe543898c1339973983c8a93e578e6293",
+      "basis.cpp": "9e2f06a861b8f9a520b63482c19346b00baca607dd4cd1ac3f557d55400360bb",
+      "beam.hpp": "fa3b8eed25d5e158d465dc95a996857c23bf75e36d775f36dbab83d0c1f321ab",
+      "bilayer.cpp": "97f1d209fafb056c5b9001db8ede61198ee726d3c995becdff0f78e2508ddaf2",
+      "build.py": "4545d586cfdbd48265ea09612f0e2c81fe95b14611e86ff5914cf80e61d484b1",
+      "cascade.cpp": "eb688df09b2830ef6f2e2f2d8178e72c87e82f9bc27cc1c1fd93b3039204da94",
+      "cascade.hpp": "499f02c7aaebca4b071ededb949785cb9b0e187372518147a530c059ed889329",
+      "cold.cpp": "3212702e4426bf77e56c92affeb6a4e98a152d56dcd0e0936115973713614e49",
+      "compat/bits/stdc++.h": "2d1f37ee90471a040c17d0a1dcef3c91cf1cd645731e3bc8f7958a978f7c652c",
+      "congruence.cpp": "ee2cbc3b9122777fed7bab3194f6df8e7ae150f91abb83ff68a6950dc90163c1",
+      "exchange.cpp": "3ffe8dc06d51d023d956dcd28319b19cfe6d4ccc5155662cbfc5eb9d00d380f9",
+      "factor.cpp": "7587d875aca8a8947a744c51aa581b51c41ae3c1133eb9104ca76b72ba1cf657",
+      "fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
+      "hyper.cpp": "56cd2141b39d554642ddb445044ee684bfa72a5cfb6c1a4850f375c27d83f5db",
+      "ladder.cpp": "7da0d2e223e5377e2fba6e81c908175c0b3ffee04602c7d08ec8bd097601f5da",
+      "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+      "latent.cpp": "6b58865cd21e96442064ee4486febd634d5adbd7aaa1a2ab6f17b7ce12ec8e53",
+      "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+      "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+      "order.cpp": "a8b3339099a65176e4efb97f85a0dbb1d676cd9b0b07fdeedf91cd7421f17d9c",
+      "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+      "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+      "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+      "reconnect_multi.hpp": "83673cd7960f283735a24b5d732c878ef6c1e7a3e4d25a0d9140767360c4786e",
+      "refine.cpp": "82913bc6f47e91f44d22bbca1bc92233f7c8a39826b502cfee5cb0721dda3bda",
+      "refine.hpp": "b1f16fdfcd681cfe562754fcfd9d6f1811b60f7f3a72eb2164062a95f58ad84a",
+      "residue.cpp": "d65a58c53f1fcd0daac6ba86aa5f367bf47631abc51a3bd0f0e5deabf7b77494",
+      "set_walk.cpp": "90cba783fd115c8aa78228b3ddf204c21444e8b835f4b2353ad14704aad76b89",
+      "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+      "snapshot_synthesis.cpp": "6b46dd9439005fce92743e1d5640e7ecf283dd07f54c0a029c32429723da7966",
+      "split.cpp": "c5c8a3c18722d10e7e43e401ea394ae22a7a7f23551a05fcc8cd9480eb3e5396",
+      "synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
+      "synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
+      "walk.cpp": "dea40c66f7ea723ca0f566dea47ae59b54e063fa139531ac4424ac04260e759c",
+      "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+    },
+    "shadow_hashes": {
+      "arrange.hpp": "4d6df2900cfe2195e4c7957c85a30fb9fed31fb132759fd596a68335cddcaac0",
+      "bands.cpp": "d71b935127ad72efc35c4909121b61d51f6661da4e9a788eb813669f496004ad",
+      "basis.cpp": "9e2f06a861b8f9a520b63482c19346b00baca607dd4cd1ac3f557d55400360bb",
+      "beam.hpp": "a5f9c7dba143df20feaec0bfbc0739dec31974bad23d82ca21da42d846aa9815",
+      "bilayer.cpp": "97f1d209fafb056c5b9001db8ede61198ee726d3c995becdff0f78e2508ddaf2",
+      "build.py": "4545d586cfdbd48265ea09612f0e2c81fe95b14611e86ff5914cf80e61d484b1",
+      "cascade.cpp": "eb688df09b2830ef6f2e2f2d8178e72c87e82f9bc27cc1c1fd93b3039204da94",
+      "cascade.hpp": "499f02c7aaebca4b071ededb949785cb9b0e187372518147a530c059ed889329",
+      "cold.cpp": "3212702e4426bf77e56c92affeb6a4e98a152d56dcd0e0936115973713614e49",
+      "compat/bits/stdc++.h": "2d1f37ee90471a040c17d0a1dcef3c91cf1cd645731e3bc8f7958a978f7c652c",
+      "cone.hpp": "caf2fdff544c4a3a0ac88912badeb5d2da28cc167876c736e122037e1dae2bd7",
+      "congruence.cpp": "ee2cbc3b9122777fed7bab3194f6df8e7ae150f91abb83ff68a6950dc90163c1",
+      "exchange.cpp": "3ffe8dc06d51d023d956dcd28319b19cfe6d4ccc5155662cbfc5eb9d00d380f9",
+      "factor.cpp": "7587d875aca8a8947a744c51aa581b51c41ae3c1133eb9104ca76b72ba1cf657",
+      "fractional_graph.cpp": "8827f9ae7237c9ea35dfd4cdbe4e2e92f4b170c935ddafa10d25744541779e7b",
+      "hyper.cpp": "56cd2141b39d554642ddb445044ee684bfa72a5cfb6c1a4850f375c27d83f5db",
+      "ladder.cpp": "6675e8bc55bc4c27eb7b562b79095cac68981ce5a67a5861c3cf6e15c6bf5462",
+      "ladder.hpp": "d9c929cc9b25d04244db1af55f947b80d42352bb0a2f7a1177a417dbce8b3d78",
+      "latent.cpp": "6b58865cd21e96442064ee4486febd634d5adbd7aaa1a2ab6f17b7ce12ec8e53",
+      "latent.hpp": "28a655885ce96ee3cf52cbd78bcfc2bcb16b5097525abdf522c5c0c52b1f41ce",
+      "network.hpp": "9af63c7ec49a926cbe00f449d93cbcc3c574f643e5ce3b4c28d9f3e0dc81ba73",
+      "order.cpp": "a8b3339099a65176e4efb97f85a0dbb1d676cd9b0b07fdeedf91cd7421f17d9c",
+      "reconnect.cpp": "35f770fdd4ea85009c8586d45a58aeb1c01a01973e4e47f1386c64b211e52bbe",
+      "reconnect.hpp": "f8426697162659bf2b48b01ea85d0524441197c469dec8ba3e3b9369dc401e37",
+      "reconnect_multi.cpp": "2de7609e45dd73d4a9437823979a99a470664285f369d801513743bcaf7b126e",
+      "reconnect_multi.hpp": "83673cd7960f283735a24b5d732c878ef6c1e7a3e4d25a0d9140767360c4786e",
+      "refine.cpp": "816e46843ba89a8bb672e2a290523a6c9a1f9b875b89acb839a7e10dd5af6c69",
+      "refine.hpp": "5d311e86d7ef2dace23932b6401ca0702ca25b0ecdebf50e8e4d4a711455dd30",
+      "residue.cpp": "d65a58c53f1fcd0daac6ba86aa5f367bf47631abc51a3bd0f0e5deabf7b77494",
+      "set_walk.cpp": "90cba783fd115c8aa78228b3ddf204c21444e8b835f4b2353ad14704aad76b89",
+      "shelf.hpp": "6a1cac8ff961fc35256cd5dc617fbba1dfd9b2cf45623b374f15ceb9501a850d",
+      "snapshot_synthesis.cpp": "6b46dd9439005fce92743e1d5640e7ecf283dd07f54c0a029c32429723da7966",
+      "split.cpp": "c5c8a3c18722d10e7e43e401ea394ae22a7a7f23551a05fcc8cd9480eb3e5396",
+      "synth.cpp": "6913779bd1065c203ded8a9e224cfaba1ad049f9bd63d489fa5fead1e5ac5b1f",
+      "synth_extended.cpp": "3eec2c229022f38f8fb2691e4af7b1a7344d97458b1f9d161313f0b99e4e80db",
+      "walk.cpp": "dea40c66f7ea723ca0f566dea47ae59b54e063fa139531ac4424ac04260e759c",
+      "walk.hpp": "46fb179bd733bca0b9bb0f702726f233de8aa00c28aa15e47fe2044e049f1cf6"
+    },
+    "commands": [
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/refine",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/native/refine.cpp"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/bands",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/native/bands.cpp"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-14",
+        "-O3",
+        "-std=c++17",
+        "-o",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/ladder",
+        "/workspace/scratch/09de0c9714b0/kaggle-lab/competitions/santa-2026/experiments/v18-cone-count/prototype/native/ladder.cpp"
+      ]
+    ],
+    "binaries": {
+      "refine": "a77bf2ca274b70730dc8481e0500e35b4437d611dbf1c9d58bbe95cf09e10b68",
+      "bands": "f6530552fea68ab47be32ddf27a1cb21c1ed3981df8617696c6a08271c13eb38",
+      "ladder": "e5933a73cf1c7ab39b354cb9e536a8595df25438038223fc9f075a3ae83e92c1"
+    }
+  },
+  "bloom_sha256": "687adffdb77b341eb509e84e5fc191907b3670c2c18dadc5a41c96c05fcbc73b",
+  "bloom_args": [
+    "6",
+    "3",
+    "2",
+    "1909"
+  ],
+  "runner_sha256": "04d90bc8b111c63ca21df25f73c058ef744a7ee3e341d53ec07388b9d674f4ed",
+  "scheduler_sha256": "493b73fe70275d9a1a45635d1ca0d463a6287678d2fbb00e252aed2472e63c00",
+  "verifier_sha256": "76fe098bb9de8319ad28f3b281f782842036dee60fc91b136c9235f9dc4affd4",
+  "simulator_sha256": "af0229adefa53c5795699f7ef5329c6acf81f0dcbb92d3462bc49a613349ad08",
+  "freeze": {
+    "ids": [
+      "scored_0565",
+      "scored_0357",
+      "scored_0580",
+      "scored_0251",
+      "scored_0186",
+      "scored_0523"
+    ],
+    "official_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "subset_sha256": "59d867c797906c061964011da430e1018bd1fd0c0b7ca30936536452dae58dc7",
+    "selection": "exclude previous 24 dev + 24 holdout and diagnostic IDs; stratify production V18; min sum targets bit lengths 1400/1400/800; first 2 per stratum in SHA256(santa-cone-count-v1|id) order",
+    "strata": [
+      "independent",
+      "independent",
+      "bands",
+      "bands",
+      "compact",
+      "compact"
+    ],
+    "bit_sums": [
+      1483,
+      1581,
+      1606,
+      1586,
+      1236,
+      923
+    ],
+    "arm_cpu_seconds": 150,
+    "puzzle_arm_cpu_seconds": 40,
+    "thresholds": {
+      "net_steps": 6,
+      "wins": 3,
+      "excluding_best": 1,
+      "main_net": 1,
+      "compact_min": -2,
+      "N_net": 1,
+      "max_B_A_cpu_ratio": 1.1
+    },
+    "criterion": "strictly smaller number of distinct noninitial non-original-target values in covered original-target union, same newly achieved original-target set; all scored legal proposals, no additional search; arm A observes without replacing; B switches on strict reduction only"
+  },
+  "freeze_sha256": "653393737fdeea6aad76e1cbf6c1332b981c5f11b508d3cd52ef205b70cbeed9",
+  "subset_sha256": "59d867c797906c061964011da430e1018bd1fd0c0b7ca30936536452dae58dc7",
+  "diag_summary_sha256": "a30a413507e7be0db86d32dbcac8962858163dc8497346674559ce5d4586d8e3",
+  "experiment_sha256": "33829270eb04cfaec040734c5b9d8aaaada8bb4edb2fe36d3ecd01c88bf9bbbc"
+}
